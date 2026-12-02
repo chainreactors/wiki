@@ -33,7 +33,7 @@
           <a href="${href('reactor/#blog')}">Blog</a>
           ${page === 'reactor' ? `<a class="cr-mobile-only" href="#critical" data-cr-copy="finale">超临界</a>` : ''}
           <a href="https://github.com/chainreactors" target="_blank" rel="noopener noreferrer">GitHub<span class="cr-external" aria-hidden="true">↗</span></a>
-          <a href="https://www.chainreactors.ai/recruitment.html" target="_blank" rel="noopener noreferrer" data-cr-copy="join">加入我们</a>
+          <a href="https://www.chainreactors.cn/recruitment.html" target="_blank" rel="noopener noreferrer" data-cr-copy="join">加入我们</a>
         </nav>
       </div>
       <div class="cr-languages" role="group" aria-label="Language" ${bilingual ? '' : 'hidden'}>
