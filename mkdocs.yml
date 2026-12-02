@@ -32,6 +32,8 @@ theme:
 
   name: material
   custom_dir: overrides
+  static_templates:
+    - robots.txt
   logo: assets/logo.svg
   favicon: assets/chainreactors-favicon.png
   palette:
