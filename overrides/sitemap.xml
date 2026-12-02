@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {# MkDocs lists documents in pages. These three entry points are standalone HTML. #}
+  {%- for path in ['', 'reactor/', 'recruitment.html'] %}
+  <url>
+    <loc>{{ (config.site_url.rstrip('/') ~ '/' ~ path) | e }}</loc>
+  </url>
+  {%- endfor %}
+  {%- for file in pages if not file.page.is_link %}
+    {%- set url = file.page.canonical_url or file.page.abs_url %}
+    {%- if url %}
+  <url>
+    <loc>{{ url | e }}</loc>
+    {%- if file.page.update_date %}
+    <lastmod>{{ file.page.update_date | e }}</lastmod>
+    {%- endif %}
+  </url>
+    {%- endif %}
+  {%- endfor %}
+</urlset>

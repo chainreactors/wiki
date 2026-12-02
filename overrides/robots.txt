@@ -1,0 +1,1 @@
+Sitemap: {{ config.site_url.rstrip('/') }}/sitemap.xml
