@@ -7,7 +7,7 @@
   const base = new URL('../', scriptURL);
   const href = path => { const url = new URL(path, base); return url.origin === base.origin ? url.pathname + url.search + url.hash : url.href; };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const bilingual = ['home', 'guard', 'reactor'].includes(page);
+  const bilingual = ['home', 'guard', 'reactor', 'guardian'].includes(page);
   const header = document.createElement('header');
   header.id = 'cr-header';
   const products = [
@@ -29,6 +29,7 @@
             </div>
           </div>
           <a href="${href('reactor/')}" ${page === 'reactor' ? 'aria-current="page"' : ''}>Open Source<span class="cr-subtitle">开源生态</span></a>
+          <a href="${href('guardian/')}" ${page === 'guardian' ? 'aria-current="page"' : ''} data-cr-copy="guardian">开源守护计划</a>
           <div class="cr-menu-divider" role="separator"></div>
           <a href="${href('reactor/#blog')}">Blog</a>
           ${page === 'reactor' ? `<a class="cr-mobile-only" href="#critical" data-cr-copy="finale">超临界</a>` : ''}
@@ -57,8 +58,8 @@
   function syncLanguage() {
     lang = root.lang.startsWith('en') && bilingual ? 'en' : 'zh';
     const copy = lang === 'en'
-      ? { home: 'Home', menu: 'Menu', products: 'Products', overview: 'Product Overview', finale: 'Supercritical', join: 'Join Us' }
-      : { home: '首页', menu: '菜单', products: '产品', overview: '产品总览', finale: '超临界', join: '加入我们' };
+      ? { home: 'Home', menu: 'Menu', products: 'Products', overview: 'Product Overview', finale: 'Supercritical', guardian: 'Guardian', join: 'Join Us' }
+      : { home: '首页', menu: '菜单', products: '产品', overview: '产品总览', finale: '超临界', guardian: '开源守护计划', join: '加入我们' };
     header.querySelectorAll('[data-cr-copy]').forEach(el => { el.textContent = copy[el.dataset.crCopy]; });
     localeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.crLocale === lang)));
     header.dataset.lang = lang;
@@ -132,7 +133,8 @@
 
   function nativeLocale(next) {
     const selector = page === 'home' ? `.ui.tr [data-set="${next}"]`
-      : page === 'reactor' ? `header.nav .lang [data-lang="${next}"]` : '[data-testid="wall-locale"]';
+      : page === 'reactor' ? `header.nav .lang [data-lang="${next}"]`
+      : page === 'guardian' ? `[data-gd-locale="${next}"]` : '[data-testid="wall-locale"]';
     const button = document.querySelector(selector);
     if (!button) return false;
     if ((root.lang.startsWith('en') ? 'en' : 'zh') !== next) button.click();

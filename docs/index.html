@@ -136,8 +136,10 @@ body{margin:0;background:#000;color:var(--fg);font-family:var(--lat);font-weight
 .fin .al{background:linear-gradient(90deg,rgba(243,241,239,0),rgba(243,241,239,.2));transform-origin:100% 50%}
 .fin .ar{background:linear-gradient(90deg,rgba(243,241,239,.2),rgba(243,241,239,0));transform-origin:0 50%}
 /* Product links share their markup and styling between the opening and finale. */
-.pr{margin-top:clamp(18px,2.8vh,30px);display:grid;grid-template-columns:repeat(4,auto);justify-content:center;gap:10px}
-.pr.hero-products{justify-content:start}
+.pr{margin-top:clamp(18px,2.8vh,30px);display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.pr.hero-products{justify-content:flex-start}
+.pr .guardian-link{border-color:rgba(255,58,63,.38);background:rgba(255,58,63,.06)}
+.pr .guardian-link:hover,.pr .guardian-link:focus-visible{border-color:rgba(255,58,63,.72);background:rgba(255,58,63,.12)}
 .pr a{display:flex;align-items:center;gap:10px;min-width:148px;min-height:46px;padding:11px 14px 11px 16px;border:1px solid rgba(243,241,239,.15);border-radius:2px;background:rgba(243,241,239,.025);color:var(--fg);text-decoration:none;white-space:nowrap;font:300 11px/1 var(--lat);letter-spacing:.18em;text-transform:uppercase;pointer-events:auto;transition:border-color .35s,background .35s}
 .pr a .pn{font:300 11.5px/1 var(--sc);letter-spacing:.14em;color:var(--dim);text-transform:none}
 .hero-products a .pn{line-height:1.4;white-space:normal}
@@ -190,7 +192,8 @@ body{margin:0;background:#000;color:var(--fg);font-family:var(--lat);font-weight
 .f-top:hover i{transform:translateY(-2px)}
 
 @media (max-width:900px){
-  .pr{grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,440px)}
+  .pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,440px)}
+  .pr .guardian-link{grid-column:1/-1}
   .f-grid{grid-template-columns:1.2fr .8fr 1fr;gap:16px 20px}
   .f-col:last-child{display:none}
 }
@@ -232,7 +235,7 @@ body{margin:0;background:#000;color:var(--fg);font-family:var(--lat);font-weight
 }
 @media (max-height:620px) and (orientation:landscape){
   [data-lang] .hero-title .l{font-size:clamp(20px,3vw,28px);line-height:1.3}
-  .pr.hero-products{grid-template-columns:repeat(4,minmax(0,1fr));width:100%;margin-top:18px}
+  .pr.hero-products{display:flex;flex-wrap:wrap;width:100%;margin-top:18px}
   .hero-products a{min-width:0;padding:10px;gap:6px;font-size:10.5px;letter-spacing:.06em}
   .hero-products .pn{display:none}
 }
@@ -241,7 +244,7 @@ body{margin:0;background:#000;color:var(--fg);font-family:var(--lat);font-weight
 
 <!-- cr:shared:start -->
 <link rel="stylesheet" href="/shared/site.css?v=20261106-typography">
-<script src="/shared/site.js?v=20261109-cyber-login" defer></script>
+<script src="/shared/site.js?v=20261203-guardian" defer></script>
 <link rel="stylesheet" href="/shared/home.css?v=20261109-controls">
 <script src="/shared/home-scroll.js?v=20261112-seven-acts" defer></script>
 <!-- cr:shared:end -->
@@ -281,6 +284,7 @@ body{margin:0;background:#000;color:var(--fg);font-family:var(--lat);font-weight
       <a href="./reactor/#products">IoM<span class="pn">恶联网 · 敬请期待</span></a>
       <a href="./reactor/#products">CyberGuard<span class="pn">面壁者 · 敬请期待</span></a>
       <a href="./reactor/">Open Source<span class="pn">开源生态</span><em aria-hidden="true">↗</em></a>
+      <a class="guardian-link" href="./guardian/"><i aria-hidden="true"></i>Guardian<span class="pn">开源守护计划</span><em aria-hidden="true">↗</em></a>
     </nav>
   </div>
   <p class="beat" data-k="b1"></p>
@@ -301,6 +305,7 @@ body{margin:0;background:#000;color:var(--fg);font-family:var(--lat);font-weight
       <a href="./reactor/#products">IoM<span class="pn">恶联网 · 敬请期待</span></a>
       <a href="./reactor/#products">CyberGuard<span class="pn">面壁者 · 敬请期待</span></a>
       <a href="./reactor/">Open Source<span class="pn">开源生态</span><em aria-hidden="true">↗</em></a>
+      <a class="guardian-link" href="./guardian/"><i aria-hidden="true"></i>Guardian<span class="pn">开源守护计划</span><em aria-hidden="true">↗</em></a>
     </nav>
   </div>
 
@@ -318,6 +323,7 @@ body{margin:0;background:#000;color:var(--fg);font-family:var(--lat);font-weight
           <h3 data-i18n="fexp">探索</h3>
           <ul class="f-links">
             <li><a href="./reactor/#open-source" data-i18n="fmos">开源生态</a></li>
+            <li><a href="./guardian/" data-i18n="fmgu">开源守护计划</a></li>
             <li><a href="./reactor/#blog">Blog</a></li>
             <li><a href="./reactor/#products" data-i18n="fmpt">产品总览</a></li>
             <li><a href="https://www.chainreactors.cn/wiki/" target="_blank" rel="noopener" data-i18n="fmnx">Wiki ↗</a></li>
@@ -407,6 +413,7 @@ const I18N = {
     fdesc: '专注 AI 与进攻性安全。从实战出发，做开源工具、Agent 与安全产品。',
     fexp: '探索',
     fmos: '开源生态',
+    fmgu: '开源守护计划',
     fmpt: '产品总览',
     fmnx: 'Wiki ↗',
     fcnt: '联系我们',
@@ -443,6 +450,7 @@ const I18N = {
     fdesc: 'Focused on AI and offensive security. Building open-source tools, agents, and security products from real-world combat.',
     fexp: 'Explore',
     fmos: 'Open Source',
+    fmgu: 'Guardian Program',
     fmpt: 'Product Overview',
     fmnx: 'Wiki ↗',
     fcnt: 'Contact',
