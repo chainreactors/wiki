@@ -77,7 +77,8 @@ html.gd-scrolled #cr-header {
 main, .site-foot { position: relative; z-index: 1; }
 .wrap { width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 calc(var(--cr-gutter) + var(--rail-space)) 0 var(--cr-gutter); }
 .gd-sec { position: relative; display: flex; align-items: center; min-height: 100vh; min-height: 100svh; padding: clamp(110px, 16vh, 180px) 0; }
-.gd-risk, .gd-origin, .gd-plan { min-height: 135vh; }
+.gd-origin, .gd-plan { min-height: 135vh; }
+.gd-risk { min-height: 100svh; }
 .col { max-width: 640px; }
 
 .eyebrow {
