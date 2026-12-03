@@ -1,0 +1,237 @@
+<!doctype html>
+<html data-cr-page="guardian" lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>开源守护计划 · Open Source Guardian Program · 链式反应 CHAINREACTORS</title>
+<meta name="description" content="链式反应「开源守护计划」：面向开源社区的基础设施类产品，免费提供 AI 自动化安全检测、配置审计与专业安全咨询修复服务。价值 3 万元 / 月的 CYBER 平台额度，赠送 3 个月。">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../shared/brand.svg" type="image/svg+xml">
+<link rel="canonical" href="https://www.chainreactors.cn/guardian/">
+<meta property="og:title" content="开源守护计划 · 链式反应">
+<meta property="og:description" content="免费向开源基础设施提供 AI 安全防护服务。">
+<meta property="og:type" content="website">
+<script>
+/* Resolve language before first paint (same sources as ../shared/site.js), and make the hidden
+   [data-gd-locale] buttons that site.js clicks work even before the 3D bundle has loaded. */
+(function () {
+  var r = document.documentElement, q = location.search, l = null;
+  r.classList.add('gd-js');
+  if (/[?&]still\b/.test(q)) r.classList.add('gd-still');
+  function set(x) { var en = x === 'en'; r.lang = en ? 'en' : 'zh-CN'; r.setAttribute('data-lang', en ? 'en' : 'zh'); }
+  try { var m = q.match(/[?&]lang=(zh|en)\b/); l = m ? m[1] : (localStorage.getItem('cr-lang') || localStorage.getItem('cr-sustain-lang')); } catch (e) {}
+  if (l === 'en') { set('en'); r.classList.add('gd-l10n-wait'); setTimeout(function () { r.classList.remove('gd-l10n-wait'); }, 3000); }
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest && e.target.closest('[data-gd-locale]');
+    if (b) set(b.getAttribute('data-gd-locale'));
+  });
+})();
+</script>
+<link rel="stylesheet" href="../shared/site.css?v=20261203-i18n">
+<link rel="stylesheet" href="./guardian.css?v=20261203-r2">
+<script src="../shared/site.js?v=20261203-guardian" defer></script>
+<script src="./guardian-3d.js?v=20261203-r2" defer></script>
+</head>
+<body id="gd-top">
+<div class="gd-locale" hidden><button type="button" data-gd-locale="zh">中</button><button type="button" data-gd-locale="en">EN</button></div>
+
+<!-- 3D 舞台：WebGL 不可用时退化为 CSS 暗红晕背景 -->
+<div class="gd-stage" aria-hidden="true">
+  <canvas id="gd-canvas"></canvas>
+  <div class="gd-stage-veil"></div>
+</div>
+
+<nav class="fallback-nav" aria-label="站点导航" data-i18n-attr="aria-label:a.fallback">
+  <a class="fb-brand" href="../">CHAINREACTORS<em>.AI</em></a>
+  <span>
+    <a href="../reactor/" data-i18n="nav.os">开源生态</a>
+    <a href="../reactor/#blog">Blog</a>
+    <a href="https://github.com/chainreactors" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+  </span>
+</nav>
+
+<!-- 右侧章节进度标尺 -->
+<nav class="gd-rail" aria-label="章节导航" data-i18n-attr="aria-label:a.rail">
+  <ol>
+    <li><a href="#hero" data-rail="0"><i></i><b>01</b><span data-i18n="rail.0">守护计划</span></a></li>
+    <li><a href="#risk" data-rail="1"><i></i><b>02</b><span data-i18n="rail.1">风险态势</span></a></li>
+    <li><a href="#origin" data-rail="2"><i></i><b>03</b><span data-i18n="rail.2">开源渊源</span></a></li>
+    <li><a href="#plan" data-rail="3"><i></i><b>04</b><span data-i18n="rail.3">守护方案</span></a></li>
+    <li><a href="#apply" data-rail="4"><i></i><b>05</b><span data-i18n="rail.4">申请加入</span></a></li>
+  </ol>
+</nav>
+
+<!-- 底部章节 HUD 与动效开关 -->
+<div class="gd-hud" aria-hidden="true">
+  <span class="gd-hud-idx"><b>01</b>/05</span>
+  <span class="gd-hud-name">OPEN SOURCE GUARDIAN</span>
+  <span class="gd-hud-bar"><i></i></span>
+</div>
+<button class="gd-motion" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>暂停 3D 动效</span></button>
+
+<main id="cr-main">
+
+  <!-- 01 HERO -->
+  <section class="gd-sec gd-hero" id="hero" data-chapter="0" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="eyebrow rv"><i class="dot"></i><span data-i18n="hero.eyebrow">OPEN SOURCE GUARDIAN PLAN · <span class="cjk">开源守护计划</span></span></p>
+        <h1 id="hero-title" class="hero-title rv" data-i18n="hero.title">开源<em>守护</em>计划</h1>
+        <p class="hero-sub rv" data-i18n="hero.sub">链式反应：免费向开源基础设施提供 <em>AI 安全防护服务</em></p>
+        <p class="lead rv" data-i18n="hero.lead">近期，链式反应关注到全球多个开源社区和开发者基础设施正在遭受AI恶意攻击，不少开源项目的维护者被迫投入大量精力应对安全问题甚至停运，基础设施承压严重。</p>
+        <div class="pr rv">
+          <a class="primary" href="#apply"><span data-i18n="hero.cta">申请加入守护计划</span><span class="ar">↓</span></a>
+          <a href="https://cyber.chainreactors.cn/login" target="_blank" rel="noopener noreferrer"><span data-i18n="hero.cyber">了解 CYBER</span><span class="ar">↗</span></a>
+          <a href="../reactor/"><span data-i18n="hero.os">开源生态</span><span class="ar">↗</span></a>
+        </div>
+      </div>
+      <ul class="perks rv" aria-label="关键权益速览" data-i18n-attr="aria-label:a.perks">
+        <li><span class="k" data-i18n="perk.k1">价值</span><strong class="fig" data-i18n="perk.v1"><b>3</b><small>万元 / 月</small></strong><span class="c" data-i18n="perk.c1">CYBER 平台免费额度</span></li>
+        <li><span class="k" data-i18n="perk.k2">赠送</span><strong class="fig" data-i18n="perk.v2"><b>3</b><small>个月</small></strong><span class="c" data-i18n="perk.c2">免费赠送周期</span></li>
+        <li><span class="k" data-i18n="perk.k3">附加</span><strong data-i18n="perk.v3">专业安全团队</strong><span class="c" data-i18n="perk.c3">修复方案及协助修复</span></li>
+        <li><span class="k" data-i18n="perk.k4">门槛</span><strong data-i18n="perk.v4">零复杂流程</strong><span class="c" data-i18n="perk.c4">服务开源社区即可申请</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 02 RISK -->
+  <section class="gd-sec gd-risk" id="risk" data-chapter="1" aria-labelledby="risk-title">
+    <div class="wrap">
+      <header class="sec-head rv">
+        <p class="eyebrow"><b class="no">02</b><span data-i18n="risk.eyebrow">THREAT LANDSCAPE · <span class="cjk">行业背景</span></span></p>
+        <h2 id="risk-title" data-i18n="risk.title">开源基础设施正承受<em>严峻安全压力</em></h2>
+        <p class="lead" data-i18n="risk.lead">近期，全球多个开源社区与开发者基础设施接连遭遇严重安全事件，维护者被迫投入大量精力进行应急响应与架构止损，基础设施承压严重。</p>
+      </header>
+      <blockquote class="manifesto rv"><p data-i18n="risk.manifesto">任何一个开源基础设施出现安全失守，都会给整个社区带来<em>难以挽回的损失</em>。</p></blockquote>
+    </div>
+  </section>
+
+  <!-- 03 ORIGIN -->
+  <section class="gd-sec gd-origin" id="origin" data-chapter="2" aria-labelledby="origin-title">
+    <div class="wrap">
+      <div class="panel col rv">
+        <p class="eyebrow"><b class="no">03</b><span data-i18n="origin.eyebrow">ORIGIN · <span class="cjk">渊源与理念</span></span></p>
+        <h2 id="origin-title" data-i18n="origin.title">生于开源，<em>回馈开源</em></h2>
+        <p class="body" data-i18n="origin.body">作为一家基于 ChainReactors 开源社区成长起来的技术团队，我们的技术、产品与工程文化都得益于开源生态的建设与发展，因此我们有责任协助提升开源社区基础设施的整体安全韧性。</p>
+        <ol class="timeline">
+          <li>
+            <time data-i18n="origin.t1"><span class="num">2026</span> 年 <span class="num">4</span> 月</time>
+            <p data-i18n="origin.p1">链式反应开源通用多智能体协作框架 <strong class="red">Cairn</strong></p>
+          </li>
+          <li>
+            <time data-i18n="origin.t2">社区生态 <span class="note">均为第三方独立开发</span></time>
+            <p data-i18n="origin.p2">随后社区中陆续诞生了 <strong>Artex</strong>、<strong>VulnFlow IoT</strong>、<strong>WorkerAnt</strong> 等多个 Cairn-Like 开源安全框架。</p>
+            <ul class="chips" aria-label="社区生态（第三方独立开发）" data-i18n-attr="aria-label:a.chips"><li>Artex</li><li>VulnFlow IoT</li><li>WorkerAnt</li></ul>
+          </li>
+        </ol>
+        <blockquote class="belief"><p data-i18n="origin.belief">链式反应致力于赋予防御者更前沿的自动化安全检测能力，让开源项目在风险发生之前<em>先一步发现并解决问题</em>。</p></blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 PLAN -->
+  <section class="gd-sec gd-plan" id="plan" data-chapter="3" aria-labelledby="plan-title">
+    <div class="wrap">
+      <header class="sec-head col rv">
+        <p class="eyebrow"><b class="no">04</b><span data-i18n="plan.eyebrow">SUPPORT PLAN · <span class="cjk">免费支持方案</span></span></p>
+        <h2 id="plan-title" data-i18n="plan.title">「开源守护计划」<em>免费支持方案</em></h2>
+        <p class="lead" data-i18n="plan.lead">基于此，我们正式启动「开源守护计划」，面向开源社区的基础设施类产品，免费提供 AI 自动化安全检测以及专业安全咨询服务：</p>
+      </header>
+      <ol class="offers">
+        <li class="card rv"><span class="n num">01</span><h3 data-i18n="offer.h1">免费额度</h3><p data-i18n="offer.p1">价值 <strong class="red"><span class="num">3</span> 万元 / 月</strong> 的 <strong>CYBER</strong> 平台智能体集群 Token 额度</p></li>
+        <li class="card rv"><span class="n num">02</span><h3 data-i18n="offer.h2">附加服务</h3><p data-i18n="offer.p2"><strong>专业安全团队</strong>提供定制化安全修复方案并全程协助修复验证</p></li>
+        <li class="card rv"><span class="n num">03</span><h3 data-i18n="offer.h3">赠送时长</h3><p data-i18n="offer.p3"><strong class="fig red big"><b>3</b><small>个月</small></strong></p></li>
+        <li class="card rv"><span class="n num">04</span><h3 data-i18n="offer.h4">申请对象</h3><p data-i18n="offer.p4"><strong>开源项目及其背后的开发与维护团队</strong></p></li>
+      </ol>
+      <blockquote class="pledge rv"><p data-i18n="plan.pledge">无需复杂的流程，只要你的项目服务于开源社区，即可申请使用。我们希望用更强、更可靠的产品能力，帮开源维护者们减轻后顾之忧，<em>把精力留给真正重要的创造</em>。</p></blockquote>
+    </div>
+  </section>
+
+  <!-- 05 APPLY -->
+  <section class="gd-sec gd-apply" id="apply" data-chapter="4" aria-labelledby="apply-title">
+    <div class="wrap">
+      <header class="sec-head rv">
+        <p class="eyebrow"><b class="no">05</b><span data-i18n="apply.eyebrow">APPLY · <span class="cjk">申请加入</span></span></p>
+        <h2 id="apply-title" data-i18n="apply.title">申请加入<em>开源守护计划</em></h2>
+      </header>
+      <ol class="steps rv" aria-label="申请流程" data-i18n-attr="aria-label:a.steps">
+        <li><span class="num">01</span><span data-i18n="step.1">提交项目信息</span></li>
+        <li><span class="num">02</span><span data-i18n="step.2">团队快速对接</span></li>
+        <li><span class="num">03</span><span data-i18n="step.3">开通额度与修复支持</span></li>
+      </ol>
+
+      <div class="channels">
+        <article class="panel ch ch-qr rv" aria-labelledby="ch1-title">
+          <p class="ch-k" data-i18n="ch.k1">方式一</p>
+          <h3 id="ch1-title" data-i18n="ch.h1">扫码填写申请表</h3>
+          <div class="qr" data-src="./apply-qr.png">
+            <i class="cn tl"></i><i class="cn tr"></i><i class="cn bl"></i><i class="cn br"></i>
+            <div class="qr-ph" role="img" aria-label="申请表二维码待放置" data-i18n-attr="aria-label:a.qr">
+              <span class="qr-grid" aria-hidden="true"></span>
+              <span class="qr-msg" data-i18n="qr.msg">申请表二维码<br><code>./apply-qr.png</code><br>待放入</span>
+            </div>
+          </div>
+          <p class="ch-note" data-i18n="ch.note1">使用微信或浏览器扫码，在线填写项目信息。</p>
+        </article>
+
+        <article class="panel ch ch-mail rv" aria-labelledby="ch2-title">
+          <p class="ch-k" data-i18n="ch.k2">方式二</p>
+          <h3 id="ch2-title" data-i18n="ch.h2">邮件直连与本地申请整理</h3>
+          <div class="mailrow">
+            <a class="mail num" href="mailto:opensource@chainreactors.ai">opensource@chainreactors.ai</a>
+            <button type="button" class="mini" data-copy="opensource@chainreactors.ai" data-i18n="mail.copy">复制邮箱</button>
+          </div>
+          <form class="apply-form" novalidate>
+            <div class="f2">
+              <label><span data-i18n="f.name">项目名称</span><input name="name" autocomplete="off" placeholder="例如：your-project" data-i18n-attr="placeholder:p.name"></label>
+              <label><span data-i18n="f.url">仓库 / 官网 URL</span><input name="url" type="url" inputmode="url" autocomplete="off" placeholder="https://github.com/…"></label>
+            </div>
+            <label><span data-i18n="f.desc">项目简介与基础设施定位</span><textarea name="desc" rows="3" placeholder="项目做什么、服务哪些开源用户、部署形态与关键基础设施" data-i18n-attr="placeholder:p.desc"></textarea></label>
+            <label><span data-i18n="f.contact">联系人 / 联系方式</span><input name="contact" autocomplete="off" placeholder="姓名 · 邮箱 / 微信" data-i18n-attr="placeholder:p.contact"></label>
+            <div class="pr form-actions">
+              <a class="primary" id="mailto" href="mailto:opensource@chainreactors.ai"><span data-i18n="f.send">生成邮件并发送</span><span class="ar">↗</span></a>
+              <button type="button" id="copy-app"><span data-i18n="f.copy">复制整理文本</span><span class="ar">⧉</span></button>
+            </div>
+            <p class="privacy" data-i18n="f.privacy">表单仅在你的浏览器本地整理文本，不上传任何数据。</p>
+          </form>
+          <p class="toast" role="status" aria-live="polite"></p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot" id="contact">
+  <div class="wrap foot-grid">
+    <div class="fcol brand-col">
+      <p class="fbrand">CHAINREACTORS<em>.AI</em></p>
+      <p class="fdesc" data-i18n="foot.desc">专注 AI 与安全研究。从实战出发，做开源工具、Agent 与安全产品。</p>
+      <a class="flink" href="https://github.com/chainreactors" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+    </div>
+    <div class="fcol">
+      <p class="fh" data-i18n="foot.explore">探索</p>
+      <a href="../reactor/#open-source" data-i18n="foot.os">开源生态</a>
+      <a href="../reactor/#blog">Blog</a>
+      <a href="../reactor/#products" data-i18n="foot.products">产品总览</a>
+      <a href="https://www.chainreactors.cn/wiki/" target="_blank" rel="noopener noreferrer">Wiki ↗</a>
+    </div>
+    <div class="fcol">
+      <p class="fh" data-i18n="foot.contact">联系我们</p>
+      <a class="num" href="mailto:business@chainreactors.ai">business@chainreactors.ai</a>
+      <a class="num" href="mailto:opensource@chainreactors.ai">opensource@chainreactors.ai</a>
+      <a class="num" href="mailto:joinus@chainreactors.ai">joinus@chainreactors.ai</a>
+    </div>
+    <div class="fcol">
+      <p class="fh" data-i18n="foot.join">加入我们</p>
+      <p class="fdesc" data-i18n="foot.joindesc">实习与全职长期开放，欢迎一起来做有意思的事。</p>
+      <a class="flink" href="../recruitment.html" data-i18n="foot.roles">查看在招岗位 ↗</a>
+    </div>
+  </div>
+  <div class="wrap foot-bar">
+    <span data-i18n="foot.copy">© 2026 CHAINREACTORS · 杭州链式反应科技有限公司</span>
+    <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">浙ICP备2026093804号</a>
+    <a href="#gd-top" class="totop" data-i18n="foot.top">返回顶部 ↑</a>
+  </div>
+</footer>
+</body>
+</html>
