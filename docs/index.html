@@ -264,10 +264,10 @@ body{margin:0;background:#000;color:var(--fg);font-family:var(--lat);font-weight
 </style>
 
 <!-- cr:shared:start -->
-<link rel="stylesheet" href="/shared/site.css?v=20261207-ja">
-<script src="/shared/site.js?v=20261207-ja" defer></script>
-<link rel="stylesheet" href="/shared/home.css?v=20261207-ja">
-<script src="/shared/home-scroll.js?v=20261207-ja" defer></script>
+<link rel="stylesheet" href="/shared/site.css?v=20261207-lang-menu">
+<script src="/shared/site.js?v=20261207-lang-menu" defer></script>
+<link rel="stylesheet" href="/shared/home.css?v=20261207-lang-menu">
+<script src="/shared/home-scroll.js?v=20261207-lang-menu" defer></script>
 <!-- cr:shared:end -->
 </head>
 <body>
@@ -569,9 +569,31 @@ function setLang(l) {
   scLast = null;
   for (const b of $$('.lang button')) b.setAttribute('aria-pressed', String(b.dataset.set === LANG));
 }
-let saved = null; try { saved = localStorage.getItem('cr-lang') || localStorage.getItem('cr-sustain-lang'); } catch (e) { /* storage blocked */ }
-setLang(Q.get('lang') || saved || 'zh');
-for (const b of $$('.lang button')) b.addEventListener('click', () => { setLang(b.dataset.set); try { localStorage.setItem('cr-lang', LANG); localStorage.setItem('cr-sustain-lang', LANG); } catch (e) { /* ignore */ } });
+function detectPreferredLang() {
+  const q = (Q.get('lang') || '').trim().toLowerCase();
+  if (q === 'zh' || q === 'en' || q === 'ja') return q;
+  try {
+    const s = (localStorage.getItem('cr-lang') || localStorage.getItem('cr-sustain-lang') || '').trim().toLowerCase();
+    if (s === 'zh' || s === 'en' || s === 'ja') return s;
+  } catch (e) { /* storage blocked */ }
+  try {
+    const list = (Array.isArray(navigator.languages) && navigator.languages.length)
+      ? navigator.languages
+      : (navigator.language ? [navigator.language] : []);
+    if (!list.length) return 'zh';
+    for (const item of list) {
+      const c = String(item || '').trim().toLowerCase();
+      if (!c) continue;
+      if (c === 'ja' || c.startsWith('ja-') || c.startsWith('ja_')) return 'ja';
+      if (c === 'zh' || c.startsWith('zh-') || c.startsWith('zh_')) return 'zh';
+      if (c === 'en' || c.startsWith('en-') || c.startsWith('en_')) return 'en';
+    }
+    return 'en';
+  } catch (e) { /* ignore */ }
+  return 'zh';
+}
+setLang(detectPreferredLang());
+for (const b of $$('.lang button')) b.addEventListener('click', (e) => { setLang(b.dataset.set); if (e && e.isTrusted) { try { localStorage.setItem('cr-lang', LANG); localStorage.setItem('cr-sustain-lang', LANG); } catch (_) { /* ignore */ } } });
 /* the products, from the corner: a small menu (the end card has the same four as buttons) */
 {
   const SB = $('.sysb'), SM = $('#sysm'), TB = $('#topBtn');

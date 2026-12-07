@@ -24,30 +24,36 @@
     };
     (function () {
       var root = document.documentElement;
-      function norm(v) {
-        if (!v) return "";
-        var s = String(v).trim().toLowerCase();
-        if (s === "en" || s.indexOf("en-") === 0) return "en";
-        if (s === "ja" || s === "jp" || s.indexOf("ja-") === 0) return "ja";
-        if (s === "zh" || s.indexOf("zh-") === 0) return "zh";
-        return "";
-      }
-      var m = (location.search || "").match(/[?&]lang=(zh|en|ja)\b/i);
-      var lang = m ? norm(m[1]) : "";
-      if (!lang) {
+      function detect() {
+        var q = "";
         try {
-          lang = norm(localStorage.getItem("cr-lang") || localStorage.getItem("cr-sustain-lang"));
+          var m = (location.search || "").match(/[?&]lang=([^&#]*)/i);
+          if (m) q = decodeURIComponent(m[1]).trim().toLowerCase();
         } catch (_) {}
+        if (q === "zh" || q === "en" || q === "ja") return q;
+        try {
+          var s = (localStorage.getItem("cr-lang") || localStorage.getItem("cr-sustain-lang") || "").trim().toLowerCase();
+          if (s === "zh" || s === "en" || s === "ja") return s;
+        } catch (_) {}
+        try {
+          var list = (Array.isArray(navigator.languages) && navigator.languages.length)
+            ? navigator.languages
+            : (navigator.language ? [navigator.language] : []);
+          if (!list.length) return "zh";
+          for (var i = 0; i < list.length; i++) {
+            var c = String(list[i] || "").trim().toLowerCase();
+            if (!c) continue;
+            if (c === "ja" || c.indexOf("ja-") === 0 || c.indexOf("ja_") === 0) return "ja";
+            if (c === "zh" || c.indexOf("zh-") === 0 || c.indexOf("zh_") === 0) return "zh";
+            if (c === "en" || c.indexOf("en-") === 0 || c.indexOf("en_") === 0) return "en";
+          }
+          return "en";
+        } catch (_) {}
+        return "zh";
       }
-      if (!lang) lang = "zh";
+      var lang = detect();
       root.dataset.lang = lang;
       root.lang = lang === "en" ? "en" : lang === "ja" ? "ja" : "zh-CN";
-      if (m) {
-        try {
-          localStorage.setItem("cr-lang", lang);
-          localStorage.setItem("cr-sustain-lang", lang);
-        } catch (_) {}
-      }
     })();
   </script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
@@ -918,11 +924,23 @@ html[lang="en"]{
   --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,"Noto Serif SC",serif;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
 }
-.lang-switch{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--faint);white-space:nowrap}
-.lang-switch .sep{color:var(--line-strong);user-select:none}
-.lang-switch button{background:none;border:0;border-bottom:1px solid transparent;color:var(--muted);padding:4px 3px;min-height:28px;line-height:1.2;font-family:var(--mono);font-size:10px;letter-spacing:.08em;transition:color .2s,border-color .2s}
-.lang-switch button:hover{color:var(--paper)}
-.lang-switch button[aria-pressed="true"]{color:var(--paper);border-bottom-color:var(--red)}
+.lang-switch{position:relative;display:inline-flex;align-items:center;font-family:var(--mono);font-size:10px;letter-spacing:.08em;white-space:nowrap}
+.lang-toggle{display:inline-flex;align-items:center;gap:7px;background:none;border:0;border-bottom:1px solid transparent;color:var(--soft);padding:6px 4px;min-height:32px;line-height:1.2;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;transition:color .2s,border-color .2s}
+.lang-toggle:hover,.lang-toggle:focus-visible,.lang-toggle[aria-expanded="true"]{color:var(--paper);border-bottom-color:var(--red)}
+.lang-toggle i{display:block;width:5px;height:5px;margin-top:-3px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);transition:transform .22s,margin .22s}
+.lang-toggle[aria-expanded="true"] i{margin-top:3px;transform:rotate(225deg)}
+html[lang="zh-CN"] .lang-current{font-family:var(--sans);font-size:11px;letter-spacing:.04em}
+.lang-menu{position:absolute;z-index:60;top:calc(100% + 8px);right:0;left:auto;min-width:148px;max-width:calc(100vw - 2 * var(--gutter));padding:6px 0;background:rgba(11,11,14,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line-strong);box-shadow:0 18px 46px rgba(0,0,0,.62)}
+.lang-menu[hidden]{display:none}
+.lang-menu button{position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;background:none;border:0;color:var(--soft);padding:10px 16px;min-height:40px;line-height:1.25;text-align:left;transition:background .2s,color .2s}
+.lang-menu button:hover,.lang-menu button:focus-visible,.lang-menu button[aria-checked="true"]{background:rgba(238,236,229,.055);color:var(--paper)}
+.lang-menu button[aria-checked="true"]::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;background:var(--red)}
+.lang-menu .lang-name{font-size:12px;letter-spacing:.04em}
+.lang-menu [data-rc-lang="zh"] .lang-name{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+.lang-menu [data-rc-lang="en"] .lang-name{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+.lang-menu [data-rc-lang="ja"] .lang-name{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif}
+.lang-menu .lang-code{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--faint);transition:color .2s}
+.lang-menu button[aria-checked="true"] .lang-code{color:var(--muted)}
 html:not([lang="zh-CN"]) .apply-copy h2{white-space:normal}
 html:not([lang="zh-CN"]) .project-text strong{white-space:normal;line-height:1.35}
 html[lang="ja"] .cyber-hero h1{font-size:clamp(62px,7.4vw,108px);letter-spacing:.01em;line-height:1.18}
@@ -949,8 +967,8 @@ html[lang="en"] .closing-quote{font-size:clamp(32px,4.4vw,64px);letter-spacing:-
 @media(max-width:760px){
   .header-inner{gap:10px}
   .header-action{gap:11px}
-  .lang-switch{gap:2px;font-size:9px}
-  .lang-switch button{font-size:9px;padding:4px 2px;min-height:26px}
+  .lang-toggle{font-size:10px;padding:5px 3px;min-height:30px;gap:6px}
+  .lang-menu{min-width:140px}
   html[lang="ja"] .cyber-hero h1{font-size:clamp(50px,13.4vw,80px);letter-spacing:0}
   html[lang="ja"] .cyber-hero .hero-intro{letter-spacing:.03em}
   html[lang="ja"] .dialogue-section .apply-copy h2{font-size:clamp(28px,7.8vw,38px)}
@@ -988,8 +1006,13 @@ html[lang="en"] .closing-quote{font-size:clamp(32px,4.4vw,64px);letter-spacing:-
 </nav>
 <div class="header-action">
 <span class="status"><i aria-hidden="true"></i>RECRUITING</span>
-<div aria-label="语言切换" class="lang-switch" role="group">
-<button aria-label="切换为中文" aria-pressed="true" data-rc-lang="zh" type="button">中</button><span aria-hidden="true" class="sep">/</span><button aria-label="Switch to English" aria-pressed="false" data-rc-lang="en" type="button">EN</button><span aria-hidden="true" class="sep">/</span><button aria-label="日本語に切り替え" aria-pressed="false" data-rc-lang="ja" type="button">JP</button>
+<div class="lang-switch">
+<button aria-controls="rc-lang-menu" aria-expanded="false" aria-haspopup="menu" aria-label="语言：中文" class="lang-toggle" type="button"><span class="lang-current">中</span><i aria-hidden="true"></i></button>
+<div aria-label="语言切换" class="lang-menu" hidden="" id="rc-lang-menu" role="menu">
+<button aria-checked="true" data-rc-lang="zh" role="menuitemradio" type="button"><span class="lang-name">中文</span><span aria-hidden="true" class="lang-code">ZH</span></button>
+<button aria-checked="false" data-rc-lang="en" role="menuitemradio" type="button"><span class="lang-name">English</span><span aria-hidden="true" class="lang-code">EN</span></button>
+<button aria-checked="false" data-rc-lang="ja" role="menuitemradio" type="button"><span class="lang-name">日本語</span><span aria-hidden="true" class="lang-code">JP</span></button>
+</div>
 </div>
 <a class="text-link" href="#apply"><span data-rc-text="headerApply">参与招募</span> <span aria-hidden="true" class="arrow">↗</span></a>
 </div>
@@ -1316,6 +1339,7 @@ html[lang="en"] .closing-quote{font-size:clamp(32px,4.4vw,64px);letter-spacing:-
       brandCaption: "招 募 帖",
       navAria: "页面章节",
       langAria: "语言切换",
+      langToggleAria: "语言：中文",
       nav: ["江湖", "内外功", "开源", "岗位", "明约"],
       headerApply: "参与招募",
       heroIndex: "招 / 001",
@@ -1537,6 +1561,7 @@ html[lang="en"] .closing-quote{font-size:clamp(32px,4.4vw,64px);letter-spacing:-
       brandCaption: "CAREERS",
       navAria: "Page sections",
       langAria: "Language switcher",
+      langToggleAria: "Language: English",
       nav: ["Mission", "Practice", "Open Source", "Roles", "Pact"],
       headerApply: "Apply",
       heroIndex: "REC / 001",
@@ -1758,6 +1783,7 @@ html[lang="en"] .closing-quote{font-size:clamp(32px,4.4vw,64px);letter-spacing:-
       brandCaption: "採 用 情 報",
       navAria: "ページ内セクション",
       langAria: "言語切り替え",
+      langToggleAria: "言語：日本語",
       nav: ["使命", "内功・外功", "オープンソース", "募集職種", "盟約"],
       headerApply: "応募する",
       heroIndex: "募 / 001",
@@ -2041,11 +2067,16 @@ html[lang="en"] .closing-quote{font-size:clamp(32px,4.4vw,64px);letter-spacing:-
     const metaDesc = $('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute("content", t.description);
 
+    const LANG_SHORT = { zh: "中", en: "EN", ja: "JP" };
+    const langCurrent = $(".lang-current");
+    if (langCurrent) langCurrent.textContent = LANG_SHORT[lang] || "中";
+    const langToggle = $(".lang-toggle");
+    if (langToggle) langToggle.setAttribute("aria-label", t.langToggleAria || t.langAria);
+    const langMenu = $("#rc-lang-menu");
+    if (langMenu) langMenu.setAttribute("aria-label", t.langAria);
     $$("[data-rc-lang]").forEach(btn => {
-      btn.setAttribute("aria-pressed", String(btn.dataset.rcLang === lang));
+      btn.setAttribute("aria-checked", String(btn.dataset.rcLang === lang));
     });
-    const langSwitch = $(".lang-switch");
-    if (langSwitch) langSwitch.setAttribute("aria-label", t.langAria);
 
     const skip = $(".skip");
     if (skip) skip.textContent = t.skip;
@@ -2418,8 +2449,51 @@ html[lang="en"] .closing-quote{font-size:clamp(32px,4.4vw,64px);letter-spacing:-
     listeners.forEach(fn => { try { fn(lang, getCopy(lang)); } catch (_) {} });
   }
 
-  $$("[data-rc-lang]").forEach(btn => {
-    btn.addEventListener("click", () => setLang(btn.dataset.rcLang, true));
+  const langSwitchEl = $(".lang-switch");
+  const langToggleBtn = $(".lang-toggle");
+  const langMenuEl = $("#rc-lang-menu");
+  const langOptionBtns = $$("[data-rc-lang]");
+  function setLangMenu(open, returnFocus = false) {
+    if (!langToggleBtn || !langMenuEl) return;
+    langToggleBtn.setAttribute("aria-expanded", String(open));
+    langMenuEl.hidden = !open;
+    if (returnFocus) langToggleBtn.focus();
+  }
+  if (langToggleBtn && langMenuEl) {
+    langToggleBtn.addEventListener("click", () => setLangMenu(langMenuEl.hidden));
+    langToggleBtn.addEventListener("keydown", e => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        setLangMenu(true);
+        langOptionBtns[e.key === "ArrowDown" ? 0 : langOptionBtns.length - 1]?.focus();
+      }
+    });
+    langMenuEl.addEventListener("keydown", e => {
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp" && e.key !== "Home" && e.key !== "End") return;
+      e.preventDefault();
+      if (e.key === "Home") { langOptionBtns[0]?.focus(); return; }
+      if (e.key === "End") { langOptionBtns[langOptionBtns.length - 1]?.focus(); return; }
+      const idx = langOptionBtns.indexOf(document.activeElement);
+      langOptionBtns[(idx + (e.key === "ArrowDown" ? 1 : -1) + langOptionBtns.length) % langOptionBtns.length]?.focus();
+    });
+    langSwitchEl?.addEventListener("focusout", () => requestAnimationFrame(() => {
+      if (!langSwitchEl.contains(document.activeElement)) setLangMenu(false);
+    }));
+    document.addEventListener("click", e => {
+      if (!langMenuEl.hidden && langSwitchEl && !langSwitchEl.contains(e.target)) setLangMenu(false);
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && !langMenuEl.hidden) {
+        e.preventDefault();
+        setLangMenu(false, true);
+      }
+    });
+  }
+  langOptionBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      setLang(btn.dataset.rcLang, true);
+      setLangMenu(false, true);
+    });
   });
 
   window.__RC_I18N__ = {

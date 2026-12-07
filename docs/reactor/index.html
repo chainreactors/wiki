@@ -550,8 +550,8 @@
   </style>
 
 <!-- cr:shared:start -->
-<link rel="stylesheet" href="/shared/site.css?v=20261207-ja">
-<script src="/shared/site.js?v=20261207-ja" defer></script>
+<link rel="stylesheet" href="/shared/site.css?v=20261207-lang-menu">
+<script src="/shared/site.js?v=20261207-lang-menu" defer></script>
 <!-- cr:shared:end -->
 </head>
 <body>
@@ -1584,15 +1584,30 @@ const FALLBACK_BLOGS = [
 ];
 
 let lang = (() => {
-  const q = params.get('lang');
+  const q = (params.get('lang') || '').trim().toLowerCase();
   if (q === 'zh' || q === 'en' || q === 'ja') return q;
   try {
-    const s = localStorage.getItem('cr-lang') || localStorage.getItem('cr-sustain-lang');
+    const s = (localStorage.getItem('cr-lang') || localStorage.getItem('cr-sustain-lang') || '').trim().toLowerCase();
     if (s === 'zh' || s === 'en' || s === 'ja') return s;
   } catch (e) { /* storage blocked */ }
-  const nav = (navigator.language || 'zh').toLowerCase();
-  return nav.startsWith('ja') ? 'ja' : nav.startsWith('zh') ? 'zh' : 'en';
+  try {
+    const list = (Array.isArray(navigator.languages) && navigator.languages.length)
+      ? navigator.languages
+      : (navigator.language ? [navigator.language] : []);
+    if (!list.length) return 'zh';
+    for (const item of list) {
+      const c = String(item || '').trim().toLowerCase();
+      if (!c) continue;
+      if (c === 'ja' || c.startsWith('ja-') || c.startsWith('ja_')) return 'ja';
+      if (c === 'zh' || c.startsWith('zh-') || c.startsWith('zh_')) return 'zh';
+      if (c === 'en' || c.startsWith('en-') || c.startsWith('en_')) return 'en';
+    }
+    return 'en';
+  } catch (e) { /* ignore */ }
+  return 'zh';
 })();
+root.lang = lang === 'zh' ? 'zh-CN' : lang === 'ja' ? 'ja' : 'en';
+root.dataset.lang = lang;
 const tr = (k) => {
   const v = COPY[lang][k];
   return v === undefined ? COPY.zh[k] : v;
@@ -4127,10 +4142,12 @@ function frame(now) {
    8. Boot & wiring
    ========================================================================== */
 function bindUI() {
-  $$('.lang button').forEach((b) => b.addEventListener('click', () => {
+  $$('.lang button').forEach((b) => b.addEventListener('click', (e) => {
     if (b.dataset.lang === lang) return;
     lang = b.dataset.lang;
-    try { localStorage.setItem('cr-lang', lang); localStorage.setItem('cr-sustain-lang', lang); } catch (e) { /* ignore */ }
+    if (e && e.isTrusted) {
+      try { localStorage.setItem('cr-lang', lang); localStorage.setItem('cr-sustain-lang', lang); } catch (_) { /* ignore */ }
+    }
     renderCopy();
     measure();
   }));

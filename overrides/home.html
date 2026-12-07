@@ -13,13 +13,36 @@
   <link href="https://fonts.loli.net/css2?family=DM+Sans:wght@400;500;600;700&family=Sora:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <script>
     (function () {
-      try {
-        var qm = (window.location.search || '').match(/[?&]lang=(zh|en|ja)\b/);
-        var saved = qm ? qm[1] : (window.localStorage.getItem('cr-lang') || window.localStorage.getItem('chainreactors-language'));
-        var navLang = (navigator.language || '').toLowerCase();
-        var browser = navLang.indexOf('ja') === 0 ? 'ja' : (navLang.indexOf('zh') === 0 ? 'zh' : 'en');
-        document.documentElement.dataset.lang = (saved === 'zh' || saved === 'en' || saved === 'ja') ? saved : browser;
-      } catch (e) { document.documentElement.dataset.lang = 'zh'; }
+      function detect() {
+        var q = '';
+        try {
+          var qm = (window.location.search || '').match(/[?&]lang=([^&#]*)/i);
+          if (qm) q = decodeURIComponent(qm[1]).trim().toLowerCase();
+        } catch (e) {}
+        if (q === 'zh' || q === 'en' || q === 'ja') return q;
+        try {
+          var saved = (window.localStorage.getItem('cr-lang') || window.localStorage.getItem('cr-sustain-lang') || window.localStorage.getItem('chainreactors-language') || '').trim().toLowerCase();
+          if (saved === 'zh' || saved === 'en' || saved === 'ja') return saved;
+        } catch (e) {}
+        try {
+          var list = (Array.isArray(navigator.languages) && navigator.languages.length)
+            ? navigator.languages
+            : (navigator.language ? [navigator.language] : []);
+          if (!list.length) return 'zh';
+          for (var i = 0; i < list.length; i++) {
+            var c = String(list[i] || '').trim().toLowerCase();
+            if (!c) continue;
+            if (c === 'ja' || c.indexOf('ja-') === 0 || c.indexOf('ja_') === 0) return 'ja';
+            if (c === 'zh' || c.indexOf('zh-') === 0 || c.indexOf('zh_') === 0) return 'zh';
+            if (c === 'en' || c.indexOf('en-') === 0 || c.indexOf('en_') === 0) return 'en';
+          }
+          return 'en';
+        } catch (e) {}
+        return 'zh';
+      }
+      var lang = detect();
+      document.documentElement.dataset.lang = lang;
+      document.documentElement.lang = lang === 'en' ? 'en' : lang === 'ja' ? 'ja' : 'zh-CN';
     }());
   </script>
   <style>
@@ -1196,7 +1219,7 @@
       }
 
       function text(key) { return (copy[lang] && copy[lang][key]) || copy.zh[key] || key; }
-      function applyLanguage(next) {
+      function applyLanguage(next, persist) {
         lang = next === 'en' ? 'en' : next === 'ja' ? 'ja' : 'zh';
         root.dataset.lang = lang;
         root.lang = lang === 'en' ? 'en' : lang === 'ja' ? 'ja' : 'zh-CN';
@@ -1213,11 +1236,17 @@
         langToggle.setAttribute('aria-label', lang === 'zh' ? text('nav.switchToEn') : lang === 'en' ? text('nav.switchToJa') : text('nav.switchToZh'));
         langToggle.setAttribute('aria-pressed', lang !== 'zh' ? 'true' : 'false');
         if (heroRedraw) heroRedraw();
-        try { window.localStorage.setItem('chainreactors-language', lang); window.localStorage.setItem('cr-lang', lang); } catch (e) { /* private mode */ }
+        if (persist) {
+          try {
+            window.localStorage.setItem('chainreactors-language', lang);
+            window.localStorage.setItem('cr-lang', lang);
+            window.localStorage.setItem('cr-sustain-lang', lang);
+          } catch (e) { /* private mode */ }
+        }
       }
-      applyLanguage(lang);
+      applyLanguage(lang, false);
       window.setTimeout(function () { nav.setAttribute('aria-label', text('nav.navAria')); }, 0);
-      langToggle.addEventListener('click', function () { applyLanguage(lang === 'zh' ? 'en' : lang === 'en' ? 'ja' : 'zh'); });
+      langToggle.addEventListener('click', function () { applyLanguage(lang === 'zh' ? 'en' : lang === 'en' ? 'ja' : 'zh', true); });
 
       window.addEventListener('scroll', function () { nav.classList.toggle('scrolled', window.scrollY > 18); }, { passive: true });
       menu.addEventListener('click', function () { var open = navLinks.classList.toggle('open'); menu.setAttribute('aria-expanded', open ? 'true' : 'false'); });

@@ -23,7 +23,34 @@
     r.lang = lg === 'zh' ? 'zh-CN' : lg;
     r.setAttribute('data-lang', lg);
   }
-  try { var m = q.match(/[?&]lang=(zh|en|ja)\b/); l = m ? m[1] : (localStorage.getItem('cr-lang') || localStorage.getItem('cr-sustain-lang')); } catch (e) {}
+  function detect() {
+    var v = '';
+    try {
+      var m = q.match(/[?&]lang=([^&#]*)/i);
+      if (m) v = decodeURIComponent(m[1]).trim().toLowerCase();
+    } catch (e) {}
+    if (v === 'zh' || v === 'en' || v === 'ja') return v;
+    try {
+      var s = (localStorage.getItem('cr-lang') || localStorage.getItem('cr-sustain-lang') || '').trim().toLowerCase();
+      if (s === 'zh' || s === 'en' || s === 'ja') return s;
+    } catch (e) {}
+    try {
+      var list = (Array.isArray(navigator.languages) && navigator.languages.length)
+        ? navigator.languages
+        : (navigator.language ? [navigator.language] : []);
+      if (!list.length) return 'zh';
+      for (var i = 0; i < list.length; i++) {
+        var c = String(list[i] || '').trim().toLowerCase();
+        if (!c) continue;
+        if (c === 'ja' || c.indexOf('ja-') === 0 || c.indexOf('ja_') === 0) return 'ja';
+        if (c === 'zh' || c.indexOf('zh-') === 0 || c.indexOf('zh_') === 0) return 'zh';
+        if (c === 'en' || c.indexOf('en-') === 0 || c.indexOf('en_') === 0) return 'en';
+      }
+      return 'en';
+    } catch (e) {}
+    return 'zh';
+  }
+  l = detect();
   if (l === 'en' || l === 'ja') { set(l); r.classList.add('gd-l10n-wait'); setTimeout(function () { r.classList.remove('gd-l10n-wait'); }, 3000); }
   document.addEventListener('click', function (e) {
     var b = e.target && e.target.closest && e.target.closest('[data-gd-locale]');
@@ -31,10 +58,10 @@
   });
 })();
 </script>
-<link rel="stylesheet" href="../shared/site.css?v=20261207-ja">
-<link rel="stylesheet" href="./guardian.css?v=20261207-ja">
-<script src="../shared/site.js?v=20261207-ja" defer></script>
-<script src="./guardian-3d.js?v=20261207-ja" defer></script>
+<link rel="stylesheet" href="../shared/site.css?v=20261207-lang-menu">
+<link rel="stylesheet" href="./guardian.css?v=20261207-lang-menu">
+<script src="../shared/site.js?v=20261207-lang-menu" defer></script>
+<script src="./guardian-3d.js?v=20261207-lang-menu" defer></script>
 </head>
 <body id="gd-top">
 <div class="gd-locale" hidden><button type="button" data-gd-locale="zh">中</button><button type="button" data-gd-locale="en">EN</button><button type="button" data-gd-locale="ja">JP</button></div>
