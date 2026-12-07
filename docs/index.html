@@ -151,7 +151,8 @@ body{margin:0;background:#000;color:var(--fg);font-family:var(--lat);font-weight
 .pr a:hover i{box-shadow:0 0 9px var(--red),0 0 26px rgba(255,58,63,.9)}
 .pr .cyber-link{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:8px;align-content:center}
 .pr .product-name{display:flex;align-items:center;gap:8px}
-.pr .trial-note{color:var(--dim);font:300 11px/1.3 var(--lat);letter-spacing:.02em;text-transform:none;text-align:left;white-space:normal;word-break:keep-all;text-wrap:balance}
+.pr .trial-note{color:var(--dim);font:300 11px/1.3 var(--sc);letter-spacing:.04em;text-transform:none;text-align:left;white-space:normal;word-break:keep-all;text-wrap:balance}
+[data-lang=en] .pr .trial-note{font-family:var(--lat);letter-spacing:.02em}
 
 .nogl #gl{display:none}
 .nogl body{background:radial-gradient(70vmax 46vmax at 60% 96%,rgba(255,58,63,.2),rgba(255,58,63,.05) 40%,transparent 70%) fixed,#000}
@@ -280,7 +281,7 @@ body{margin:0;background:#000;color:var(--fg);font-family:var(--lat);font-weight
   <div class="beat" data-k="b0">
     <h1 class="hero-title"><span class="l">致力于创造能攻破</span><span class="l">全球所有系统的<strong class="kw">AI黑客</strong></span></h1>
     <nav class="pr hero-products" aria-label="Explore">
-      <a class="cyber-link" href="https://cyber.chainreactors.cn/login"><span class="product-name"><i aria-hidden="true"></i>Cyber</span><span class="trial-note" data-i18n="cyberTrial">即刻试用 AI 黑客</span><em aria-hidden="true">↗</em></a>
+      <a class="cyber-link" href="https://cyber.chainreactors.cn/login"><span class="product-name"><i aria-hidden="true"></i>Cyber</span><span class="trial-note" data-i18n="cyberTrial">预约演示</span><em aria-hidden="true">↗</em></a>
       <a href="./reactor/#products">IoM<span class="pn">恶联网 · 敬请期待</span></a>
       <a href="./reactor/#products">CyberGuard<span class="pn">面壁者 · 敬请期待</span></a>
       <a href="./reactor/">Open Source<span class="pn">开源生态</span><em aria-hidden="true">↗</em></a>
@@ -301,7 +302,7 @@ body{margin:0;background:#000;color:var(--fg);font-family:var(--lat);font-weight
     <p class="tg"></p>
     <p class="sub"></p>
     <nav class="pr" aria-label="Explore">
-      <a class="cyber-link" href="https://cyber.chainreactors.cn/login"><span class="product-name"><i aria-hidden="true"></i>Cyber</span><span class="trial-note" data-i18n="cyberTrial">即刻试用 AI 黑客</span><em aria-hidden="true">↗</em></a>
+      <a class="cyber-link" href="https://cyber.chainreactors.cn/login"><span class="product-name"><i aria-hidden="true"></i>Cyber</span><span class="trial-note" data-i18n="cyberTrial">预约演示</span><em aria-hidden="true">↗</em></a>
       <a href="./reactor/#products">IoM<span class="pn">恶联网 · 敬请期待</span></a>
       <a href="./reactor/#products">CyberGuard<span class="pn">面壁者 · 敬请期待</span></a>
       <a href="./reactor/">Open Source<span class="pn">开源生态</span><em aria-hidden="true">↗</em></a>
@@ -401,7 +402,7 @@ const I18N = {
     ctrl: '受控',
     sys: '探索',
     go: '启动',
-    cyberTrial: '即刻试用 AI 黑客',
+    cyberTrial: '预约演示',
     b0: ['致力于创造能攻破', '全球所有系统的*AI黑客*'],
     b1: ['过去、现在、未来，', '*进攻*始终是*最好的防御*。'],
     b3: ['具有真实攻击能力的 *AI Hacker* ^正在泛滥，', '赛博空间^即将到达*临界质量*。'],
@@ -438,7 +439,7 @@ const I18N = {
     ctrl: 'controlled',
     sys: 'Explore',
     go: 'Launch',
-    cyberTrial: 'Try an AI hacker',
+    cyberTrial: 'Book a Demo',
     b0: ['Building an *AI hacker* capable of breaching', 'every system in the world'],
     b1: ['Past, present, future —', '*offense* is always *the best defense*.'],
     b3: ['*AI Hackers* with real offensive capability are spreading —', 'cyberspace is approaching *critical mass*.'],
