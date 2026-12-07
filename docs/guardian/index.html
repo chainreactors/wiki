@@ -18,22 +18,26 @@
   var r = document.documentElement, q = location.search, l = null;
   r.classList.add('gd-js');
   if (/[?&]still\b/.test(q)) r.classList.add('gd-still');
-  function set(x) { var en = x === 'en'; r.lang = en ? 'en' : 'zh-CN'; r.setAttribute('data-lang', en ? 'en' : 'zh'); }
-  try { var m = q.match(/[?&]lang=(zh|en)\b/); l = m ? m[1] : (localStorage.getItem('cr-lang') || localStorage.getItem('cr-sustain-lang')); } catch (e) {}
-  if (l === 'en') { set('en'); r.classList.add('gd-l10n-wait'); setTimeout(function () { r.classList.remove('gd-l10n-wait'); }, 3000); }
+  function set(x) {
+    var lg = x === 'en' ? 'en' : x === 'ja' ? 'ja' : 'zh';
+    r.lang = lg === 'zh' ? 'zh-CN' : lg;
+    r.setAttribute('data-lang', lg);
+  }
+  try { var m = q.match(/[?&]lang=(zh|en|ja)\b/); l = m ? m[1] : (localStorage.getItem('cr-lang') || localStorage.getItem('cr-sustain-lang')); } catch (e) {}
+  if (l === 'en' || l === 'ja') { set(l); r.classList.add('gd-l10n-wait'); setTimeout(function () { r.classList.remove('gd-l10n-wait'); }, 3000); }
   document.addEventListener('click', function (e) {
     var b = e.target && e.target.closest && e.target.closest('[data-gd-locale]');
     if (b) set(b.getAttribute('data-gd-locale'));
   });
 })();
 </script>
-<link rel="stylesheet" href="../shared/site.css?v=20261203-i18n">
-<link rel="stylesheet" href="./guardian.css?v=20261203-r2">
-<script src="../shared/site.js?v=20261203-guardian" defer></script>
-<script src="./guardian-3d.js?v=20261203-r2" defer></script>
+<link rel="stylesheet" href="../shared/site.css?v=20261207-ja">
+<link rel="stylesheet" href="./guardian.css?v=20261207-ja">
+<script src="../shared/site.js?v=20261207-ja" defer></script>
+<script src="./guardian-3d.js?v=20261207-ja" defer></script>
 </head>
 <body id="gd-top">
-<div class="gd-locale" hidden><button type="button" data-gd-locale="zh">中</button><button type="button" data-gd-locale="en">EN</button></div>
+<div class="gd-locale" hidden><button type="button" data-gd-locale="zh">中</button><button type="button" data-gd-locale="en">EN</button><button type="button" data-gd-locale="ja">JP</button></div>
 
 <!-- 3D 舞台：WebGL 不可用时退化为 CSS 暗红晕背景 -->
 <div class="gd-stage" aria-hidden="true">

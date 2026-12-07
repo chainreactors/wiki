@@ -9,9 +9,10 @@
   --cr-line: rgba(255, 255, 255, .14);
   --cr-header-height: calc(64px + env(safe-area-inset-top, 0px));
   --cr-header-latin: 'CR Header Jost', 'CR Header Sans SC', sans-serif;
-  --cr-header-cjk: 'CR Header Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --cr-header-cjk: 'CR Header Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif;
+  --cr-header-jp: 'CR Header Jost', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif;
   --cr-gutter: clamp(20px, 5.4vw, 88px);
-  --cr-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --cr-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif;
   color-scheme: dark;
   scrollbar-gutter: stable;
   scrollbar-width: auto;
@@ -50,7 +51,7 @@ section[id], footer[id] { scroll-margin-top: 16px; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 28px;
+  gap: clamp(16px, 2vw, 28px);
   padding: env(safe-area-inset-top, 0px) var(--cr-gutter) 0;
   border: 0;
   background: transparent;
@@ -69,11 +70,14 @@ section[id], footer[id] { scroll-margin-top: 16px; }
 #cr-header .cr-brand b { font-weight: 500; }
 #cr-header .cr-brand em { color: #ff3a3f; font-style: normal; font-weight: 500; }
 #cr-header .cr-actions {
-  display: flex; flex-shrink: 0; align-items: center; gap: 24px; margin-left: auto; letter-spacing: .1em; pointer-events: auto;
+  display: flex; flex-shrink: 0; align-items: center; gap: clamp(14px, 1.8vw, 24px); margin-left: auto; letter-spacing: .1em; pointer-events: auto;
 }
 #cr-header .cr-explore { position: relative; }
 #cr-header .cr-menu-toggle { display: none; align-items: center; gap: 9px; min-height: 44px; padding: 8px 6px; white-space: nowrap; color: rgba(243,241,239,.82); transition: color .25s; }
 #cr-header[data-lang="zh"] .cr-menu-toggle { font-family: var(--cr-header-cjk); letter-spacing: .28em; }
+#cr-header[data-lang="ja"] .cr-menu-toggle { font-family: var(--cr-header-jp); letter-spacing: .12em; }
+#cr-header[data-lang="ja"] :is(.cr-nav > a, .cr-product-toggle, .cr-product-menu > a, .cr-subtitle) { font-family: var(--cr-header-jp); }
+#cr-header[data-lang="ja"] .cr-subtitle { letter-spacing: .1em; }
 #cr-header .cr-menu-toggle:hover, #cr-header .cr-menu-toggle[aria-expanded="true"] { color: #f3f1ef; }
 #cr-header :is(.cr-menu-toggle, .cr-product-toggle) i { display: block; width: 5px; height: 5px; margin-top: -3px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg); transition: transform .25s, margin .25s; }
 #cr-header :is(.cr-menu-toggle, .cr-product-toggle)[aria-expanded="true"] i { margin-top: 3px; transform: rotate(225deg); }
@@ -156,21 +160,24 @@ section[id], footer[id] { scroll-margin-top: 16px; }
   #cr-header .cr-menu-divider { display: block; height: 1px; margin: 5px 16px; background: var(--cr-line); }
 }
 @media (max-width: 760px) {
-  #cr-header { gap: 8px; }
-  #cr-header .cr-brand { font-size: 11px; letter-spacing: .28em; gap: 8px; }
+  #cr-header { gap: 6px; }
+  #cr-header .cr-brand { font-size: 10.5px; letter-spacing: .22em; gap: 7px; }
   #cr-header .cr-brand img { width: 17px; height: 17px; }
-  #cr-header .cr-actions { gap: 8px; }
-  #cr-header[data-lang="zh"] .cr-menu-toggle { letter-spacing: .12em; }
+  #cr-header .cr-actions { gap: 4px; font-size: 11.5px; letter-spacing: .06em; }
+  #cr-header .cr-menu-toggle { gap: 6px; padding: 8px 4px; }
+  #cr-header[data-lang="zh"] .cr-menu-toggle { letter-spacing: .1em; }
+  #cr-header[data-lang="ja"] .cr-menu-toggle { letter-spacing: .04em; font-size: 11px; }
+  #cr-header .cr-locale { min-width: 24px; padding: 8px 4px; }
   #cr-header .cr-explore { position: static; }
   #cr-header .cr-nav { right: var(--cr-gutter); min-width: 226px; max-width: calc(100vw - 40px); }
   #cr-header .cr-nav > a { min-height: 44px; padding-top: 14px; padding-bottom: 14px; }
   .cr-back-top { right: 18px; bottom: 18px; }
 }
 @media (max-width: 360px) {
-  #cr-header .cr-brand { font-size: 10px; letter-spacing: .18em; gap: 6px; }
-  #cr-header .cr-actions { gap: 4px; font-size: 11px; }
-  #cr-header .cr-menu-toggle { gap: 6px; }
-  #cr-header .cr-locale { min-width: 26px; padding-right: 4px; padding-left: 4px; }
+  #cr-header .cr-brand { font-size: 9.5px; letter-spacing: .14em; gap: 5px; }
+  #cr-header .cr-actions { gap: 2px; font-size: 10.5px; }
+  #cr-header .cr-menu-toggle { gap: 5px; padding: 8px 3px; }
+  #cr-header .cr-locale { min-width: 22px; padding-right: 3px; padding-left: 3px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }

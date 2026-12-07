@@ -9,6 +9,7 @@ import { glowPointsMaterial, fresnelMaterial, labelSprite, obsidian, hdr, RED, W
 const LABELS = {
   zh: { cairn: '2026.04 · 链式反应开源', eco: '社区 · 第三方独立开发' },
   en: { cairn: '2026.04 · OPEN-SOURCED', eco: 'COMMUNITY · 3RD PARTY' },
+  ja: { cairn: '2026.04 · オープンソース公開', eco: 'コミュニティ · 第三者独立開発' },
 };
 
 export function createOrigin(q) {

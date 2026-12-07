@@ -7,6 +7,7 @@
   const labels = {
     zh: ['序章', '进攻', '临界', '涌现', '链式反应', '受控', '在场'],
     en: ['Prologue', 'Offense', 'Critical mass', 'Emergence', 'Chain reaction', 'Control', 'Now'],
+    ja: ['序章', '攻撃', '臨界', '創発', '連鎖反応', '制御', '現在'],
   };
   const nav = document.createElement('nav');
   nav.className = 'cr-story-nav'; nav.setAttribute('aria-label', '首页章节');
@@ -28,7 +29,8 @@
   const progressCache = [];
   let expectedY = scrollY;
   let pointerDown = false, touch = null, wheelAt = -Infinity, wheelDirection = 0, wheelSum = 0, consumed = false;
-  let lang = root.lang.startsWith('en') ? 'en' : 'zh';
+  const detectLang = () => root.lang.startsWith('ja') ? 'ja' : root.lang.startsWith('en') ? 'en' : 'zh';
+  let lang = detectLang();
   const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
   const points = () => story.stops();
   const nearest = () => points().reduce((best, y, i, all) => Math.abs(y - scrollY) < Math.abs(all[best] - scrollY) ? i : best, 0);
@@ -51,16 +53,22 @@
     if (statusKey !== key) {
       statusKey = key;
       name.textContent = labels[lang][index];
-      next.setAttribute('aria-label', index === stops.length - 1 ? (lang === 'zh' ? '查看联系方式' : 'View contact information') : (lang === 'zh' ? '下一章' : 'Next chapter'));
-      instruction.textContent = index === stops.length - 1 ? '' : (lang === 'zh' ? '继续滚动可加速' : 'Keep scrolling to speed up');
-      skip.textContent = index === stops.length - 1 ? (lang === 'zh' ? '重播' : 'Replay') : (lang === 'zh' ? '跳过动画' : 'Skip intro');
+      next.setAttribute('aria-label', index === stops.length - 1
+        ? (lang === 'ja' ? 'お問い合わせを見る' : lang === 'en' ? 'View contact information' : '查看联系方式')
+        : (lang === 'ja' ? '次の章' : lang === 'en' ? 'Next chapter' : '下一章'));
+      instruction.textContent = index === stops.length - 1
+        ? ''
+        : (lang === 'ja' ? 'スクロールし続けると加速します' : lang === 'en' ? 'Keep scrolling to speed up' : '继续滚动可加速');
+      skip.textContent = index === stops.length - 1
+        ? (lang === 'ja' ? 'もう一度再生' : lang === 'en' ? 'Replay' : '重播')
+        : (lang === 'ja' ? 'イントロをスキップ' : lang === 'en' ? 'Skip intro' : '跳过动画');
     }
   }
   function translate() {
-    lang = root.lang.startsWith('en') ? 'en' : 'zh';
-    nav.setAttribute('aria-label', lang === 'zh' ? '首页章节' : 'Story chapters');
+    lang = detectLang();
+    nav.setAttribute('aria-label', lang === 'ja' ? 'ホームページの章' : lang === 'en' ? 'Story chapters' : '首页章节');
     steps.forEach((b, i) => b.setAttribute('aria-label', `${i + 1}. ${labels[lang][i]}`));
-    prev.setAttribute('aria-label', lang === 'zh' ? '上一章' : 'Previous chapter');
+    prev.setAttribute('aria-label', lang === 'ja' ? '前の章' : lang === 'en' ? 'Previous chapter' : '上一章');
     update();
   }
   function stop(resetSpeed = true) {

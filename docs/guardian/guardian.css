@@ -403,5 +403,26 @@ html[data-lang="en"] .fdesc { line-height: 1.7; }
   html[data-lang="en"] .perks strong.fig { flex-wrap: nowrap; white-space: nowrap; }
   html[data-lang="en"] .perks strong { font-size: 16.5px; min-height: 34px; }
 }
-/* Avoid a flash of Chinese copy while the bundle swaps in English */
+/* ---------- Japanese (html[data-lang="ja"]) ---------- */
+html[data-lang="ja"] {
+  --jp: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Meiryo', 'Noto Sans JP', sans-serif;
+  --cjk: var(--jp);
+  --btn: 'CR Header Jost', var(--jp);
+  --fig: "Helvetica Neue", "SF Pro Display", "Segoe UI", Roboto, var(--jp);
+}
+html[data-lang="ja"] .hero-title {
+  white-space: normal; text-wrap: balance;
+  font-size: clamp(36px, 5.4vw, 84px); line-height: 1.15; letter-spacing: .02em;
+}
+html[data-lang="ja"] h2 { font-size: clamp(26px, 3.6vw, 48px); line-height: 1.3; letter-spacing: .01em; text-wrap: balance; }
+html[data-lang="ja"] :is(.perks .k, .offers h3, .ch-k, .fh) { letter-spacing: .16em; }
+html[data-lang="ja"] .pr a, html[data-lang="ja"] .pr button { letter-spacing: .08em; }
+@media (max-width: 760px) {
+  html[data-lang="ja"] .hero-title { font-size: clamp(30px, 8.6vw, 44px); }
+  html[data-lang="ja"] .perks .fig b { font-size: 24px; letter-spacing: -.02em; }
+  html[data-lang="ja"] .perks .fig small { font-size: 12px; margin-left: .3em; }
+  html[data-lang="ja"] .perks strong.fig { flex-wrap: nowrap; white-space: nowrap; }
+  html[data-lang="ja"] .perks strong { font-size: 16.5px; min-height: 34px; }
+}
+/* Avoid a flash of Chinese copy while the bundle swaps in English / Japanese */
 .gd-l10n-wait :is(main, .site-foot, .gd-rail, .gd-motion) { visibility: hidden; }

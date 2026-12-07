@@ -22,10 +22,37 @@
       applyUrl: "",     // 可选：真实的 https:// 投递页面；与邮箱可同时使用
       enableMotion: true // 进入章节自动播放；离屏暂停，回来续播；播放完保持静止；尊重系统的“减少动态效果”设置
     };
+    (function () {
+      var root = document.documentElement;
+      function norm(v) {
+        if (!v) return "";
+        var s = String(v).trim().toLowerCase();
+        if (s === "en" || s.indexOf("en-") === 0) return "en";
+        if (s === "ja" || s === "jp" || s.indexOf("ja-") === 0) return "ja";
+        if (s === "zh" || s.indexOf("zh-") === 0) return "zh";
+        return "";
+      }
+      var m = (location.search || "").match(/[?&]lang=(zh|en|ja)\b/i);
+      var lang = m ? norm(m[1]) : "";
+      if (!lang) {
+        try {
+          lang = norm(localStorage.getItem("cr-lang") || localStorage.getItem("cr-sustain-lang"));
+        } catch (_) {}
+      }
+      if (!lang) lang = "zh";
+      root.dataset.lang = lang;
+      root.lang = lang === "en" ? "en" : lang === "ja" ? "ja" : "zh-CN";
+      if (m) {
+        try {
+          localStorage.setItem("cr-lang", lang);
+          localStorage.setItem("cr-sustain-lang", lang);
+        } catch (_) {}
+      }
+    })();
   </script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Noto+Serif+SC:wght@400;500;600;700;800;900&amp;display=swap" media="print" onload="this.media='all'" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Noto+Serif+JP:wght@400;500;600;700&amp;family=Noto+Serif+SC:wght@400;500;600;700;800;900&amp;display=swap" media="print" onload="this.media='all'" rel="stylesheet"/>
 <style>
     :root{
       --ink:#09090b;--paper:#eeece5;--soft:#c2c0b9;--muted:#8f8e89;--faint:#62625f;
@@ -881,6 +908,68 @@ body{position:relative}
   .conversation-figure figcaption{gap:10px}
 }
 @media print{.cyber-hero h1{font-size:64px;letter-spacing:.04em}}
+
+/* Trilingual (zh / en / ja) switcher & typography overrides */
+html[lang="ja"]{
+  --serif:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","BIZ UDPMincho","MS PMincho",serif;
+  --sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Meiryo","Noto Sans JP",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+html[lang="en"]{
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,"Noto Serif SC",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+}
+.lang-switch{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--faint);white-space:nowrap}
+.lang-switch .sep{color:var(--line-strong);user-select:none}
+.lang-switch button{background:none;border:0;border-bottom:1px solid transparent;color:var(--muted);padding:4px 3px;min-height:28px;line-height:1.2;font-family:var(--mono);font-size:10px;letter-spacing:.08em;transition:color .2s,border-color .2s}
+.lang-switch button:hover{color:var(--paper)}
+.lang-switch button[aria-pressed="true"]{color:var(--paper);border-bottom-color:var(--red)}
+html:not([lang="zh-CN"]) .apply-copy h2{white-space:normal}
+html:not([lang="zh-CN"]) .project-text strong{white-space:normal;line-height:1.35}
+html[lang="ja"] .cyber-hero h1{font-size:clamp(62px,7.4vw,108px);letter-spacing:.01em;line-height:1.18}
+html[lang="ja"] .cyber-hero .hero-intro{letter-spacing:.05em}
+html[lang="ja"] .section-head h2,html[lang="ja"] .prologue h2,html[lang="ja"] .manifesto-title{letter-spacing:.01em;line-height:1.58}
+html[lang="ja"] .dialogue-section .apply-copy h2{font-size:clamp(32px,3.3vw,48px)}
+html[lang="ja"] .closing-quote{font-size:clamp(32px,4.5vw,66px)}
+html[lang="en"] .cyber-hero h1{font-size:clamp(44px,5.2vw,76px);letter-spacing:-.03em;line-height:1.08}
+html[lang="en"] .cyber-hero .hero-intro{letter-spacing:.01em;font-size:16px}
+html[lang="en"] .hero-kicker{letter-spacing:.12em}
+html[lang="en"] .practice-section .skill-character{font-size:clamp(46px,4.8vw,68px);letter-spacing:-.04em}
+html[lang="en"] .duel-seal{font-family:var(--mono);font-size:10px;letter-spacing:.14em}
+html[lang="en"] .atlas-seal{font-family:var(--mono);font-size:11px;letter-spacing:.08em;line-height:1.35;text-align:center}
+html[lang="en"] .atlas-vertical{font-family:var(--mono);font-size:9px;letter-spacing:.18em}
+html[lang="en"] .principle{grid-template-columns:138px 1fr}
+html[lang="en"] .principle strong{font-size:19px;letter-spacing:.01em}
+html[lang="en"] .role-alias{font-family:var(--mono);font-size:14px;letter-spacing:.1em}
+html[lang="en"] .dialogue-section .apply-copy h2{font-size:clamp(32px,3.4vw,50px)}
+html[lang="en"] .closing-quote{font-size:clamp(32px,4.4vw,64px);letter-spacing:-.01em}
+@media(min-width:1101px){
+  html:not([lang="zh-CN"]) .discipline-list>div{grid-template-columns:144px 1fr}
+  html:not([lang="zh-CN"]) .discipline-list dt{white-space:normal;line-height:1.55}
+}
+@media(max-width:760px){
+  .header-inner{gap:10px}
+  .header-action{gap:11px}
+  .lang-switch{gap:2px;font-size:9px}
+  .lang-switch button{font-size:9px;padding:4px 2px;min-height:26px}
+  html[lang="ja"] .cyber-hero h1{font-size:clamp(50px,13.4vw,80px);letter-spacing:0}
+  html[lang="ja"] .cyber-hero .hero-intro{letter-spacing:.03em}
+  html[lang="ja"] .dialogue-section .apply-copy h2{font-size:clamp(28px,7.8vw,38px)}
+  html[lang="ja"] .closing-quote{font-size:clamp(25px,6.5vw,38px)}
+  html[lang="en"] .cyber-hero h1{font-size:clamp(36px,10.2vw,56px);letter-spacing:-.03em}
+  html[lang="en"] .practice-section .skill-character{font-size:52px}
+  html[lang="en"] .principle{grid-template-columns:112px 1fr;gap:14px}
+  html[lang="en"] .principle strong{font-size:17px}
+  html[lang="en"] .role-alias{font-size:11px;letter-spacing:.05em}
+  html[lang="en"] .dialogue-section .apply-copy h2{font-size:clamp(28px,8vw,38px)}
+  html[lang="en"] .closing-quote{font-size:clamp(25px,6.6vw,38px)}
+}
+@media(max-width:380px){
+  .header-action{gap:8px}
+  .header-action .text-link{font-size:9px;gap:5px}
+  html[lang="ja"] .cyber-hero h1{font-size:clamp(44px,13vw,58px)}
+  html[lang="en"] .cyber-hero h1{font-size:clamp(32px,9.6vw,42px)}
+}
+@media print{.lang-switch{display:none!important}}
 </style>
 </head>
 <body>
@@ -899,7 +988,10 @@ body{position:relative}
 </nav>
 <div class="header-action">
 <span class="status"><i aria-hidden="true"></i>RECRUITING</span>
-<a class="text-link" href="#apply">参与招募 <span aria-hidden="true" class="arrow">↗</span></a>
+<div aria-label="语言切换" class="lang-switch" role="group">
+<button aria-label="切换为中文" aria-pressed="true" data-rc-lang="zh" type="button">中</button><span aria-hidden="true" class="sep">/</span><button aria-label="Switch to English" aria-pressed="false" data-rc-lang="en" type="button">EN</button><span aria-hidden="true" class="sep">/</span><button aria-label="日本語に切り替え" aria-pressed="false" data-rc-lang="ja" type="button">JP</button>
+</div>
+<a class="text-link" href="#apply"><span data-rc-text="headerApply">参与招募</span> <span aria-hidden="true" class="arrow">↗</span></a>
 </div>
 </div>
 </header>
@@ -1183,7 +1275,7 @@ body{position:relative}
 <div class="field"><label for="app-name">如何称呼你 <small>选填</small></label><input autocomplete="nickname" id="app-name" maxlength="60" name="name" placeholder="真名或常用 ID"/></div>
 <div class="field"><label for="app-contact">如何联系你 <small>必填</small></label><input autocomplete="off" id="app-contact" maxlength="160" name="contact" placeholder="邮箱 / 微信 / 其他联系方式" required=""/></div>
 <div class="field"><label for="app-role">意向岗位 <small>均要求 AI Native</small></label><select id="app-role" name="role"><option>Engineer</option><option>Hacker</option><option>Go to market</option></select></div>
-<div class="field"><label for="app-mode">应聘方式</label><select id="app-mode" name="mode"><option>全职</option><option>实习</option><option>待沟通</option></select></div>
+<div class="field"><label for="app-mode">应聘方式</label><select id="app-mode" name="mode"><option value="fulltime">全职</option><option value="intern">实习</option><option value="open">待沟通</option></select></div>
 <div class="field full resume-field"><label for="app-resume">简历链接 <small>或投递时另附文件</small></label><input id="app-resume" name="resume" type="url" inputmode="url" autocomplete="off" required="" maxlength="1000" placeholder="https://…" aria-describedby="resume-hint"/><label class="resume-choice" for="app-resume-later"><input type="checkbox" id="app-resume-later" name="resumeLater"/><span>投递时另附简历</span></label><p id="resume-hint">本页不上传文件；选择另附后，请在实际投递渠道附上简历。</p></div>
 <div class="field full"><label for="app-work">补充材料链接 <small>选填，不限形式</small></label><input autocomplete="off" id="app-work" inputmode="url" maxlength="1000" name="work" placeholder="https://…" type="url"/></div>
 <div class="field full"><label for="app-note">想聊的经历或问题 <small>选填，也可以面试时展开</small></label><textarea id="app-note" name="note" maxlength="3000" placeholder="一段经历、一个判断，或一个还没想清楚的问题。"></textarea></div>
@@ -1208,6 +1300,1139 @@ body{position:relative}
 </dialog>
 <div aria-live="polite" class="toast" id="toast" role="status"></div>
 <noscript><p class="wrap" style="padding-block:20px;color:#c2c0b9;font-size:12px">正文、岗位内容与开源入口可正常阅读。滚动动画与交流材料整理需要 JavaScript；投递渠道由发布方配置。</p></noscript>
+<script id="recruitment-i18n">
+(() => {
+  "use strict";
+  const $ = (s, root = document) => root.querySelector(s);
+  const $$ = (s, root = document) => Array.from(root.querySelectorAll(s));
+
+  const DICT = {
+    zh: {
+      htmlLang: "zh-CN",
+      title: "此间江湖｜ChainReactors · AI 原生攻防安全招募",
+      description: "ChainReactors 招募 Engineer、Hacker、Go to market。所有岗位均要求 AI Native。带上简历，围绕真实问题展开交流；实习与全职，杭州余杭，不设学历门槛。",
+      skip: "跳转到正文",
+      wordmarkAria: "ChainReactors 招募帖首页",
+      brandCaption: "招 募 帖",
+      navAria: "页面章节",
+      langAria: "语言切换",
+      nav: ["江湖", "内外功", "开源", "岗位", "明约"],
+      headerApply: "参与招募",
+      heroIndex: "招 / 001",
+      heroEyebrow: "寻找同行",
+      heroKicker: "AI 原生攻防安全 · 招募",
+      heroTitleAria: "此间江湖",
+      heroLines: ["此间", "江湖"],
+      heroIntroHtml: "万千推演，<br/><strong>仍有未解。</strong>",
+      heroCta: "参与招募",
+      heroAsideHtml: "不设学历门槛<br/>实习 / 全职 · 杭州余杭",
+      heroSourceHtml: '<span aria-hidden="true" class="tiny-chain">·—·—</span> 开源工具 <span aria-hidden="true" class="source-rule"></span> 方法也公开 <span aria-hidden="true">↘</span>',
+      atlasAria: "剑与开源图谱，概念展示，不表示项目依赖",
+      atlasStates: ["藏锋", "连锁", "见脉", "归鞘"],
+      atlasVertical: "藏锋于鞘 · 蓄势于内",
+      atlasSealHtml: "内外<br/>兼修",
+      atlasProjectName: "小核心 · 可组合",
+      atlasProjectLine: "连接模型、工具与反馈，让能力发生连锁。",
+      atlasSourceAria: "查看开源生态（在新标签页打开）",
+      atlasSourceHtml: '开源 <span aria-hidden="true">↗</span>',
+      atlasNote: "能力图谱 · 概念表达，非依赖关系",
+      heroCompanyHtml: "CHAINREACTORS<br/>AI 原生攻防安全公司",
+      scrollCueAria: "向下阅读招募帖",
+      worldIndex: "序",
+      worldEyebrow: "江湖 / THE WORK",
+      worldTitleHtml: '<span class="dim">让推演</span><br/>成为现实。',
+      worldP1Html: "我们做 AI 原生攻防安全。<br/>从模型与人的推演，到可验证、可交付的能力。",
+      worldP2: "用研究理解边界，用工程让新的可能进入真实工作。",
+      worldAmbition: "目标：AI 原生攻防安全领域的第一名。",
+      stripItems: ["小核心", "可组合", "可验证", "开放协作"],
+      practiceEyebrow: "内外功 / THE PRACTICE",
+      practiceTitleHtml: "根基在内，<br/>锋芒有据。",
+      practiceAsideHtml: "知其如何成立，<br/>也知其何处失效。",
+      internalMeta: "不可见之力",
+      internalChar: "内功",
+      internalTitleHtml: "理解系统。<small>THE ROOT</small>",
+      internalDefHtml: "计算机的理论基础<br/>技术哲学 · 架构设计能力",
+      internalMeridianAria: "内功结构概念图",
+      internalHeader: "结构 / STRUCTURE",
+      internalCaptionInit: "立其本",
+      internalCaptionStart: "展卷",
+      internalCaptionSteps: ["由原理出发", "明抽象与边界", "架系统之骨"],
+      internalCaptionEnd: "百脉归一",
+      internalPlaneLabels: ["01 / 原理", "02 / 抽象", "03 / 架构"],
+      internalControlsAria: "结构层次",
+      internalSteps: ["理论", "抽象", "架构"],
+      internalList: [
+        ["理论基础", "操作系统、网络协议、编译原理、数据结构、内存与并发。从现象追到机制。"],
+        ["技术哲学", "理解抽象与边界，讲清技术假设、选择与代价。"],
+        ["架构设计", "理清约束、接口与取舍，考虑失败方式，设计可靠、可演进的系统。"]
+      ],
+      duelSeal: "兼修",
+      externalMeta: "可见之锋",
+      externalChar: "外功",
+      externalTitleHtml: "验证判断。<small>THE EDGE</small>",
+      externalDefHtml: "黑客技术 · 安全技术<br/><span>审计、分析、验证与工具化</span>",
+      externalMeridianAria: "外功研究轨迹概念图",
+      externalHeader: "轨迹 / TRACE",
+      externalCaptionInit: "见其真",
+      externalCaptionStart: "审其境",
+      externalCaptionSteps: ["从问题出发", "立可验的假设", "以实证校准", "留下证据"],
+      externalCaptionEnd: "以实证归来",
+      externalControlsAria: "研究阶段",
+      externalSteps: ["问题", "假设", "验证", "证据"],
+      externalList: [
+        ["审计与分析", "代码审计、逆向与协议分析，找到决定结果的边界。"],
+        ["攻防与验证", "在授权环境中验证与复现，讲清条件，让结论有据可验。"],
+        ["工具与工程", "将研究沉淀为方法与工具，便于验证和复用。"]
+      ],
+      duelQuoteHtml: "由现象追到机制，<span>让判断留下证据。</span>",
+      mindsetEyebrow: "工作方式 / AI NATIVE",
+      mindsetTitleHtml: '与智能<span class="red">共事</span>。',
+      mindsetBodyHtml: "用 AI 推进研究、开发与市场工作；用 Harness 组织模型、工具与反馈。<strong>充分借力，独立判断，也对结果负责。</strong>",
+      loopAria: "AI 工作循环：观察、行动、验证，持续迭代",
+      arsenalIndex: "谱",
+      arsenalEyebrow: "开源 / BUILT IN THE OPEN",
+      arsenalTitleHtml: "器有所长，<span>彼此相连。</span>",
+      arsenalEcoLink: "开源生态",
+      arsenalListAria: "能力组件一览",
+      projectSourceText: "查看源码",
+      projectSourceAria: name => `查看 ${name} 的开源实现（在新标签页打开）`,
+      arsenalMetaPrefix: "能力一览",
+      arsenalNextHtml: '一起做出<strong>下一件。</strong><span aria-hidden="true">↘</span>',
+      rolesEyebrow: "岗位 / OPEN ROLES",
+      rolesTitleHtml: "独当一面，<br/>并肩成事。",
+      rolesAside: "角色是分工，不是边界。",
+      roleCommonMono: "共同要求 / ALL ROLES",
+      roleCommonTitleHtml: '<span class="red">AI Native</span>，不分岗位。',
+      roleCommonCopy: "分工不同，工作方式相同：用 AI 拆解问题、推进工作、验证结果。",
+      roles: {
+        engineer: {
+          alias: "工程",
+          figLabel: "ASSEMBLE / 结构成形",
+          phases: ["校准接口", "模块扣合", "形成系统"],
+          h1: "你来造什么",
+          p1: "将模型与工具组织成可靠的系统、引擎与产品。",
+          h2: "我们看重什么",
+          p2: "Golang / Rust；扎实的计算机基础、架构判断与交付能力。"
+        },
+        hacker: {
+          alias: "研究",
+          figLabel: "TRACE / 形成证据",
+          phases: ["提出假设", "沿途验证", "留下证据"],
+          h1: "你来研究什么",
+          p1: "在授权环境中做审计、分析与验证，沉淀证据和工具。",
+          h2: "我们看重什么",
+          p2: "扎实的黑客与安全技术；能追到原理，让结果可复现。"
+        },
+        gtm: {
+          alias: "市场",
+          figLabel: "FEEDBACK / 反馈闭环",
+          loopLabel: "需求 / 表达 / 反馈",
+          phases: ["走向需求", "带回反馈", "修正连接"],
+          h1: "你来推动什么",
+          p1: "找到真实需求，讲清技术价值，让产品走向用户。",
+          h2: "我们看重什么",
+          p2: "理解技术、产品与市场，能把用户反馈转成行动。"
+        }
+      },
+      roleFootnote: "全部岗位 · 实习 / 全职 · 杭州余杭 · 不设学历门槛",
+      manifestoIndex: "择",
+      manifestoEyebrow: "看重 / WHAT MATTERS",
+      manifestoTitleHtml: "从你的经历，<br/>认识你的判断。",
+      principles: [
+        ["原理", "底层讲得明，取舍说得清。"],
+        ["实证", "拿得出实证，讲得清边界。"],
+        ["投入", "把值得的事做深、做久。"]
+      ],
+      pactEyebrow: "明约 / THE PACT",
+      pactTitle: "同道有约",
+      pacts: [
+        ["无层级", "对问题负责，不向头衔汇报。"],
+        ["无 KPI", "把力气花在真正有价值的事上。"],
+        ['<span class="inf">∞</span> token', "无限 token，用于探索与验证。"],
+        ["透明薪酬", "坦诚谈价值，明白谈回报。"],
+        ["期权锁定", "期权按当期估值锁定。"],
+        ["不设学历门槛", "实习 / 全职。以作品交流。"]
+      ],
+      applyEyebrow: "论道 / IN CONVERSATION",
+      applyTitleHtml: '各有所见，<br/>共问<span class="red">其理</span>。',
+      applyIntroHtml: "从一段真实经历开始，交换判断，也共同推演。<br/>你了解我们如何做事，我们也认识你的思考。",
+      convAria: "两种视角围绕同一个问题展开交流的概念动画",
+      convNodes: ["经历", "视角", "取舍", "推演", "问题"],
+      convCaptionHtml: "答案未必相同，<br/>但可以把问题看得更深。",
+      convPhases: ["从经历开始", "交换视角", "看见取舍", "一起推演"],
+      discHeading: "交流的起点",
+      discTopics: [
+        ["经历", "当时面对什么，最终做成什么。"],
+        ["取舍", "为什么这样选择，又如何验证。"],
+        ["推演", "条件改变之后，判断是否仍然成立。"]
+      ],
+      discActionHtml: "带上简历，从一件熟悉的事开始。<br/><span>项目、研究、产品或一次复盘，都可以成为话题。</span>",
+      discBtn: "准备交流材料",
+      discNote: "补充材料不限形式；涉及保密内容，请先脱敏。",
+      closingQuoteHtml: '十年之后，<br/><span class="indent">这一剑依然<span class="red">值得</span>。</span>',
+      closingCopyHtml: "理想主义者从不孤单，只是还没聚到一起。<span>Welcome to the chain, the knights-errant.</span>",
+      closingCta: "参与招募",
+      footerCenter: "霓虹为月，代码为马。",
+      motionText: ["已减少动态", "开启动效", "暂停动效"],
+      motionAria: ["已遵循系统的减少动态效果设置", "恢复滚动章节动效", "暂停全部动效"],
+      dialog: {
+        title: "从这里开始交流。",
+        closeAria: "关闭交流材料窗口",
+        noteConfigured: "此处只在本地整理内容。生成后，你可自行选择打开邮箱或官方投递页面；本页不会自动发送。",
+        noteFallback: "本页尚未配置真实投递渠道。目前可整理、复制或保存交流材料，不会发送任何信息。",
+        nameLabelHtml: "如何称呼你 <small>选填</small>",
+        namePlaceholder: "真名或常用 ID",
+        contactLabelHtml: "如何联系你 <small>必填</small>",
+        contactPlaceholder: "邮箱 / 微信 / 其他联系方式",
+        roleLabelHtml: "意向岗位 <small>均要求 AI Native</small>",
+        modeLabel: "应聘方式",
+        modes: { fulltime: "全职", intern: "实习", open: "待沟通" },
+        resumeLabelHtml: "简历链接 <small>或投递时另附文件</small>",
+        resumeLater: "投递时另附简历",
+        resumeHint: "本页不上传文件；选择另附后，请在实际投递渠道附上简历。",
+        workLabelHtml: "补充材料链接 <small>选填，不限形式</small>",
+        noteFieldLabelHtml: "想聊的经历或问题 <small>选填，也可以面试时展开</small>",
+        notePlaceholder: "一段经历、一个判断，或一个还没想清楚的问题。",
+        footerNoteHtml: "简历与话题。仅在本页整理，<br/>不会自动发送或持久保存。",
+        submitBtn: "生成交流材料",
+        resultTitle: "交流材料已整理。尚未发送。",
+        resultNoteConfigured: "复制交流材料后，前往邮箱或投递页面完成发送。",
+        resultNoteFallback: "可先复制或保存下方文本。发布方配置投递渠道后，才能继续投递。",
+        resultNoteResumeSuffix: " 简历尚未附入，请在实际投递时手动添加文件。",
+        resultNoteLong: "交流材料较长，请先复制全文，再打开邮箱粘贴；另附简历请手动添加。",
+        resultTextLabel: "生成的交流材料文本",
+        copyBtn: "复制全文",
+        saveBtn: "保存为文本",
+        mailBtn: "用邮箱投递 ↗",
+        extBtn: "打开投递页面 ↗",
+        backBtn: "← 返回修改",
+        errContact: "请留下可以联系到你的方式。",
+        errResume: "请填写有效的 http:// 或 https:// 简历链接，或选择投递时另附简历。",
+        errWork: "请填写有效的 http:// 或 https:// 补充材料链接，或留空。",
+        copiedOk: "已复制到剪贴板。尚未发送。",
+        copiedFail: "浏览器未允许自动复制。文本已选中，请按 Ctrl/Cmd + C，或保存为文本。",
+        savedOk: "已生成本地文本文件。尚未发送。",
+        fileName: "ChainReactors-交流材料.txt",
+        mailSubject: (role, name) => `ChainReactors 交流材料｜${role}｜${name || "一位同行者"}`,
+        formatDoc: ({ name, contact, role, modeText, resume, resumeLater, work, note }) => [
+          "ChainReactors · 交流材料", "",
+          `称呼：${name || "未填写"}`,
+          `联系方式：${contact}`,
+          `意向岗位：${role}`,
+          "岗位共同要求：AI Native",
+          `应聘方式：${modeText}`,
+          `简历：${resumeLater ? "投递时另附文件（待附）" : resume}`,
+          ...(work ? [`补充材料：${work}`] : []),
+          "", "想聊的经历或问题：", note || "面试时展开。",
+          "", "期待进一步交流。"
+        ].join("\n")
+      }
+    },
+    en: {
+      htmlLang: "en",
+      title: "The Open Frontier | ChainReactors · AI-Native Security Recruiting",
+      description: "ChainReactors is hiring Engineers, Hackers, and Go-to-Market builders. AI-Native across every role. Bring your resume and discuss real technical problems; intern & full-time, Hangzhou, no degree gatekeeping.",
+      skip: "Skip to main content",
+      wordmarkAria: "ChainReactors Recruiting Top",
+      brandCaption: "CAREERS",
+      navAria: "Page sections",
+      langAria: "Language switcher",
+      nav: ["Mission", "Practice", "Open Source", "Roles", "Pact"],
+      headerApply: "Apply",
+      heroIndex: "REC / 001",
+      heroEyebrow: "SEEKING PEERS",
+      heroKicker: "AI-NATIVE OFFENSIVE & DEFENSIVE SECURITY · CAREERS",
+      heroTitleAria: "The Open Frontier",
+      heroLines: ["THE OPEN", "FRONTIER"],
+      heroIntroHtml: "Across ten thousand deductions,<br/><strong>hard questions remain.</strong>",
+      heroCta: "Start Conversation",
+      heroAsideHtml: "No degree barrier<br/>Intern / Full-time · Hangzhou",
+      heroSourceHtml: '<span aria-hidden="true" class="tiny-chain">·—·—</span> Open-source tools <span aria-hidden="true" class="source-rule"></span> Open methods <span aria-hidden="true">↘</span>',
+      atlasAria: "Sword and open-source atlas, conceptual diagram rather than project dependencies",
+      atlasStates: ["SHEATHED", "CHAINING", "TRACED", "POISED"],
+      atlasVertical: "EDGE IN SHEATH · DEPTH WITHIN",
+      atlasSealHtml: "ROOT<br/>&amp; EDGE",
+      atlasProjectName: "SMALL CORE · COMPOSABLE",
+      atlasProjectLine: "Connect models, tools, and feedback so capabilities chain together.",
+      atlasSourceAria: "Explore open-source ecosystem (opens in new tab)",
+      atlasSourceHtml: 'GitHub <span aria-hidden="true">↗</span>',
+      atlasNote: "Capability atlas · Conceptual illustration, not a dependency graph",
+      heroCompanyHtml: "CHAINREACTORS<br/>AI-Native Offensive &amp; Defensive Security",
+      scrollCueAria: "Scroll to read recruiting post",
+      worldIndex: "00",
+      worldEyebrow: "MISSION / THE WORK",
+      worldTitleHtml: '<span class="dim">Turn deduction</span><br/>into reality.',
+      worldP1Html: "We build AI-native offensive and defensive security.<br/>From human-and-model reasoning to verifiable, deliverable capability.",
+      worldP2: "Research maps the boundary; engineering brings new possibilities into real operations.",
+      worldAmbition: "Goal: #1 in AI-native offensive & defensive security.",
+      stripItems: ["Small Core", "Composable", "Verifiable", "Open Collaboration"],
+      practiceEyebrow: "FOUNDATION & PROOF / THE PRACTICE",
+      practiceTitleHtml: "Depth within,<br/>proof at the edge.",
+      practiceAsideHtml: "Know why a system holds,<br/>and exactly where it breaks.",
+      internalMeta: "UNSEEN DEPTH",
+      internalChar: "ROOT",
+      internalTitleHtml: "Understand systems.<small>THE ROOT</small>",
+      internalDefHtml: "Computer science foundations<br/>Technical philosophy · Systems architecture",
+      internalMeridianAria: "Conceptual diagram of internal systems structure",
+      internalHeader: "LAYERS / STRUCTURE",
+      internalCaptionInit: "Foundation",
+      internalCaptionStart: "Unfolding",
+      internalCaptionSteps: ["From first principles", "Clarify abstractions", "Frame the architecture"],
+      internalCaptionEnd: "Unified system",
+      internalPlaneLabels: ["01 / Principles", "02 / Abstraction", "03 / Architecture"],
+      internalControlsAria: "Structural layers",
+      internalSteps: ["Theory", "Abstraction", "Architecture"],
+      internalList: [
+        ["Foundations", "OS internals, network protocols, compilers, data structures, memory, and concurrency—tracing symptoms to mechanisms."],
+        ["Philosophy", "Understand abstractions and boundaries; articulate assumptions, choices, and trade-offs."],
+        ["Architecture", "Clarify constraints, interfaces, and failure modes to design reliable, evolvable systems."]
+      ],
+      duelSeal: "UNITY",
+      externalMeta: "PROVEN EDGE",
+      externalChar: "EDGE",
+      externalTitleHtml: "Verify judgment.<small>THE EDGE</small>",
+      externalDefHtml: "Hacking craft · Security engineering<br/><span>Auditing, analysis, verification &amp; tooling</span>",
+      externalMeridianAria: "Conceptual diagram of security research trace",
+      externalHeader: "EVIDENCE / TRACE",
+      externalCaptionInit: "Empirical truth",
+      externalCaptionStart: "Survey context",
+      externalCaptionSteps: ["Start from question", "Testable hypothesis", "Calibrate by proof", "Leave evidence"],
+      externalCaptionEnd: "Verified conclusion",
+      externalControlsAria: "Research stages",
+      externalSteps: ["Question", "Hypothesis", "Verify", "Evidence"],
+      externalList: [
+        ["Audit & Analysis", "Code auditing, reverse engineering, and protocol analysis to locate decisive boundaries."],
+        ["Offense & Proof", "Validate and reproduce in authorized environments with clear conditions and verifiable proof."],
+        ["Tooling & Craft", "Distill research into reusable methods and engineering tools."]
+      ],
+      duelQuoteHtml: "Trace phenomena down to mechanisms; <span>let every judgment leave evidence.</span>",
+      mindsetEyebrow: "HOW WE WORK / AI NATIVE",
+      mindsetTitleHtml: 'Work <span class="red">with</span> intelligence.',
+      mindsetBodyHtml: "Use AI to drive research, engineering, and go-to-market; use Harness to orchestrate models, tools, and feedback. <strong>Leverage deeply, judge independently, and own the outcome.</strong>",
+      loopAria: "AI work loop: Observe, Act, Verify, iterate continuously",
+      arsenalIndex: "OS",
+      arsenalEyebrow: "OPEN SOURCE / BUILT IN THE OPEN",
+      arsenalTitleHtml: "Focused tools, <span>wired to chain.</span>",
+      arsenalEcoLink: "Open Ecosystem",
+      arsenalListAria: "Capability components",
+      projectSourceText: "View Source",
+      projectSourceAria: name => `View open-source repository for ${name} (opens in new tab)`,
+      arsenalMetaPrefix: "CAPABILITIES",
+      arsenalNextHtml: 'Build <strong>the next one</strong> together.<span aria-hidden="true">↘</span>',
+      rolesEyebrow: "OPEN ROLES",
+      rolesTitleHtml: "Stand on your own,<br/>build side by side.",
+      rolesAside: "Roles are focus areas, not walls.",
+      roleCommonMono: "SHARED STANDARD / ALL ROLES",
+      roleCommonTitleHtml: '<span class="red">AI Native</span>, across every role.',
+      roleCommonCopy: "Different crafts, one workflow: decompose problems, execute, and verify outcomes with AI.",
+      roles: {
+        engineer: {
+          alias: "BUILD",
+          figLabel: "ASSEMBLE / SYSTEM FORM",
+          phases: ["Align interfaces", "Lock modules", "Form system"],
+          h1: "What You Build",
+          p1: "Turn models and tools into reliable systems, engines, and products.",
+          h2: "What We Value",
+          p2: "Golang / Rust; strong CS fundamentals, architectural judgment, and shipping rigor."
+        },
+        hacker: {
+          alias: "PROBE",
+          figLabel: "TRACE / FORM EVIDENCE",
+          phases: ["Form hypothesis", "Verify path", "Leave evidence"],
+          h1: "What You Research",
+          p1: "Conduct auditing, analysis, and verification in authorized environments, distilling proof and tooling.",
+          h2: "What We Value",
+          p2: "Deep offensive and security craft; tracing down to root causes with reproducible results."
+        },
+        gtm: {
+          alias: "GROW",
+          figLabel: "FEEDBACK / CLOSED LOOP",
+          loopLabel: "Demand / Narrative / Feedback",
+          phases: ["Reach demand", "Bring feedback", "Refine fit"],
+          h1: "What You Drive",
+          p1: "Uncover real customer pain, articulate technical value, and bring products to users.",
+          h2: "What We Value",
+          p2: "Fluency across technology, product, and market—turning user feedback into concrete action."
+        }
+      },
+      roleFootnote: "All roles · Intern / Full-time · Hangzhou · No degree requirement",
+      manifestoIndex: "→",
+      manifestoEyebrow: "CRITERIA / WHAT MATTERS",
+      manifestoTitleHtml: "Through your experience,<br/>we learn how you judge.",
+      principles: [
+        ["First Principles", "Explain mechanisms clearly and reason through trade-offs."],
+        ["Evidence", "Back claims with empirical proof and define exact boundaries."],
+        ["Commitment", "Go deep and stay the course on work worth doing."]
+      ],
+      pactEyebrow: "OUR PACT / THE PACT",
+      pactTitle: "Our Pact With Peers",
+      pacts: [
+        ["Flat Structure", "Answer to the problem, not to titles."],
+        ["No Vanity KPIs", "Spend energy only on work that truly matters."],
+        ['<span class="inf">∞</span> tokens', "Unlimited tokens for exploration and verification."],
+        ["Transparent Pay", "Candid about value, clear about rewards."],
+        ["Locked Valuation", "Equity options locked at current valuation."],
+        ["No Degree Gate", "Intern / Full-time. Let real work speak."]
+      ],
+      applyEyebrow: "DIALOGUE / IN CONVERSATION",
+      applyTitleHtml: 'Different lenses,<br/>one shared <span class="red">inquiry</span>.',
+      applyIntroHtml: "Start from a real experience—exchange judgments and reason together.<br/>You see how we work; we learn how you think.",
+      convAria: "Conceptual animation of two perspectives exploring a shared problem",
+      convNodes: ["Context", "Lens", "Trade-offs", "Reasoning", "Problem"],
+      convCaptionHtml: "Answers need not match,<br/>as long as the question goes deeper.",
+      convPhases: ["Start from experience", "Exchange lenses", "Surface trade-offs", "Reason together"],
+      discHeading: "Where we begin",
+      discTopics: [
+        ["Experience", "What problem you faced, and what you actually shipped or proved."],
+        ["Trade-offs", "Why you chose that path, and how you verified it worked."],
+        ["Deduction", "When constraints shift, whether the judgment still holds."]
+      ],
+      discActionHtml: "Bring your resume and start with work you know inside out.<br/><span>A project, research finding, product launch, or postmortem—any can be our topic.</span>",
+      discBtn: "Prepare Application Note",
+      discNote: "Supporting links can take any form; please redact confidential details first.",
+      closingQuoteHtml: 'Ten years from now,<br/><span class="indent">this blade will still be <span class="red">worth it</span>.</span>',
+      closingCopyHtml: "Idealists are never truly alone—just not yet gathered in one place.<span>Welcome to the chain, the knights-errant.</span>",
+      closingCta: "Join the Chain",
+      footerCenter: "Neon for our moon, code for our steed.",
+      motionText: ["Reduced Motion", "Enable Motion", "Pause Motion"],
+      motionAria: ["Following system reduced-motion setting", "Resume scroll chapter motion", "Pause all motion"],
+      dialog: {
+        title: "Start the conversation here.",
+        closeAria: "Close application dialog",
+        noteConfigured: "Everything here is formatted locally in your browser. Once generated, you can open your email client or official portal—nothing is sent automatically.",
+        noteFallback: "No submission endpoint is configured yet. You can format, copy, or save your note locally; nothing is transmitted.",
+        nameLabelHtml: "Your Name / Handle <small>Optional</small>",
+        namePlaceholder: "Real name or handle",
+        contactLabelHtml: "Contact Info <small>Required</small>",
+        contactPlaceholder: "Email / WeChat / Telegram / etc.",
+        roleLabelHtml: "Target Role <small>All AI-Native</small>",
+        modeLabel: "Engagement",
+        modes: { fulltime: "Full-time", intern: "Internship", open: "Open to discuss" },
+        resumeLabelHtml: "Resume URL <small>Or attach file when sending</small>",
+        resumeLater: "I will attach my resume file separately",
+        resumeHint: "This page never uploads files; if checked, please attach your resume in your email or application channel.",
+        workLabelHtml: "Supporting Work URL <small>Optional, any format</small>",
+        noteFieldLabelHtml: "Experience or Question to Discuss <small>Optional, or unpack live</small>",
+        notePlaceholder: "A project, a technical trade-off, or an open question you are still exploring.",
+        footerNoteHtml: "Formatted locally in this tab only—<br/>never auto-sent or stored.",
+        submitBtn: "Generate Note",
+        resultTitle: "Application note formatted. Not sent yet.",
+        resultNoteConfigured: "Copy your note below, then open your email client or submission portal to send.",
+        resultNoteFallback: "Copy or save the text below. Submission requires an active channel configured by the publisher.",
+        resultNoteResumeSuffix: " Remember to attach your resume file manually when sending.",
+        resultNoteLong: "Your note exceeds mailto length limits—please copy the full text first and paste it into your email, attaching your resume if needed.",
+        resultTextLabel: "Generated application note text",
+        copyBtn: "Copy Full Text",
+        saveBtn: "Save as .txt",
+        mailBtn: "Send via Email ↗",
+        extBtn: "Open Portal ↗",
+        backBtn: "← Back to Edit",
+        errContact: "Please share a way for us to reach you.",
+        errResume: "Please enter a valid http:// or https:// resume URL, or check attach separately.",
+        errWork: "Please enter a valid http:// or https:// URL for supporting work, or leave blank.",
+        copiedOk: "Copied to clipboard. Not sent yet.",
+        copiedFail: "Automatic copy was blocked. Text is selected—press Ctrl/Cmd + C or save as .txt.",
+        savedOk: "Saved local text file. Not sent yet.",
+        fileName: "ChainReactors-Application.txt",
+        mailSubject: (role, name) => `ChainReactors Application | ${role} | ${name || "Candidate"}`,
+        formatDoc: ({ name, contact, role, modeText, resume, resumeLater, work, note }) => [
+          "ChainReactors · Application Note", "",
+          `Name / Handle: ${name || "Not provided"}`,
+          `Contact: ${contact}`,
+          `Target Role: ${role}`,
+          "Shared Requirement: AI Native",
+          `Engagement: ${modeText}`,
+          `Resume: ${resumeLater ? "Will attach file separately when sending" : resume}`,
+          ...(work ? [`Supporting Work: ${work}`] : []),
+          "", "Experience or Question to Discuss:", note || "Will unpack during conversation.",
+          "", "Looking forward to speaking together."
+        ].join("\n")
+      }
+    },
+    ja: {
+      htmlLang: "ja",
+      title: "未踏の境地｜ChainReactors・AIネイティブ攻防セキュリティ採用",
+      description: "ChainReactorsではEngineer、Hacker、Go to marketを募集しています。全職種でAI Nativeが必須。履歴書を携え、本質的な課題について語り合いましょう。インターン・正社員、学歴不問。",
+      skip: "本文へスキップ",
+      wordmarkAria: "ChainReactors 採用ページトップ",
+      brandCaption: "採 用 情 報",
+      navAria: "ページ内セクション",
+      langAria: "言語切り替え",
+      nav: ["使命", "内功・外功", "オープンソース", "募集職種", "盟約"],
+      headerApply: "応募する",
+      heroIndex: "募 / 001",
+      heroEyebrow: "同志を求む",
+      heroKicker: "AIネイティブ攻防セキュリティ・採用",
+      heroTitleAria: "未踏の境地",
+      heroLines: ["未踏の", "境地"],
+      heroIntroHtml: "幾千の推論を重ねても、<br/><strong>なお未解決の問いがある。</strong>",
+      heroCta: "応募・対話を始める",
+      heroAsideHtml: "学歴不問<br/>インターン / 正社員・杭州余杭",
+      heroSourceHtml: '<span aria-hidden="true" class="tiny-chain">·—·—</span> オープンソース <span aria-hidden="true" class="source-rule"></span> 方法論も公開 <span aria-hidden="true">↘</span>',
+      atlasAria: "剣とオープンソース図譜（概念図であり依存関係を示すものではありません）",
+      atlasStates: ["蔵鋒", "連鎖", "脈絡", "納刀"],
+      atlasVertical: "刃を鞘に蔵め・力を内に蓄える",
+      atlasSealHtml: "内外<br/>兼修",
+      atlasProjectName: "小さな核・高い合成性",
+      atlasProjectLine: "モデル・ツール・フィードバックを繋ぎ、能力の連鎖反応を起こす。",
+      atlasSourceAria: "オープンソースエコシステムを見る（新しいタブで開く）",
+      atlasSourceHtml: 'OSS <span aria-hidden="true">↗</span>',
+      atlasNote: "ケイパビリティ図譜・概念表現（依存関係ではありません）",
+      heroCompanyHtml: "CHAINREACTORS<br/>AIネイティブ攻防セキュリティ企業",
+      scrollCueAria: "スクロールして採用情報を読む",
+      worldIndex: "序",
+      worldEyebrow: "使命 / THE WORK",
+      worldTitleHtml: '<span class="dim">推論を、</span><br/>現実の力へ。',
+      worldP1Html: "私たちはAIネイティブな攻防セキュリティを構築しています。<br/>人とモデルの推論から、検証可能で実用的なケイパビリティへ。",
+      worldP2: "研究によって境界を見極め、エンジニアリングによって新たな可能性を実戦へと届ける。",
+      worldAmbition: "目標：AIネイティブ攻防セキュリティ領域のNo.1。",
+      stripItems: ["小さなコア", "コンポーザブル", "検証可能", "オープン協業"],
+      practiceEyebrow: "内功と外功 / THE PRACTICE",
+      practiceTitleHtml: "根幹を内に据え、<br/>鋭鋒を実証で裏付ける。",
+      practiceAsideHtml: "なぜ成り立つかを知り、<br/>どこで破綻するかを見抜く。",
+      internalMeta: "見えざる基盤",
+      internalChar: "内功",
+      internalTitleHtml: "システムを識る。<small>THE ROOT</small>",
+      internalDefHtml: "計算機科学の理論基盤<br/>技術哲学・アーキテクチャ設計力",
+      internalMeridianAria: "内功の構造概念図",
+      internalHeader: "構造 / STRUCTURE",
+      internalCaptionInit: "根本を立てる",
+      internalCaptionStart: "展開",
+      internalCaptionSteps: ["第一原理から出発", "抽象と境界を明かす", "システムの骨格を築く"],
+      internalCaptionEnd: "構造の統合",
+      internalPlaneLabels: ["01 / 原理", "02 / 抽象", "03 / 設計"],
+      internalControlsAria: "構造レイヤー",
+      internalSteps: ["理論", "抽象", "設計"],
+      internalList: [
+        ["理論基盤", "OS、ネットワークプロトコル、コンパイラ、データ構造、メモリと並行処理。現象からメカニズムまで遡る。"],
+        ["技術哲学", "抽象化と境界を理解し、技術的前提・選択・トレードオフを明快に言語化する。"],
+        ["アーキテクチャ", "制約・インターフェース・故障モードを整理し、信頼性と進化性を備えたシステムを設計する。"]
+      ],
+      duelSeal: "兼修",
+      externalMeta: "目に見える鋭鋒",
+      externalChar: "外功",
+      externalTitleHtml: "判断を実証する。<small>THE EDGE</small>",
+      externalDefHtml: "ハッキング技術・セキュリティ技術<br/><span>監査・解析・実証・ツール化</span>",
+      externalMeridianAria: "外功の研究軌跡概念図",
+      externalHeader: "軌跡 / TRACE",
+      externalCaptionInit: "真実を見極める",
+      externalCaptionStart: "環境を審らかにする",
+      externalCaptionSteps: ["問いから出発する", "検証可能な仮説を立てる", "実証で較正する", "証拠を残す"],
+      externalCaptionEnd: "実証をもって帰結する",
+      externalControlsAria: "研究フェーズ",
+      externalSteps: ["問い", "仮説", "検証", "証拠"],
+      externalList: [
+        ["監査と解析", "コード監査、リバースエンジニアリング、プロトコル解析を通じて結果を左右する境界を特定する。"],
+        ["攻防と実証", "許可された環境で検証・再現を行い、成立条件を明確にして結論を実証可能にする。"],
+        ["ツールと実装", "研究知見を手法とツールへ昇華させ、検証と再利用を加速させる。"]
+      ],
+      duelQuoteHtml: "現象からメカニズムまで遡り、<span>判断に確かな証拠を残す。</span>",
+      mindsetEyebrow: "働き方 / AI NATIVE",
+      mindsetTitleHtml: '知能と<span class="red">共創</span>する。',
+      mindsetBodyHtml: "AIで研究・開発・市場開拓を推し進め、Harnessでモデル・ツール・フィードバックを編成する。<strong>最大限に力を借り、自ら判断し、結果に責任を持つ。</strong>",
+      loopAria: "AIワークループ：観察・行動・検証の継続的イテレーション",
+      arsenalIndex: "譜",
+      arsenalEyebrow: "オープンソース / BUILT IN THE OPEN",
+      arsenalTitleHtml: "器は強みを持ち、<span>互いに連鎖する。</span>",
+      arsenalEcoLink: "OSSエコシステム",
+      arsenalListAria: "ケイパビリティ一覧",
+      projectSourceText: "ソースを見る",
+      projectSourceAria: name => `${name} のオープンソース実装を見る（新しいタブで開く）`,
+      arsenalMetaPrefix: "ケイパビリティ",
+      arsenalNextHtml: 'ともに<strong>次の一手</strong>を創る。<span aria-hidden="true">↘</span>',
+      rolesEyebrow: "募集職種 / OPEN ROLES",
+      rolesTitleHtml: "一騎当千の力で、<br/>肩を並べて成し遂げる。",
+      rolesAside: "役割は分担であり、境界ではない。",
+      roleCommonMono: "共通要件 / ALL ROLES",
+      roleCommonTitleHtml: '全職種共通、<span class="red">AI Native</span>。',
+      roleCommonCopy: "担う領域は違えど、働き方は同じ。AIで課題を分解し、推進し、結果を検証する。",
+      roles: {
+        engineer: {
+          alias: "実装",
+          figLabel: "ASSEMBLE / 構造の形成",
+          phases: ["インターフェース較正", "モジュール結合", "システム形成"],
+          h1: "担うミッション",
+          p1: "モデルとツールを編成し、信頼性の高いシステム・エンジン・プロダクトを構築する。",
+          h2: "重視すること",
+          p2: "Golang / Rust、確かな計算機科学の基礎、アーキテクチャ判断力と実装完遂力。"
+        },
+        hacker: {
+          alias: "研究",
+          figLabel: "TRACE / 証拠の形成",
+          phases: ["仮説を立てる", "経路を検証する", "証拠を残す"],
+          h1: "担うミッション",
+          p1: "許可された環境で監査・解析・実証を行い、証拠とツールとして体系化する。",
+          h2: "重視すること",
+          p2: "確かなハッキング・セキュリティ技術。原理まで掘り下げ、結果を再現可能にする力。"
+        },
+        gtm: {
+          alias: "市場",
+          figLabel: "FEEDBACK / フィードバック循環",
+          loopLabel: "課題 / 伝達 / フィードバック",
+          phases: ["現場の課題へ", "フィードバック収集", "価値接続の更新"],
+          h1: "担うミッション",
+          p1: "現場の真の課題を見出し、技術的価値を明快に伝え、プロダクトをユーザーへ届ける。",
+          h2: "重視すること",
+          p2: "技術・プロダクト・市場を深く理解し、ユーザーの声を具体的なアクションへ転換する力。"
+        }
+      },
+      roleFootnote: "全職種共通・インターン / 正社員・杭州余杭・学歴不問",
+      manifestoIndex: "択",
+      manifestoEyebrow: "重視すること / WHAT MATTERS",
+      manifestoTitleHtml: "あなたの歩みから、<br/>その判断力を識る。",
+      principles: [
+        ["原理", "低レイヤーの仕組みを解き明かし、トレードオフを明確に語れること。"],
+        ["実証", "確かな実証を示し、成立条件と境界を正確に語れること。"],
+        ["没頭", "価値ある課題に深く、粘り強く向き合い続けられること。"]
+      ],
+      pactEyebrow: "盟約 / THE PACT",
+      pactTitle: "同志との盟約",
+      pacts: [
+        ["階層なし", "肩書きではなく、課題そのものに向き合う。"],
+        ["形式的なKPIなし", "本当に価値ある仕事にすべての力を注ぐ。"],
+        ['<span class="inf">∞</span> トークン', "探索と検証のための無制限トークン予算。"],
+        ["透明な報酬", "価値を率直に語り、報いを明確にする。"],
+        ["評価額ロックのSO", "参画時のバリュエーションでストックオプションを確定。"],
+        ["学歴不問", "インターン / 正社員。実績と対話で向き合う。"]
+      ],
+      applyEyebrow: "対話 / IN CONVERSATION",
+      applyTitleHtml: '異なる視座から、<br/>ともに<span class="red">真理</span>を問う。',
+      applyIntroHtml: "実際の経験を出発点に、判断を交わし、ともに推論を深める。<br/>私たちの流儀を知ってもらい、あなたの思考を知る場にしたい。",
+      convAria: "二つの視点が一つの問いを巡って対話する概念アニメーション",
+      convNodes: ["経験", "視座", "取捨", "推論", "問い"],
+      convCaptionHtml: "答えが同じでなくとも、<br/>問いをより深く見極められる。",
+      convPhases: ["経験から始める", "視座を交わす", "トレードオフを見る", "ともに推論する"],
+      discHeading: "対話の出発点",
+      discTopics: [
+        ["経験", "当時何に直面し、最終的に何を成し遂げたのか。"],
+        ["取捨選択", "なぜその選択をし、どのように正しさを検証したのか。"],
+        ["推論", "前提条件が変わったとき、その判断はなお成立するか。"]
+      ],
+      discActionHtml: "履歴書を携え、あなたが深く向き合った一つの仕事から始めましょう。<br/><span>開発プロジェクト、研究、プロダクト、あるいは振り返りでも構いません。</span>",
+      discBtn: "応募・対話シートを作成",
+      discNote: "補足資料の形式は自由です。機密情報が含まれる場合は事前にマスキングしてください。",
+      closingQuoteHtml: '十年先も、<br/><span class="indent">この一振りに<span class="red">悔いはない</span>。</span>',
+      closingCopyHtml: "理想を抱く者は決して孤独ではない。まだ出会っていないだけだ。<span>Welcome to the chain, the knights-errant.</span>",
+      closingCta: "応募する",
+      footerCenter: "ネオンを月に、コードを駿馬に。",
+      motionText: ["視差効果オフ", "演出を再生", "演出を一時停止"],
+      motionAria: ["OSの視差効果を減らす設定に従っています", "スクロール演出を再開", "すべての演出を一時停止"],
+      dialog: {
+        title: "ここから対話を始めましょう。",
+        closeAria: "応募シートウィンドウを閉じる",
+        noteConfigured: "入力内容はブラウザ内でのみ整形されます。生成後、メールクライアントまたは公式応募ページから送信できます（自動送信はされません）。",
+        noteFallback: "現在送信先が設定されていません。テキストの整形・コピー・保存のみ行われ、外部へ送信されることはありません。",
+        nameLabelHtml: "お名前・ハンドルネーム <small>任意</small>",
+        namePlaceholder: "氏名または普段お使いのID",
+        contactLabelHtml: "連絡先 <small>必須</small>",
+        contactPlaceholder: "メールアドレス / WeChat / その他連絡先",
+        roleLabelHtml: "希望職種 <small>全職種 AI Native 必須</small>",
+        modeLabel: "雇用形態",
+        modes: { fulltime: "正社員（フルタイム）", intern: "インターン", open: "相談して決定" },
+        resumeLabelHtml: "履歴書・職務経歴書URL <small>または送信時に添付</small>",
+        resumeLater: "メール送信時にファイルを別途添付する",
+        resumeHint: "本ページではファイルをアップロードしません。チェックした場合は送信時に添付してください。",
+        workLabelHtml: "補足資料・実績URL <small>任意・形式自由</small>",
+        noteFieldLabelHtml: "話したい経験や問い <small>任意・面談時に深掘り可</small>",
+        notePlaceholder: "取り組んだ経験、技術的な判断、あるいはまだ答えの出ていない問いなど。",
+        footerNoteHtml: "この場でのみテキストを整形します。<br/>自動送信や永続保存は行いません。",
+        submitBtn: "応募シートを生成",
+        resultTitle: "応募シートを整形しました（まだ送信されていません）。",
+        resultNoteConfigured: "全文をコピーした上で、メールクライアントまたは応募ページから送信してください。",
+        resultNoteFallback: "以下のテキストをコピーまたは保存してください。送信には運営側の応募窓口設定が必要です。",
+        resultNoteResumeSuffix: " 履歴書ファイルはまだ添付されていません。実際の送信時に手動で添付してください。",
+        resultNoteLong: "文字数が多いため、先に全文をコピーしてからメール本文へ貼り付け、必要に応じて履歴書を添付してください。",
+        resultTextLabel: "生成された応募シートテキスト",
+        copyBtn: "全文をコピー",
+        saveBtn: "テキスト保存",
+        mailBtn: "メールで応募 ↗",
+        extBtn: "応募ページを開く ↗",
+        backBtn: "← 入力画面に戻る",
+        errContact: "連絡先を入力してください。",
+        errResume: "有効な http:// または https:// の履歴書URLを入力するか、「別途添付する」を選択してください。",
+        errWork: "有効な http:// または https:// のURLを入力するか、空欄にしてください。",
+        copiedOk: "クリップボードにコピーしました（未送信）。",
+        copiedFail: "自動コピーが許可されませんでした。選択されたテキストを Ctrl/Cmd + C でコピーするか、ファイル保存してください。",
+        savedOk: "ローカルにテキストファイルを保存しました（未送信）。",
+        fileName: "ChainReactors-応募シート.txt",
+        mailSubject: (role, name) => `ChainReactors 応募シート｜${role}｜${name || "応募者"}`,
+        formatDoc: ({ name, contact, role, modeText, resume, resumeLater, work, note }) => [
+          "ChainReactors · 応募・対話シート", "",
+          `お名前：${name || "未記入"}`,
+          `連絡先：${contact}`,
+          `希望職種：${role}`,
+          "全職種共通要件：AI Native",
+          `雇用形態：${modeText}`,
+          `履歴書：${resumeLater ? "送信時にファイルを別途添付（未添付）" : resume}`,
+          ...(work ? [`補足資料：${work}`] : []),
+          "", "話したい経験や問い：", note || "面談時にお話しします。",
+          "", "対話の機会を楽しみにしております。"
+        ].join("\n")
+      }
+    }
+  };
+
+  let catalog = [];
+  try { catalog = JSON.parse($("#project-data").textContent); } catch (_) { catalog = []; }
+  const listeners = new Set();
+
+  function getLang() {
+    const l = document.documentElement.dataset.lang;
+    return l === "en" || l === "ja" ? l : "zh";
+  }
+  function getCopy(lang = getLang()) {
+    return DICT[lang] || DICT.zh;
+  }
+  function getProjectCopy(item, lang = getLang()) {
+    if (!item) return { name: "", category: "", line: "", description: "" };
+    return (item.i18n && item.i18n[lang]) || (item.i18n && item.i18n.zh) || item;
+  }
+
+  function setButtonWithArrow(btn, label, arrowChar) {
+    if (!btn) return;
+    btn.innerHTML = `${label} <span aria-hidden="true" class="arrow">${arrowChar}</span>`;
+  }
+
+  function updateDisciplineList(panel, items) {
+    const rows = $$(".discipline-list > div", panel);
+    rows.forEach((row, idx) => {
+      if (!items[idx]) return;
+      const num = String(idx + 1).padStart(2, "0");
+      const dt = $("dt", row);
+      const dd = $("dd", row);
+      if (dt) dt.innerHTML = `<span>${num}</span>${items[idx][0]}`;
+      if (dd) dd.textContent = items[idx][1];
+    });
+  }
+
+  function updateHeroTitleLines(lines, ariaLabel) {
+    const h1 = $("#hero-title");
+    if (!h1) return;
+    h1.setAttribute("aria-label", ariaLabel);
+    const hasMasks = Boolean($(".hero-title-mask", h1));
+    const lineEls = $$(".line", h1);
+    lineEls.forEach((lineEl, idx) => {
+      const text = lines[idx] || "";
+      if (!hasMasks) {
+        lineEl.textContent = text;
+      } else {
+        lineEl.textContent = "";
+        for (const ch of text) {
+          const mask = document.createElement("span");
+          mask.className = "hero-title-mask" + ("，。".includes(ch) ? " punct" : "");
+          const glyph = document.createElement("span");
+          glyph.className = "hero-title-glyph";
+          glyph.textContent = ch === " " ? " " : ch;
+          glyph.style.transform = "translateY(0%)";
+          glyph.style.opacity = "1";
+          mask.append(glyph);
+          lineEl.append(mask);
+        }
+      }
+    });
+  }
+
+  function applyStaticDom(lang) {
+    const t = getCopy(lang);
+    const root = document.documentElement;
+    root.dataset.lang = lang;
+    root.lang = t.htmlLang;
+    document.title = t.title;
+    const metaDesc = $('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute("content", t.description);
+
+    $$("[data-rc-lang]").forEach(btn => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.rcLang === lang));
+    });
+    const langSwitch = $(".lang-switch");
+    if (langSwitch) langSwitch.setAttribute("aria-label", t.langAria);
+
+    const skip = $(".skip");
+    if (skip) skip.textContent = t.skip;
+    const wm = $(".wordmark");
+    if (wm) wm.setAttribute("aria-label", t.wordmarkAria);
+    const bc = $(".brand-caption");
+    if (bc) bc.textContent = t.brandCaption;
+    const nav = $(".main-nav");
+    if (nav) {
+      nav.setAttribute("aria-label", t.navAria);
+      $$("a", nav).forEach((a, i) => { if (t.nav[i]) a.textContent = t.nav[i]; });
+    }
+    const headerApply = $('[data-rc-text="headerApply"]');
+    if (headerApply) headerApply.textContent = t.headerApply;
+
+    const hero = $(".cyber-hero");
+    if (hero) {
+      const idx = $(".hero-topline .eyebrow .index", hero);
+      const cn = $(".hero-topline .eyebrow .cn", hero);
+      if (idx) idx.textContent = t.heroIndex;
+      if (cn) cn.textContent = t.heroEyebrow;
+      const kicker = $(".hero-kicker", hero);
+      if (kicker) kicker.textContent = t.heroKicker;
+      updateHeroTitleLines(t.heroLines, t.heroTitleAria);
+      const intro = $(".hero-intro", hero);
+      if (intro) intro.innerHTML = t.heroIntroHtml;
+      setButtonWithArrow($(".hero-actions .button", hero), t.heroCta, "↗");
+      const aside = $(".hero-actions .aside", hero);
+      if (aside) aside.innerHTML = t.heroAsideHtml;
+      const src = $(".hero-source", hero);
+      if (src) src.innerHTML = t.heroSourceHtml;
+      const atlas = $("#hero-atlas");
+      if (atlas) {
+        atlas.setAttribute("aria-label", t.atlasAria);
+        $$(".atlas-node", atlas).forEach(node => {
+          const item = catalog.find(p => p.id === node.dataset.project);
+          const pc = getProjectCopy(item, lang);
+          const nm = $(".node-name", node);
+          if (nm && pc.name) nm.textContent = pc.name;
+        });
+        const vert = $(".atlas-vertical", atlas);
+        if (vert) vert.textContent = t.atlasVertical;
+        const seal = $(".atlas-seal", atlas);
+        if (seal) seal.innerHTML = t.atlasSealHtml;
+        const pName = $("#atlas-project-name");
+        if (pName) pName.textContent = t.atlasProjectName;
+        const pLine = $("#atlas-project-line");
+        if (pLine) pLine.textContent = t.atlasProjectLine;
+        const aSrc = $("#atlas-source");
+        if (aSrc) {
+          aSrc.setAttribute("aria-label", t.atlasSourceAria);
+          aSrc.innerHTML = t.atlasSourceHtml;
+        }
+        const aNote = $(".atlas-note", atlas);
+        if (aNote) aNote.textContent = t.atlasNote;
+      }
+      const comp = $(".hero-bottom .company", hero);
+      if (comp) comp.innerHTML = t.heroCompanyHtml;
+      const cue = $(".hero-bottom .scroll-cue", hero);
+      if (cue) cue.setAttribute("aria-label", t.scrollCueAria);
+    }
+
+    const world = $("#world");
+    if (world) {
+      const idx = $(".eyebrow .index", world);
+      const cn = $(".eyebrow .cn", world);
+      if (idx) idx.textContent = t.worldIndex;
+      if (cn) cn.textContent = t.worldEyebrow;
+      const wt = $("#world-title");
+      if (wt) wt.innerHTML = t.worldTitleHtml;
+      const ps = $$(".prologue-copy > p", world);
+      if (ps[0]) ps[0].innerHTML = t.worldP1Html;
+      if (ps[1]) ps[1].textContent = t.worldP2;
+      const amb = $(".ambition span", world);
+      if (amb) amb.textContent = t.worldAmbition;
+    }
+
+    const stripSpans = $$(".principle-strip-inner > div > span");
+    stripSpans.forEach((sp, i) => { if (t.stripItems[i]) sp.textContent = t.stripItems[i]; });
+
+    const practice = $("#practice");
+    if (practice) {
+      const cn = $(".section-head .eyebrow .cn", practice);
+      if (cn) cn.textContent = t.practiceEyebrow;
+      const pt = $("#practice-title");
+      if (pt) pt.innerHTML = t.practiceTitleHtml;
+      const aside = $(".section-head .section-aside", practice);
+      if (aside) aside.innerHTML = t.practiceAsideHtml;
+
+      const internal = $(".internal-panel", practice);
+      if (internal) {
+        const meta = $$(".skill-meta span", internal)[1];
+        if (meta) meta.textContent = t.internalMeta;
+        const ch = $("#internal-title");
+        if (ch) ch.textContent = t.internalChar;
+        const st = $(".skill-title", internal);
+        if (st) st.innerHTML = t.internalTitleHtml;
+        const sd = $(".skill-definition", internal);
+        if (sd) sd.innerHTML = t.internalDefHtml;
+        const mer = $(".meridian", internal);
+        if (mer) {
+          mer.setAttribute("aria-label", t.internalMeridianAria);
+          const mh = $(".meridian-header span:first-child", mer);
+          if (mh) mh.textContent = t.internalHeader;
+          const mc = $(".meridian-controls", mer);
+          if (mc) {
+            mc.setAttribute("aria-label", t.internalControlsAria);
+            $$(".meridian-step", mc).forEach((step, i) => {
+              if (t.internalSteps[i]) step.innerHTML = `<span aria-hidden="true" class="step-marker"></span>${t.internalSteps[i]}`;
+            });
+          }
+        }
+        updateDisciplineList(internal, t.internalList);
+      }
+
+      const seal = $(".duel-seal", practice);
+      if (seal) seal.textContent = t.duelSeal;
+
+      const external = $(".external-panel", practice);
+      if (external) {
+        const meta = $$(".skill-meta span", external)[1];
+        if (meta) meta.textContent = t.externalMeta;
+        const ch = $("#external-title");
+        if (ch) ch.textContent = t.externalChar;
+        const st = $(".skill-title", external);
+        if (st) st.innerHTML = t.externalTitleHtml;
+        const sd = $(".skill-definition", external);
+        if (sd) sd.innerHTML = t.externalDefHtml;
+        const mer = $(".meridian", external);
+        if (mer) {
+          mer.setAttribute("aria-label", t.externalMeridianAria);
+          const mh = $(".meridian-header span:first-child", mer);
+          if (mh) mh.textContent = t.externalHeader;
+          const mc = $(".meridian-controls", mer);
+          if (mc) {
+            mc.setAttribute("aria-label", t.externalControlsAria);
+            $$(".meridian-step", mc).forEach((step, i) => {
+              if (t.externalSteps[i]) step.innerHTML = `<span aria-hidden="true" class="step-marker"></span>${t.externalSteps[i]}`;
+            });
+          }
+        }
+        updateDisciplineList(external, t.externalList);
+      }
+
+      const dq = $(".duel-quote", practice);
+      if (dq) dq.innerHTML = t.duelQuoteHtml;
+
+      const mindset = $(".mindset", practice);
+      if (mindset) {
+        const mcn = $(".mindset-heading .eyebrow .cn", mindset);
+        if (mcn) mcn.textContent = t.mindsetEyebrow;
+        const mh3 = $(".mindset-heading h3", mindset);
+        if (mh3) mh3.innerHTML = t.mindsetTitleHtml;
+        const mp = $(".mindset-body p", mindset);
+        if (mp) mp.innerHTML = t.mindsetBodyHtml;
+        const loop = $(".loop", mindset);
+        if (loop) loop.setAttribute("aria-label", t.loopAria);
+      }
+    }
+
+    const arsenal = $("#arsenal");
+    if (arsenal) {
+      const idx = $(".arsenal-heading .eyebrow .index", arsenal);
+      const cn = $(".arsenal-heading .eyebrow .cn", arsenal);
+      if (idx) idx.textContent = t.arsenalIndex;
+      if (cn) cn.textContent = t.arsenalEyebrow;
+      const at = $("#arsenal-title");
+      if (at) at.innerHTML = t.arsenalTitleHtml;
+      setButtonWithArrow($(".arsenal-heading > .text-link", arsenal), t.arsenalEcoLink, "↗");
+      const list = $(".arsenal-projects", arsenal);
+      if (list) list.setAttribute("aria-label", t.arsenalListAria);
+      $$(".arsenal-project", arsenal).forEach(card => {
+        const item = catalog.find(p => p.id === card.dataset.project);
+        if (!item) return;
+        const pc = getProjectCopy(item, lang);
+        const link = $(".capability-source", card);
+        if (link) {
+          link.textContent = pc.name;
+          link.setAttribute("aria-label", t.projectSourceAria(pc.name));
+        }
+        const cat = $(".project-text small", card);
+        if (cat) cat.textContent = pc.category;
+        const line = $(".project-static-line", card);
+        if (line) line.textContent = pc.line;
+      });
+      const srcBtn = $("#project-source");
+      if (srcBtn) setButtonWithArrow(srcBtn, t.projectSourceText, "↗");
+      const counter = $("#arsenal-counter");
+      const counterVal = counter ? counter.textContent : "01 / 08";
+      const meta = $(".arsenal-auto-meta", arsenal);
+      if (meta) meta.innerHTML = `${t.arsenalMetaPrefix} <span id="arsenal-counter">${counterVal}</span>`;
+      const nextA = $(".arsenal-bottom > a", arsenal);
+      if (nextA) nextA.innerHTML = t.arsenalNextHtml;
+    }
+
+    const roles = $("#roles");
+    if (roles) {
+      const cn = $(".section-head .eyebrow .cn", roles);
+      if (cn) cn.textContent = t.rolesEyebrow;
+      const rt = $("#roles-title");
+      if (rt) rt.innerHTML = t.rolesTitleHtml;
+      const aside = $(".section-head .section-aside", roles);
+      if (aside) aside.textContent = t.rolesAside;
+      const cMono = $(".role-common-heading .mono", roles);
+      if (cMono) cMono.textContent = t.roleCommonMono;
+      const cTitle = $("#role-common-title");
+      if (cTitle) cTitle.innerHTML = t.roleCommonTitleHtml;
+      const cCopy = $(".role-common-copy", roles);
+      if (cCopy) cCopy.textContent = t.roleCommonCopy;
+
+      [["engineer", 0], ["hacker", 1], ["gtm", 2]].forEach(([key, idx]) => {
+        const rc = t.roles[key];
+        const card = $$(".role", roles)[idx];
+        if (!card || !rc) return;
+        const alias = $(".role-alias", card);
+        if (alias) alias.textContent = rc.alias;
+        const figSpan = $("figcaption > span:first-child", card);
+        if (figSpan) figSpan.textContent = rc.figLabel;
+        const cols = $$(".role-detail > div", card);
+        if (cols[0]) {
+          const h4 = $("h4", cols[0]), p = $("p", cols[0]);
+          if (h4) h4.textContent = rc.h1;
+          if (p) p.textContent = rc.p1;
+        }
+        if (cols[1]) {
+          const h4 = $("h4", cols[1]), p = $("p", cols[1]);
+          if (h4) h4.textContent = rc.h2;
+          if (p) p.textContent = rc.p2;
+        }
+      });
+
+      const fn = $(".role-footnote > span:first-child", roles);
+      if (fn) fn.textContent = t.roleFootnote;
+    }
+
+    const manifesto = $(".manifesto");
+    if (manifesto) {
+      const idx = $(".eyebrow .index", manifesto);
+      const cn = $(".eyebrow .cn", manifesto);
+      if (idx) idx.textContent = t.manifestoIndex;
+      if (cn) cn.textContent = t.manifestoEyebrow;
+      const mt = $("#manifesto-title");
+      if (mt) mt.innerHTML = t.manifestoTitleHtml;
+      $$(".principle", manifesto).forEach((row, i) => {
+        if (!t.principles[i]) return;
+        const st = $("strong", row), p = $("p", row);
+        if (st) st.textContent = t.principles[i][0];
+        if (p) p.textContent = t.principles[i][1];
+      });
+    }
+
+    const pact = $("#pact");
+    if (pact) {
+      const cn = $(".eyebrow .cn", pact);
+      if (cn) cn.textContent = t.pactEyebrow;
+      const pt = $("#pact-title");
+      if (pt) pt.textContent = t.pactTitle;
+      $$(".pact-item", pact).forEach((item, i) => {
+        if (!t.pacts[i]) return;
+        const h3 = $("h3", item), p = $("p", item);
+        if (h3) h3.innerHTML = t.pacts[i][0];
+        if (p) p.textContent = t.pacts[i][1];
+      });
+    }
+
+    const apply = $("#apply");
+    if (apply) {
+      const cn = $(".apply-copy .eyebrow .cn", apply);
+      if (cn) cn.textContent = t.applyEyebrow;
+      const at = $("#apply-title");
+      if (at) at.innerHTML = t.applyTitleHtml;
+      const ap = $(".apply-copy > p:not(.eyebrow)", apply);
+      if (ap) ap.innerHTML = t.applyIntroHtml;
+      const fig = $("#open-position");
+      if (fig) {
+        fig.setAttribute("aria-label", t.convAria);
+        const fc = $("figcaption > span:first-child", fig);
+        if (fc) fc.innerHTML = t.convCaptionHtml;
+      }
+      const dh = $$(".discussion-heading > span", apply)[1];
+      if (dh) dh.textContent = t.discHeading;
+      $$(".discussion-item", apply).forEach((item, i) => {
+        if (!t.discTopics[i]) return;
+        const h3 = $("h3", item), p = $("p", item);
+        if (h3) h3.textContent = t.discTopics[i][0];
+        if (p) p.textContent = t.discTopics[i][1];
+      });
+      const daP = $(".discussion-action > p:first-child", apply);
+      if (daP) daP.innerHTML = t.discActionHtml;
+      setButtonWithArrow($(".discussion-action .open-application", apply), t.discBtn, "↗");
+      const dn = $(".discussion-note", apply);
+      if (dn) dn.textContent = t.discNote;
+    }
+
+    const closing = $(".closing");
+    if (closing) {
+      const cq = $("#closing-title");
+      if (cq) cq.innerHTML = t.closingQuoteHtml;
+      const cp = $(".closing-bottom p", closing);
+      if (cp) cp.innerHTML = t.closingCopyHtml;
+      setButtonWithArrow($(".closing-cta", closing), t.closingCta, "↗");
+    }
+
+    const fc = $(".site-footer .footer-center");
+    if (fc) fc.textContent = t.footerCenter;
+
+    // Dialog
+    const d = t.dialog;
+    const dt = $("#application-title");
+    if (dt) dt.textContent = d.title;
+    const dc = $("#close-dialog");
+    if (dc) dc.setAttribute("aria-label", d.closeAria);
+    const lName = $('label[for="app-name"]');
+    if (lName) lName.innerHTML = d.nameLabelHtml;
+    const iName = $("#app-name");
+    if (iName) iName.setAttribute("placeholder", d.namePlaceholder);
+    const lContact = $('label[for="app-contact"]');
+    if (lContact) lContact.innerHTML = d.contactLabelHtml;
+    const iContact = $("#app-contact");
+    if (iContact) iContact.setAttribute("placeholder", d.contactPlaceholder);
+    const lRole = $('label[for="app-role"]');
+    if (lRole) lRole.innerHTML = d.roleLabelHtml;
+    const lMode = $('label[for="app-mode"]');
+    if (lMode) lMode.textContent = d.modeLabel;
+    const sMode = $("#app-mode");
+    if (sMode) {
+      $$("option", sMode).forEach(opt => {
+        if (d.modes[opt.value]) opt.textContent = d.modes[opt.value];
+      });
+    }
+    const lResume = $('label[for="app-resume"]');
+    if (lResume) lResume.innerHTML = d.resumeLabelHtml;
+    const lResumeLater = $(".resume-choice span");
+    if (lResumeLater) lResumeLater.textContent = d.resumeLater;
+    const rHint = $("#resume-hint");
+    if (rHint) rHint.textContent = d.resumeHint;
+    const lWork = $('label[for="app-work"]');
+    if (lWork) lWork.innerHTML = d.workLabelHtml;
+    const lNote = $('label[for="app-note"]');
+    if (lNote) lNote.innerHTML = d.noteFieldLabelHtml;
+    const iNote = $("#app-note");
+    if (iNote) iNote.setAttribute("placeholder", d.notePlaceholder);
+    const fNote = $(".form-footer p");
+    if (fNote) fNote.innerHTML = d.footerNoteHtml;
+    setButtonWithArrow($('.form-footer button[type="submit"]'), d.submitBtn, "→");
+    const rTitle = $("#result-title");
+    if (rTitle) rTitle.textContent = d.resultTitle;
+    const rLabel = $('label[for="result-text"]');
+    if (rLabel) rLabel.textContent = d.resultTextLabel;
+    setButtonWithArrow($("#copy-application"), d.copyBtn, "↗");
+    const saveBtn = $("#save-application");
+    if (saveBtn) saveBtn.textContent = d.saveBtn;
+    const mailBtn = $("#mail-application");
+    if (mailBtn) mailBtn.textContent = d.mailBtn;
+    const extBtn = $("#external-application");
+    if (extBtn) extBtn.textContent = d.extBtn;
+    const backBtn = $("#edit-application");
+    if (backBtn) backBtn.textContent = d.backBtn;
+  }
+
+  function setLang(next, persist = true) {
+    const lang = next === "en" || next === "ja" ? next : "zh";
+    if (persist) {
+      try {
+        localStorage.setItem("cr-lang", lang);
+        localStorage.setItem("cr-sustain-lang", lang);
+      } catch (_) {}
+    }
+    applyStaticDom(lang);
+    listeners.forEach(fn => { try { fn(lang, getCopy(lang)); } catch (_) {} });
+  }
+
+  $$("[data-rc-lang]").forEach(btn => {
+    btn.addEventListener("click", () => setLang(btn.dataset.rcLang, true));
+  });
+
+  window.__RC_I18N__ = {
+    getLang,
+    getCopy,
+    getProjectCopy,
+    setLang,
+    onChange(fn) { listeners.add(fn); }
+  };
+
+  applyStaticDom(getLang());
+})();
+</script>
 <script>
     (() => {
       "use strict";
@@ -1251,10 +2476,17 @@ body{position:relative}
       let previousFocus = null;
       let previousOverflow = "";
       let generatedText = "";
-      if (validEmail || applicationUrl) {
-        note.textContent = "此处只在本地整理内容。生成后，你可自行选择打开邮箱或官方投递页面；本页不会自动发送。";
-        $("#result-note").textContent = "复制交流材料后，前往邮箱或投递页面完成发送。";
+      const rcI18n = window.__RC_I18N__;
+      const dCopy = () => rcI18n.getCopy().dialog;
+      function syncDialogNotes() {
+        const d = dCopy();
+        note.textContent = (validEmail || applicationUrl) ? d.noteConfigured : d.noteFallback;
+        if (result.hidden) {
+          $("#result-note").textContent = (validEmail || applicationUrl) ? d.resultNoteConfigured : d.resultNoteFallback;
+        }
       }
+      syncDialogNotes();
+      rcI18n.onChange(() => syncDialogNotes());
       function showForm() { form.hidden = false; result.hidden = true; $("#copy-status").textContent = ""; }
       function openApplication(button) {
         previousFocus = button;
@@ -1300,36 +2532,36 @@ body{position:relative}
         if (!form.reportValidity()) return;
         const data = new FormData(form);
         const value = key => String(data.get(key) || "").trim();
-        if (!value("contact")) { $("#app-contact").setCustomValidity("请留下可以联系到你的方式。"); $("#app-contact").reportValidity(); return; }
+        const d = dCopy();
+        if (!value("contact")) { $("#app-contact").setCustomValidity(d.errContact); $("#app-contact").reportValidity(); return; }
         if (!resumeLater.checked && !validReference(value("resume"))) {
-          resumeInput.setCustomValidity("请填写有效的 http:// 或 https:// 简历链接，或选择投递时另附简历。"); resumeInput.reportValidity(); return;
+          resumeInput.setCustomValidity(d.errResume); resumeInput.reportValidity(); return;
         }
         if (value("work") && !validReference(value("work"))) {
-          $("#app-work").setCustomValidity("请填写有效的 http:// 或 https:// 补充材料链接，或留空。"); $("#app-work").reportValidity(); return;
+          $("#app-work").setCustomValidity(d.errWork); $("#app-work").reportValidity(); return;
         }
-        generatedText = [
-          "ChainReactors · 交流材料", "",
-          `称呼：${value("name") || "未填写"}`,
-          `联系方式：${value("contact")}`,
-          `意向岗位：${value("role")}`,
-          "岗位共同要求：AI Native",
-          `应聘方式：${value("mode")}`,
-          `简历：${resumeLater.checked ? "投递时另附文件（待附）" : value("resume")}`,
-          ...(value("work") ? [`补充材料：${value("work")}`] : []),
-          "", "想聊的经历或问题：", value("note") || "面试时展开。",
-          "", "期待进一步交流。"
-        ].join("\n");
+        const modeVal = value("mode");
+        const modeText = (d.modes && d.modes[modeVal]) || modeVal;
+        generatedText = d.formatDoc({
+          name: value("name"),
+          contact: value("contact"),
+          role: value("role"),
+          modeText,
+          resume: value("resume"),
+          resumeLater: resumeLater.checked,
+          work: value("work"),
+          note: value("note")
+        });
         $("#result-text").value = generatedText;
-        $("#result-note").textContent = (validEmail || applicationUrl) ? "复制交流材料后，前往邮箱或投递页面完成发送。" : "可先复制或保存下方文本。发布方配置投递渠道后，才能继续投递。";
-        if (resumeLater.checked) $("#result-note").textContent += " 简历尚未附入，请在实际投递时手动添加文件。";
+        $("#result-note").textContent = (validEmail || applicationUrl) ? d.resultNoteConfigured : d.resultNoteFallback;
+        if (resumeLater.checked) $("#result-note").textContent += d.resultNoteResumeSuffix;
         if (validEmail) {
-          const subject = `ChainReactors 交流材料｜${value("role")}｜${value("name") || "一位同行者"}`;
+          const subject = d.mailSubject(value("role"), value("name"));
           const mail = $("#mail-application");
-          // 超长 mailto 仅预填标题；正文仍可完整复制或保存，避免静默截断。
           let href = `mailto:${encodeURIComponent(email).replace(/%40/g, "@")}?subject=${encodeURIComponent(subject)}`;
           const withBody = `${href}&body=${encodeURIComponent(generatedText)}`;
           if (withBody.length <= 1800) href = withBody;
-          else $("#result-note").textContent = "交流材料较长，请先复制全文，再打开邮箱粘贴；另附简历请手动添加。";
+          else $("#result-note").textContent = d.resultNoteLong;
           mail.href = href; mail.hidden = false;
         }
         if (applicationUrl) { $("#external-application").href = applicationUrl; $("#external-application").hidden = false; }
@@ -1349,20 +2581,21 @@ body{position:relative}
           const text = $("#result-text"); text.focus(); text.select();
           try { copied = document.execCommand("copy"); } catch (_) { copied = false; }
         }
-        status.textContent = copied ? "已复制到剪贴板。尚未发送。" : "浏览器未允许自动复制。文本已选中，请按 Ctrl/Cmd + C，或保存为文本。";
+        status.textContent = copied ? dCopy().copiedOk : dCopy().copiedFail;
       });
       $("#save-application").addEventListener("click", () => {
         if (!generatedText) return;
+        const d = dCopy();
         const blob = new Blob(["\uFEFF" + generatedText], { type: "text/plain;charset=utf-8" });
         const url = URL.createObjectURL(blob);
-        const a = document.createElement("a"); a.href = url; a.download = "ChainReactors-交流材料.txt"; a.style.display = "none";
+        const a = document.createElement("a"); a.href = url; a.download = d.fileName; a.style.display = "none";
         document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 3000);
-        $("#copy-status").textContent = "已生成本地文本文件。尚未发送。";
+        $("#copy-status").textContent = d.savedOk;
       });
     })();
   </script>
-<script id="project-data" type="application/json">[{"id": "harness", "name": "Harness", "alias": "驭机", "kind": "AGENT FRAMEWORK", "category": "Agent 编排", "line": "连接模型、工具与反馈，让能力可以组合。", "description": "以精简的 Agent 核心组织工具、评估与反馈，探索 AI 原生安全工程。", "url": "https://github.com/chainreactors/cyber-harness", "shape": "core"}, {"id": "cstx", "name": "图谱引擎", "alias": "绘境", "kind": "TOPOLOGY", "category": "拓扑与知识表示", "line": "将赛博空间组织成可理解的结构。", "description": "以拓扑与知识图谱组织赛博空间，统一数据表达与计算。", "url": "https://github.com/chainreactors/libcstx", "shape": "graph"}, {"id": "ioa", "name": "协作协议", "alias": "共鸣", "kind": "COLLABORATION", "category": "人与 Agent 协作", "line": "让人和 Agent 在同一套语义中协作。", "description": "语义优先的通信协议，以节点、消息和引用关系连接人类与 Agent。", "url": "https://github.com/chainreactors/ioa", "shape": "nodes"}, {"id": "ui", "name": "交互组件", "alias": "观象", "kind": "INTERFACE", "category": "图谱与轨迹可视化", "line": "把图谱、轨迹与协作变成可见的界面。", "description": "共享前端组件库，涵盖主题、图谱、时间线、任务查看与协作界面。", "url": "https://github.com/chainreactors/cyber-ui", "shape": "window"}, {"id": "gogo", "name": "扫描器", "alias": "知微", "kind": "DISCOVERY", "category": "服务与信息发现", "line": "发现服务与信息，为判断提供依据。", "description": "可控制、可扩展的自动化探测引擎，用于授权环境中的服务与信息发现。", "url": "https://github.com/chainreactors/gogo", "shape": "radar"}, {"id": "spray", "name": "Fuzzer", "alias": "问径", "kind": "HTTP FUZZING", "category": "HTTP 模糊测试", "line": "从请求与响应中辨认系统的边界。", "description": "强调可控性与精确度的 HTTP Fuzzer，用于授权环境中的 Web 研究。", "url": "https://github.com/chainreactors/spray", "shape": "split"}, {"id": "rem", "name": "网络隧道", "alias": "通脉", "kind": "CONNECTIVITY", "category": "连接与流量组织", "line": "连接不同环境，组织网络与流量。", "description": "面向授权安全场景的网络连接与流量控制基础设施。", "url": "https://github.com/chainreactors/rem", "shape": "bridge"}, {"id": "iom", "name": "执行框架", "alias": "铸器", "kind": "EXECUTION FRAMEWORK", "category": "安全能力执行", "line": "为安全能力提供可组合的执行支撑。", "description": "面向授权安全场景的执行与控制框架，为安全能力提供可组合、可扩展的工程支撑。", "url": "https://github.com/chainreactors/malice-network", "shape": "layers"}]</script>
+<script id="project-data" type="application/json">[{"id": "harness", "name": "Harness", "alias": "驭机", "kind": "AGENT FRAMEWORK", "category": "Agent 编排", "line": "连接模型、工具与反馈，让能力可以组合。", "description": "以精简的 Agent 核心组织工具、评估与反馈，探索 AI 原生安全工程。", "url": "https://github.com/chainreactors/cyber-harness", "shape": "core", "i18n": {"zh": {"name": "Harness", "category": "Agent 编排", "line": "连接模型、工具与反馈，让能力可以组合。", "description": "以精简的 Agent 核心组织工具、评估与反馈，探索 AI 原生安全工程。"}, "en": {"name": "Harness", "category": "Agent Orchestration", "line": "Connect models, tools, and feedback into composable capability.", "description": "Organizes tools, evaluation, and feedback around a minimal agent core for AI-native security engineering."}, "ja": {"name": "Harness", "category": "Agentオーケストレーション", "line": "モデル・ツール・フィードバックを繋ぎ、能力を自在に組み合わせる。", "description": "簡潔なAgentコアでツール・評価・フィードバックを統合し、AIネイティブなセキュリティ実装を切り拓く。"}}}, {"id": "cstx", "name": "图谱引擎", "alias": "绘境", "kind": "TOPOLOGY", "category": "拓扑与知识表示", "line": "将赛博空间组织成可理解的结构。", "description": "以拓扑与知识图谱组织赛博空间，统一数据表达与计算。", "url": "https://github.com/chainreactors/libcstx", "shape": "graph", "i18n": {"zh": {"name": "图谱引擎", "category": "拓扑与知识表示", "line": "将赛博空间组织成可理解的结构。", "description": "以拓扑与知识图谱组织赛博空间，统一数据表达与计算。"}, "en": {"name": "Graph Engine", "category": "Topology & Knowledge", "line": "Organize cyberspace into an intelligible structure.", "description": "Structures cyberspace through topology and knowledge graphs, unifying data representation and computation."}, "ja": {"name": "グラフエンジン", "category": "トポロジー・知識表現", "line": "サイバー空間を理解可能な構造へと編成する。", "description": "トポロジーと知識グラフでサイバー空間を構造化し、データ表現と推論計算を統一する。"}}}, {"id": "ioa", "name": "协作协议", "alias": "共鸣", "kind": "COLLABORATION", "category": "人与 Agent 协作", "line": "让人和 Agent 在同一套语义中协作。", "description": "语义优先的通信协议，以节点、消息和引用关系连接人类与 Agent。", "url": "https://github.com/chainreactors/ioa", "shape": "nodes", "i18n": {"zh": {"name": "协作协议", "category": "人与 Agent 协作", "line": "让人和 Agent 在同一套语义中协作。", "description": "语义优先的通信协议，以节点、消息和引用关系连接人类与 Agent。"}, "en": {"name": "Collaboration", "category": "Human-Agent Protocol", "line": "Align humans and agents within one shared semantics.", "description": "A semantics-first communication protocol linking humans and agents via nodes, messages, and references."}, "ja": {"name": "協調プロトコル", "category": "人とAgentの協業", "line": "人とAgentが同一のセマンティクス上で協業する。", "description": "ノード・メッセージ・参照関係によって人間とAgentを結ぶ、セマンティクス主導の通信プロトコル。"}}}, {"id": "ui", "name": "交互组件", "alias": "观象", "kind": "INTERFACE", "category": "图谱与轨迹可视化", "line": "把图谱、轨迹与协作变成可见的界面。", "description": "共享前端组件库，涵盖主题、图谱、时间线、任务查看与协作界面。", "url": "https://github.com/chainreactors/cyber-ui", "shape": "window", "i18n": {"zh": {"name": "交互组件", "category": "图谱与轨迹可视化", "line": "把图谱、轨迹与协作变成可见的界面。", "description": "共享前端组件库，涵盖主题、图谱、时间线、任务查看与协作界面。"}, "en": {"name": "UI Components", "category": "Graph & Trace Visuals", "line": "Turn graphs, traces, and collaboration into visible interfaces.", "description": "Shared frontend component library spanning themes, topology graphs, timelines, task inspection, and collaboration views."}, "ja": {"name": "UIコンポーネント", "category": "グラフ・軌跡の可視化", "line": "グラフ・軌跡・協業プロセスを直感的な画面へ可視化する。", "description": "テーマ、グラフ、タイムライン、タスク閲覧、協業UIを網羅する共通フロントエンドコンポーネント群。"}}}, {"id": "gogo", "name": "扫描器", "alias": "知微", "kind": "DISCOVERY", "category": "服务与信息发现", "line": "发现服务与信息，为判断提供依据。", "description": "可控制、可扩展的自动化探测引擎，用于授权环境中的服务与信息发现。", "url": "https://github.com/chainreactors/gogo", "shape": "radar", "i18n": {"zh": {"name": "扫描器", "category": "服务与信息发现", "line": "发现服务与信息，为判断提供依据。", "description": "可控制、可扩展的自动化探测引擎，用于授权环境中的服务与信息发现。"}, "en": {"name": "Scanner", "category": "Service & Asset Discovery", "line": "Discover services and signals to ground every judgment.", "description": "Controllable, extensible automated probing engine for service and asset discovery in authorized environments."}, "ja": {"name": "スキャナー", "category": "サービス・資産探索", "line": "サービスと情報を正確に把握し、判断の根拠を築く。", "description": "許可された環境でのサービス・情報探索を担う、高い制御性と拡張性を備えた自動プロービングエンジン。"}}}, {"id": "spray", "name": "Fuzzer", "alias": "问径", "kind": "HTTP FUZZING", "category": "HTTP 模糊测试", "line": "从请求与响应中辨认系统的边界。", "description": "强调可控性与精确度的 HTTP Fuzzer，用于授权环境中的 Web 研究。", "url": "https://github.com/chainreactors/spray", "shape": "split", "i18n": {"zh": {"name": "Fuzzer", "category": "HTTP 模糊测试", "line": "从请求与响应中辨认系统的边界。", "description": "强调可控性与精确度的 HTTP Fuzzer，用于授权环境中的 Web 研究。"}, "en": {"name": "Fuzzer", "category": "HTTP Fuzzing", "line": "Map system boundaries through requests and responses.", "description": "Precision-controlled HTTP fuzzer built for web boundary research in authorized environments."}, "ja": {"name": "Fuzzer", "category": "HTTPファジング", "line": "リクエストとレスポンスからシステムの境界を見極める。", "description": "許可された環境でのWebセキュリティ研究に向けた、制御性と精度重視のHTTPファザー。"}}}, {"id": "rem", "name": "网络隧道", "alias": "通脉", "kind": "CONNECTIVITY", "category": "连接与流量组织", "line": "连接不同环境，组织网络与流量。", "description": "面向授权安全场景的网络连接与流量控制基础设施。", "url": "https://github.com/chainreactors/rem", "shape": "bridge", "i18n": {"zh": {"name": "网络隧道", "category": "连接与流量组织", "line": "连接不同环境，组织网络与流量。", "description": "面向授权安全场景的网络连接与流量控制基础设施。"}, "en": {"name": "Network Tunnel", "category": "Connectivity & Routing", "line": "Bridge environments and orchestrate network traffic.", "description": "Network connectivity and traffic orchestration infrastructure for authorized security operations."}, "ja": {"name": "ネットワークトンネル", "category": "接続・トラフィック制御", "line": "異なる環境を結び、ネットワークと通信経路を編成する。", "description": "許可されたセキュリティ検証環境向けのネットワーク接続およびトラフィック制御基盤。"}}}, {"id": "iom", "name": "执行框架", "alias": "铸器", "kind": "EXECUTION FRAMEWORK", "category": "安全能力执行", "line": "为安全能力提供可组合的执行支撑。", "description": "面向授权安全场景的执行与控制框架，为安全能力提供可组合、可扩展的工程支撑。", "url": "https://github.com/chainreactors/malice-network", "shape": "layers", "i18n": {"zh": {"name": "执行框架", "category": "安全能力执行", "line": "为安全能力提供可组合的执行支撑。", "description": "面向授权安全场景的执行与控制框架，为安全能力提供可组合、可扩展的工程支撑。"}, "en": {"name": "Execution Framework", "category": "Capability Execution", "line": "Composable execution backbone for security capabilities.", "description": "Execution and control framework for authorized security operations, providing composable and extensible engineering support."}, "ja": {"name": "実行フレームワーク", "category": "セキュリティ能力の実行基盤", "line": "セキュリティ能力に組み合わせ可能な実行基盤を提供する。", "description": "許可されたセキュリティ運用に向けた実行・制御フレームワーク。拡張性と合成性に優れたエンジニアリング基盤。"}}}]</script>
 
 <script id="scroll-motion-engine">/* V8 · scroll edition. Local illustrative motion only: no requests, telemetry or security actions.
  * Each scene owns a visible-time clock. Offscreen/background time never advances it.
@@ -1384,6 +2617,8 @@ body{position:relative}
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let enabled = config.enableMotion !== false;
   const off = () => !enabled || reduced.matches;
+  const rcI18n = window.__RC_I18N__;
+  const rcCopy = () => rcI18n ? rcI18n.getCopy() : null;
   let catalog = [];
   try { catalog = JSON.parse($('#project-data').textContent); } catch (_) { return; }
   if (!Array.isArray(catalog)) return;
@@ -1527,17 +2762,24 @@ body{position:relative}
       node.dataset.arrived=String(arrived);node.dataset.energized=String(arrived);node.dataset.impact=String(arrived&&t<at+.65);
       $(`#atlas-path-${node.dataset.project}`)?.classList.toggle('visited',arrived);
     });
-    const label=t<2.25?'藏锋':t<5.8?'连锁':t<8.1?'见脉':'归鞘';
+    const st=(rcCopy()&&rcCopy().atlasStates)||['藏锋','连锁','见脉','归鞘'];
+    const label=t<2.25?st[0]:t<5.8?st[1]:t<8.1?st[2]:st[3];
     if(heroState!==label){heroState=label;$('#atlas-auto-state').textContent=label;}
   },{threshold:.45});
 
   // Title entrance has its own visibility clock (the sword is lower on mobile).
-  const glyphs=[];
-  $$('.hero h1 .line').forEach(line=>{
-    const text=line.textContent;line.textContent='';
-    for(const ch of text){const mask=document.createElement('span');mask.className='hero-title-mask'+('，。'.includes(ch)?' punct':'');const glyph=document.createElement('span');glyph.className='hero-title-glyph';glyph.textContent=ch;mask.append(glyph);line.append(mask);glyphs.push(glyph);}
-  });
-  register('title',$('.hero-copy'),1.9,t=>{
+  let glyphs=[];
+  function splitHeroGlyphs(){
+    glyphs=[];
+    $$('.hero h1 .line').forEach(line=>{
+      const existing=$$('.hero-title-glyph',line);
+      if(existing.length){glyphs.push(...existing);return;}
+      const text=line.textContent;line.textContent='';
+      for(const ch of text){const mask=document.createElement('span');mask.className='hero-title-mask'+('，。'.includes(ch)?' punct':'');const glyph=document.createElement('span');glyph.className='hero-title-glyph';glyph.textContent=ch===' '?' ':ch;mask.append(glyph);line.append(mask);glyphs.push(glyph);}
+    });
+  }
+  splitHeroGlyphs();
+  const titleScene=register('title',$('.hero-copy'),1.9,t=>{
     glyphs.forEach((glyph,i)=>{const q=ease((t-.08-i*.06)/.85);glyph.style.transform=`translateY(${(1-q)*105}%)`;glyph.style.opacity=String(q);});
   },{threshold:.25});
 
@@ -1576,7 +2818,7 @@ body{position:relative}
   const wireGroup=el('g');innerSVG.append(wireGroup);
   const pillarPairs=[[-129,28],[129,28]],pillars=pillarPairs.map(()=>{const p=el('path',{class:'spatial-wire'});wireGroup.append(p);return p;});
   const planes=[0,1,2].map(i=>materialPlane(innerSVG,i,i===1?[...rootRoute].reverse():rootRoute));
-  const labels=planes.map((_,i)=>{const g=el('g'),line=el('path',{class:'spatial-wire'}),text=el('text',{class:'spatial-label',x:20});text.textContent=['01 / 原理','02 / 抽象','03 / 架构'][i];g.append(line,text);innerSVG.append(g);return {g,line,text};});
+  const labels=planes.map((_,i)=>{const g=el('g'),line=el('path',{class:'spatial-wire'}),text=el('text',{class:'spatial-label',x:20});text.textContent=((rcCopy()&&rcCopy().internalPlaneLabels)||['01 / 原理','02 / 抽象','03 / 架构'])[i];g.append(line,text);innerSVG.append(g);return {g,line,text};});
   const jumpGroup=el('g');innerSVG.append(jumpGroup);
   const jumps=[0,1].map(()=>{const line=el('path',{class:'spatial-red'}),halo=el('circle',{r:8,fill:'#ff344c','fill-opacity':'.08'}),head=el('circle',{r:2.6,fill:'#ff344c'});jumpGroup.append(line,halo,head);return {line,halo,head};});
   register('inner',internal,10,t=>{
@@ -1584,7 +2826,7 @@ body{position:relative}
     const project=(p,layer)=>[260+p[0]*(1-.08*tilt)+p[1]*.59*tilt,177+31*tilt+p[0]*.14*tilt+p[1]*(1-1.49*tilt)-layer*gap];
     internal.dataset.depth=gap.toFixed(2);
     const current=clamp(Math.floor((t-2.2)/2.03),0,2);passiveStep(internal,current);
-    $('.scene-caption',internal).textContent=t<2.2?'展卷':t<8.2?['由原理出发','明抽象与边界','架系统之骨'][current]:'百脉归一';
+    const ic=rcCopy();$('.scene-caption',internal).textContent=t<2.2?(ic?ic.internalCaptionStart:'展卷'):t<8.2?((ic?ic.internalCaptionSteps:['由原理出发','明抽象与边界','架系统之骨'])[current]):(ic?ic.internalCaptionEnd:'百脉归一');
     pillars.forEach((line,i)=>line.setAttribute('d',plotD([project(pillarPairs[i],0),project(pillarPairs[i],2)])));
     planes.forEach((p,i)=>{
       const map=xy=>project(xy,i),route=p.route.map(map),start=2.2+i*2.03,q=clamp((t-start)/1.35),run=t>=start&&q<1;
@@ -1608,7 +2850,7 @@ body{position:relative}
   const outerGhosts=[0,1].map(()=>{const p=el('path',{class:'spatial-grid'});outerSVG.append(p);return p;});
   const outerPlane=materialPlane(outerSVG,2,rootRoute),discard=el('path',{class:'spatial-route','stroke-dasharray':'3 5'}),discardNode=el('circle',{r:3,class:'spatial-node'});
   outerPlane.g.insertBefore(discard,outerPlane.red);outerPlane.g.insertBefore(discardNode,outerPlane.red);
-  const evidenceSlots=[0,2,6,7],evidenceLabels=evidenceSlots.map((_,i)=>{const n=el('text',{class:'spatial-label','text-anchor':'middle'});n.textContent=['问题','假设','验证','证据'][i];outerSVG.append(n);return n;});
+  const evidenceSlots=[0,2,6,7],evidenceLabels=evidenceSlots.map((_,i)=>{const n=el('text',{class:'spatial-label','text-anchor':'middle'});n.textContent=((rcCopy()&&rcCopy().externalSteps)||['问题','假设','验证','证据'])[i];outerSVG.append(n);return n;});
   const evidenceRings=evidenceSlots.map(()=>{const n=el('circle',{r:5,fill:'none',stroke:'#ff344c','stroke-width':'.8'});outerSVG.append(n);return n;});
   register('outer',external,8.4,t=>{
     const tilt=ease((t-.2)/1.15),depth=22*ease((t-.5)/1.35);
@@ -1629,7 +2871,7 @@ body{position:relative}
       const label=evidenceLabels[i];label.setAttribute('x',point[0]+[-24,8,-10,15][i]);label.setAttribute('y',point[1]+[31,-27,35,26][i]);label.style.fill=t>=at?'#c9bbc1':'#7b8a9f';
       const ring=evidenceRings[i];ring.setAttribute('cx',point[0]);ring.setAttribute('cy',point[1]);ring.setAttribute('r',5+20*ease(elapsed/.85));ring.style.opacity=elapsed>=0&&elapsed<.85?String((1-elapsed/.85)*.65):'0';
     });
-    passiveStep(external,active);$('.scene-caption',external).textContent=t<start?'审其境':t<6.6?['从问题出发','立可验的假设','以实证校准','留下证据'][active]:'以实证归来';
+    const ec=rcCopy();passiveStep(external,active);$('.scene-caption',external).textContent=t<start?(ec?ec.externalCaptionStart:'审其境'):t<6.6?((ec?ec.externalCaptionSteps:['从问题出发','立可验的假设','以实证校准','留下证据'])[active]):(ec?ec.externalCaptionEnd:'以实证归来');
     outerPlane.reflection.setAttribute('d',plotD([map(footprint[3]),map(footprint[4]),map(footprint[5])]));outerPlane.reflection.style.opacity=run?String(.09+.25*Math.sin(q*Math.PI)):'0';
   },{threshold:.58});
 
@@ -1640,11 +2882,13 @@ body{position:relative}
   function measure(){boxes=cards.map(card=>({x:card.offsetLeft,y:card.offsetTop,w:card.offsetWidth,h:card.offsetHeight}));}
   measure();
   const glyphPaths=cards.map(card=>$$('path,circle',$('.project-glyph',card)).map(path=>({path,length:path.getTotalLength()})));
-  function select(index){
-    const p=catalog[index];if(!p||selectedId===p.id)return;selectedId=p.id;
+  let selectedIndex=-1;
+  function select(index,force=false){
+    const p=catalog[index];if(!p||(!force&&selectedId===p.id))return;selectedId=p.id;selectedIndex=index;
+    const pc=rcI18n?rcI18n.getProjectCopy(p):p;const tc=rcCopy();
     cards.forEach((c,i)=>c.classList.toggle('selected',i===index));
-    $('#project-kind').textContent=p.kind;$('#project-title').textContent=p.name;$('#project-description').textContent=p.description;
-    $('#project-source').href=p.url;$('#project-source').setAttribute('aria-label',`查看 ${p.name} 的开源实现（在新标签页打开）`);
+    $('#project-kind').textContent=p.kind;$('#project-title').textContent=pc.name;$('#project-description').textContent=pc.description;
+    $('#project-source').href=p.url;$('#project-source').setAttribute('aria-label',tc?tc.projectSourceAria(pc.name):`查看 ${pc.name} 的开源实现（在新标签页打开）`);
     $('#arsenal-counter').textContent=String(index+1).padStart(2,'0')+' / '+String(catalog.length).padStart(2,'0');
   }
   const dwell=2.15;
@@ -1678,7 +2922,7 @@ body{position:relative}
   const forgeRoute=makeTravel(forge.root,roleRoute,3.0,2.35),forgeRing=makeImpact(forge.root,339,65,5.35,.55);
   register('role-engineer',forge.fig,6.3,t=>{
     mods.forEach((m,i)=>{const q=ease((t-.35-i*.55)/1.1),dx=[-31,0,27][i]*(1-q),dy=[-25,-38,-27][i]*(1-q);m.g.setAttribute('transform',`translate(${m.x+dx} ${m.y+dy})`);m.g.style.opacity=String(.36+.64*q);const at=3.3+i*.67;const flash=t>=at&&t<at+.9?Math.sin(clamp((t-at)/.9)*Math.PI):0;m.etch.style.opacity=String(flash*.75);});
-    forgeRoute.render(t);forgeRing(t);forge.caption.textContent=t<2.7?'校准接口':t<5.35?'模块扣合':'形成系统';
+    const ep=(rcCopy()&&rcCopy().roles.engineer.phases)||['校准接口','模块扣合','形成系统'];forgeRoute.render(t);forgeRing(t);forge.caption.textContent=t<2.7?ep[0]:t<5.35?ep[1]:ep[2];
   },{threshold:.55});
 
   const research=roleRoot('hacker');
@@ -1690,7 +2934,7 @@ body{position:relative}
     researchRoute.render(t);proofRing(t);alternative.style.strokeOpacity=t<2.8?'.4':String(.4-.31*ease((t-2.8)/.85));
     evidence.style.stroke=t>=5.35?'#ff344c':'#a3afc1';evidence.style.opacity=t>=5.35?'.9':'.35';
     researchMods.forEach((m,i)=>{const q=clamp((t-(1.1+i*1.3))/1.0);m.g.style.opacity=String(.42+.16*q);m.etch.style.opacity=String(q>0&&q<1?Math.sin(q*Math.PI)*.55:0);});
-    research.caption.textContent=t<2.6?'提出假设':t<5.35?'沿途验证':'留下证据';
+    const hp=(rcCopy()&&rcCopy().roles.hacker.phases)||['提出假设','沿途验证','留下证据'];research.caption.textContent=t<2.6?hp[0]:t<5.35?hp[1]:hp[2];
   },{threshold:.55});
 
   const market=roleRoot('gtm'),marketCore=forgeModule(market.root,69,106,0);
@@ -1701,12 +2945,12 @@ body{position:relative}
   const feedback=makeTravel(market.root,'M288 40C246 16 169 17 149 65L109 98',2.6,1.55);
   const corrected=makeTravel(market.root,'M109 98H182L230 116H280L305 99',4.35,1.65);
   const marketImpacts=[makeImpact(market.root,288,40,2.45,.55),makeImpact(market.root,109,98,4.15,.48),makeImpact(market.root,305,99,6.0,.6)];
-  const loopLabel=el('text',{x:191,y:176,class:'role-label','text-anchor':'middle'});loopLabel.textContent='需求 / 表达 / 反馈';market.root.append(loopLabel);
+  const loopLabel=el('text',{x:191,y:176,class:'role-label','text-anchor':'middle'});loopLabel.textContent=(rcCopy()&&rcCopy().roles.gtm.loopLabel)||'需求 / 表达 / 反馈';market.root.append(loopLabel);
   register('role-gtm',market.fig,7.0,t=>{
     [outbound,feedback,corrected].forEach(p=>p.render(t));marketImpacts.forEach(f=>f(t));
     targetNodes.forEach((n,i)=>{const arrived=t>=[2.45,6.0,Infinity][i];n.setAttribute('fill',arrived?'#ff344c':'#10151e');n.setAttribute('stroke',arrived?'#ff344c':'#8090a8');});
     const feedbackQ=clamp((t-4.15)/.9);marketCore.etch.style.opacity=String(feedbackQ>0&&feedbackQ<1?Math.sin(feedbackQ*Math.PI)*.75:0);
-    market.caption.textContent=t<2.45?'走向需求':t<4.35?'带回反馈':'修正连接';
+    const gp=(rcCopy()&&rcCopy().roles.gtm.phases)||['走向需求','带回反馈','修正连接'];market.caption.textContent=t<2.45?gp[0]:t<4.35?gp[1]:gp[2];
   },{threshold:.55});
 
   // V15 / Conversation: two viewpoints meet at a question, exchange, then expand.
@@ -1725,7 +2969,8 @@ body{position:relative}
   conversationRoot.append(diamond);
   const nodes=[[36,98],[484,98],[350,48],[170,188]].map(([cx,cy])=>{const n=el('circle',{cx,cy,r:4.5,class:'conversation-node'});conversationRoot.append(n);return n;});
   const label=(text,x,y,anchor='start',cls='conversation-label')=>{const n=el('text',{x,y,'text-anchor':anchor,class:cls});n.textContent=text;conversationRoot.append(n);return n;};
-  label('经历',36,132);label('视角',484,132,'end');label('取舍',350,35,'end');label('推演',170,216);label('问题',260,122,'middle','conversation-word');
+  const cn0=(rcCopy()&&rcCopy().convNodes)||['经历','视角','取舍','推演','问题'];
+  const convSvgLabels=[label(cn0[0],36,132),label(cn0[1],484,132,'end'),label(cn0[2],350,35,'end'),label(cn0[3],170,216),label(cn0[4],260,122,'middle','conversation-word')];
   const dialogueTravels=[
     makeTravel(conversationRoot,'M36 98H198L232 118',.35,1.3),
     makeTravel(conversationRoot,'M484 98H322L288 118',.9,1.3,{color:'#d9dcdd'}),
@@ -1742,7 +2987,7 @@ body{position:relative}
     const q=ease((t-2.2)/.85);diamond.style.strokeOpacity=String(.28+.6*q);diamond.style.stroke=t>=2.2?'#e8485c':'#b1a4aa';
     nodes.forEach((n,i)=>{const active=t>=nodeTimes[i];n.style.stroke=active?(i===1?'#dadfdf':'#df5266'):'#8d99a9';n.style.fill=active?(i===1?'#4b5159':'#602633'):'#0d1117';});
     const next=t<.35?-1:t<3.25?0:t<5.75?1:2;
-    if(next!==conversationStep){conversationStep=next;topicRows.forEach((row,i)=>row.classList.toggle('current',i===next));conversationPhase.textContent=next<0?'从经历开始':next===0?'交换视角':next===1?'看见取舍':'一起推演';}
+    if(next!==conversationStep){conversationStep=next;topicRows.forEach((row,i)=>row.classList.toggle('current',i===next));const cp=(rcCopy()&&rcCopy().convPhases)||['从经历开始','交换视角','看见取舍','一起推演'];conversationPhase.textContent=next<0?cp[0]:next===0?cp[1]:next===1?cp[2]:cp[3];}
   },{threshold:.6});
 
   // The main meridian follows reading position. It never owns scroll or waits for a timeline.
@@ -1816,8 +3061,9 @@ body{position:relative}
   const motionButton=$('#motion-toggle');
   function syncMotion(){
     const isOff=off();document.documentElement.classList.toggle('motion-off',isOff);
-    motionButton.textContent=reduced.matches?'已减少动态':isOff?'开启动效':'暂停动效';motionButton.disabled=reduced.matches;
-    motionButton.setAttribute('aria-pressed',String(isOff));motionButton.setAttribute('aria-label',reduced.matches?'已遵循系统的减少动态效果设置':isOff?'恢复滚动章节动效':'暂停全部动效');
+    const mc=rcCopy(),mt=(mc&&mc.motionText)||['已减少动态','开启动效','暂停动效'],ma=(mc&&mc.motionAria)||['已遵循系统的减少动态效果设置','恢复滚动章节动效','暂停全部动效'];
+    motionButton.textContent=reduced.matches?mt[0]:isOff?mt[1]:mt[2];motionButton.disabled=reduced.matches;
+    motionButton.setAttribute('aria-pressed',String(isOff));motionButton.setAttribute('aria-label',reduced.matches?ma[0]:isOff?ma[1]:ma[2]);
     if(isOff){if(raf)cancelAnimationFrame(raf);raf=0;last=0;scenes.forEach(s=>{if(reduced.matches || s.time===0)s.finish();state(s);});$$('.reveal.waiting').forEach(n=>n.classList.remove('waiting'));}
     else scenes.forEach(s=>s.render(s.time));
     refresh();
@@ -1834,6 +3080,23 @@ body{position:relative}
   }
   if(document.fonts?.ready)document.fonts.ready.then(()=>{measure();arsenalScene.render(off()?arsenalScene.duration:arsenalScene.time);refresh();dispatchEvent(new Event('resize'));});
   syncMotion();
+  if(rcI18n){
+    rcI18n.onChange((_,tc)=>{
+      splitHeroGlyphs();
+      titleScene.render(off()?titleScene.duration:Math.max(titleScene.time,titleScene.duration));
+      heroState='';
+      labels.forEach((l,i)=>{if(tc.internalPlaneLabels[i])l.text.textContent=tc.internalPlaneLabels[i];});
+      evidenceLabels.forEach((l,i)=>{if(tc.externalSteps[i])l.textContent=tc.externalSteps[i];});
+      loopLabel.textContent=tc.roles.gtm.loopLabel;
+      convSvgLabels.forEach((l,i)=>{if(tc.convNodes[i])l.textContent=tc.convNodes[i];});
+      conversationStep=-2;
+      if(selectedIndex>=0)select(selectedIndex,true);
+      measure();
+      scenes.forEach(s=>s.render(off()?s.duration:s.time));
+      syncMotion();
+      requestThreadMeasure();
+    });
+  }
   window.ChainReactorsMotion = Object.freeze({version:'15', snapshot:()=>scenes.map(s=>({name:s.name,time:s.time,duration:s.duration,state:s.element.dataset.motionState}))});
 })();
 </script></body>

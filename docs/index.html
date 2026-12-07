@@ -30,6 +30,7 @@
   --hair:rgba(243,241,239,.14);
   --lat:'CR Jost','CR Sans SC',system-ui,-apple-system,'Segoe UI',sans-serif;
   --sc:'CR Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif;
+  --jp:'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Meiryo','Noto Sans JP',sans-serif;
   --mono:'CR Mono',ui-monospace,'SFMono-Regular',Menlo,monospace;
   --padx:clamp(20px,5.4vw,88px);
 }
@@ -37,6 +38,7 @@
 html{background:#000;-webkit-text-size-adjust:100%}
 body{margin:0;background:#000;color:var(--fg);font-family:var(--lat);font-weight:300;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
 [data-lang=zh] body{font-family:var(--sc)}
+[data-lang=ja] body{font-family:var(--jp)}
 #story-stage{position:fixed;inset:0;z-index:0;transform:translate3d(0,0,0);will-change:transform}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;background:#000;will-change:transform}
 #track{position:relative;z-index:1;pointer-events:none}
@@ -59,6 +61,7 @@ body{margin:0;background:#000;color:var(--fg);font-family:var(--lat);font-weight
 .sys{position:relative}
 .sysb{all:unset;cursor:pointer;display:flex;align-items:center;gap:9px;padding:8px 6px;color:rgba(243,241,239,.82);transition:color .35s}
 [data-lang=zh] .sysb{font-family:var(--sc);letter-spacing:.28em}
+[data-lang=ja] .sysb{font-family:var(--jp);letter-spacing:.16em}
 .sysb:hover,.sysb[aria-expanded=true]{color:var(--fg)}
 .sysb:focus-visible{outline:1px solid var(--faint);outline-offset:2px}
 .sysb i{display:block;width:5px;height:5px;margin-top:-3px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);transition:transform .35s,margin .35s}
@@ -70,16 +73,20 @@ body{margin:0;background:#000;color:var(--fg);font-family:var(--lat);font-weight
 .sysm a .pn,.sysm a .ext{font:300 12px/1.2 var(--sc);letter-spacing:.22em;color:var(--dim);text-transform:none}
 .sysm a:hover,.sysm a:focus-visible{background:rgba(243,241,239,.055);outline:none}
 [data-lang=en] .pn{display:none}
+[data-lang=ja] .sysm a .pn,[data-lang=ja] .sysm a .ext{font-family:var(--jp);letter-spacing:.1em}
 
 /* the copy: one or two lines at a time, on the left, like lines of a poem */
 .copy{position:fixed;z-index:2;left:var(--padx);bottom:clamp(140px,28vh,280px);width:min(68rem,calc(100vw - 2*var(--padx) - 56px));margin:0;text-align:left;pointer-events:none}
 .beat{position:absolute;left:0;bottom:0;width:100%;margin:0;opacity:0;visibility:hidden;font-weight:300;will-change:opacity,transform}
 .beat .l{display:block;font-size:clamp(28px,3.35vw,54px);line-height:1.44;letter-spacing:.045em;color:#fff;text-shadow:0 2px 32px rgba(0,0,0,.78),0 0 12px rgba(0,0,0,.5)}
 [data-lang=en] .beat .l{font-size:clamp(30px,3.5vw,56px);line-height:1.18;letter-spacing:-.004em}
+[data-lang=ja] .beat .l{font-family:var(--jp);font-size:clamp(25px,3vw,48px);line-height:1.48;letter-spacing:.03em}
 .beat.sm .l{font-size:clamp(25px,2.85vw,46px);line-height:1.48}
 [data-lang=en] .beat.sm .l{font-size:clamp(26px,2.95vw,48px);line-height:1.22}
+[data-lang=ja] .beat.sm .l{font-size:clamp(22px,2.55vw,41px);line-height:1.52}
 .beat .s{display:block;margin-top:1.25em;font-weight:300;font-size:clamp(14px,1.05vw,16.5px);line-height:1.85;letter-spacing:.07em;color:var(--dim)}
 [data-lang=en] .beat .s{letter-spacing:.012em;line-height:1.62}
+[data-lang=ja] .beat .s{font-family:var(--jp);letter-spacing:.04em;line-height:1.85}
 .beat .s>span{display:block}
 .beat .kw,.fin .tg .kw{color:var(--red);font-weight:500;text-shadow:0 0 24px rgba(255,58,63,.35)}
 .nw{white-space:nowrap}
@@ -102,6 +109,7 @@ body{margin:0;background:#000;color:var(--fg);font-family:var(--lat);font-weight
 .gauge .kv .kn{color:var(--fg)}
 .gauge .kv em{font-style:normal;color:var(--red);margin-left:.75em;opacity:0;transition:opacity .6s;font-family:var(--sc);letter-spacing:.18em}
 [data-lang=en] .gauge .kv em{font-family:var(--mono);letter-spacing:.06em}
+[data-lang=ja] .gauge .kv em{font-family:var(--jp);letter-spacing:.14em}
 .gauge.lock .kv em,.gauge.lab .kv em{opacity:1}
 .gauge.NearTop .l1{opacity:0}
 .gauge.NearBot .l0{opacity:0}
@@ -111,10 +119,12 @@ body{margin:0;background:#000;color:var(--fg);font-family:var(--lat);font-weight
 /* the scale of what is on screen, under the gauge */
 .gauge .sc{position:absolute;right:0;top:calc(100% + 24px);font:300 10px/1 'CR Mono','CR Sans SC',ui-monospace,monospace;letter-spacing:.06em;color:var(--dim);white-space:nowrap;transition:opacity .6s}
 [data-lang=zh] .gauge .sc{letter-spacing:.1em}
+[data-lang=ja] .gauge .sc{font-family:'CR Mono',var(--jp),ui-monospace,monospace;letter-spacing:.06em}
 .gauge .sc sup{font-size:.74em;line-height:0;vertical-align:.5em;margin-left:.06em}
 
 .hint{left:var(--padx);bottom:calc(30px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;font:300 12px/1 var(--lat);letter-spacing:.34em;color:rgba(243,241,239,.62);transition:opacity .5s}
 [data-lang=zh] .hint{font-family:var(--sc);letter-spacing:.4em}
+[data-lang=ja] .hint{font-family:var(--jp);letter-spacing:.22em}
 .hint i{display:block;width:1px;height:34px;background:linear-gradient(rgba(243,241,239,.28),transparent);position:relative;overflow:hidden;order:-1}
 .hint i::after{content:'';position:absolute;left:0;top:-40%;width:1px;height:42%;background:var(--red);box-shadow:0 0 6px var(--red);animation:drip 2.6s cubic-bezier(.6,0,.4,1) infinite}
 @keyframes drip{to{top:110%}}
@@ -129,8 +139,10 @@ body{margin:0;background:#000;color:var(--fg);font-family:var(--lat);font-weight
 .fin .tg{margin:clamp(12px,1.9vh,22px) 0 0;font-family:var(--lat);font-weight:300;font-size:clamp(22px,2.45vw,38px);line-height:1.4;letter-spacing:.05em;color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.7)}
 .fin .tg .l{display:block}
 [data-lang=en] .fin .tg{font-size:clamp(22px,2.35vw,36px);line-height:1.22;letter-spacing:-.004em}
+[data-lang=ja] .fin .tg{font-family:var(--jp);font-size:clamp(20px,2.2vw,34px);line-height:1.45;letter-spacing:.03em}
 .fin .sub{margin:clamp(10px,1.4vh,16px) 0 0;font-weight:300;font-size:clamp(13px,1vw,15px);line-height:1.55;letter-spacing:.12em;color:var(--dim);opacity:0;visibility:hidden;will-change:opacity,transform}
 [data-lang=en] .fin .sub{letter-spacing:.03em}
+[data-lang=ja] .fin .sub{font-family:var(--jp);letter-spacing:.06em}
 /* the logo's own axis, drawn out across the frame under the slogan: the same line */
 .fin .ax{position:absolute;left:0;top:0;width:0;height:1px;opacity:0;visibility:hidden}
 .fin .al{background:linear-gradient(90deg,rgba(243,241,239,0),rgba(243,241,239,.2));transform-origin:100% 50%}
@@ -153,6 +165,8 @@ body{margin:0;background:#000;color:var(--fg);font-family:var(--lat);font-weight
 .pr .product-name{display:flex;align-items:center;gap:8px}
 .pr .trial-note{color:var(--dim);font:300 11px/1.3 var(--sc);letter-spacing:.04em;text-transform:none;text-align:left;white-space:normal;word-break:keep-all;text-wrap:balance}
 [data-lang=en] .pr .trial-note{font-family:var(--lat);letter-spacing:.02em}
+[data-lang=ja] .pr a .pn{font-family:var(--jp);letter-spacing:.08em}
+[data-lang=ja] .pr .trial-note{font-family:var(--jp);letter-spacing:.04em}
 
 .nogl #gl{display:none}
 .nogl body{background:radial-gradient(70vmax 46vmax at 60% 96%,rgba(255,58,63,.2),rgba(255,58,63,.05) 40%,transparent 70%) fixed,#000}
@@ -188,6 +202,9 @@ body{margin:0;background:#000;color:var(--fg);font-family:var(--lat);font-weight
 .f-icp:hover,.f-icp:focus-visible{color:var(--fg);outline:none}
 .f-top{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--dim);font:300 11px/1 var(--sc);letter-spacing:.18em;transition:color .25s}
 [data-lang=en] .f-top{font-family:var(--mono);letter-spacing:.12em}
+[data-lang=ja] :is(.f-desc,.f-col h3,.f-links:not(.mono) a,.f-join-p,.f-join-a,.f-top){font-family:var(--jp)}
+[data-lang=ja] .f-col h3{letter-spacing:.14em}
+[data-lang=ja] .f-top{letter-spacing:.1em}
 .f-top i{font-style:normal;color:var(--red);transition:transform .25s}
 .f-top:hover,.f-top:focus-visible{color:var(--fg);outline:none}
 .f-top:hover i{transform:translateY(-2px)}
@@ -204,8 +221,10 @@ body{margin:0;background:#000;color:var(--fg);font-family:var(--lat);font-weight
   .copy{bottom:calc(124px + env(safe-area-inset-bottom));width:calc(100vw - 2*var(--padx) - 26px)}
   .beat .l{font-size:clamp(24px,6.6vw,33px);line-height:1.52;letter-spacing:.03em}
   [data-lang=en] .beat .l{font-size:clamp(25px,7vw,34px);line-height:1.2}
+  [data-lang=ja] .beat .l{font-size:clamp(21px,5.8vw,30px);line-height:1.52;letter-spacing:.02em}
   .beat.sm .l{font-size:clamp(21px,5.8vw,29px)}
   [data-lang=en] .beat.sm .l{font-size:clamp(22px,6.1vw,30px)}
+  [data-lang=ja] .beat.sm .l{font-size:clamp(19px,5.2vw,26px)}
   .beat .s{font-size:13.5px}
   .gauge{right:13px;height:24vh;top:42%}
   .gauge .lb{display:none}
@@ -216,6 +235,7 @@ body{margin:0;background:#000;color:var(--fg);font-family:var(--lat);font-weight
   .scrim{width:100vw;height:56vh;background:linear-gradient(to top,rgba(0,0,0,.6),rgba(0,0,0,.22) 50%,transparent)}
   .fin .tg{font-size:clamp(19px,5.5vw,25px)}
   [data-lang=en] .fin .tg{font-size:clamp(20px,5.8vw,26px)}
+  [data-lang=ja] .fin .tg{font-size:clamp(17px,4.8vw,23px)}
   .fin .sub{margin-top:6px;font-size:11.5px;line-height:1.38;letter-spacing:.06em}
   .pr{gap:8px;width:min(100%,360px);margin-top:12px}
   .pr a{min-width:0;padding:11px 10px 11px 12px;gap:7px;font-size:10.5px;letter-spacing:.08em}
@@ -244,10 +264,10 @@ body{margin:0;background:#000;color:var(--fg);font-family:var(--lat);font-weight
 </style>
 
 <!-- cr:shared:start -->
-<link rel="stylesheet" href="/shared/site.css?v=20261106-typography">
-<script src="/shared/site.js?v=20261203-guardian" defer></script>
-<link rel="stylesheet" href="/shared/home.css?v=20261109-controls">
-<script src="/shared/home-scroll.js?v=20261112-seven-acts" defer></script>
+<link rel="stylesheet" href="/shared/site.css?v=20261207-ja">
+<script src="/shared/site.js?v=20261207-ja" defer></script>
+<link rel="stylesheet" href="/shared/home.css?v=20261207-ja">
+<script src="/shared/home-scroll.js?v=20261207-ja" defer></script>
 <!-- cr:shared:end -->
 </head>
 <body>
@@ -259,16 +279,16 @@ body{margin:0;background:#000;color:var(--fg);font-family:var(--lat);font-weight
   <div class="sys"><button type="button" class="sysb" aria-expanded="false" aria-controls="sysm"><span data-i18n="sys">探索</span><i aria-hidden="true"></i></button>
     <nav class="sysm" id="sysm" aria-label="Explore" hidden>
       <a href="https://cyber.chainreactors.cn/login">Cyber</a>
-      <a href="./reactor/#products">IoM<span class="pn">恶联网</span></a>
-      <a href="./reactor/#products">CyberGuard<span class="pn">面壁者</span></a>
-      <a href="./reactor/">Open Source<span class="pn">开源生态</span></a>
+      <a href="./reactor/#products">IoM<span class="pn" data-i18n="pnIomShort">恶联网</span></a>
+      <a href="./reactor/#products">CyberGuard<span class="pn" data-i18n="pnGuardShort">面壁者</span></a>
+      <a href="./reactor/">Open Source<span class="pn" data-i18n="pnOs">开源生态</span></a>
       <div class="sysd" role="separator"></div>
       <a href="./reactor/#blog">Blog</a>
       <a href="https://github.com/chainreactors" target="_blank" rel="noopener">GitHub<span class="ext">↗</span></a>
-      <a href="https://www.chainreactors.cn/recruitment.html" target="_blank" rel="noopener">Join Us<span class="pn">加入我们</span></a>
+      <a href="./recruitment.html">Join Us<span class="pn" data-i18n="pnJoin">加入我们</span></a>
     </nav>
   </div>
-  <div class="lang" role="group" aria-label="Language"><button type="button" data-set="zh" aria-pressed="true">中</button><i>/</i><button type="button" data-set="en" aria-pressed="false">EN</button></div>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-set="zh" aria-pressed="true">中</button><i>/</i><button type="button" data-set="en" aria-pressed="false">EN</button><i>/</i><button type="button" data-set="ja" aria-pressed="false">JP</button></div>
 </div>
 <div class="ui gauge" aria-hidden="true">
   <span class="tk t1"></span><span class="tk t4"></span><span class="tk t3"></span><span class="tk t2"></span><span class="tk t0"></span>
@@ -282,10 +302,10 @@ body{margin:0;background:#000;color:var(--fg);font-family:var(--lat);font-weight
     <h1 class="hero-title"><span class="l">致力于创造能攻破</span><span class="l">全球所有系统的<strong class="kw">AI黑客</strong></span></h1>
     <nav class="pr hero-products" aria-label="Explore">
       <a class="cyber-link" href="https://cyber.chainreactors.cn/register"><span class="product-name"><i aria-hidden="true"></i>Cyber</span><span class="trial-note" data-i18n="cyberTrial">预约演示</span><em aria-hidden="true">↗</em></a>
-      <a href="./reactor/#products">IoM<span class="pn">恶联网 · 敬请期待</span></a>
-      <a href="./reactor/#products">CyberGuard<span class="pn">面壁者 · 敬请期待</span></a>
-      <a href="./reactor/">Open Source<span class="pn">开源生态</span><em aria-hidden="true">↗</em></a>
-      <a class="guardian-link" href="./guardian/"><i aria-hidden="true"></i>Guardian<span class="pn">开源守护计划</span><em aria-hidden="true">↗</em></a>
+      <a href="./reactor/#products">IoM<span class="pn" data-i18n="pnIom">恶联网 · 敬请期待</span></a>
+      <a href="./reactor/#products">CyberGuard<span class="pn" data-i18n="pnGuard">面壁者 · 敬请期待</span></a>
+      <a href="./reactor/">Open Source<span class="pn" data-i18n="pnOs">开源生态</span><em aria-hidden="true">↗</em></a>
+      <a class="guardian-link" href="./guardian/"><i aria-hidden="true"></i>Guardian<span class="pn" data-i18n="pnGuardian">开源守护计划</span><em aria-hidden="true">↗</em></a>
     </nav>
   </div>
   <p class="beat" data-k="b1"></p>
@@ -303,10 +323,10 @@ body{margin:0;background:#000;color:var(--fg);font-family:var(--lat);font-weight
     <p class="sub"></p>
     <nav class="pr" aria-label="Explore">
       <a class="cyber-link" href="https://cyber.chainreactors.cn/register"><span class="product-name"><i aria-hidden="true"></i>Cyber</span><span class="trial-note" data-i18n="cyberTrial">预约演示</span><em aria-hidden="true">↗</em></a>
-      <a href="./reactor/#products">IoM<span class="pn">恶联网 · 敬请期待</span></a>
-      <a href="./reactor/#products">CyberGuard<span class="pn">面壁者 · 敬请期待</span></a>
-      <a href="./reactor/">Open Source<span class="pn">开源生态</span><em aria-hidden="true">↗</em></a>
-      <a class="guardian-link" href="./guardian/"><i aria-hidden="true"></i>Guardian<span class="pn">开源守护计划</span><em aria-hidden="true">↗</em></a>
+      <a href="./reactor/#products">IoM<span class="pn" data-i18n="pnIom">恶联网 · 敬请期待</span></a>
+      <a href="./reactor/#products">CyberGuard<span class="pn" data-i18n="pnGuard">面壁者 · 敬请期待</span></a>
+      <a href="./reactor/">Open Source<span class="pn" data-i18n="pnOs">开源生态</span><em aria-hidden="true">↗</em></a>
+      <a class="guardian-link" href="./guardian/"><i aria-hidden="true"></i>Guardian<span class="pn" data-i18n="pnGuardian">开源守护计划</span><em aria-hidden="true">↗</em></a>
     </nav>
   </div>
 
@@ -341,7 +361,7 @@ body{margin:0;background:#000;color:var(--fg);font-family:var(--lat);font-weight
         <div class="f-col">
           <h3 data-i18n="fjoin">加入我们</h3>
           <p class="f-join-p" data-i18n="fjoinp">实习与全职长期开放，欢迎一起来做有意思的事。</p>
-          <a class="f-join-a" href="https://www.chainreactors.cn/recruitment.html" target="_blank" rel="noopener"><span data-i18n="fjoina">查看在招岗位</span> <span aria-hidden="true">↗</span></a>
+          <a class="f-join-a" href="./recruitment.html"><span data-i18n="fjoina">查看在招岗位</span> <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <div class="f-bar">
@@ -403,6 +423,13 @@ const I18N = {
     sys: '探索',
     go: '启动',
     cyberTrial: '预约演示',
+    pnIom: '恶联网 · 敬请期待',
+    pnGuard: '面壁者 · 敬请期待',
+    pnIomShort: '恶联网',
+    pnGuardShort: '面壁者',
+    pnOs: '开源生态',
+    pnGuardian: '开源守护计划',
+    pnJoin: '加入我们',
     b0: ['致力于创造能攻破', '全球所有系统的*AI黑客*'],
     b1: ['过去、现在、未来，', '*进攻*始终是*最好的防御*。'],
     b3: ['具有真实攻击能力的 *AI Hacker* ^正在泛滥，', '赛博空间^即将到达*临界质量*。'],
@@ -440,6 +467,13 @@ const I18N = {
     sys: 'Explore',
     go: 'Launch',
     cyberTrial: 'Book a Demo',
+    pnIom: 'Coming Soon',
+    pnGuard: 'Coming Soon',
+    pnIomShort: 'Malice Network',
+    pnGuardShort: 'Wallfacer',
+    pnOs: 'Open Source',
+    pnGuardian: 'Guardian Program',
+    pnJoin: 'Join Us',
     b0: ['Building an *AI hacker* capable of breaching', 'every system in the world'],
     b1: ['Past, present, future —', '*offense* is always *the best defense*.'],
     b3: ['*AI Hackers* with real offensive capability are spreading —', 'cyberspace is approaching *critical mass*.'],
@@ -467,6 +501,50 @@ const I18N = {
       brk: n => n < 1e5 ? `${grp(n)} breakthroughs` : `10<sup>${Math.round(Math.log10(n))}</sup> breakthroughs`,
     },
   },
+  ja: {
+    title: 'ChainReactors｜AIセキュリティ研究とオープンソースツール',
+    description: 'ChainReactorsはAIとオフェンシブセキュリティ研究に特化した技術チームです。Cyber、IoM、CyberGuardをはじめ、オープンソースツール、技術ドキュメント、研究記事を公開しています。',
+    hint: '下にスクロール',
+    crit: '臨界',
+    unatt: '暴走',
+    ctrl: '制御',
+    sys: '探索',
+    go: '起動',
+    cyberTrial: 'デモを予約',
+    pnIom: '近日公開',
+    pnGuard: '近日公開',
+    pnIomShort: '近日公開',
+    pnGuardShort: '近日公開',
+    pnOs: 'オープンソース',
+    pnGuardian: 'OSS守護プログラム',
+    pnJoin: '採用情報',
+    b0: ['世界中のあらゆるシステムを^突破できる', '*AIハッカー*の創造に挑む'],
+    b1: ['過去も、現在も、未来も――', '*攻撃*こそが常に*最大の防御*である。'],
+    b3: ['実戦的な攻撃力を持つ *AI Hacker* が^拡散し始め、', 'サイバー空間は今、^*臨界質量*に達しようとしている。'],
+    b5: ['AI時代の攻防は^これまでとは一線を画す――', '*眠らぬ機械*、^*群れを成す知能*、^*制御不能な拡散*。'],
+    c6: ['最初の突破が成功した瞬間、^*連鎖反応*が始まる。', 'そして私たちは、^ハッカー以上に*ハッカーを知り尽くしている*。'],
+    c11: ['より強大な*攻撃能力*によって、', 'サイバー空間の企業を^*守り抜く*。'],
+    tag: ['未来の攻撃者は^すでに迫っている――', '私たちは*今この瞬間*から、^あなたのセキュリティ課題を解決する。'],
+    sub: '',
+    fdesc: 'AIとオフェンシブセキュリティに特化。実戦を起点に、オープンソースツール、自律エージェント、セキュリティ製品を開発しています。',
+    fexp: '探索',
+    fmos: 'オープンソース',
+    fmgu: 'OSS守護プログラム',
+    fmpt: '製品一覧',
+    fmnx: 'Wiki ↗',
+    fcnt: 'お問い合わせ',
+    fjoin: '採用情報',
+    fjoinp: 'インターン・正社員ともに通年募集中。面白い挑戦を共に形にしましょう。',
+    fjoina: '募集職種を見る',
+    fcopy: '© 2026 CHAINREACTORS · 杭州链式反应科技有限公司',
+    ftop: 'ページ上部へ',
+    sc: {
+      cmd: '1回のコマンド', mind: '1体のエージェント', minds: n => `${grp(n)}体のエージェント`, star: '1個の恒星',
+      stars: n => n < 1e4 ? `${grp(n)}個の恒星` : n < 1e8 ? `${grp(Math.round(n / 1e4))}万個の恒星` : `${grp(Math.round(n / 1e8))}億個の恒星`,
+      years: e => `10<sup>${e}</sup>年後`, now: '現在・実世界',
+      brk: n => n < 1e5 ? `${grp(n)}回の突破` : `10<sup>${Math.round(Math.log10(n))}</sup>回の突破`,
+    },
+  },
 };
 const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c])).replace(/\*([^*]+)\*/g, '<strong class="kw">$1</strong>');
 const chunks = s => s.includes('^') ? s.split('^').map(c => `<span class="nw">${esc(c)}</span>`).join('') : esc(s);   // ^ marks where a CJK line may break; *...* highlights keywords in brand red
@@ -475,7 +553,7 @@ let LANG = 'zh', kLab = 'crit', scLast = null;
 function setLang(l) {
   LANG = I18N[l] ? l : 'zh';
   const D = I18N[LANG];
-  root.dataset.lang = LANG; root.lang = LANG === 'zh' ? 'zh-CN' : 'en';
+  root.dataset.lang = LANG; root.lang = LANG === 'en' ? 'en' : LANG === 'ja' ? 'ja' : 'zh-CN';
   document.title = D.title;
   metaDescription.content = D.description;
   for (const el of $$('[data-i18n]')) el.textContent = D[el.dataset.i18n];
@@ -491,9 +569,9 @@ function setLang(l) {
   scLast = null;
   for (const b of $$('.lang button')) b.setAttribute('aria-pressed', String(b.dataset.set === LANG));
 }
-let saved = null; try { saved = localStorage.getItem('cr-sustain-lang'); } catch (e) { /* storage blocked */ }
+let saved = null; try { saved = localStorage.getItem('cr-lang') || localStorage.getItem('cr-sustain-lang'); } catch (e) { /* storage blocked */ }
 setLang(Q.get('lang') || saved || 'zh');
-for (const b of $$('.lang button')) b.addEventListener('click', () => { setLang(b.dataset.set); try { localStorage.setItem('cr-sustain-lang', LANG); } catch (e) { /* ignore */ } });
+for (const b of $$('.lang button')) b.addEventListener('click', () => { setLang(b.dataset.set); try { localStorage.setItem('cr-lang', LANG); localStorage.setItem('cr-sustain-lang', LANG); } catch (e) { /* ignore */ } });
 /* the products, from the corner: a small menu (the end card has the same four as buttons) */
 {
   const SB = $('.sysb'), SM = $('#sysm'), TB = $('#topBtn');

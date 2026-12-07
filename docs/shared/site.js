@@ -11,8 +11,8 @@
   const header = document.createElement('header');
   header.id = 'cr-header';
   const products = [
-    ['cyber', 'https://cyber.chainreactors.cn/login', 'Cyber', ''], ['iom', 'reactor/#products', 'IoM', '恶联网 · 敬请期待'],
-    ['guard', 'reactor/#products', 'CyberGuard', '面壁者 · 敬请期待'],
+    ['cyber', 'https://cyber.chainreactors.cn/login', 'Cyber', ''], ['iom', 'reactor/#products', 'IoM', 'subIom'],
+    ['guard', 'reactor/#products', 'CyberGuard', 'subGuard'],
   ];
   header.innerHTML = `
     <a class="cr-brand" href="${href('')}" aria-label="CHAINREACTORS · 首页"><img src="${new URL('brand.svg', scriptURL).pathname}" alt="" width="20" height="20"><span><b>CHAINREACTORS</b><em>.AI</em></span></a>
@@ -20,25 +20,25 @@
       <div class="cr-explore">
         <button class="cr-menu-toggle" type="button" aria-label="打开导航" aria-controls="cr-navigation" aria-expanded="false"><span data-cr-copy="menu">菜单</span><i aria-hidden="true"></i></button>
         <nav class="cr-nav" id="cr-navigation" aria-label="主导航">
-          ${page === 'home' ? '' : `<a class="cr-mobile-only" href="${href('')}">Home<span class="cr-subtitle">首页</span></a>`}
+          ${page === 'home' ? '' : `<a class="cr-mobile-only" href="${href('')}">Home<span class="cr-subtitle" data-cr-copy="home">首页</span></a>`}
           <div class="cr-products">
             <button class="cr-product-toggle${products.some(([id]) => id === page) ? ' cr-product-current' : ''}" type="button" aria-controls="cr-product-links" aria-expanded="false"><span data-cr-copy="products">产品</span><i aria-hidden="true"></i></button>
             <div class="cr-product-menu" id="cr-product-links" hidden>
-              ${products.map(([id, path, name, subtitle]) => `<a href="${href(path)}" ${page === id ? 'aria-current="page"' : ''}>${name}${subtitle ? `<span class="cr-subtitle">${subtitle}</span>` : ''}</a>`).join('')}
+              ${products.map(([id, path, name, subKey]) => `<a href="${href(path)}" ${page === id ? 'aria-current="page"' : ''}>${name}${subKey ? `<span class="cr-subtitle" data-cr-copy="${subKey}"></span>` : ''}</a>`).join('')}
               <a class="cr-product-overview" href="${href('reactor/#products')}" data-cr-copy="overview">产品总览</a>
             </div>
           </div>
-          <a href="${href('reactor/')}" ${page === 'reactor' ? 'aria-current="page"' : ''}>Open Source<span class="cr-subtitle">开源生态</span></a>
+          <a href="${href('reactor/')}" ${page === 'reactor' ? 'aria-current="page"' : ''}>Open Source<span class="cr-subtitle" data-cr-copy="subOs">开源生态</span></a>
           <a href="${href('guardian/')}" ${page === 'guardian' ? 'aria-current="page"' : ''} data-cr-copy="guardian">开源守护计划</a>
           <div class="cr-menu-divider" role="separator"></div>
           <a href="${href('reactor/#blog')}">Blog</a>
           ${page === 'reactor' ? `<a class="cr-mobile-only" href="#critical" data-cr-copy="finale">超临界</a>` : ''}
           <a href="https://github.com/chainreactors" target="_blank" rel="noopener noreferrer">GitHub<span class="cr-external" aria-hidden="true">↗</span></a>
-          <a href="https://www.chainreactors.cn/recruitment.html" target="_blank" rel="noopener noreferrer" data-cr-copy="join">加入我们</a>
+          <a href="${href('recruitment.html')}" data-cr-copy="join">加入我们</a>
         </nav>
       </div>
       <div class="cr-languages" role="group" aria-label="Language" ${bilingual ? '' : 'hidden'}>
-        <button class="cr-locale" type="button" data-cr-locale="zh" aria-label="切换为中文" aria-pressed="true">中</button><i aria-hidden="true">/</i><button class="cr-locale" type="button" data-cr-locale="en" aria-label="Switch to English" aria-pressed="false">EN</button>
+        <button class="cr-locale" type="button" data-cr-locale="zh" aria-label="切换为中文" aria-pressed="true">中</button><i aria-hidden="true">/</i><button class="cr-locale" type="button" data-cr-locale="en" aria-label="Switch to English" aria-pressed="false">EN</button><i aria-hidden="true">/</i><button class="cr-locale" type="button" data-cr-locale="ja" aria-label="日本語に切り替え" aria-pressed="false">JP</button>
       </div>
     </div>`;
   const skip = document.createElement('a');
@@ -55,19 +55,39 @@
   const productMenu = header.querySelector('.cr-product-menu');
   const compactHeader = matchMedia('(max-width: 899px)');
   let lang = 'zh';
+  let topButton;
+  const HEADER_COPY = {
+    zh: {
+      home: '首页', menu: '菜单', products: '产品', overview: '产品总览', finale: '超临界', guardian: '开源守护计划', join: '加入我们',
+      subIom: '恶联网 · 敬请期待', subGuard: '面壁者 · 敬请期待', subOs: '开源生态',
+      navAria: '主导航', openNav: '打开导航', closeNav: '收起导航',
+      skipHome: '跳过动画，浏览产品', skipMain: '跳到主要内容', backTop: '返回顶部',
+    },
+    en: {
+      home: 'Home', menu: 'Menu', products: 'Products', overview: 'Product Overview', finale: 'Supercritical', guardian: 'Guardian', join: 'Join Us',
+      subIom: 'Coming Soon', subGuard: 'Coming Soon', subOs: 'Open Source',
+      navAria: 'Main navigation', openNav: 'Open navigation', closeNav: 'Close navigation',
+      skipHome: 'Skip animation, explore products', skipMain: 'Skip to content', backTop: 'Back to top',
+    },
+    ja: {
+      home: 'ホーム', menu: 'メニュー', products: '製品', overview: '製品一覧', finale: '超臨界', guardian: 'OSS守護計画', join: '採用情報',
+      subIom: '近日公開', subGuard: '近日公開', subOs: 'オープンソース',
+      navAria: 'メインナビゲーション', openNav: 'メニューを開く', closeNav: 'メニューを閉じる',
+      skipHome: 'アニメーションをスキップして製品を見る', skipMain: 'メインコンテンツへスキップ', backTop: 'ページ上部へ戻る',
+    },
+  };
+  const detectRootLang = () => root.lang.startsWith('ja') ? 'ja' : root.lang.startsWith('en') ? 'en' : 'zh';
   function syncLanguage() {
-    lang = root.lang.startsWith('en') && bilingual ? 'en' : 'zh';
-    const copy = lang === 'en'
-      ? { home: 'Home', menu: 'Menu', products: 'Products', overview: 'Product Overview', finale: 'Supercritical', guardian: 'Guardian', join: 'Join Us' }
-      : { home: '首页', menu: '菜单', products: '产品', overview: '产品总览', finale: '超临界', guardian: '开源守护计划', join: '加入我们' };
+    lang = bilingual ? detectRootLang() : 'zh';
+    const copy = HEADER_COPY[lang] || HEADER_COPY.zh;
     header.querySelectorAll('[data-cr-copy]').forEach(el => { el.textContent = copy[el.dataset.crCopy]; });
     localeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.crLocale === lang)));
     header.dataset.lang = lang;
-    navigation.setAttribute('aria-label', lang === 'zh' ? '主导航' : 'Main navigation');
+    navigation.setAttribute('aria-label', copy.navAria);
     header.querySelector('.cr-brand').setAttribute('aria-label', 'CHAINREACTORS · ' + copy.home);
-    toggle.setAttribute('aria-label', toggle.getAttribute('aria-expanded') === 'true'
-      ? (lang === 'zh' ? '收起导航' : 'Close navigation') : (lang === 'zh' ? '打开导航' : 'Open navigation'));
-    skip.textContent = page === 'home' ? (lang === 'zh' ? '跳过动画，浏览产品' : 'Skip animation, explore products') : (lang === 'zh' ? '跳到主要内容' : 'Skip to content');
+    toggle.setAttribute('aria-label', toggle.getAttribute('aria-expanded') === 'true' ? copy.closeNav : copy.openNav);
+    skip.textContent = page === 'home' ? copy.skipHome : copy.skipMain;
+    if (topButton) topButton.setAttribute('aria-label', copy.backTop);
   }
   function setProducts(open, returnFocus = false) {
     productToggle.setAttribute('aria-expanded', String(open));
@@ -137,7 +157,7 @@
       : page === 'guardian' ? `[data-gd-locale="${next}"]` : '[data-testid="wall-locale"]';
     const button = document.querySelector(selector);
     if (!button) return false;
-    if ((root.lang.startsWith('en') ? 'en' : 'zh') !== next) button.click();
+    if (detectRootLang() !== next) button.click();
     return true;
   }
   localeButtons.forEach(button => button.addEventListener('click', () => {
@@ -158,7 +178,7 @@
     if (!main.id) main.id = 'cr-main';
     skip.href = '#' + main.id;
     if (!main.hasAttribute('tabindex')) main.tabIndex = -1;
-    if (bilingual && ['zh', 'en'].includes(preferred) && !nativeLocale(preferred)) return false;
+    if (bilingual && ['zh', 'en', 'ja'].includes(preferred) && !nativeLocale(preferred)) return false;
     return true;
   }
   if (!readyPage()) {
@@ -173,11 +193,10 @@
     main?.focus({ preventScroll: true });
     main?.scrollIntoView({ behavior: 'instant', block: 'start' });
   });
-  let topButton;
   if (page !== 'home') {
     topButton = document.createElement('button');
     topButton.type = 'button'; topButton.className = 'cr-back-top'; topButton.textContent = '↑'; topButton.hidden = true;
-    topButton.setAttribute('aria-label', '返回顶部 / Back to top');
+    topButton.setAttribute('aria-label', (HEADER_COPY[lang] || HEADER_COPY.zh).backTop);
     topButton.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: reduced.matches ? 'instant' : 'smooth' });
       header.querySelector('.cr-brand').focus({ preventScroll: true });

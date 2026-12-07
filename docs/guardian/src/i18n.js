@@ -74,6 +74,78 @@ const EN_ATTR = {
   'p.contact': 'Name · email / WeChat',
 };
 
+const JA = {
+  'nav.os': 'オープンソース',
+  'rail.0': 'プログラム', 'rail.1': '脅威動向', 'rail.2': 'OSSの歩み', 'rail.3': '支援内容', 'rail.4': '参加申請',
+
+  'hero.eyebrow': 'OPEN SOURCE GUARDIAN PLAN · <span class="cjk">OSS守護プログラム</span>',
+  'hero.title': 'OSS<em>守護</em>プログラム',
+  'hero.sub': 'ChainReactors：オープンソース基盤へ<em>AIセキュリティ防護</em>を無償提供',
+  'hero.lead': '昨今、世界中の複数のオープンソースコミュニティや開発者インフラが悪意あるAI攻撃に晒されており、多くのメンテナがセキュリティ対応に追われ、深刻な負荷や運営停止のリスクに直面しています。',
+  'hero.cta': '守護プログラムに申請する',
+  'hero.cyber': 'CYBERを見る',
+  'hero.os': 'オープンソース',
+  'perk.k1': '提供枠', 'perk.v1': '<b>$4,500</b><small>相当 / 月</small>', 'perk.c1': 'CYBER プラットフォーム無償クレジット',
+  'perk.k2': '無償期間', 'perk.v2': '<b>3</b><small>ヶ月</small>', 'perk.c2': '無償提供サイクル',
+  'perk.k3': '付帯支援', 'perk.v3': '専門セキュリティチーム', 'perk.c3': '改修プラン策定と修正・再検証伴走',
+  'perk.k4': '申請条件', 'perk.v4': '煩雑な手続きゼロ', 'perk.c4': 'OSSコミュニティを支える全プロジェクト対象',
+
+  'risk.eyebrow': 'THREAT LANDSCAPE · <span class="cjk">業界背景</span>',
+  'risk.title': 'オープンソース基盤は今、<em>深刻な脅威</em>に晒されている',
+  'risk.lead': '近年、世界中のオープンソースコミュニティや開発者プラットフォームで重大なセキュリティインシデントが相次ぎ、メンテナは緊急対応や被害抑止に膨大な労力を割かざるを得なくなっています。',
+  'risk.manifesto': 'オープンソースインフラがひとつでも突破されれば、コミュニティ全体に<em>取り返しのつかない損失</em>をもたらす。',
+
+  'origin.eyebrow': 'ORIGIN · <span class="cjk">原点と理念</span>',
+  'origin.title': 'オープンソースに生まれ、<em>オープンソースに還す</em>',
+  'origin.body': 'ChainReactorsオープンソースコミュニティから育った技術チームとして、私たちの技術・製品・エンジニアリング文化はすべてOSSエコシステムの発展に支えられてきました。だからこそ、OSSコミュニティ基盤のセキュリティ耐性を共に高める責任があると考えています。',
+  'origin.t1': '<span class="num">2026</span>年<span class="num">4</span>月',
+  'origin.p1': 'ChainReactorsが汎用マルチエージェント協調フレームワーク <strong class="red">Cairn</strong> をオープンソース公開',
+  'origin.t2': 'コミュニティエコシステム <span class="note">すべて第三者による独立開発</span>',
+  'origin.p2': 'その後コミュニティから <strong>Artex</strong>、<strong>VulnFlow IoT</strong>、<strong>WorkerAnt</strong> をはじめとする複数の Cairn 系OSSセキュリティフレームワークが誕生しました。',
+  'origin.belief': 'ChainReactorsは防御側へ最先端の自動セキュリティ検証能力を届け、OSSプロジェクトがインシデントに発展する<em>一歩手前でリスクを発見・解決できる世界</em>を目指します。',
+
+  'plan.eyebrow': 'SUPPORT PLAN · <span class="cjk">無償支援プラン</span>',
+  'plan.title': '「OSS守護プログラム」<em>無償支援プラン</em>',
+  'plan.lead': 'この理念のもと、私たちは「OSS守護プログラム」を始動し、オープンソースコミュニティを支えるインフラ系プロジェクトへAI自動セキュリティ検証および専門コンサルティングを無償提供いたします。',
+  'offer.h1': '無償クレジット',
+  'offer.p1': '<strong class="red">月額 <span class="num">$4,500</span> 相当</strong>の <strong>CYBER</strong> エージェントクラスター利用枠',
+  'offer.h2': '専門チーム伴走',
+  'offer.p2': '<strong>専門セキュリティチーム</strong>が最適な改修プランを策定し、修正完了と再検証まで一貫サポート',
+  'offer.h3': '無償提供期間',
+  'offer.p3': '<strong class="fig red big"><b>3</b><small>ヶ月</small></strong>',
+  'offer.h4': '対象プロジェクト',
+  'offer.p4': '<strong>オープンソースプロジェクトおよびその開発・保守チーム</strong>',
+  'plan.pledge': '複雑な審査手続きは不要です。オープンソースコミュニティに貢献するプロジェクトであればどなたでも申請いただけます。より強力で信頼できる製品力でメンテナの不安を取り除き、<em>本当に大切な創造に集中できる環境</em>を支えます。',
+
+  'apply.eyebrow': 'APPLY · <span class="cjk">参加申請</span>',
+  'apply.title': '<em>OSS守護プログラム</em>に申請する',
+  'step.1': 'プロジェクト情報を送信', 'step.2': '担当チームより迅速にご連絡', 'step.3': 'クレジット発行・改修支援開始',
+  'ch.k1': '方法 01', 'ch.h1': 'QRコードから申請フォームへ',
+  'qr.msg': '申請フォームQRコード<br><code>./apply-qr.png</code><br>準備中',
+  'ch.note1': 'スマートフォンやブラウザでQRコードを読み取り、オンラインで申請できます。',
+  'ch.k2': '方法 02', 'ch.h2': 'メール直接送信・ローカル申請文作成',
+  'mail.copy': 'メールをコピー',
+  'f.name': 'プロジェクト名', 'f.url': 'リポジトリ / 公式サイト URL', 'f.desc': 'プロジェクト概要・インフラとしての役割', 'f.contact': 'ご担当者名・連絡先',
+  'f.send': 'メールを作成して送信', 'f.copy': '申請テキストをコピー',
+  'f.privacy': '入力内容はブラウザ内でのみ整形され、外部サーバーへ送信・保存されることはありません。',
+
+  'foot.desc': 'AIとセキュリティ研究に特化。実戦を起点に、オープンソースツール、自律エージェント、セキュリティ製品を開発しています。',
+  'foot.explore': '探索', 'foot.os': 'オープンソース', 'foot.products': '製品一覧',
+  'foot.contact': 'お問い合わせ', 'foot.join': '採用情報',
+  'foot.joindesc': 'インターン・正社員ともに通年募集中。面白い挑戦を共に形にしましょう。',
+  'foot.roles': '募集職種を見る ↗',
+  'foot.copy': '© 2026 CHAINREACTORS · 杭州链式反应科技有限公司',
+  'foot.top': 'ページ上部へ ↑',
+};
+
+const JA_ATTR = {
+  'a.fallback': 'サイトナビゲーション', 'a.rail': 'セクション移動', 'a.perks': '主な無償支援内容',
+  'a.steps': '申請ステップ', 'a.chips': 'コミュニティプロジェクト（第三者による独立開発）',
+  'a.qr': '申請フォームQRコードプレースホルダー',
+  'p.name': '例：your-project', 'p.desc': 'プロジェクトの目的、対象OSSユーザー、デプロイ構成、重要なインフラ要素など',
+  'p.contact': 'お名前 · メールアドレス / SNS・連絡先',
+};
+
 const META = {
   zh: {
     title: '开源守护计划 · Open Source Guardian Program · 链式反应 CHAINREACTORS',
@@ -82,6 +154,10 @@ const META = {
   en: {
     title: 'Open Source Guardian Program · ChainReactors',
     desc: 'The ChainReactors Open Source Guardian Program gives open-source infrastructure projects free AI-driven security testing, configuration audits and expert remediation support: $4,500/month in CYBER platform credits for 3 months.',
+  },
+  ja: {
+    title: 'OSS守護プログラム · Open Source Guardian Program · ChainReactors',
+    desc: 'ChainReactors「OSS守護プログラム」：オープンソースコミュニティを支えるインフラプロジェクト向けに、AI自動セキュリティ検証・構成監査・専門チームによる改修支援を無償提供。月額$4,500相当のCYBER利用枠を3ヶ月間無償付与。',
   },
 };
 
@@ -111,6 +187,18 @@ const STR = {
     empty: '(to be filled in)',
     subject: n => 'Open Source Guardian Program application' + (n ? ' · ' + n : ''),
   },
+  ja: {
+    hud: ['OPEN SOURCE GUARDIAN', 'THREAT LANDSCAPE', 'ORIGIN · CAIRN', 'SUPPORT PLAN', 'APPLY'],
+    pause: '3D演出を一時停止', resume: '3D演出を再開',
+    qrAlt: 'OSS守護プログラム申請フォームQRコード',
+    copiedMail: m => 'メールアドレスをコピーしました：' + m,
+    copiedApp: m => '申請テキストをコピーしました。メールに貼り付けて ' + m + ' へ送信してください',
+    copyFail: 'コピーに失敗しました。テキストを選択して手動でコピーしてください',
+    mailHead: '【OSS守護プログラム · 参加申請】',
+    fields: ['プロジェクト名：', 'リポジトリ / 公式サイト URL：', 'プロジェクト概要・インフラとしての役割：', 'ご担当者名・連絡先：'],
+    empty: '（未入力）',
+    subject: n => 'OSS守護プログラム参加申請' + (n ? ' · ' + n : ''),
+  },
 };
 
 const root = document.documentElement;
@@ -125,12 +213,14 @@ export function onLang(fn) { subs.push(fn); }
 function apply(next) {
   if (next === cur) return;
   cur = next;
-  const en = next === 'en';
+  const dict = next === 'en' ? EN : next === 'ja' ? JA : null;
+  const attrDict = next === 'en' ? EN_ATTR : next === 'ja' ? JA_ATTR : null;
   if (root.dataset.lang !== next) root.dataset.lang = next;
-  zhHTML.forEach((html, el) => { el.innerHTML = en ? (EN[el.dataset.i18n] ?? html) : html; });
-  zhAttr.forEach((pairs, el) => pairs.forEach(([attr, key, zh]) => el.setAttribute(attr, en ? (EN_ATTR[key] ?? zh) : zh)));
-  document.title = META[next].title;
-  document.querySelector('meta[name="description"]')?.setAttribute('content', META[next].desc);
+  zhHTML.forEach((html, el) => { el.innerHTML = dict ? (dict[el.dataset.i18n] ?? html) : html; });
+  zhAttr.forEach((pairs, el) => pairs.forEach(([attr, key, zh]) => el.setAttribute(attr, attrDict ? (attrDict[key] ?? zh) : zh)));
+  const meta = META[next] || META.zh;
+  document.title = meta.title;
+  document.querySelector('meta[name="description"]')?.setAttribute('content', meta.desc);
   subs.forEach(fn => fn(next));
 }
 
@@ -142,7 +232,7 @@ export function initI18n() {
       return [attr, key, el.getAttribute(attr) || ''];
     }));
   });
-  const read = () => (root.lang || '').toLowerCase().startsWith('en') ? 'en' : 'zh';
+  const read = () => { const l = (root.lang || '').toLowerCase(); return l.startsWith('en') ? 'en' : l.startsWith('ja') ? 'ja' : 'zh'; };
   new MutationObserver(() => apply(read())).observe(root, { attributes: true, attributeFilter: ['lang'] });
   apply(read());
   root.classList.remove('gd-l10n-wait');

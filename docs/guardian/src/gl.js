@@ -238,6 +238,7 @@ export function labelSprite(title, sub, { accent = false, scale = 1 } = {}) {
   const ctx = cv.getContext('2d');
   const latin = "'CR Header Jost', system-ui, sans-serif";
   const cjk = '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif';
+  const jp = '"Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", "Noto Sans JP", sans-serif';
   const tex = new THREE.CanvasTexture(cv);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 4;
@@ -250,8 +251,9 @@ export function labelSprite(title, sub, { accent = false, scale = 1 } = {}) {
     ctx.textBaseline = 'middle';
     ctx.fillText(title.split('').join(String.fromCharCode(8202)), 40, 64);
     if (subText) {
-      const cjkText = /[\u3400-\u9fff]/.test(subText);
-      ctx.font = cjkText ? `400 34px ${cjk}` : `500 30px ${latin}`;
+      const cjkText = /[\u3040-\u30ff\u3400-\u9fff]/.test(subText);
+      const face = (document.documentElement.lang || '').toLowerCase().startsWith('ja') ? jp : cjk;
+      ctx.font = cjkText ? `400 34px ${face}` : `500 30px ${latin}`;
       ctx.fillStyle = accent ? 'rgba(255,90,94,.92)' : 'rgba(243,241,239,.6)';
       ctx.fillText(cjkText ? subText : subText.split('').join(String.fromCharCode(8202)), 42, 140);
     }
