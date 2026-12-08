@@ -8,6 +8,9 @@
   const form = document.getElementById('demo-form');
   const companyInput = document.getElementById('demo-company');
   const phoneInput = document.getElementById('demo-phone');
+  const noteInput = document.getElementById('demo-topic-note');
+  const noteWrap = noteInput ? noteInput.parentElement : null;
+  const otherCb = form.querySelector('input[name="topics"][value="other"]');
   const hpInput = document.getElementById('demo-website');
   const errorBox = document.getElementById('demo-error');
   const submitBtn = document.getElementById('demo-submit');
@@ -37,6 +40,7 @@
       topicWorkflow: '使用流程和产出效果',
       topicPricing: '价格和计费方式',
       topicOther: '其他',
+      topicNotePlaceholder: '或直接输入想了解的内容（选填，最多 200 字）',
       submitBtn: '提交演示预约',
       submittingBtn: '提交中…',
       successTitle: '预约已提交',
@@ -69,6 +73,7 @@
       topicWorkflow: 'Workflow & results',
       topicPricing: 'Pricing & billing',
       topicOther: 'Other',
+      topicNotePlaceholder: 'Or describe what you’d like to explore (optional)',
       submitBtn: 'Request a Demo',
       submittingBtn: 'Submitting…',
       successTitle: 'Demo Request Submitted',
@@ -101,6 +106,7 @@
       topicWorkflow: '利用フローと成果イメージ',
       topicPricing: '料金プラン・課金体系',
       topicOther: 'その他',
+      topicNotePlaceholder: 'その他知りたい内容を自由に入力（任意・200文字以内）',
       submitBtn: 'デモ予約を送信',
       submittingBtn: '送信中…',
       successTitle: 'デモ予約を受け付けました',
@@ -252,6 +258,18 @@
   phoneInput.addEventListener('input', () => {
     if (phoneInput.getAttribute('aria-invalid') === 'true') clearError();
   });
+  if (otherCb && noteInput) {
+    otherCb.addEventListener('change', () => {
+      if (otherCb.checked) noteInput.focus({ preventScroll: true });
+    });
+  }
+  if (noteInput && noteWrap) {
+    noteInput.addEventListener('input', () => {
+      const has = noteInput.value.trim().length > 0;
+      noteWrap.classList.toggle('has-value', has);
+      if (has && otherCb && !otherCb.checked) otherCb.checked = true;
+    });
+  }
 
   function setBusy(nextBusy) {
     busy = nextBusy;
@@ -285,6 +303,7 @@
       company,
       phone,
       topics,
+      custom_topic: noteInput ? noteInput.value.trim() : '',
       source: resolveSource(),
       locale: currentLang,
       website: hpInput ? hpInput.value : '',
@@ -332,6 +351,7 @@
   resetBtn.addEventListener('click', () => {
     submittedPhone = '';
     form.reset();
+    if (noteWrap) noteWrap.classList.remove('has-value');
     clearError();
     successView.hidden = true;
     formView.hidden = false;

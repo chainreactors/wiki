@@ -307,6 +307,7 @@
         tWorkflow: '使用流程和产出效果',
         tPricing: '价格和计费方式',
         tOther: '其他',
+        topicNotePh: '或直接输入想了解的内容（选填，最多 200 字）',
         submit: '提交演示预约',
         submitting: '提交中…',
         okTitle: '预约已提交',
@@ -335,6 +336,7 @@
         tWorkflow: 'Workflow & results',
         tPricing: 'Pricing & billing',
         tOther: 'Other',
+        topicNotePh: 'Or describe what you’d like to explore (optional)',
         submit: 'Request a Demo',
         submitting: 'Submitting…',
         okTitle: 'Demo Request Submitted',
@@ -363,6 +365,7 @@
         tWorkflow: '利用フローと成果イメージ',
         tPricing: '料金プラン・課金体系',
         tOther: 'その他',
+        topicNotePh: 'その他知りたい内容を自由に入力（任意・200文字以内）',
         submit: 'デモ予約を送信',
         submitting: '送信中…',
         okTitle: 'デモ予約を受け付けました',
@@ -505,6 +508,7 @@
                   ${topicRow('workflow', 'tWorkflow', 'A', '使用流程和产出效果')}
                   ${topicRow('pricing', 'tPricing', 'B', '价格和计费方式')}
                   ${topicRow('other', 'tOther', 'C', '其他')}
+                  <div class="crd-topic-custom"><input id="crd-topic-note" name="custom_topic" type="text" class="crd-topic-input" maxlength="200" autocomplete="off" placeholder="或直接输入想了解的内容（选填，最多 200 字）" data-crd-ph="topicNotePh"></div>
                 </div>
               </fieldset>
               <div class="crd-error" role="alert" aria-live="assertive" hidden></div>
@@ -540,6 +544,9 @@
       const formEl = dPanel.querySelector('.crd-form');
       const companyEl = dPanel.querySelector('#crd-company');
       const phoneEl = dPanel.querySelector('#crd-phone');
+      const noteEl = dPanel.querySelector('#crd-topic-note');
+      const noteWrap = noteEl.parentElement;
+      const otherCb = dPanel.querySelector('input[name="topics"][value="other"]');
       const hpEl = dPanel.querySelector('#crd-hp-site');
       const errEl = dPanel.querySelector('.crd-error');
       const submitEl = dPanel.querySelector('.crd-submit');
@@ -567,6 +574,12 @@
 
       companyEl.addEventListener('input', () => { if (companyEl.getAttribute('aria-invalid') === 'true') clearErr(); });
       phoneEl.addEventListener('input', () => { if (phoneEl.getAttribute('aria-invalid') === 'true') clearErr(); });
+      otherCb?.addEventListener('change', () => { if (otherCb.checked) noteEl.focus({ preventScroll: true }); });
+      noteEl.addEventListener('input', () => {
+        const has = noteEl.value.trim().length > 0;
+        noteWrap.classList.toggle('has-value', has);
+        if (has && otherCb && !otherCb.checked) otherCb.checked = true;
+      });
 
       dScrim.addEventListener('click', closeDemoDrawer);
       dScrim.addEventListener('wheel', e => { e.preventDefault(); e.stopPropagation(); }, { passive: false });
@@ -576,7 +589,7 @@
       dPanel.querySelector('.crd-close').addEventListener('click', closeDemoDrawer);
       dPanel.querySelector('.crd-done-close').addEventListener('click', closeDemoDrawer);
       dPanel.querySelector('.crd-reset').addEventListener('click', () => {
-        dPhone = ''; formEl.reset(); clearErr();
+        dPhone = ''; formEl.reset(); noteWrap.classList.remove('has-value'); clearErr();
         okView.hidden = true; formView.hidden = false;
         bodyEl.scrollTop = 0;
         requestAnimationFrame(() => companyEl.focus({ preventScroll: true }));
@@ -593,13 +606,14 @@
         const phone = normPhone(phoneEl.value, lg);
         if (!phone) { showErr(t.errPhone, phoneEl); return; }
         const topics = [...formEl.querySelectorAll('input[name="topics"]:checked')].map(el => el.value);
+        const customTopic = noteEl.value.trim();
 
         setBusy(true);
         try {
           const resp = await fetch(demoApiUrl(), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ company, phone, topics, source: dSource, locale: lg, website: hpEl.value || '' }),
+            body: JSON.stringify({ company, phone, topics, custom_topic: customTopic, source: dSource, locale: lg, website: hpEl.value || '' }),
           });
           let data = null;
           try { data = await resp.json(); } catch (_) { /* non-json */ }
