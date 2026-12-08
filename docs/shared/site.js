@@ -7,7 +7,7 @@
   const base = new URL('../', scriptURL);
   const href = path => { const url = new URL(path, base); return url.origin === base.origin ? url.pathname + url.search + url.hash : url.href; };
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const bilingual = ['home', 'guard', 'reactor', 'guardian'].includes(page);
+  const bilingual = ['home', 'guard', 'reactor', 'guardian', 'demo'].includes(page);
   const header = document.createElement('header');
   header.id = 'cr-header';
   const products = [
@@ -229,7 +229,8 @@
   function nativeLocale(next) {
     const selector = page === 'home' ? `.ui.tr [data-set="${next}"]`
       : page === 'reactor' ? `header.nav .lang [data-lang="${next}"]`
-      : page === 'guardian' ? `[data-gd-locale="${next}"]` : '[data-testid="wall-locale"]';
+      : page === 'guardian' ? `[data-gd-locale="${next}"]`
+      : page === 'demo' ? `[data-demo-locale="${next}"]` : '[data-testid="wall-locale"]';
     const button = document.querySelector(selector);
     if (!button) return false;
     if (detectRootLang() !== next) button.click();

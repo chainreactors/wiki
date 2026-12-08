@@ -1,0 +1,206 @@
+<!doctype html>
+<html data-cr-page="demo" lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>预约 CYBER 演示 · 链式反应 CHAINREACTORS</title>
+<meta name="description" content="预约 CYBER AI 自动化渗透测试平台产品演示。提交企业与联系方式后，链式反应团队将与您联系确认演示时间。">
+<meta name="theme-color" content="#060608">
+<link rel="icon" href="../shared/brand.svg" type="image/svg+xml">
+<link rel="canonical" href="https://www.chainreactors.cn/demo/">
+<meta property="og:title" content="预约 CYBER 演示 · CHAINREACTORS">
+<meta property="og:description" content="提交后，我们会联系你确认 CYBER 产品演示时间。">
+<meta property="og:type" content="website">
+<script>
+(function () {
+  var r = document.documentElement, q = location.search;
+  function set(x) {
+    var lg = x === 'en' ? 'en' : x === 'ja' ? 'ja' : 'zh';
+    r.lang = lg === 'zh' ? 'zh-CN' : lg;
+    r.setAttribute('data-lang', lg);
+  }
+  function detect() {
+    var v = '';
+    try {
+      var m = q.match(/[?&]lang=([^&#]*)/i);
+      if (m) v = decodeURIComponent(m[1]).trim().toLowerCase();
+    } catch (e) {}
+    if (v === 'zh' || v === 'en' || v === 'ja') return v;
+    try {
+      var s = (localStorage.getItem('cr-lang') || localStorage.getItem('cr-sustain-lang') || '').trim().toLowerCase();
+      if (s === 'zh' || s === 'en' || s === 'ja') return s;
+    } catch (e) {}
+    try {
+      var list = (Array.isArray(navigator.languages) && navigator.languages.length)
+        ? navigator.languages
+        : (navigator.language ? [navigator.language] : []);
+      if (!list.length) return 'zh';
+      for (var i = 0; i < list.length; i++) {
+        var c = String(list[i] || '').trim().toLowerCase();
+        if (!c) continue;
+        if (c === 'ja' || c.indexOf('ja-') === 0 || c.indexOf('ja_') === 0) return 'ja';
+        if (c === 'zh' || c.indexOf('zh-') === 0 || c.indexOf('zh_') === 0) return 'zh';
+        if (c === 'en' || c.indexOf('en-') === 0 || c.indexOf('en_') === 0) return 'en';
+      }
+      return 'en';
+    } catch (e) {}
+    return 'zh';
+  }
+  set(detect());
+})();
+</script>
+<link rel="stylesheet" href="../shared/site.css?v=20261208-demo">
+<link rel="stylesheet" href="./demo.css?v=20261208-demo">
+<script src="../shared/site.js?v=20261208-demo" defer></script>
+<script src="./demo.js?v=20261208-demo" defer></script>
+</head>
+<body>
+<div class="demo-locale" hidden>
+  <button type="button" data-demo-locale="zh">中</button>
+  <button type="button" data-demo-locale="en">EN</button>
+  <button type="button" data-demo-locale="ja">JP</button>
+</div>
+
+<div class="demo-bg" aria-hidden="true">
+  <div class="demo-glow"></div>
+  <div class="demo-grid"></div>
+</div>
+
+<main id="cr-main" class="demo-shell">
+  <section class="demo-card" aria-labelledby="demo-heading">
+    <div class="demo-card-accent" aria-hidden="true"></div>
+
+    <!-- Form View -->
+    <div id="demo-form-view">
+      <div class="demo-brand-row">
+        <span class="demo-badge">
+          <i class="demo-dot" aria-hidden="true"></i>
+          <span>CYBER</span>
+        </span>
+        <a class="demo-login-link" href="https://cyber.chainreactors.cn/login" target="_blank" rel="noopener noreferrer" data-i18n="loginLink">已有账号？登录 ↗</a>
+      </div>
+
+      <h1 id="demo-heading" class="demo-title" data-i18n="title">预约 CYBER 演示</h1>
+      <p class="demo-sub" data-i18n="subtitle">提交后，我们会联系你确认演示时间。</p>
+
+      <form id="demo-form" class="demo-form" novalidate>
+        <div class="demo-hp" aria-hidden="true">
+          <label for="demo-website">Website</label>
+          <input id="demo-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="demo-field">
+          <label class="demo-label" for="demo-company">
+            <span data-i18n="companyLabel">企业名称</span>
+            <span class="demo-req" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="demo-company"
+            name="company"
+            type="text"
+            class="demo-input"
+            maxlength="128"
+            required
+            autocomplete="organization"
+            placeholder="输入企业全称"
+            data-i18n-placeholder="companyPlaceholder"
+          >
+        </div>
+
+        <div class="demo-field">
+          <label class="demo-label" for="demo-phone">
+            <span data-i18n="phoneLabel">联系手机号</span>
+            <span class="demo-req" aria-hidden="true">*</span>
+          </label>
+          <input
+            id="demo-phone"
+            name="phone"
+            type="tel"
+            inputmode="tel"
+            class="demo-input"
+            maxlength="32"
+            required
+            autocomplete="tel"
+            placeholder="请输入中国大陆手机号"
+            data-i18n-placeholder="phonePlaceholder"
+          >
+        </div>
+
+        <fieldset class="demo-fieldset">
+          <legend class="demo-label">
+            <span data-i18n="topicsLabel">想了解什么</span>
+            <span class="demo-opt" data-i18n="topicsOptional">选填 · 可多选</span>
+          </legend>
+          <div class="demo-topics">
+            <label class="demo-topic">
+              <input type="checkbox" name="topics" value="workflow">
+              <span class="demo-check" aria-hidden="true">
+                <svg viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.9 8.9L9.8 3.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="demo-topic-text" data-i18n="topicWorkflow">使用流程和产出效果</span>
+            </label>
+            <label class="demo-topic">
+              <input type="checkbox" name="topics" value="pricing">
+              <span class="demo-check" aria-hidden="true">
+                <svg viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.9 8.9L9.8 3.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="demo-topic-text" data-i18n="topicPricing">价格和计费方式</span>
+            </label>
+            <label class="demo-topic">
+              <input type="checkbox" name="topics" value="other">
+              <span class="demo-check" aria-hidden="true">
+                <svg viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.9 8.9L9.8 3.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </span>
+              <span class="demo-topic-text" data-i18n="topicOther">其他</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div id="demo-error" class="demo-error" role="alert" aria-live="assertive" hidden></div>
+
+        <button id="demo-submit" type="submit" class="demo-submit">
+          <span class="demo-submit-spinner" aria-hidden="true"></span>
+          <span class="demo-submit-label" data-i18n="submitBtn">提交演示预约</span>
+          <span class="demo-submit-arrow" aria-hidden="true">→</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Submitted Success View -->
+    <div id="demo-success-view" class="demo-success" role="status" hidden>
+      <div class="demo-success-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10.5" stroke="currentColor" stroke-width="1.5" opacity=".35"/>
+          <path d="M7.5 12.3L10.6 15.4L16.8 8.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <h2 id="demo-success-heading" class="demo-title" tabindex="-1" data-i18n="successTitle">预约已提交</h2>
+
+      <p class="demo-success-copy" id="demo-success-phone-line">
+        我们将通过你填写的手机号 <strong id="demo-echo-phone" class="demo-phone-echo"></strong> 与你联系，确认演示时间。
+      </p>
+      <p class="demo-success-hint" data-i18n="successHint">请留意来电。如果想先沟通，也可以扫码添加企业微信。</p>
+
+      <div class="demo-qr-panel">
+        <div class="demo-qr-frame">
+          <img src="./wecom-qr.png" width="200" height="200" alt="企业微信·扫码联系" data-i18n-alt="qrLabel" decoding="async">
+        </div>
+        <p class="demo-qr-caption" data-i18n="qrLabel">企业微信 · 扫码联系</p>
+      </div>
+
+      <div class="demo-success-actions">
+        <a class="demo-btn-ghost" href="../" data-i18n="backHome">返回首页</a>
+        <button type="button" id="demo-reset" class="demo-btn-link" data-i18n="submitAnother">再次预约</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="demo-foot">
+  <span>Copyright © 2025 ChainReactors</span>
+  <span class="demo-foot-sep" aria-hidden="true">·</span>
+  <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">浙ICP备2026093804号</a>
+</footer>
+</body>
+</html>
