@@ -21,7 +21,7 @@
   const COPY = {
     zh: {
       pageTitle: '预约 CYBER 演示 · 链式反应 CHAINREACTORS',
-      loginLink: '已有账号？登录',
+      loginLink: '已有Cyber账号？ 登录',
       title: '预约 CYBER 演示',
       subtitle: '提交后，我们会联系你确认演示时间。',
       stepsAria: '预约流程',

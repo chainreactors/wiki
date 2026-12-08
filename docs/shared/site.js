@@ -295,7 +295,7 @@
     const DEMO_COPY = {
       zh: {
         closeAria: '关闭预约演示侧边栏',
-        login: '已有账号？登录',
+        login: '已有Cyber账号？ 登录',
         title: '预约 CYBER 演示',
         subtitle: '提交后，我们会联系你确认演示时间。',
         companyLabel: '企业名称',
@@ -479,7 +479,7 @@
         <div class="crd-top">
           <p class="crd-mark" aria-hidden="true"><i class="crd-dot"></i><span>CYBER</span></p>
           <div class="crd-top-actions">
-            <a class="crd-login" href="https://cyber.chainreactors.cn/login" target="_blank" rel="noopener noreferrer"><span data-crd="login">已有账号？登录</span>${ICON.ne}</a>
+            <a class="crd-login" href="https://cyber.chainreactors.cn/login" target="_blank" rel="noopener noreferrer"><span data-crd="login">已有Cyber账号？ 登录</span>${ICON.ne}</a>
             <button type="button" class="crd-close" aria-label="关闭"><i aria-hidden="true"></i></button>
           </div>
         </div>
