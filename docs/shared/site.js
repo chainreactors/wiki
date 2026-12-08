@@ -289,4 +289,361 @@
     });
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  /* Shared CYBER Demo Right-Side Drawer (intercepts /demo/ links on non-demo pages) */
+  if (page !== 'demo') {
+    const DEMO_COPY = {
+      zh: {
+        closeAria: '关闭预约演示侧边栏',
+        login: '已有账号？登录 ↗',
+        title: '预约 CYBER 演示',
+        subtitle: '提交后，我们会联系你确认演示时间。',
+        companyLabel: '企业名称',
+        companyPh: '输入企业全称',
+        phoneLabel: '联系手机号',
+        phonePh: '请输入中国大陆手机号',
+        topicsLabel: '想了解什么',
+        topicsOpt: '选填 · 可多选',
+        tWorkflow: '使用流程和产出效果',
+        tPricing: '价格和计费方式',
+        tOther: '其他',
+        submit: '提交演示预约',
+        submitting: '提交中…',
+        okTitle: '预约已提交',
+        okBefore: '我们将通过你填写的手机号',
+        okAfter: '与你联系，确认演示时间。',
+        okHint: '请留意来电。如果想先沟通，也可以扫码添加企业微信。',
+        qrLabel: '企业微信 · 扫码联系',
+        closeBtn: '关闭',
+        anotherBtn: '再次预约',
+        errCompany: '请填写企业名称（1–128 个字符）',
+        errPhone: '请填写有效的中国大陆手机号',
+        errRate: '提交过于频繁，请稍后再试。',
+        errNet: '提交失败，请检查网络或稍后重试，您填写的信息仍保留在此页。',
+      },
+      en: {
+        closeAria: 'Close demo booking drawer',
+        login: 'Sign in ↗',
+        title: 'Book a CYBER Demo',
+        subtitle: 'Submit your details and we will reach out to confirm a demo time.',
+        companyLabel: 'Company Name',
+        companyPh: 'Enter full company name',
+        phoneLabel: 'Phone Number',
+        phonePh: 'Enter mobile or phone number (with country code)',
+        topicsLabel: 'What would you like to learn about?',
+        topicsOpt: 'Optional · Multi-select',
+        tWorkflow: 'Workflow & results',
+        tPricing: 'Pricing & billing',
+        tOther: 'Other',
+        submit: 'Request a Demo',
+        submitting: 'Submitting…',
+        okTitle: 'Demo Request Submitted',
+        okBefore: 'We will reach out via',
+        okAfter: 'to confirm your demo time.',
+        okHint: 'Please watch for our call. To connect sooner, scan the QR code below for WeCom.',
+        qrLabel: 'WeCom · Scan to connect',
+        closeBtn: 'Close',
+        anotherBtn: 'Submit another',
+        errCompany: 'Please enter your company name (1–128 characters).',
+        errPhone: 'Please enter a valid phone number.',
+        errRate: 'Too many requests. Please try again later.',
+        errNet: 'Unable to submit right now. Your inputs are preserved—please try again.',
+      },
+      ja: {
+        closeAria: 'デモ予約サイドバーを閉じる',
+        login: 'ログイン ↗',
+        title: 'CYBER デモを予約',
+        subtitle: '送信後、担当者よりご連絡のうえデモ日程を調整いたします。',
+        companyLabel: '企業・組織名',
+        companyPh: '正式な企業・組織名を入力',
+        phoneLabel: '連絡先電話番号',
+        phonePh: '電話番号を入力（国際番号可）',
+        topicsLabel: '知りたい内容',
+        topicsOpt: '任意・複数選択可',
+        tWorkflow: '利用フローと成果イメージ',
+        tPricing: '料金プラン・課金体系',
+        tOther: 'その他',
+        submit: 'デモ予約を送信',
+        submitting: '送信中…',
+        okTitle: 'デモ予約を受け付けました',
+        okBefore: 'ご入力いただいた電話番号',
+        okAfter: '宛にご連絡し、デモ日程を調整いたします。',
+        okHint: 'お電話をお待ちください。お急ぎの場合は WeCom（企業微信）QRコードからもご連絡いただけます。',
+        qrLabel: 'WeCom（企業微信）・スキャンして連絡',
+        closeBtn: '閉じる',
+        anotherBtn: 'もう一度予約する',
+        errCompany: '企業・組織名を入力してください（1〜128文字）。',
+        errPhone: '有効な電話番号を入力してください。',
+        errRate: '送信回数が上限に達しました。しばらくしてからお試しください。',
+        errNet: '送信できませんでした。入力内容は保持されていますので再度お試しください。',
+      },
+    };
+
+    let dScrim = null, dPanel = null, dOpener = null, dSource = 'direct', dPhone = '', dBusy = false, dHideTimer = 0;
+    const qrSrc = new URL('demo/wecom-qr.png', base).pathname;
+    const demoBasePath = new URL('demo/', base).pathname.replace(/\/+$/, '');
+
+    function demoApiUrl() {
+      if (window.__CR_DEMO_API__) return String(window.__CR_DEMO_API__);
+      const h = (location.hostname || '').toLowerCase();
+      if (h === 'www.chainreactors.cn' || h === 'chainreactors.cn' || h === '127.0.0.1' || h === 'localhost') return '/api/demo';
+      return 'https://www.chainreactors.cn/api/demo';
+    }
+
+    function normPhone(raw, lg) {
+      let s = String(raw || '').trim().replace(/[\s\-().]+/g, '');
+      if (s.startsWith('+86') && s.length === 14) s = s.slice(3);
+      else if (s.startsWith('86') && s.length === 13 && s[2] === '1') s = s.slice(2);
+      else if (s.startsWith('0086') && s.length === 15) s = s.slice(4);
+      if (lg === 'zh') return /^1[3-9]\d{9}$/.test(s) ? s : null;
+      return (/^1[3-9]\d{9}$/.test(s) || /^\+?[0-9]{6,20}$/.test(s)) ? s : null;
+    }
+
+    function renderDrawerOkLine() {
+      if (!dPanel || !dPhone) return;
+      const lg = detectRootLang();
+      const t = DEMO_COPY[lg] || DEMO_COPY.zh;
+      const pEl = dPanel.querySelector('.crd-success-copy');
+      pEl.textContent = '';
+      pEl.append(document.createTextNode(t.okBefore));
+      if (lg === 'zh') pEl.append(document.createElement('br'));
+      else pEl.append(document.createTextNode(' '));
+      const strong = document.createElement('strong');
+      strong.className = 'crd-phone-echo';
+      strong.textContent = dPhone;
+      pEl.append(strong, document.createTextNode(' ' + t.okAfter));
+    }
+
+    function syncDrawerLang() {
+      if (!dPanel) return;
+      const lg = detectRootLang();
+      const t = DEMO_COPY[lg] || DEMO_COPY.zh;
+      dPanel.dataset.lang = lg;
+      dPanel.querySelectorAll('[data-crd]').forEach(el => {
+        const k = el.dataset.crd;
+        if (t[k] !== undefined) el.textContent = t[k];
+      });
+      dPanel.querySelectorAll('[data-crd-ph]').forEach(el => {
+        const k = el.dataset.crdPh;
+        if (t[k] !== undefined) el.setAttribute('placeholder', t[k]);
+      });
+      dPanel.querySelector('.crd-close').setAttribute('aria-label', t.closeAria);
+      dPanel.querySelector('.crd-qr-frame img').setAttribute('alt', t.qrLabel);
+      if (dBusy) dPanel.querySelector('.crd-submit-label').textContent = t.submitting;
+      if (dPhone) renderDrawerOkLine();
+    }
+
+    function ensureDrawer() {
+      if (dPanel) return;
+      dScrim = document.createElement('div');
+      dScrim.id = 'cr-demo-scrim';
+      dScrim.hidden = true;
+
+      dPanel = document.createElement('aside');
+      dPanel.id = 'cr-demo-drawer';
+      dPanel.setAttribute('role', 'dialog');
+      dPanel.setAttribute('aria-modal', 'true');
+      dPanel.setAttribute('aria-labelledby', 'cr-demo-title');
+      dPanel.hidden = true;
+      dPanel.innerHTML = `
+        <div class="crd-top">
+          <span class="crd-badge"><i class="crd-dot" aria-hidden="true"></i><span>CYBER</span></span>
+          <div class="crd-top-actions">
+            <a class="crd-login" href="https://cyber.chainreactors.cn/login" target="_blank" rel="noopener noreferrer" data-crd="login">已有账号？登录 ↗</a>
+            <button type="button" class="crd-close" aria-label="关闭">×</button>
+          </div>
+        </div>
+        <div class="crd-body">
+          <div class="crd-form-view">
+            <h2 id="cr-demo-title" class="crd-title" tabindex="-1" data-crd="title">预约 CYBER 演示</h2>
+            <p class="crd-sub" data-crd="subtitle">提交后，我们会联系你确认演示时间。</p>
+            <form class="crd-form" novalidate>
+              <div class="crd-hp" aria-hidden="true"><label for="crd-hp-site">Website</label><input id="crd-hp-site" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+              <div class="crd-field">
+                <label class="crd-label" for="crd-company"><span data-crd="companyLabel">企业名称</span><span class="crd-req" aria-hidden="true">*</span></label>
+                <input id="crd-company" name="company" type="text" class="crd-input" maxlength="128" required autocomplete="organization" placeholder="输入企业全称" data-crd-ph="companyPh">
+              </div>
+              <div class="crd-field">
+                <label class="crd-label" for="crd-phone"><span data-crd="phoneLabel">联系手机号</span><span class="crd-req" aria-hidden="true">*</span></label>
+                <input id="crd-phone" name="phone" type="tel" inputmode="tel" class="crd-input" maxlength="32" required autocomplete="tel" placeholder="请输入中国大陆手机号" data-crd-ph="phonePh">
+              </div>
+              <fieldset class="crd-fieldset">
+                <legend class="crd-label"><span data-crd="topicsLabel">想了解什么</span><span class="crd-opt" data-crd="topicsOpt">选填 · 可多选</span></legend>
+                <div class="crd-topics">
+                  <label class="crd-topic"><input type="checkbox" name="topics" value="workflow"><span class="crd-check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.9 8.9L9.8 3.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="crd-topic-text" data-crd="tWorkflow">使用流程和产出效果</span></label>
+                  <label class="crd-topic"><input type="checkbox" name="topics" value="pricing"><span class="crd-check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.9 8.9L9.8 3.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="crd-topic-text" data-crd="tPricing">价格和计费方式</span></label>
+                  <label class="crd-topic"><input type="checkbox" name="topics" value="other"><span class="crd-check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.9 8.9L9.8 3.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="crd-topic-text" data-crd="tOther">其他</span></label>
+                </div>
+              </fieldset>
+              <div class="crd-error" role="alert" aria-live="assertive" hidden></div>
+              <button type="submit" class="crd-submit"><span class="crd-spinner" aria-hidden="true"></span><span class="crd-submit-label" data-crd="submit">提交演示预约</span><span class="crd-arrow" aria-hidden="true">→</span></button>
+            </form>
+          </div>
+          <div class="crd-success" role="status" hidden>
+            <div class="crd-ok-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10.5" stroke="currentColor" stroke-width="1.5" opacity=".35"/><path d="M7.5 12.3L10.6 15.4L16.8 8.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h2 class="crd-title crd-ok-title" tabindex="-1" data-crd="okTitle">预约已提交</h2>
+            <p class="crd-success-copy"></p>
+            <p class="crd-success-hint" data-crd="okHint">请留意来电。如果想先沟通，也可以扫码添加企业微信。</p>
+            <div class="crd-qr-panel"><div class="crd-qr-frame"><img src="${qrSrc}" width="184" height="184" alt="企业微信 · 扫码联系" decoding="async"></div><p class="crd-qr-caption" data-crd="qrLabel">企业微信 · 扫码联系</p></div>
+            <div class="crd-success-actions">
+              <button type="button" class="crd-btn-ghost crd-done-close" data-crd="closeBtn">关闭</button>
+              <button type="button" class="crd-btn-link crd-reset" data-crd="anotherBtn">再次预约</button>
+            </div>
+          </div>
+        </div>`;
+
+      document.body.append(dScrim, dPanel);
+
+      const formView = dPanel.querySelector('.crd-form-view');
+      const okView = dPanel.querySelector('.crd-success');
+      const formEl = dPanel.querySelector('.crd-form');
+      const companyEl = dPanel.querySelector('#crd-company');
+      const phoneEl = dPanel.querySelector('#crd-phone');
+      const hpEl = dPanel.querySelector('#crd-hp-site');
+      const errEl = dPanel.querySelector('.crd-error');
+      const submitEl = dPanel.querySelector('.crd-submit');
+      const submitTxt = dPanel.querySelector('.crd-submit-label');
+      const okHeading = dPanel.querySelector('.crd-ok-title');
+
+      const clearErr = () => {
+        errEl.hidden = true; errEl.textContent = '';
+        companyEl.removeAttribute('aria-invalid');
+        phoneEl.removeAttribute('aria-invalid');
+      };
+      const showErr = (msg, input) => {
+        errEl.textContent = msg; errEl.hidden = false;
+        if (input) { input.setAttribute('aria-invalid', 'true'); input.focus(); }
+      };
+      const setBusy = next => {
+        dBusy = next;
+        const t = DEMO_COPY[detectRootLang()] || DEMO_COPY.zh;
+        submitEl.disabled = next;
+        submitEl.classList.toggle('is-busy', next);
+        formEl.setAttribute('aria-busy', String(next));
+        submitTxt.textContent = next ? t.submitting : t.submit;
+      };
+
+      companyEl.addEventListener('input', () => { if (companyEl.getAttribute('aria-invalid') === 'true') clearErr(); });
+      phoneEl.addEventListener('input', () => { if (phoneEl.getAttribute('aria-invalid') === 'true') clearErr(); });
+
+      dScrim.addEventListener('click', closeDemoDrawer);
+      dScrim.addEventListener('wheel', e => { e.preventDefault(); e.stopPropagation(); }, { passive: false });
+      dScrim.addEventListener('touchmove', e => { e.preventDefault(); e.stopPropagation(); }, { passive: false });
+      dPanel.addEventListener('wheel', e => e.stopPropagation(), { passive: true });
+      dPanel.addEventListener('touchmove', e => e.stopPropagation(), { passive: true });
+      dPanel.querySelector('.crd-close').addEventListener('click', closeDemoDrawer);
+      dPanel.querySelector('.crd-done-close').addEventListener('click', closeDemoDrawer);
+      dPanel.querySelector('.crd-reset').addEventListener('click', () => {
+        dPhone = ''; formEl.reset(); clearErr();
+        okView.hidden = true; formView.hidden = false;
+        requestAnimationFrame(() => companyEl.focus());
+      });
+
+      formEl.addEventListener('submit', async e => {
+        e.preventDefault();
+        if (dBusy) return;
+        clearErr();
+        const lg = detectRootLang();
+        const t = DEMO_COPY[lg] || DEMO_COPY.zh;
+        const company = companyEl.value.trim();
+        if (!company || company.length > 128) { showErr(t.errCompany, companyEl); return; }
+        const phone = normPhone(phoneEl.value, lg);
+        if (!phone) { showErr(t.errPhone, phoneEl); return; }
+        const topics = [...formEl.querySelectorAll('input[name="topics"]:checked')].map(el => el.value);
+
+        setBusy(true);
+        try {
+          const resp = await fetch(demoApiUrl(), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ company, phone, topics, source: dSource, locale: lg, website: hpEl.value || '' }),
+          });
+          let data = null;
+          try { data = await resp.json(); } catch (_) { /* non-json */ }
+          if (!resp.ok || !data || !data.ok) {
+            if (resp.status === 429 || (data && data.code === 'rate_limited')) showErr(t.errRate);
+            else if (data && data.code === 'invalid_company') showErr(t.errCompany, companyEl);
+            else if (data && data.code === 'invalid_phone') showErr(t.errPhone, phoneEl);
+            else showErr((data && data.message && lg === 'zh') ? data.message : t.errNet);
+            return;
+          }
+          dPhone = data.phone || phone;
+          renderDrawerOkLine();
+          formView.hidden = true;
+          okView.hidden = false;
+          requestAnimationFrame(() => okHeading.focus({ preventScroll: true }));
+        } catch (_) {
+          showErr(t.errNet);
+        } finally {
+          setBusy(false);
+        }
+      });
+
+      new MutationObserver(syncDrawerLang).observe(root, { attributes: true, attributeFilter: ['lang'] });
+      syncDrawerLang();
+    }
+
+    function openDemoDrawer(source, opener) {
+      ensureDrawer();
+      clearTimeout(dHideTimer);
+      dSource = (source && /^[a-zA-Z0-9._/-]{1,64}$/.test(source)) ? source : (page || 'direct');
+      dOpener = opener || document.activeElement;
+      setMenu(false); setProducts(false); setLangMenu(false);
+      syncDrawerLang();
+      dScrim.hidden = false;
+      dPanel.hidden = false;
+      dPanel.querySelector('.crd-body').scrollTop = 0;
+      requestAnimationFrame(() => {
+        dScrim.classList.add('on');
+        dPanel.classList.add('on');
+      });
+      const focusTarget = dPanel.querySelector('.crd-success').hidden
+        ? dPanel.querySelector('#crd-company')
+        : dPanel.querySelector('.crd-ok-title');
+      setTimeout(() => focusTarget?.focus({ preventScroll: true }), reduced.matches ? 0 : 120);
+    }
+
+    function closeDemoDrawer() {
+      if (!dPanel || dPanel.hidden) return;
+      dScrim.classList.remove('on');
+      dPanel.classList.remove('on');
+      clearTimeout(dHideTimer);
+      const done = () => {
+        dScrim.hidden = true;
+        dPanel.hidden = true;
+        if (dOpener && typeof dOpener.focus === 'function') {
+          try { dOpener.focus({ preventScroll: true }); } catch (_) { /* detached */ }
+        }
+      };
+      if (reduced.matches) done();
+      else dHideTimer = setTimeout(done, 340);
+    }
+
+    window.crOpenDemoDrawer = openDemoDrawer;
+
+    document.addEventListener('click', e => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a || a.target === '_blank' || a.hasAttribute('download')) return;
+      let u;
+      try { u = new URL(a.getAttribute('href'), location.href); } catch (_) { return; }
+      if (u.origin !== location.origin) return;
+      if (u.pathname.replace(/\/+$/, '') !== demoBasePath) return;
+      e.preventDefault();
+      openDemoDrawer(u.searchParams.get('source') || page, a);
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && dPanel && !dPanel.hidden) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        closeDemoDrawer();
+      }
+    }, true);
+
+    try {
+      const qDemo = new URLSearchParams(location.search).get('demo');
+      if (qDemo === '1' || qDemo === 'true') openDemoDrawer(new URLSearchParams(location.search).get('source') || page);
+    } catch (_) { /* ignore */ }
+  }
 })();
