@@ -477,7 +477,7 @@
       dPanel.hidden = true;
       dPanel.innerHTML = `
         <div class="crd-top">
-          <p class="crd-mark" aria-hidden="true"><i class="crd-dot"></i><span>CYBER</span><span class="crd-mark-sep"></span><span class="crd-mark-sub">DEMO REQUEST</span></p>
+          <p class="crd-mark" aria-hidden="true"><i class="crd-dot"></i><span>CYBER</span></p>
           <div class="crd-top-actions">
             <a class="crd-login" href="https://cyber.chainreactors.cn/login" target="_blank" rel="noopener noreferrer"><span data-crd="login">已有账号？登录</span>${ICON.ne}</a>
             <button type="button" class="crd-close" aria-label="关闭"><i aria-hidden="true"></i></button>

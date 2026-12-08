@@ -565,8 +565,6 @@ html.cr-demo-lock { overflow: hidden !important; }
   display: flex; align-items: center; gap: 11px; min-width: 0;
   font: 500 11px/1 var(--crd-lat); letter-spacing: .34em; white-space: nowrap; color: var(--crd-tx);
 }
-#cr-demo-drawer .crd-mark-sep { width: 1px; height: 12px; background: var(--crd-line); }
-#cr-demo-drawer .crd-mark-sub { font-weight: 300; letter-spacing: .26em; color: var(--crd-tx3); }
 #cr-demo-drawer .crd-top-actions { display: flex; align-items: center; gap: 14px; flex: none; }
 #cr-demo-drawer .crd-login {
   display: inline-flex; align-items: center; gap: 7px; min-height: 40px;
@@ -604,7 +602,6 @@ html.cr-demo-lock { overflow: hidden !important; }
 @media (max-width: 520px) {
   #cr-demo-drawer { border-left: 0; }
   #cr-demo-drawer .crd-top { padding: env(safe-area-inset-top, 0px) 14px 0 22px; }
-  #cr-demo-drawer .crd-mark-sep, #cr-demo-drawer .crd-mark-sub { display: none; }
   #cr-demo-drawer .crd-body { padding: 32px 22px calc(36px + env(safe-area-inset-bottom, 0px)); }
   #cr-demo-drawer .crd-head { margin-bottom: 30px; }
   .crd-ui .crd-title { font-size: 27px; }
