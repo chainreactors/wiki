@@ -49,10 +49,10 @@
   set(detect());
 })();
 </script>
-<link rel="stylesheet" href="../shared/site.css?v=20261208-demo-drawer">
-<link rel="stylesheet" href="./demo.css?v=20261208-demo-drawer">
-<script src="../shared/site.js?v=20261208-demo-drawer" defer></script>
-<script src="./demo.js?v=20261208-demo-drawer" defer></script>
+<link rel="stylesheet" href="../shared/site.css?v=20261208-demo-opus">
+<link rel="stylesheet" href="./demo.css?v=20261208-demo-opus">
+<script src="../shared/site.js?v=20261208-demo-opus" defer></script>
+<script src="./demo.js?v=20261208-demo-opus" defer></script>
 </head>
 <body>
 <div class="demo-locale" hidden>
@@ -63,144 +63,113 @@
 
 <div class="demo-bg" aria-hidden="true">
   <div class="demo-glow"></div>
-  <div class="demo-grid"></div>
+  <div class="demo-cols"></div>
 </div>
 
-<main id="cr-main" class="demo-shell">
-  <section class="demo-card" aria-labelledby="demo-heading">
-    <div class="demo-card-accent" aria-hidden="true"></div>
+<main id="cr-main" class="demo-shell crd-ui">
+  <div class="demo-dial-wrap" aria-hidden="true">
+    <svg class="demo-dial" viewBox="-400 -400 800 800" fill="none">
+      <g stroke="#f3f1ef">
+        <circle r="398" stroke-opacity=".05"/>
+        <circle r="338" stroke-opacity=".09" stroke-dasharray="1 9.6"/>
+        <circle r="300" stroke-opacity=".06"/>
+        <circle r="212" stroke-opacity=".05"/>
+        <circle r="124" stroke-opacity=".07" stroke-dasharray="2 6"/>
+        <path d="M-400 0H-140M140 0H400M0-400V-140M0 140V400" stroke-opacity=".05"/>
+      </g>
+      <g class="demo-dial-a"><circle r="300" stroke="#ff3a3f" stroke-opacity=".6" stroke-dasharray="132 1753"/></g>
+      <g class="demo-dial-b"><circle r="212" stroke="#ff3a3f" stroke-opacity=".32" stroke-dasharray="46 1286"/></g>
+    </svg>
+  </div>
 
+  <section class="demo-intro">
+    <p class="demo-eyebrow" aria-hidden="true"><i class="crd-dot"></i><span>CYBER</span><span class="demo-eyebrow-sep"></span><span class="demo-eyebrow-sub">AUTONOMOUS PENTEST</span></p>
+    <h1 id="demo-heading" class="demo-title" data-i18n-rich="title">预约 <em>CYBER</em> 演示</h1>
+    <p class="demo-sub" data-i18n="subtitle">提交后，我们会联系你确认演示时间。</p>
+    <a class="demo-login" href="https://cyber.chainreactors.cn/login" target="_blank" rel="noopener noreferrer"><span data-i18n="loginLink">已有账号？登录</span><svg viewBox="0 0 9 9" fill="none" aria-hidden="true"><path d="M1 8L8 1M2.6 1H8v5.4" stroke="currentColor" stroke-width="1.1"/></svg></a>
+  </section>
+
+  <ol class="demo-steps" aria-label="预约流程" data-i18n-aria="stepsAria">
+    <li aria-current="step"><span class="demo-step-no" aria-hidden="true">01</span><span data-i18n="step1">提交预约信息</span></li>
+    <li><span class="demo-step-no" aria-hidden="true">02</span><span data-i18n="step2">电话确认时间</span></li>
+    <li><span class="demo-step-no" aria-hidden="true">03</span><span data-i18n="step3">产品演示</span></li>
+  </ol>
+
+  <section class="demo-panel" aria-labelledby="demo-heading">
     <!-- Form View -->
     <div id="demo-form-view">
-      <div class="demo-brand-row">
-        <span class="demo-badge">
-          <i class="demo-dot" aria-hidden="true"></i>
-          <span>CYBER</span>
-        </span>
-        <a class="demo-login-link" href="https://cyber.chainreactors.cn/login" target="_blank" rel="noopener noreferrer" data-i18n="loginLink">已有账号？登录 ↗</a>
-      </div>
-
-      <h1 id="demo-heading" class="demo-title" data-i18n="title">预约 CYBER 演示</h1>
-      <p class="demo-sub" data-i18n="subtitle">提交后，我们会联系你确认演示时间。</p>
-
-      <form id="demo-form" class="demo-form" novalidate>
-        <div class="demo-hp" aria-hidden="true">
+      <form id="demo-form" class="crd-form" novalidate>
+        <div class="crd-hp" aria-hidden="true">
           <label for="demo-website">Website</label>
           <input id="demo-website" name="website" type="text" tabindex="-1" autocomplete="off">
         </div>
 
-        <div class="demo-field">
-          <label class="demo-label" for="demo-company">
-            <span data-i18n="companyLabel">企业名称</span>
-            <span class="demo-req" aria-hidden="true">*</span>
-          </label>
-          <input
-            id="demo-company"
-            name="company"
-            type="text"
-            class="demo-input"
-            maxlength="128"
-            required
-            autocomplete="organization"
-            placeholder="输入企业全称"
-            data-i18n-placeholder="companyPlaceholder"
-          >
+        <div class="crd-field crd-rise" style="--i:1">
+          <label class="crd-label" for="demo-company"><span class="crd-no" aria-hidden="true">01</span><span data-i18n="companyLabel">企业名称</span><span class="crd-req" aria-hidden="true">*</span></label>
+          <div class="crd-control">
+            <input id="demo-company" name="company" type="text" class="crd-input" maxlength="128" required autocomplete="organization" placeholder="输入企业全称" data-i18n-placeholder="companyPlaceholder">
+          </div>
         </div>
 
-        <div class="demo-field">
-          <label class="demo-label" for="demo-phone">
-            <span data-i18n="phoneLabel">联系手机号</span>
-            <span class="demo-req" aria-hidden="true">*</span>
-          </label>
-          <input
-            id="demo-phone"
-            name="phone"
-            type="tel"
-            inputmode="tel"
-            class="demo-input"
-            maxlength="32"
-            required
-            autocomplete="tel"
-            placeholder="请输入中国大陆手机号"
-            data-i18n-placeholder="phonePlaceholder"
-          >
+        <div class="crd-field crd-rise" style="--i:2">
+          <label class="crd-label" for="demo-phone"><span class="crd-no" aria-hidden="true">02</span><span data-i18n="phoneLabel">联系手机号</span><span class="crd-req" aria-hidden="true">*</span></label>
+          <div class="crd-control">
+            <span class="crd-prefix" aria-hidden="true">+86</span>
+            <input id="demo-phone" name="phone" type="tel" inputmode="tel" class="crd-input" maxlength="32" required autocomplete="tel" placeholder="请输入中国大陆手机号" data-i18n-placeholder="phonePlaceholder">
+          </div>
         </div>
 
-        <fieldset class="demo-fieldset">
-          <legend class="demo-label">
-            <span data-i18n="topicsLabel">想了解什么</span>
-            <span class="demo-opt" data-i18n="topicsOptional">选填 · 可多选</span>
-          </legend>
-          <div class="demo-topics">
-            <label class="demo-topic">
-              <input type="checkbox" name="topics" value="workflow">
-              <span class="demo-check" aria-hidden="true">
-                <svg viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.9 8.9L9.8 3.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
-              <span class="demo-topic-text" data-i18n="topicWorkflow">使用流程和产出效果</span>
-            </label>
-            <label class="demo-topic">
-              <input type="checkbox" name="topics" value="pricing">
-              <span class="demo-check" aria-hidden="true">
-                <svg viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.9 8.9L9.8 3.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
-              <span class="demo-topic-text" data-i18n="topicPricing">价格和计费方式</span>
-            </label>
-            <label class="demo-topic">
-              <input type="checkbox" name="topics" value="other">
-              <span class="demo-check" aria-hidden="true">
-                <svg viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.9 8.9L9.8 3.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
-              <span class="demo-topic-text" data-i18n="topicOther">其他</span>
-            </label>
+        <fieldset class="crd-fieldset crd-rise" style="--i:3">
+          <legend class="crd-label"><span class="crd-no" aria-hidden="true">03</span><span data-i18n="topicsLabel">想了解什么</span><span class="crd-opt" data-i18n="topicsOptional">选填 · 可多选</span></legend>
+          <div class="crd-topics">
+            <label class="crd-topic"><input type="checkbox" name="topics" value="workflow"><span class="crd-check" aria-hidden="true"><svg viewBox="0 0 10 10" fill="none"><path d="M1.6 5.2l2.3 2.3 4.6-4.9" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="crd-topic-text" data-i18n="topicWorkflow">使用流程和产出效果</span><span class="crd-topic-key" aria-hidden="true">A</span></label>
+            <label class="crd-topic"><input type="checkbox" name="topics" value="pricing"><span class="crd-check" aria-hidden="true"><svg viewBox="0 0 10 10" fill="none"><path d="M1.6 5.2l2.3 2.3 4.6-4.9" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="crd-topic-text" data-i18n="topicPricing">价格和计费方式</span><span class="crd-topic-key" aria-hidden="true">B</span></label>
+            <label class="crd-topic"><input type="checkbox" name="topics" value="other"><span class="crd-check" aria-hidden="true"><svg viewBox="0 0 10 10" fill="none"><path d="M1.6 5.2l2.3 2.3 4.6-4.9" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="crd-topic-text" data-i18n="topicOther">其他</span><span class="crd-topic-key" aria-hidden="true">C</span></label>
           </div>
         </fieldset>
 
-        <div id="demo-error" class="demo-error" role="alert" aria-live="assertive" hidden></div>
+        <div id="demo-error" class="crd-error" role="alert" aria-live="assertive" hidden></div>
 
-        <button id="demo-submit" type="submit" class="demo-submit">
-          <span class="demo-submit-spinner" aria-hidden="true"></span>
-          <span class="demo-submit-label" data-i18n="submitBtn">提交演示预约</span>
-          <span class="demo-submit-arrow" aria-hidden="true">→</span>
-        </button>
+        <div class="crd-rise" style="--i:4">
+          <button id="demo-submit" type="submit" class="crd-submit">
+            <span class="crd-submit-label" data-i18n="submitBtn">提交演示预约</span>
+            <span class="crd-submit-icon" aria-hidden="true"><span class="crd-spinner"><i></i><i></i><i></i></span><svg class="crd-arrow" viewBox="0 0 18 10" fill="none"><path d="M0 5h16.4M12.6 1.2L16.4 5l-3.8 3.8" stroke="currentColor" stroke-width="1.1"/></svg></span>
+          </button>
+        </div>
       </form>
     </div>
 
     <!-- Submitted Success View -->
-    <div id="demo-success-view" class="demo-success" role="status" hidden>
-      <div class="demo-success-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none">
-          <circle cx="12" cy="12" r="10.5" stroke="currentColor" stroke-width="1.5" opacity=".35"/>
-          <path d="M7.5 12.3L10.6 15.4L16.8 8.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
+    <div id="demo-success-view" class="crd-success" role="status" hidden>
+      <p class="crd-stamp crd-rise" style="--i:0" aria-hidden="true"><i class="crd-dot"></i><span>RECEIVED</span><span class="crd-stamp-line"></span><time class="crd-stamp-time" id="demo-stamp"></time></p>
+      <h2 id="demo-success-heading" class="crd-title crd-rise" style="--i:1" tabindex="-1" data-i18n="successTitle">预约已提交</h2>
+      <p class="crd-success-copy crd-rise" style="--i:2" id="demo-success-phone-line"><span class="crd-ok-before" data-i18n="successPhoneBefore">我们将通过你填写的手机号</span><strong id="demo-echo-phone" class="crd-phone-echo"></strong><span class="crd-ok-after" data-i18n="successPhoneAfter">与你联系，确认演示时间。</span></p>
+      <p class="crd-success-hint crd-rise" style="--i:3" data-i18n="successHint">请留意来电。如果想先沟通，也可以扫码添加企业微信。</p>
 
-      <h2 id="demo-success-heading" class="demo-title" tabindex="-1" data-i18n="successTitle">预约已提交</h2>
-
-      <p class="demo-success-copy" id="demo-success-phone-line">
-        我们将通过你填写的手机号 <strong id="demo-echo-phone" class="demo-phone-echo"></strong> 与你联系，确认演示时间。
-      </p>
-      <p class="demo-success-hint" data-i18n="successHint">请留意来电。如果想先沟通，也可以扫码添加企业微信。</p>
-
-      <div class="demo-qr-panel">
-        <div class="demo-qr-frame">
-          <img src="./wecom-qr.png" width="200" height="200" alt="企业微信·扫码联系" data-i18n-alt="qrLabel" decoding="async">
+      <div class="crd-qr-panel crd-rise" style="--i:4">
+        <div class="crd-qr"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><div class="crd-qr-frame"><img src="./wecom-qr.png" width="136" height="136" alt="企业微信 · 扫码联系" data-i18n-alt="qrLabel" decoding="async"></div></div>
+        <div class="crd-qr-meta">
+          <span class="crd-qr-k" aria-hidden="true">WECOM</span>
+          <p class="crd-qr-caption" data-i18n="qrLabel">企业微信 · 扫码联系</p>
+          <span class="crd-qr-scan" aria-hidden="true">SCAN</span>
         </div>
-        <p class="demo-qr-caption" data-i18n="qrLabel">企业微信 · 扫码联系</p>
       </div>
 
-      <div class="demo-success-actions">
-        <a class="demo-btn-ghost" href="../" data-i18n="backHome">返回首页</a>
-        <button type="button" id="demo-reset" class="demo-btn-link" data-i18n="submitAnother">再次预约</button>
+      <div class="crd-success-actions crd-rise" style="--i:5">
+        <a class="crd-btn-ghost" href="../" data-i18n="backHome">返回首页</a>
+        <button type="button" id="demo-reset" class="crd-btn-link"><svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M12.2 7A5.2 5.2 0 1 1 10.6 3.2" stroke="currentColor" stroke-width="1.1"/><path d="M11.2 .9v2.9H8.3" stroke="currentColor" stroke-width="1.1"/></svg><span data-i18n="submitAnother">再次预约</span></button>
       </div>
     </div>
   </section>
 </main>
 
 <footer class="demo-foot">
-  <span>Copyright © 2025 ChainReactors</span>
-  <span class="demo-foot-sep" aria-hidden="true">·</span>
-  <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">浙ICP备2026093804号</a>
+  <span class="demo-foot-brand" aria-hidden="true"><b>CHAINREACTORS</b><em>.AI</em></span>
+  <span class="demo-foot-meta">
+    <span>Copyright © 2025 ChainReactors</span>
+    <span class="demo-foot-sep" aria-hidden="true"></span>
+    <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">浙ICP备2026093804号</a>
+  </span>
 </footer>
 </body>
 </html>

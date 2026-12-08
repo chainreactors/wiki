@@ -295,7 +295,7 @@
     const DEMO_COPY = {
       zh: {
         closeAria: '关闭预约演示侧边栏',
-        login: '已有账号？登录 ↗',
+        login: '已有账号？登录',
         title: '预约 CYBER 演示',
         subtitle: '提交后，我们会联系你确认演示时间。',
         companyLabel: '企业名称',
@@ -323,7 +323,7 @@
       },
       en: {
         closeAria: 'Close demo booking drawer',
-        login: 'Sign in ↗',
+        login: 'Sign in',
         title: 'Book a CYBER Demo',
         subtitle: 'Submit your details and we will reach out to confirm a demo time.',
         companyLabel: 'Company Name',
@@ -351,7 +351,7 @@
       },
       ja: {
         closeAria: 'デモ予約サイドバーを閉じる',
-        login: 'ログイン ↗',
+        login: 'ログイン',
         title: 'CYBER デモを予約',
         subtitle: '送信後、担当者よりご連絡のうえデモ日程を調整いたします。',
         companyLabel: '企業・組織名',
@@ -379,6 +379,16 @@
       },
     };
 
+    const ICON = {
+      arrow: '<svg class="crd-arrow" viewBox="0 0 18 10" fill="none" aria-hidden="true"><path d="M0 5h16.4M12.6 1.2L16.4 5l-3.8 3.8" stroke="currentColor" stroke-width="1.1"/></svg>',
+      ne: '<svg viewBox="0 0 9 9" fill="none" aria-hidden="true"><path d="M1 8L8 1M2.6 1H8v5.4" stroke="currentColor" stroke-width="1.1"/></svg>',
+      check: '<svg viewBox="0 0 10 10" fill="none"><path d="M1.6 5.2l2.3 2.3 4.6-4.9" stroke="currentColor" stroke-width="1.5"/></svg>',
+      again: '<svg viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M12.2 7A5.2 5.2 0 1 1 10.6 3.2" stroke="currentColor" stroke-width="1.1"/><path d="M11.2 .9v2.9H8.3" stroke="currentColor" stroke-width="1.1"/></svg>',
+    };
+    const topicRow = (value, key, letter, text) => `<label class="crd-topic"><input type="checkbox" name="topics" value="${value}"><span class="crd-check" aria-hidden="true">${ICON.check}</span><span class="crd-topic-text" data-crd="${key}">${text}</span><span class="crd-topic-key" aria-hidden="true">${letter}</span></label>`;
+    const SCROLL_KEYS = [' ', 'Spacebar', 'ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'];
+    const FOCUSABLE = 'a[href], button:not([disabled]), input:not([tabindex="-1"]):not([type="hidden"]), [tabindex]:not([tabindex="-1"])';
+
     let dScrim = null, dPanel = null, dOpener = null, dSource = 'direct', dPhone = '', dBusy = false, dHideTimer = 0;
     const qrSrc = new URL('demo/wecom-qr.png', base).pathname;
     const demoBasePath = new URL('demo/', base).pathname.replace(/\/+$/, '');
@@ -399,19 +409,35 @@
       return (/^1[3-9]\d{9}$/.test(s) || /^\+?[0-9]{6,20}$/.test(s)) ? s : null;
     }
 
+    // "预约 CYBER 演示" → CYBER is set as the red Jost keyword; text stays a single heading.
+    function setRichTitle(el, text) {
+      el.textContent = '';
+      String(text).split(/(CYBER)/).forEach(part => {
+        if (!part) return;
+        if (part === 'CYBER') { const em = document.createElement('em'); em.textContent = part; el.append(em); }
+        else el.append(document.createTextNode(part));
+      });
+    }
+
+    // Mainland mobiles read as 3-4-4 groups; spans keep the copied text as plain digits.
+    function fillPhone(el, phone) {
+      el.textContent = '';
+      const groups = /^1\d{10}$/.test(phone) ? [phone.slice(0, 3), phone.slice(3, 7), phone.slice(7)] : [phone];
+      groups.forEach(g => { const s = document.createElement('span'); s.textContent = g; el.append(s); });
+    }
+
+    function stampNow(el) {
+      const d = new Date(), p = n => String(n).padStart(2, '0');
+      el.dateTime = d.toISOString();
+      el.textContent = `${d.getFullYear()}.${p(d.getMonth() + 1)}.${p(d.getDate())}  ${p(d.getHours())}:${p(d.getMinutes())}`;
+    }
+
     function renderDrawerOkLine() {
       if (!dPanel || !dPhone) return;
-      const lg = detectRootLang();
-      const t = DEMO_COPY[lg] || DEMO_COPY.zh;
-      const pEl = dPanel.querySelector('.crd-success-copy');
-      pEl.textContent = '';
-      pEl.append(document.createTextNode(t.okBefore));
-      if (lg === 'zh') pEl.append(document.createElement('br'));
-      else pEl.append(document.createTextNode(' '));
-      const strong = document.createElement('strong');
-      strong.className = 'crd-phone-echo';
-      strong.textContent = dPhone;
-      pEl.append(strong, document.createTextNode(' ' + t.okAfter));
+      const t = DEMO_COPY[detectRootLang()] || DEMO_COPY.zh;
+      dPanel.querySelector('.crd-ok-before').textContent = t.okBefore;
+      dPanel.querySelector('.crd-ok-after').textContent = t.okAfter;
+      fillPhone(dPanel.querySelector('.crd-phone-echo'), dPhone);
     }
 
     function syncDrawerLang() {
@@ -419,10 +445,12 @@
       const lg = detectRootLang();
       const t = DEMO_COPY[lg] || DEMO_COPY.zh;
       dPanel.dataset.lang = lg;
+      dPanel.setAttribute('lang', lg === 'zh' ? 'zh-CN' : lg);
       dPanel.querySelectorAll('[data-crd]').forEach(el => {
         const k = el.dataset.crd;
         if (t[k] !== undefined) el.textContent = t[k];
       });
+      dPanel.querySelectorAll('[data-crd-rich]').forEach(el => setRichTitle(el, t[el.dataset.crdRich] || ''));
       dPanel.querySelectorAll('[data-crd-ph]').forEach(el => {
         const k = el.dataset.crdPh;
         if (t[k] !== undefined) el.setAttribute('placeholder', t[k]);
@@ -441,53 +469,66 @@
 
       dPanel = document.createElement('aside');
       dPanel.id = 'cr-demo-drawer';
+      dPanel.className = 'crd-ui';
+      dPanel.tabIndex = -1;
       dPanel.setAttribute('role', 'dialog');
       dPanel.setAttribute('aria-modal', 'true');
       dPanel.setAttribute('aria-labelledby', 'cr-demo-title');
       dPanel.hidden = true;
       dPanel.innerHTML = `
         <div class="crd-top">
-          <span class="crd-badge"><i class="crd-dot" aria-hidden="true"></i><span>CYBER</span></span>
+          <p class="crd-mark" aria-hidden="true"><i class="crd-dot"></i><span>CYBER</span><span class="crd-mark-sep"></span><span class="crd-mark-sub">DEMO REQUEST</span></p>
           <div class="crd-top-actions">
-            <a class="crd-login" href="https://cyber.chainreactors.cn/login" target="_blank" rel="noopener noreferrer" data-crd="login">已有账号？登录 ↗</a>
-            <button type="button" class="crd-close" aria-label="关闭">×</button>
+            <a class="crd-login" href="https://cyber.chainreactors.cn/login" target="_blank" rel="noopener noreferrer"><span data-crd="login">已有账号？登录</span>${ICON.ne}</a>
+            <button type="button" class="crd-close" aria-label="关闭"><i aria-hidden="true"></i></button>
           </div>
         </div>
         <div class="crd-body">
           <div class="crd-form-view">
-            <h2 id="cr-demo-title" class="crd-title" tabindex="-1" data-crd="title">预约 CYBER 演示</h2>
-            <p class="crd-sub" data-crd="subtitle">提交后，我们会联系你确认演示时间。</p>
+            <div class="crd-head crd-rise" style="--i:0">
+              <h2 id="cr-demo-title" class="crd-title" tabindex="-1" data-crd-rich="title">预约 <em>CYBER</em> 演示</h2>
+              <p class="crd-sub" data-crd="subtitle">提交后，我们会联系你确认演示时间。</p>
+            </div>
             <form class="crd-form" novalidate>
               <div class="crd-hp" aria-hidden="true"><label for="crd-hp-site">Website</label><input id="crd-hp-site" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-              <div class="crd-field">
-                <label class="crd-label" for="crd-company"><span data-crd="companyLabel">企业名称</span><span class="crd-req" aria-hidden="true">*</span></label>
-                <input id="crd-company" name="company" type="text" class="crd-input" maxlength="128" required autocomplete="organization" placeholder="输入企业全称" data-crd-ph="companyPh">
+              <div class="crd-field crd-rise" style="--i:1">
+                <label class="crd-label" for="crd-company"><span class="crd-no" aria-hidden="true">01</span><span data-crd="companyLabel">企业名称</span><span class="crd-req" aria-hidden="true">*</span></label>
+                <div class="crd-control"><input id="crd-company" name="company" type="text" class="crd-input" maxlength="128" required autocomplete="organization" placeholder="输入企业全称" data-crd-ph="companyPh"></div>
               </div>
-              <div class="crd-field">
-                <label class="crd-label" for="crd-phone"><span data-crd="phoneLabel">联系手机号</span><span class="crd-req" aria-hidden="true">*</span></label>
-                <input id="crd-phone" name="phone" type="tel" inputmode="tel" class="crd-input" maxlength="32" required autocomplete="tel" placeholder="请输入中国大陆手机号" data-crd-ph="phonePh">
+              <div class="crd-field crd-rise" style="--i:2">
+                <label class="crd-label" for="crd-phone"><span class="crd-no" aria-hidden="true">02</span><span data-crd="phoneLabel">联系手机号</span><span class="crd-req" aria-hidden="true">*</span></label>
+                <div class="crd-control"><span class="crd-prefix" aria-hidden="true">+86</span><input id="crd-phone" name="phone" type="tel" inputmode="tel" class="crd-input" maxlength="32" required autocomplete="tel" placeholder="请输入中国大陆手机号" data-crd-ph="phonePh"></div>
               </div>
-              <fieldset class="crd-fieldset">
-                <legend class="crd-label"><span data-crd="topicsLabel">想了解什么</span><span class="crd-opt" data-crd="topicsOpt">选填 · 可多选</span></legend>
+              <fieldset class="crd-fieldset crd-rise" style="--i:3">
+                <legend class="crd-label"><span class="crd-no" aria-hidden="true">03</span><span data-crd="topicsLabel">想了解什么</span><span class="crd-opt" data-crd="topicsOpt">选填 · 可多选</span></legend>
                 <div class="crd-topics">
-                  <label class="crd-topic"><input type="checkbox" name="topics" value="workflow"><span class="crd-check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.9 8.9L9.8 3.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="crd-topic-text" data-crd="tWorkflow">使用流程和产出效果</span></label>
-                  <label class="crd-topic"><input type="checkbox" name="topics" value="pricing"><span class="crd-check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.9 8.9L9.8 3.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="crd-topic-text" data-crd="tPricing">价格和计费方式</span></label>
-                  <label class="crd-topic"><input type="checkbox" name="topics" value="other"><span class="crd-check" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none"><path d="M2.2 6.2L4.9 8.9L9.8 3.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="crd-topic-text" data-crd="tOther">其他</span></label>
+                  ${topicRow('workflow', 'tWorkflow', 'A', '使用流程和产出效果')}
+                  ${topicRow('pricing', 'tPricing', 'B', '价格和计费方式')}
+                  ${topicRow('other', 'tOther', 'C', '其他')}
                 </div>
               </fieldset>
               <div class="crd-error" role="alert" aria-live="assertive" hidden></div>
-              <button type="submit" class="crd-submit"><span class="crd-spinner" aria-hidden="true"></span><span class="crd-submit-label" data-crd="submit">提交演示预约</span><span class="crd-arrow" aria-hidden="true">→</span></button>
+              <div class="crd-rise" style="--i:4">
+                <button type="submit" class="crd-submit"><span class="crd-submit-label" data-crd="submit">提交演示预约</span><span class="crd-submit-icon" aria-hidden="true"><span class="crd-spinner"><i></i><i></i><i></i></span>${ICON.arrow}</span></button>
+              </div>
             </form>
           </div>
           <div class="crd-success" role="status" hidden>
-            <div class="crd-ok-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10.5" stroke="currentColor" stroke-width="1.5" opacity=".35"/><path d="M7.5 12.3L10.6 15.4L16.8 8.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <h2 class="crd-title crd-ok-title" tabindex="-1" data-crd="okTitle">预约已提交</h2>
-            <p class="crd-success-copy"></p>
-            <p class="crd-success-hint" data-crd="okHint">请留意来电。如果想先沟通，也可以扫码添加企业微信。</p>
-            <div class="crd-qr-panel"><div class="crd-qr-frame"><img src="${qrSrc}" width="184" height="184" alt="企业微信 · 扫码联系" decoding="async"></div><p class="crd-qr-caption" data-crd="qrLabel">企业微信 · 扫码联系</p></div>
-            <div class="crd-success-actions">
+            <p class="crd-stamp crd-rise" style="--i:0" aria-hidden="true"><i class="crd-dot"></i><span>RECEIVED</span><span class="crd-stamp-line"></span><time class="crd-stamp-time"></time></p>
+            <h2 class="crd-title crd-ok-title crd-rise" style="--i:1" tabindex="-1" data-crd="okTitle">预约已提交</h2>
+            <p class="crd-success-copy crd-rise" style="--i:2"><span class="crd-ok-before"></span><strong class="crd-phone-echo"></strong><span class="crd-ok-after"></span></p>
+            <p class="crd-success-hint crd-rise" style="--i:3" data-crd="okHint">请留意来电。如果想先沟通，也可以扫码添加企业微信。</p>
+            <div class="crd-qr-panel crd-rise" style="--i:4">
+              <div class="crd-qr"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><div class="crd-qr-frame"><img src="${qrSrc}" width="136" height="136" alt="企业微信 · 扫码联系" decoding="async"></div></div>
+              <div class="crd-qr-meta">
+                <span class="crd-qr-k" aria-hidden="true">WECOM</span>
+                <p class="crd-qr-caption" data-crd="qrLabel">企业微信 · 扫码联系</p>
+                <span class="crd-qr-scan" aria-hidden="true">SCAN</span>
+              </div>
+            </div>
+            <div class="crd-success-actions crd-rise" style="--i:5">
               <button type="button" class="crd-btn-ghost crd-done-close" data-crd="closeBtn">关闭</button>
-              <button type="button" class="crd-btn-link crd-reset" data-crd="anotherBtn">再次预约</button>
+              <button type="button" class="crd-btn-link crd-reset">${ICON.again}<span data-crd="anotherBtn">再次预约</span></button>
             </div>
           </div>
         </div>`;
@@ -504,6 +545,7 @@
       const submitEl = dPanel.querySelector('.crd-submit');
       const submitTxt = dPanel.querySelector('.crd-submit-label');
       const okHeading = dPanel.querySelector('.crd-ok-title');
+      const bodyEl = dPanel.querySelector('.crd-body');
 
       const clearErr = () => {
         errEl.hidden = true; errEl.textContent = '';
@@ -536,7 +578,8 @@
       dPanel.querySelector('.crd-reset').addEventListener('click', () => {
         dPhone = ''; formEl.reset(); clearErr();
         okView.hidden = true; formView.hidden = false;
-        requestAnimationFrame(() => companyEl.focus());
+        bodyEl.scrollTop = 0;
+        requestAnimationFrame(() => companyEl.focus({ preventScroll: true }));
       });
 
       formEl.addEventListener('submit', async e => {
@@ -569,8 +612,10 @@
           }
           dPhone = data.phone || phone;
           renderDrawerOkLine();
+          stampNow(dPanel.querySelector('.crd-stamp-time'));
           formView.hidden = true;
           okView.hidden = false;
+          bodyEl.scrollTop = 0;
           requestAnimationFrame(() => okHeading.focus({ preventScroll: true }));
         } catch (_) {
           showErr(t.errNet);
@@ -590,9 +635,12 @@
       dOpener = opener || document.activeElement;
       setMenu(false); setProducts(false); setLangMenu(false);
       syncDrawerLang();
+      root.classList.add('cr-demo-lock');
       dScrim.hidden = false;
       dPanel.hidden = false;
       dPanel.querySelector('.crd-body').scrollTop = 0;
+      // Force a style flush so the slide-in transition always starts from the closed state.
+      void dPanel.offsetWidth;
       requestAnimationFrame(() => {
         dScrim.classList.add('on');
         dPanel.classList.add('on');
@@ -600,7 +648,7 @@
       const focusTarget = dPanel.querySelector('.crd-success').hidden
         ? dPanel.querySelector('#crd-company')
         : dPanel.querySelector('.crd-ok-title');
-      setTimeout(() => focusTarget?.focus({ preventScroll: true }), reduced.matches ? 0 : 120);
+      setTimeout(() => focusTarget?.focus({ preventScroll: true }), reduced.matches ? 0 : 160);
     }
 
     function closeDemoDrawer() {
@@ -611,12 +659,13 @@
       const done = () => {
         dScrim.hidden = true;
         dPanel.hidden = true;
+        root.classList.remove('cr-demo-lock');
         if (dOpener && typeof dOpener.focus === 'function') {
           try { dOpener.focus({ preventScroll: true }); } catch (_) { /* detached */ }
         }
       };
       if (reduced.matches) done();
-      else dHideTimer = setTimeout(done, 340);
+      else dHideTimer = setTimeout(done, 600);
     }
 
     window.crOpenDemoDrawer = openDemoDrawer;
@@ -633,11 +682,28 @@
       openDemoDrawer(u.searchParams.get('source') || page, a);
     });
 
+    // Capture phase: runs before the home story's window-level key handlers.
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && dPanel && !dPanel.hidden) {
+      if (!dPanel || dPanel.hidden) return;
+      if (e.key === 'Escape') {
         e.preventDefault();
         e.stopImmediatePropagation();
         closeDemoDrawer();
+        return;
+      }
+      if (e.key === 'Tab') {
+        const items = [...dPanel.querySelectorAll(FOCUSABLE)].filter(el => el.getClientRects().length);
+        if (!items.length) return;
+        const first = items[0], last = items[items.length - 1], active = document.activeElement;
+        if (!dPanel.contains(active) || active === dPanel) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+        else if (e.shiftKey && active === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && active === last) { e.preventDefault(); first.focus(); }
+        return;
+      }
+      // Keep Space / arrows / paging from reaching the page (e.g. the 3D home story) behind the dialog.
+      if (SCROLL_KEYS.includes(e.key) && !dPanel.contains(e.target)) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
       }
     }, true);
 

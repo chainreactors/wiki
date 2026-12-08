@@ -2,6 +2,7 @@
   'use strict';
 
   const root = document.documentElement;
+  const shell = document.querySelector('.demo-shell');
   const formView = document.getElementById('demo-form-view');
   const successView = document.getElementById('demo-success-view');
   const form = document.getElementById('demo-form');
@@ -10,17 +11,23 @@
   const hpInput = document.getElementById('demo-website');
   const errorBox = document.getElementById('demo-error');
   const submitBtn = document.getElementById('demo-submit');
-  const submitLabel = submitBtn.querySelector('.demo-submit-label');
+  const submitLabel = submitBtn.querySelector('.crd-submit-label');
   const successHeading = document.getElementById('demo-success-heading');
-  const successPhoneLine = document.getElementById('demo-success-phone-line');
+  const echoPhone = document.getElementById('demo-echo-phone');
+  const stamp = document.getElementById('demo-stamp');
   const resetBtn = document.getElementById('demo-reset');
+  const steps = Array.from(document.querySelectorAll('.demo-steps li'));
 
   const COPY = {
     zh: {
       pageTitle: '预约 CYBER 演示 · 链式反应 CHAINREACTORS',
-      loginLink: '已有账号？登录 ↗',
+      loginLink: '已有账号？登录',
       title: '预约 CYBER 演示',
       subtitle: '提交后，我们会联系你确认演示时间。',
+      stepsAria: '预约流程',
+      step1: '提交预约信息',
+      step2: '电话确认时间',
+      step3: '产品演示',
       companyLabel: '企业名称',
       companyPlaceholder: '输入企业全称',
       phoneLabel: '联系手机号',
@@ -46,9 +53,13 @@
     },
     en: {
       pageTitle: 'Book a CYBER Demo · CHAINREACTORS',
-      loginLink: 'Have an account? Sign in ↗',
+      loginLink: 'Have an account? Sign in',
       title: 'Book a CYBER Demo',
       subtitle: 'Submit your details and we will reach out to confirm a demo time.',
+      stepsAria: 'Booking steps',
+      step1: 'Submit details',
+      step2: 'Confirm by phone',
+      step3: 'Live demo',
       companyLabel: 'Company Name',
       companyPlaceholder: 'Enter full company name',
       phoneLabel: 'Phone Number',
@@ -74,9 +85,13 @@
     },
     ja: {
       pageTitle: 'CYBER デモ予約 · CHAINREACTORS',
-      loginLink: 'ログイン ↗',
+      loginLink: 'ログイン',
       title: 'CYBER デモを予約',
       subtitle: '送信後、担当者よりご連絡のうえデモ日程を調整いたします。',
+      stepsAria: '予約の流れ',
+      step1: '情報を送信',
+      step2: 'お電話で日程調整',
+      step3: 'デモ実施',
       companyLabel: '企業・組織名',
       companyPlaceholder: '正式な企業・組織名を入力',
       phoneLabel: '連絡先電話番号',
@@ -128,32 +143,62 @@
     return 'direct';
   }
 
-  function renderSuccessPhoneLine() {
-    const t = COPY[currentLang] || COPY.zh;
-    successPhoneLine.textContent = '';
-    successPhoneLine.append(document.createTextNode(t.successPhoneBefore));
-    if (currentLang === 'zh') {
-      successPhoneLine.append(document.createElement('br'));
-    } else {
-      successPhoneLine.append(document.createTextNode(' '));
-    }
-    const strong = document.createElement('strong');
-    strong.id = 'demo-echo-phone';
-    strong.className = 'demo-phone-echo';
-    strong.textContent = submittedPhone;
-    successPhoneLine.append(strong);
-    successPhoneLine.append(document.createTextNode(' ' + t.successPhoneAfter));
+  // "预约 CYBER 演示" → CYBER is set as the red Jost keyword inside the same heading.
+  function setRichText(el, text) {
+    el.textContent = '';
+    String(text).split(/(CYBER)/).forEach((part) => {
+      if (!part) return;
+      if (part === 'CYBER') {
+        const em = document.createElement('em');
+        em.textContent = part;
+        el.append(em);
+      } else {
+        el.append(document.createTextNode(part));
+      }
+    });
+  }
+
+  // Mainland mobiles read as 3-4-4 groups; spans keep copied text as plain digits.
+  function renderSuccessPhone() {
+    echoPhone.textContent = '';
+    const p = submittedPhone;
+    const groups = /^1\d{10}$/.test(p) ? [p.slice(0, 3), p.slice(3, 7), p.slice(7)] : [p];
+    groups.forEach((g) => {
+      const span = document.createElement('span');
+      span.textContent = g;
+      echoPhone.append(span);
+    });
+  }
+
+  function stampNow() {
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    stamp.dateTime = d.toISOString();
+    stamp.textContent = `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}  ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+
+  function setStep(index) {
+    steps.forEach((li, i) => {
+      if (i === index) li.setAttribute('aria-current', 'step');
+      else li.removeAttribute('aria-current');
+      li.classList.toggle('is-done', i < index);
+    });
   }
 
   function applyLang(next) {
     currentLang = COPY[next] ? next : 'zh';
     root.lang = currentLang === 'zh' ? 'zh-CN' : currentLang;
     root.setAttribute('data-lang', currentLang);
+    document.querySelectorAll('.crd-ui').forEach((el) => { el.dataset.lang = currentLang; });
     const t = COPY[currentLang];
     document.title = t.pageTitle;
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
       if (key && t[key] !== undefined) el.textContent = t[key];
+    });
+    document.querySelectorAll('[data-i18n-rich]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-rich');
+      if (key && t[key] !== undefined) setRichText(el, t[key]);
     });
     document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
       const key = el.getAttribute('data-i18n-placeholder');
@@ -163,8 +208,11 @@
       const key = el.getAttribute('data-i18n-alt');
       if (key && t[key] !== undefined) el.setAttribute('alt', t[key]);
     });
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-aria');
+      if (key && t[key] !== undefined) el.setAttribute('aria-label', t[key]);
+    });
     if (busy) submitLabel.textContent = t.submittingBtn;
-    if (submittedPhone) renderSuccessPhoneLine();
   }
 
   document.querySelectorAll('[data-demo-locale]').forEach((btn) => {
@@ -266,9 +314,13 @@
       }
 
       submittedPhone = data.phone || phone;
-      renderSuccessPhoneLine();
+      renderSuccessPhone();
+      stampNow();
       formView.hidden = true;
       successView.hidden = false;
+      shell.classList.add('is-done');
+      setStep(1);
+      if (shell.getBoundingClientRect().top < 0) window.scrollTo({ top: 0 });
       requestAnimationFrame(() => successHeading.focus({ preventScroll: true }));
     } catch (_) {
       showError(t.errNetwork);
@@ -283,6 +335,8 @@
     clearError();
     successView.hidden = true;
     formView.hidden = false;
+    shell.classList.remove('is-done');
+    setStep(0);
     requestAnimationFrame(() => companyInput.focus());
   });
 
