@@ -49,10 +49,10 @@
   set(detect());
 })();
 </script>
-<link rel="stylesheet" href="../shared/site.css?v=20261208-demo-opus4">
-<link rel="stylesheet" href="./demo.css?v=20261208-demo-opus4">
-<script src="../shared/site.js?v=20261208-demo-opus4" defer></script>
-<script src="./demo.js?v=20261208-demo-opus4" defer></script>
+<link rel="stylesheet" href="../shared/site.css?v=20261210-demo-contact">
+<link rel="stylesheet" href="./demo.css?v=20261210-demo-contact">
+<script src="../shared/site.js?v=20261210-demo-contact" defer></script>
+<script src="./demo.js?v=20261210-demo-contact" defer></script>
 </head>
 <body>
 <div class="demo-locale" hidden>
@@ -91,7 +91,7 @@
 
   <ol class="demo-steps" aria-label="预约流程" data-i18n-aria="stepsAria">
     <li aria-current="step"><span class="demo-step-no" aria-hidden="true">01</span><span data-i18n="step1">提交预约信息</span></li>
-    <li><span class="demo-step-no" aria-hidden="true">02</span><span data-i18n="step2">电话确认时间</span></li>
+    <li><span class="demo-step-no" aria-hidden="true">02</span><span data-i18n="step2">确认演示时间</span></li>
     <li><span class="demo-step-no" aria-hidden="true">03</span><span data-i18n="step3">产品演示</span></li>
   </ol>
 
@@ -112,10 +112,16 @@
         </div>
 
         <div class="crd-field crd-rise" style="--i:2">
-          <label class="crd-label" for="demo-phone"><span class="crd-no" aria-hidden="true">02</span><span data-i18n="phoneLabel">联系手机号</span><span class="crd-req" aria-hidden="true">*</span></label>
-          <div class="crd-control">
+          <label class="crd-label" for="demo-phone"><span class="crd-no" aria-hidden="true">02</span><span data-i18n="contactLabel">联系方式</span><span class="crd-req" aria-hidden="true">*</span></label>
+          <div class="crd-contact-tabs" role="radiogroup" aria-label="选择联系方式" data-i18n-aria="contactTabsAria">
+            <button type="button" class="crd-ctab" role="radio" aria-checked="true" data-ct="phone"><span data-i18n="ctPhone">手机号</span></button>
+            <button type="button" class="crd-ctab" role="radio" aria-checked="false" data-ct="email" tabindex="-1"><span data-i18n="ctEmail">邮箱</span></button>
+            <button type="button" class="crd-ctab" role="radio" aria-checked="false" data-ct="discord" tabindex="-1"><span data-i18n="ctDiscord">Discord</span></button>
+            <button type="button" class="crd-ctab" role="radio" aria-checked="false" data-ct="lark" tabindex="-1"><span data-i18n="ctLark">Lark</span></button>
+          </div>
+          <div id="demo-contact-control" class="crd-control crd-contact-control" data-ct="phone">
             <span class="crd-prefix" aria-hidden="true">+86</span>
-            <input id="demo-phone" name="phone" type="tel" inputmode="tel" class="crd-input" maxlength="32" required autocomplete="tel" placeholder="请输入中国大陆手机号" data-i18n-placeholder="phonePlaceholder">
+            <input id="demo-phone" name="contact" type="tel" inputmode="tel" class="crd-input" maxlength="32" required autocomplete="tel" placeholder="请输入中国大陆手机号">
           </div>
         </div>
 
@@ -144,8 +150,8 @@
     <div id="demo-success-view" class="crd-success" role="status" hidden>
       <p class="crd-stamp crd-rise" style="--i:0" aria-hidden="true"><i class="crd-dot"></i><span>RECEIVED</span><span class="crd-stamp-line"></span><time class="crd-stamp-time" id="demo-stamp"></time></p>
       <h2 id="demo-success-heading" class="crd-title crd-rise" style="--i:1" tabindex="-1" data-i18n="successTitle">预约已提交</h2>
-      <p class="crd-success-copy crd-rise" style="--i:2" id="demo-success-phone-line"><span class="crd-ok-before" data-i18n="successPhoneBefore">我们将通过你填写的手机号</span><strong id="demo-echo-phone" class="crd-phone-echo"></strong><span class="crd-ok-after" data-i18n="successPhoneAfter">与你联系，确认演示时间。</span></p>
-      <p class="crd-success-hint crd-rise" style="--i:3" data-i18n="successHint">请留意来电。如果想先沟通，也可以扫码添加企业微信。</p>
+      <p class="crd-success-copy crd-rise" style="--i:2" id="demo-success-phone-line"><span id="demo-ok-before" class="crd-ok-before">我们将通过你填写的手机号</span><strong id="demo-echo-phone" class="crd-phone-echo"></strong><span id="demo-ok-after" class="crd-ok-after" data-i18n="successPhoneAfter">与你联系，确认演示时间。</span></p>
+      <p id="demo-ok-hint" class="crd-success-hint crd-rise" style="--i:3">请留意来电。如果想先沟通，也可以扫码添加企业微信。</p>
 
       <div class="crd-qr-panel crd-rise" style="--i:4">
         <div class="crd-qr"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><div class="crd-qr-frame"><img src="./wecom-qr.png" width="136" height="136" alt="企业微信 · 扫码联系" data-i18n-alt="qrLabel" decoding="async"></div></div>

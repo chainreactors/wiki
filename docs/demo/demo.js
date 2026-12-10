@@ -8,6 +8,8 @@
   const form = document.getElementById('demo-form');
   const companyInput = document.getElementById('demo-company');
   const phoneInput = document.getElementById('demo-phone');
+  const contactCtrl = document.getElementById('demo-contact-control');
+  const contactTabs = Array.from(form.querySelectorAll('.crd-ctab'));
   const noteInput = document.getElementById('demo-topic-note');
   const noteWrap = noteInput ? noteInput.parentElement : null;
   const otherCb = form.querySelector('input[name="topics"][value="other"]');
@@ -16,10 +18,20 @@
   const submitBtn = document.getElementById('demo-submit');
   const submitLabel = submitBtn.querySelector('.crd-submit-label');
   const successHeading = document.getElementById('demo-success-heading');
+  const okBefore = document.getElementById('demo-ok-before');
+  const okAfter = document.getElementById('demo-ok-after');
+  const okHint = document.getElementById('demo-ok-hint');
   const echoPhone = document.getElementById('demo-echo-phone');
   const stamp = document.getElementById('demo-stamp');
   const resetBtn = document.getElementById('demo-reset');
   const steps = Array.from(document.querySelectorAll('.demo-steps li'));
+
+  const CT_META = {
+    phone: { type: 'tel', inputMode: 'tel', ac: 'tel', max: 32, ph: 'phPhone', err: 'errPhone', tag: '' },
+    email: { type: 'email', inputMode: 'email', ac: 'email', max: 128, ph: 'phEmail', err: 'errEmail', tag: 'EMAIL' },
+    discord: { type: 'text', inputMode: 'text', ac: 'off', max: 128, ph: 'phDiscord', err: 'errDiscord', tag: 'DISCORD' },
+    lark: { type: 'text', inputMode: 'text', ac: 'off', max: 128, ph: 'phLark', err: 'errLark', tag: 'LARK' },
+  };
 
   const COPY = {
     zh: {
@@ -29,12 +41,20 @@
       subtitle: '提交后，我们会联系你确认演示时间。',
       stepsAria: '预约流程',
       step1: '提交预约信息',
-      step2: '电话确认时间',
+      step2: '确认演示时间',
       step3: '产品演示',
       companyLabel: '企业名称',
       companyPlaceholder: '输入企业全称',
-      phoneLabel: '联系手机号',
-      phonePlaceholder: '请输入中国大陆手机号',
+      contactLabel: '联系方式',
+      contactTabsAria: '选择联系方式',
+      ctPhone: '手机号',
+      ctEmail: '邮箱',
+      ctDiscord: 'Discord',
+      ctLark: 'Lark',
+      phPhone: '请输入中国大陆手机号',
+      phEmail: '输入工作邮箱（如 name@company.com）',
+      phDiscord: '输入 Discord 用户名（如 @username）',
+      phLark: '输入 Lark 邮箱或账号（支持飞书）',
       topicsLabel: '想了解什么',
       topicsOptional: '选填 · 可多选',
       topicWorkflow: '使用流程和产出效果',
@@ -44,14 +64,27 @@
       submitBtn: '提交演示预约',
       submittingBtn: '提交中…',
       successTitle: '预约已提交',
-      successPhoneBefore: '我们将通过你填写的手机号',
+      successPhoneBefore: {
+        phone: '我们将通过你填写的手机号',
+        email: '我们将通过你填写的邮箱',
+        discord: '我们将通过你填写的 Discord',
+        lark: '我们将通过你填写的 Lark',
+      },
       successPhoneAfter: '与你联系，确认演示时间。',
-      successHint: '请留意来电。如果想先沟通，也可以扫码添加企业微信。',
+      successHint: {
+        phone: '请留意来电。如果想先沟通，也可以扫码添加企业微信。',
+        email: '请留意邮件查收。如果想先沟通，也可以扫码添加企业微信。',
+        discord: '请留意好友申请或私信。如果想先沟通，也可以扫码添加企业微信。',
+        lark: '请留意 Lark 消息。如果想先沟通，也可以扫码添加企业微信。',
+      },
       qrLabel: '企业微信 · 扫码联系',
       backHome: '返回首页',
       submitAnother: '再次预约',
       errCompany: '请填写企业名称（1–128 个字符）',
-      errPhone: '请填写有效的中国大陆手机号',
+      errPhone: '请填写有效的中国大陆手机号（海外号码请带 + 区号）',
+      errEmail: '请填写有效的邮箱地址',
+      errDiscord: '请填写有效的 Discord 用户名',
+      errLark: '请填写有效的 Lark 账号或邮箱',
       errRateLimited: '提交过于频繁，请稍后再试。',
       errNetwork: '提交失败，请检查网络或稍后重试，您填写的信息仍保留在此页。',
     },
@@ -62,12 +95,20 @@
       subtitle: 'Submit your details and we will reach out to confirm a demo time.',
       stepsAria: 'Booking steps',
       step1: 'Submit details',
-      step2: 'Confirm by phone',
+      step2: 'Confirm schedule',
       step3: 'Live demo',
       companyLabel: 'Company Name',
       companyPlaceholder: 'Enter full company name',
-      phoneLabel: 'Phone Number',
-      phonePlaceholder: 'Enter mobile or phone number (with country code)',
+      contactLabel: 'Contact',
+      contactTabsAria: 'Choose contact method',
+      ctPhone: 'Phone',
+      ctEmail: 'Email',
+      ctDiscord: 'Discord',
+      ctLark: 'Lark',
+      phPhone: 'Enter phone number (with country code)',
+      phEmail: 'Enter work email (e.g. name@company.com)',
+      phDiscord: 'Enter Discord username (e.g. @username)',
+      phLark: 'Enter Lark email or account ID',
       topicsLabel: 'What would you like to learn about?',
       topicsOptional: 'Optional · Multi-select',
       topicWorkflow: 'Workflow & results',
@@ -77,14 +118,27 @@
       submitBtn: 'Request a Demo',
       submittingBtn: 'Submitting…',
       successTitle: 'Demo Request Submitted',
-      successPhoneBefore: 'We will reach out via',
+      successPhoneBefore: {
+        phone: 'We will reach out via phone at',
+        email: 'We will reach out via email at',
+        discord: 'We will reach out via Discord at',
+        lark: 'We will reach out via Lark at',
+      },
       successPhoneAfter: 'to confirm your demo time.',
-      successHint: 'Please watch for our call. To connect sooner, scan the QR code below for WeCom.',
+      successHint: {
+        phone: 'Please watch for our call. To connect sooner, scan the QR code below for WeCom.',
+        email: 'Please check your inbox. To connect sooner, scan the QR code below for WeCom.',
+        discord: 'Please watch for our friend request or DM. To connect sooner, scan the QR code below for WeCom.',
+        lark: 'Please watch for our message on Lark. To connect sooner, scan the QR code below for WeCom.',
+      },
       qrLabel: 'WeCom · Scan to connect',
       backHome: 'Back to Home',
       submitAnother: 'Submit another',
       errCompany: 'Please enter your company name (1–128 characters).',
       errPhone: 'Please enter a valid phone number.',
+      errEmail: 'Please enter a valid email address.',
+      errDiscord: 'Please enter a valid Discord username.',
+      errLark: 'Please enter a valid Lark email or account ID.',
       errRateLimited: 'Too many requests. Please try again later.',
       errNetwork: 'Unable to submit right now. Your inputs are preserved—please try again.',
     },
@@ -95,12 +149,20 @@
       subtitle: '送信後、担当者よりご連絡のうえデモ日程を調整いたします。',
       stepsAria: '予約の流れ',
       step1: '情報を送信',
-      step2: 'お電話で日程調整',
+      step2: '日程調整',
       step3: 'デモ実施',
       companyLabel: '企業・組織名',
       companyPlaceholder: '正式な企業・組織名を入力',
-      phoneLabel: '連絡先電話番号',
-      phonePlaceholder: '電話番号を入力（国際番号可）',
+      contactLabel: '連絡先',
+      contactTabsAria: '連絡方法を選択',
+      ctPhone: '電話',
+      ctEmail: 'メール',
+      ctDiscord: 'Discord',
+      ctLark: 'Lark',
+      phPhone: '電話番号を入力（国際番号可）',
+      phEmail: 'メールアドレスを入力（例: name@company.com）',
+      phDiscord: 'Discord ユーザー名を入力（例: @username）',
+      phLark: 'Lark のメールアドレスまたは ID を入力',
       topicsLabel: '知りたい内容',
       topicsOptional: '任意・複数選択可',
       topicWorkflow: '利用フローと成果イメージ',
@@ -110,14 +172,27 @@
       submitBtn: 'デモ予約を送信',
       submittingBtn: '送信中…',
       successTitle: 'デモ予約を受け付けました',
-      successPhoneBefore: 'ご入力いただいた電話番号',
+      successPhoneBefore: {
+        phone: 'ご入力いただいた電話番号',
+        email: 'ご入力いただいたメールアドレス',
+        discord: 'ご入力いただいた Discord',
+        lark: 'ご入力いただいた Lark',
+      },
       successPhoneAfter: '宛にご連絡し、デモ日程を調整いたします。',
-      successHint: 'お電話をお待ちください。お急ぎの場合は WeCom（企業微信）QRコードからもご連絡いただけます。',
+      successHint: {
+        phone: 'お電話をお待ちください。お急ぎの場合は WeCom（企業微信）QRコードからもご連絡いただけます。',
+        email: 'メールのご確認をお願いいたします。お急ぎの場合は WeCom（企業微信）QRコードからもご連絡いただけます。',
+        discord: 'フレンド申請または DM をご確認ください。お急ぎの場合は WeCom（企業微信）QRコードからもご連絡いただけます。',
+        lark: 'Lark のメッセージをご確認ください。お急ぎの場合は WeCom（企業微信）QRコードからもご連絡いただけます。',
+      },
       qrLabel: 'WeCom（企業微信）・スキャンして連絡',
       backHome: 'ホームへ戻る',
       submitAnother: 'もう一度予約する',
       errCompany: '企業・組織名を入力してください（1〜128文字）。',
       errPhone: '有効な電話番号を入力してください。',
+      errEmail: '有効なメールアドレスを入力してください。',
+      errDiscord: '有効な Discord ユーザー名を入力してください。',
+      errLark: '有効な Lark アカウントまたはメールアドレスを入力してください。',
       errRateLimited: '送信回数が上限に達しました。しばらくしてからお試しください。',
       errNetwork: '送信できませんでした。入力内容は保持されていますので再度お試しください。',
     },
@@ -125,7 +200,10 @@
 
   let currentLang = root.getAttribute('data-lang') || 'zh';
   if (!COPY[currentLang]) currentLang = 'zh';
-  let submittedPhone = '';
+  let contactType = currentLang === 'zh' ? 'phone' : 'email';
+  let contactManual = false;
+  let drafts = { phone: '', email: '', discord: '', lark: '' };
+  let submitted = null;
   let busy = false;
 
   function resolveApiUrl() {
@@ -164,16 +242,62 @@
     });
   }
 
-  // Mainland mobiles read as 3-4-4 groups; spans keep copied text as plain digits.
-  function renderSuccessPhone() {
+  // Mainland mobiles read as 3-4-4 groups; email/discord/lark show channel badge + handle.
+  function renderSuccessContact() {
+    if (!submitted) return;
+    const t = COPY[currentLang] || COPY.zh;
+    const ct = submitted.type || 'phone';
+    okBefore.textContent = t.successPhoneBefore[ct] || t.successPhoneBefore.phone;
+    okAfter.textContent = t.successPhoneAfter;
+    okHint.textContent = t.successHint[ct] || t.successHint.phone;
+
     echoPhone.textContent = '';
-    const p = submittedPhone;
+    const isHandle = ct !== 'phone';
+    echoPhone.classList.toggle('is-handle', isHandle);
+    if (isHandle) {
+      const meta = CT_META[ct] || CT_META.email;
+      if (meta.tag) {
+        const tag = document.createElement('span');
+        tag.className = 'crd-echo-tag';
+        tag.textContent = meta.tag;
+        echoPhone.append(tag);
+      }
+      const txt = document.createElement('span');
+      txt.textContent = submitted.value;
+      echoPhone.append(txt);
+      return;
+    }
+    const p = submitted.value;
     const groups = /^1\d{10}$/.test(p) ? [p.slice(0, 3), p.slice(3, 7), p.slice(7)] : [p];
     groups.forEach((g) => {
       const span = document.createElement('span');
       span.textContent = g;
       echoPhone.append(span);
     });
+  }
+
+  function applyContactType(nextType, focusInput) {
+    if (!CT_META[nextType]) return;
+    if (contactType !== nextType) {
+      drafts[contactType] = phoneInput.value;
+      contactType = nextType;
+      phoneInput.value = drafts[nextType] || '';
+    }
+    const meta = CT_META[contactType];
+    const t = COPY[currentLang] || COPY.zh;
+    contactCtrl.dataset.ct = contactType;
+    contactCtrl.classList.toggle('is-intl', contactType === 'phone' && phoneInput.value.trim().startsWith('+'));
+    phoneInput.type = meta.type;
+    phoneInput.inputMode = meta.inputMode;
+    phoneInput.autocomplete = meta.ac;
+    phoneInput.maxLength = meta.max;
+    phoneInput.setAttribute('placeholder', t[meta.ph] || '');
+    contactTabs.forEach((btn) => {
+      const active = btn.dataset.ct === contactType;
+      btn.setAttribute('aria-checked', String(active));
+      btn.tabIndex = active ? 0 : -1;
+    });
+    if (focusInput) phoneInput.focus({ preventScroll: true });
   }
 
   function stampNow() {
@@ -200,25 +324,31 @@
     document.title = t.pageTitle;
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
-      if (key && t[key] !== undefined) el.textContent = t[key];
+      if (key && typeof t[key] === 'string') el.textContent = t[key];
     });
     document.querySelectorAll('[data-i18n-rich]').forEach((el) => {
       const key = el.getAttribute('data-i18n-rich');
-      if (key && t[key] !== undefined) setRichText(el, t[key]);
+      if (key && typeof t[key] === 'string') setRichText(el, t[key]);
     });
     document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
       const key = el.getAttribute('data-i18n-placeholder');
-      if (key && t[key] !== undefined) el.setAttribute('placeholder', t[key]);
+      if (key && typeof t[key] === 'string') el.setAttribute('placeholder', t[key]);
     });
     document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
       const key = el.getAttribute('data-i18n-alt');
-      if (key && t[key] !== undefined) el.setAttribute('alt', t[key]);
+      if (key && typeof t[key] === 'string') el.setAttribute('alt', t[key]);
     });
     document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
       const key = el.getAttribute('data-i18n-aria');
-      if (key && t[key] !== undefined) el.setAttribute('aria-label', t[key]);
+      if (key && typeof t[key] === 'string') el.setAttribute('aria-label', t[key]);
     });
+    if (!contactManual && !phoneInput.value.trim()) {
+      applyContactType(currentLang === 'zh' ? 'phone' : 'email', false);
+    } else {
+      applyContactType(contactType, false);
+    }
     if (busy) submitLabel.textContent = t.submittingBtn;
+    if (submitted) renderSuccessContact();
   }
 
   document.querySelectorAll('[data-demo-locale]').forEach((btn) => {
@@ -247,9 +377,17 @@
     else if (s.startsWith('86') && s.length === 13 && s[2] === '1') s = s.slice(2);
     else if (s.startsWith('0086') && s.length === 15) s = s.slice(4);
     if (lang === 'zh') {
-      return /^1[3-9]\d{9}$/.test(s) ? s : null;
+      return (/^1[3-9]\d{9}$/.test(s) || /^\+[1-9]\d{5,19}$/.test(s)) ? s : null;
     }
     return (/^1[3-9]\d{9}$/.test(s) || /^\+?[0-9]{6,20}$/.test(s)) ? s : null;
+  }
+
+  function normalizeContactClient(type, raw, lang) {
+    if (type === 'phone') return normalizePhoneClient(raw, lang);
+    const s = String(raw || '').trim();
+    if (!s || s.length > 128) return null;
+    if (type === 'email') return /^[^\s@<>"'\\,;]+@[^\s@<>"'\\,;]+\.[^\s@<>"'\\,;]{2,}$/.test(s) ? s.toLowerCase() : null;
+    return s.length >= 2 ? s : null;
   }
 
   companyInput.addEventListener('input', () => {
@@ -257,6 +395,23 @@
   });
   phoneInput.addEventListener('input', () => {
     if (phoneInput.getAttribute('aria-invalid') === 'true') clearError();
+    contactCtrl.classList.toggle('is-intl', contactType === 'phone' && phoneInput.value.trim().startsWith('+'));
+  });
+  contactTabs.forEach((btn, idx) => {
+    btn.addEventListener('click', () => {
+      contactManual = true;
+      clearError();
+      applyContactType(btn.dataset.ct, true);
+    });
+    btn.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const nextIdx = (idx + (e.key === 'ArrowRight' ? 1 : -1) + contactTabs.length) % contactTabs.length;
+      contactManual = true;
+      clearError();
+      applyContactType(contactTabs[nextIdx].dataset.ct, false);
+      contactTabs[nextIdx].focus();
+    });
   });
   if (otherCb && noteInput) {
     otherCb.addEventListener('change', () => {
@@ -292,16 +447,19 @@
       return;
     }
 
-    const phone = normalizePhoneClient(phoneInput.value, currentLang);
-    if (!phone) {
-      showError(t.errPhone, phoneInput);
+    const ct = CT_META[contactType] ? contactType : 'phone';
+    const contact = normalizeContactClient(ct, phoneInput.value, currentLang);
+    if (!contact) {
+      showError(t[CT_META[ct].err] || t.errPhone, phoneInput);
       return;
     }
 
     const topics = Array.from(form.querySelectorAll('input[name="topics"]:checked')).map((el) => el.value);
     const payload = {
       company,
-      phone,
+      contact_type: ct,
+      contact,
+      phone: ct === 'phone' ? contact : '',
       topics,
       custom_topic: noteInput ? noteInput.value.trim() : '',
       source: resolveSource(),
@@ -324,16 +482,16 @@
           showError(t.errRateLimited);
         } else if (data && data.code === 'invalid_company') {
           showError(t.errCompany, companyInput);
-        } else if (data && data.code === 'invalid_phone') {
-          showError(t.errPhone, phoneInput);
+        } else if (data && (data.code === 'invalid_phone' || data.code === 'invalid_contact')) {
+          showError(t[CT_META[ct].err] || t.errPhone, phoneInput);
         } else {
           showError((data && data.message && currentLang === 'zh') ? data.message : t.errNetwork);
         }
         return;
       }
 
-      submittedPhone = data.phone || phone;
-      renderSuccessPhone();
+      submitted = { type: data.contact_type || ct, value: data.contact || data.phone || contact };
+      renderSuccessContact();
       stampNow();
       formView.hidden = true;
       successView.hidden = false;
@@ -349,10 +507,13 @@
   });
 
   resetBtn.addEventListener('click', () => {
-    submittedPhone = '';
+    submitted = null;
+    contactManual = false;
+    drafts = { phone: '', email: '', discord: '', lark: '' };
     form.reset();
     if (noteWrap) noteWrap.classList.remove('has-value');
     clearError();
+    applyContactType(currentLang === 'zh' ? 'phone' : 'email', false);
     successView.hidden = true;
     formView.hidden = false;
     shell.classList.remove('is-done');
