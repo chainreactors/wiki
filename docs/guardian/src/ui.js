@@ -77,17 +77,6 @@ export function initUI({ onProgress }) {
     rv.forEach(el => io.observe(el));
   }
 
-  // QR: only inserted once it actually loads — never a broken-image icon.
-  const qr = $('.qr');
-  if (qr) {
-    const img = new Image();
-    img.alt = t('qrAlt');
-    onLang(() => { img.alt = t('qrAlt'); });
-    img.decoding = 'async';
-    img.onload = () => { qr.appendChild(img); qr.classList.add('has-img'); };
-    img.src = qr.dataset.src;
-  }
-
   // Apply desk: local-only text assembly
   const toast = $('.toast');
   let toastTimer;

@@ -208,23 +208,14 @@ h2 em { font-weight: 400; }
 .channels { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr); gap: 16px; align-items: stretch; }
 .ch-k { font: 500 11px/1 var(--cjk); letter-spacing: .3em; color: var(--red); margin-bottom: 10px; }
 .ch h3 { font: 300 clamp(20px, 1.8vw, 26px)/1.35 var(--cjk); letter-spacing: .03em; margin-bottom: 24px; }
-.ch-qr { display: flex; flex-direction: column; }
-.qr { position: relative; width: min(100%, 248px); aspect-ratio: 1; margin: 6px auto 20px; padding: 18px; }
-.qr .cn { position: absolute; width: 22px; height: 22px; border: 0 solid var(--red); }
-.qr .tl { top: 0; left: 0; border-top-width: 1.5px; border-left-width: 1.5px; }
-.qr .tr { top: 0; right: 0; border-top-width: 1.5px; border-right-width: 1.5px; }
-.qr .bl { bottom: 0; left: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; }
-.qr .br { bottom: 0; right: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; }
-.qr::before, .qr::after { content: ""; position: absolute; background: rgba(255, 58, 63, .45); }
-.qr::before { left: 50%; top: 4px; width: 1px; height: 8px; }
-.qr::after { top: 50%; left: 4px; height: 1px; width: 8px; }
-.qr img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: 2px; background: #fff; padding: 8px; }
-.qr-ph { position: relative; display: grid; place-items: center; width: 100%; height: 100%; border: 1px dashed var(--line); border-radius: 2px; background: rgba(2, 2, 4, .72); overflow: hidden; }
-.qr-grid { position: absolute; inset: 0; opacity: .5; background-image: linear-gradient(var(--line2) 1px, transparent 1px), linear-gradient(90deg, var(--line2) 1px, transparent 1px); background-size: 14px 14px; }
-.qr-msg { position: relative; text-align: center; font-size: 12.5px; line-height: 1.9; color: var(--tx2); letter-spacing: .1em; }
-.qr-msg code { color: var(--tx); font-size: 12px; }
-.qr.has-img .qr-ph { display: none; }
-.ch-note { margin-top: auto; font-size: 13px; color: var(--tx3); text-align: center; }
+.ch-form { display: flex; flex-direction: column; }
+.ch-desc { color: var(--tx2); font-size: 14.5px; line-height: 1.85; margin-bottom: 24px; }
+.ch-cta { margin-bottom: 28px; }
+.ch-cta a { width: 100%; justify-content: space-between; min-height: 52px; padding: 0 20px; }
+.ch-list { display: flex; flex-direction: column; border-top: 1px solid var(--line2); margin-bottom: 24px; }
+.ch-list li { position: relative; padding: 14px 0 14px 18px; border-bottom: 1px solid var(--line2); font-size: 13.5px; line-height: 1.65; color: var(--tx2); }
+.ch-list li::before { content: ""; position: absolute; left: 0; top: calc(14px + .82em - 2px); width: 4px; height: 4px; border-radius: 50%; background: var(--red); box-shadow: 0 0 8px var(--red); }
+.ch-note { margin-top: auto; font-size: 12.5px; color: var(--tx3); }
 .mailrow { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 16px 18px; margin-bottom: 22px; border: 1px solid var(--line); border-radius: 2px; background: rgba(2, 2, 4, .5); }
 .mail { font-size: clamp(14px, 1.35vw, 18px); color: var(--tx); text-decoration: none; border-bottom: 1px solid rgba(255,58,63,.5); word-break: break-all; }
 .mail:hover { color: var(--red); }
