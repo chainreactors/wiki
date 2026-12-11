@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="dark" name="color-scheme"/>
+<meta content="#09090b" name="theme-color"/>
+<link href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%275%27 fill=%27%230b0c10%27/%3E%3Ccircle cx=%278%27 cy=%2716%27 r=%272.4%27 fill=%27%23ff344c%27/%3E%3Cpath d=%27m15 8 8 8-8 8%27 fill=%27none%27 stroke=%27%23ff344c%27 stroke-width=%273%27/%3E%3C/svg%3E" rel="icon"/>
+<meta content="ChainReactors 招募 Engineer、Hacker、Go to market。所有岗位均要求 AI Native。带上简历，围绕真实问题展开交流；实习与全职，杭州余杭，不设学历门槛。" name="description"/>
+<title>此间江湖｜ChainReactors · AI 原生攻防安全招募</title>
+<!--
+    CHAINREACTORS · 招聘单页 V16 / 此间江湖 / Engineer · Hacker · Go to market
+    基于 V15：统一「此间江湖／同道有约／各有所见，共问其理」文案。保留 SVG、滚动动画与表单逻辑；AI Native 是全员要求。
+    无构建步骤，无第三方脚本；下载后可直接用浏览器打开。
+    下方仅需配置真实投递邮箱或 HTTPS 投递地址。未配置时绝不会模拟“投递成功”。
+    字体在线加载失败时自动使用系统宋体与等宽字体；未内嵌、分发字体文件。
+  -->
+<script src="./recruitment/recruitment-init.js?v=20261209-ext"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Noto+Serif+JP:wght@400;500;600;700&amp;family=Noto+Serif+SC:wght@400;500;600;700;800;900&amp;display=swap" media="print" onload="this.media='all'" rel="stylesheet"/>
+<link rel="stylesheet" href="./recruitment/recruitment.css?v=20261209-ext">
+</head>
+<body>
+<svg id="page-meridian" aria-hidden="true" focusable="false"></svg>
+<a class="skip" href="#main">跳转到正文</a>
+<div aria-hidden="true" class="progress" id="reading-progress"></div>
+<header class="site-header" id="top">
+<div class="wrap header-inner">
+<a aria-label="ChainReactors 招募帖首页" class="wordmark" href="#top">
+<span aria-hidden="true" class="brand-signal"></span>
+<span class="name">CHAIN<span>REACTORS</span></span>
+<span class="brand-caption">招 募 帖</span>
+</a>
+<nav aria-label="页面章节" class="main-nav">
+<a href="#world">江湖</a><a href="#practice">内外功</a><a href="#arsenal">开源</a><a href="#roles">岗位</a><a href="#pact">明约</a>
+</nav>
+<div class="header-action">
+<span class="status"><i aria-hidden="true"></i>RECRUITING</span>
+<div class="lang-switch">
+<button aria-controls="rc-lang-menu" aria-expanded="false" aria-haspopup="menu" aria-label="语言：中文" class="lang-toggle" type="button"><span class="lang-current">中</span><i aria-hidden="true"></i></button>
+<div aria-label="语言切换" class="lang-menu" hidden="" id="rc-lang-menu" role="menu">
+<button aria-checked="true" data-rc-lang="zh" role="menuitemradio" type="button"><span class="lang-name">中文</span><span aria-hidden="true" class="lang-code">ZH</span></button>
+<button aria-checked="false" data-rc-lang="en" role="menuitemradio" type="button"><span class="lang-name">English</span><span aria-hidden="true" class="lang-code">EN</span></button>
+<button aria-checked="false" data-rc-lang="ja" role="menuitemradio" type="button"><span class="lang-name">日本語</span><span aria-hidden="true" class="lang-code">JP</span></button>
+</div>
+</div>
+<a class="text-link" href="#apply"><span data-rc-text="headerApply">参与招募</span> <span aria-hidden="true" class="arrow">↗</span></a>
+</div>
+</div>
+</header>
+<main id="main">
+<section aria-labelledby="hero-title" class="hero cyber-hero">
+<div aria-hidden="true" class="hero-ruler"></div>
+<div aria-hidden="true" class="hero-atmosphere"></div>
+<div class="wrap">
+<div class="hero-topline"><span class="eyebrow"><span class="index">招 / 001</span><span class="cn">寻找同行</span></span><span class="edition">AI NATIVE × SECURITY</span></div>
+<div class="hero-copy">
+<p class="hero-kicker">AI 原生攻防安全 · 招募</p>
+<h1 id="hero-title" aria-label="此间江湖"><span class="line">此间</span><span class="line">江湖</span></h1>
+<p class="hero-intro">万千推演，<br/><strong>仍有未解。</strong></p>
+<div class="hero-actions"><a class="button" href="#apply">参与招募 <span aria-hidden="true" class="arrow">↗</span></a><p class="aside">不设学历门槛<br/>实习 / 全职 · 杭州余杭</p></div>
+<a class="hero-source" href="#arsenal"><span aria-hidden="true" class="tiny-chain">·—·—</span> 开源工具 <span aria-hidden="true" class="source-rule"></span> 方法也公开 <span aria-hidden="true">↘</span></a>
+</div>
+<div aria-label="剑与开源图谱，概念展示，不表示项目依赖" class="hero-visual" data-active="harness" data-view="sealed" id="hero-atlas" role="group">
+<div class="atlas-stage"><div class="atlas-top"><span>OPEN-SOURCE ATLAS</span><span aria-hidden="true" class="atlas-auto-label"><span id="atlas-auto-state">藏锋</span></span></div>
+<svg aria-hidden="true" class="atlas-svg" fill="none" viewbox="0 0 780 820" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<clippath id="v7leftShell"><rect height="550" width="80" x="-80" y="0"></rect></clippath>
+<clippath id="v7rightShell"><rect height="550" width="80" x="0" y="0"></rect></clippath>
+<radialgradient id="v7pressure"><stop stop-color="#ff344c" stop-opacity=".5"></stop><stop offset=".2" stop-color="#ff344c" stop-opacity=".24"></stop><stop offset="1" stop-color="#ff344c" stop-opacity="0"></stop></radialgradient>
+<lineargradient id="v7scan" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ff344c" stop-opacity="0"></stop><stop offset="1" stop-color="#ff344c" stop-opacity=".16"></stop></lineargradient>
+<lineargradient gradientunits="userSpaceOnUse" id="v6metal" x1="-30" x2="30"><stop stop-color="#080b10"></stop><stop offset=".2" stop-color="#2d3038"></stop><stop offset=".39" stop-color="#55545b"></stop><stop offset=".43" stop-color="#15181e"></stop><stop offset=".82" stop-color="#0d1117"></stop><stop offset="1" stop-color="#3d3f49"></stop></lineargradient>
+<lineargradient gradientunits="userSpaceOnUse" id="v6face" x1="-22" x2="9" y1="20" y2="545"><stop stop-color="#363b44"></stop><stop offset=".36" stop-color="#1c212b"></stop><stop offset=".7" stop-color="#0c1017"></stop><stop offset="1" stop-color="#24141b"></stop></lineargradient>
+<lineargradient gradientunits="userSpaceOnUse" id="v6edge" x1="0" x2="0" y1="-185" y2="565"><stop stop-color="#d0cdc5" stop-opacity=".75"></stop><stop offset=".27" stop-color="#a7b2c3" stop-opacity=".38"></stop><stop offset=".47" stop-color="#ad8791" stop-opacity=".32"></stop><stop offset=".76" stop-color="#ff344c" stop-opacity=".9"></stop><stop offset="1" stop-color="#ff344c" stop-opacity=".15"></stop></lineargradient>
+<lineargradient gradientunits="userSpaceOnUse" id="v6guard" x1="-60" x2="55"><stop stop-color="#0e1218"></stop><stop offset=".45" stop-color="#42434a"></stop><stop offset=".55" stop-color="#26272e"></stop><stop offset="1" stop-color="#0a0d12"></stop></lineargradient>
+<radialgradient id="v6haze"><stop stop-color="#a72a42" stop-opacity=".12"></stop><stop offset="1" stop-color="#a72a42" stop-opacity="0"></stop></radialgradient>
+<radialgradient id="v6silver"><stop stop-color="#a1b4ca" stop-opacity=".045"></stop><stop offset="1" stop-color="#a1b4ca" stop-opacity="0"></stop></radialgradient>
+<pattern height="48" id="v6grid" patternunits="userSpaceOnUse" width="48"><path d="M48 0H0V48" stroke="#b6c1d3" stroke-opacity=".038" stroke-width=".7"></path><circle cx="0" cy="0" fill="#b6c1d3" fill-opacity=".13" r="1"></circle></pattern>
+<mask id="v6fade"><rect fill="black" height="820" width="780"></rect><ellipse cx="446" cy="403" fill="white" rx="325" ry="355"></ellipse></mask>
+<filter height="900%" id="v6glow" width="300%" x="-100%" y="-400%"><fegaussianblur stddeviation="6"></fegaussianblur></filter>
+</defs>
+<ellipse cx="407" cy="429" fill="url(#v6haze)" rx="320" ry="340"></ellipse>
+<ellipse cx="472" cy="227" fill="url(#v6silver)" rx="270" ry="265"></ellipse>
+<rect fill="url(#v6grid)" height="640" mask="url(#v6fade)" width="640" x="74" y="66"></rect>
+<g class="atlas-guides" stroke="#aab7ca" stroke-width=".7">
+<path d="M119 78v44m0 487v44m580-575v44m0 487v44M97 100h44m536 0h44M97 631h44m536 0h44" opacity=".18"></path>
+<path d="M414 132 414 631M118 343h548" opacity=".055" stroke-dasharray="3 9"></path>
+<path d="M586 322a205 205 0 0 1-14 215" opacity=".14"></path><path d="M595 316a218 218 0 0 1-15 228" opacity=".1" stroke-dasharray="1 8"></path>
+<path d="m570 551 10-7 5 11" opacity=".3"></path>
+</g>
+<g class="atlas-connections" stroke="#8a96aa" stroke-linejoin="round" stroke-width="1">
+<path d="M455 278H382L322 338H204" data-branch="harness" id="atlas-path-harness"></path>
+<path d="M455 278H566L619 331H674" data-branch="cstx" id="atlas-path-cstx"></path>
+<path d="M455 278V220L521 154H652" data-branch="ioa" id="atlas-path-ioa"></path>
+<path d="M455 278V415L532 492H632" data-branch="gogo" id="atlas-path-gogo"></path>
+<path class="atlas-unselected-branch" d="M322 338v100l-44 44h-58M532 492v97h97M521 154V108h56" stroke-dasharray="3 5"></path>
+</g>
+<g class="atlas-terminal" opacity=".3" stroke="#7f899b"><path d="M218 478v8m-4-4h8M627 585v8m-4-4h8M575 104v8m-4-4h8"></path></g>
+<g class="sword-body" transform="translate(455 265) rotate(23)">
+<g class="sword-anatomy" stroke="#a9b7ca" stroke-width=".65">
+<path d="M-37-199h73V443L2 563l-37-120Z" stroke-dasharray="2 6"></path>
+<path d="M-12-182H12V439L0 510-12 439ZM-8-182 0-198 8-182M0-193V510"></path>
+<path d="M-12 77h24m-24 10h24m-24 52h24m-24 10h24m-24 52h24m-24 10h24m-24 52h24m-24 10h24m-24 52h24m-24 10h24m-24 52h24m-24 10h24"></path>
+<path d="M-8 25v24l16 16v70l-16 16v107l16 16v61l-8 8v97" stroke="#ff344c"></path>
+<path d="M-46 182h92m-92 152h92" stroke-dasharray="2 5"></path>
+</g>
+<g class="sword-live-core" fill="none">
+<path d="M-10 19H10L7 442 0 518-7 442Z" fill="#b0bacc" fill-opacity=".09" stroke="#b3baca" stroke-width=".8"></path>
+<path d="M0 24V506M-7 84H7M-7 145H7M-7 206H7M-7 267H7M-7 328H7M-7 389H7" stroke="#ff344c" stroke-opacity=".7" stroke-width=".7"></path>
+</g>
+<g class="sword-wire-measure" stroke="#afbdd0" stroke-dasharray="2 5" stroke-width=".6">
+<path d="M-58 56H58M-58 173H58M-58 347H58M-58 438H58M0-38V-66"></path>
+</g>
+<g class="sword-surface">
+<g class="sword-hilt"><path d="M-17-185H17L21-34H-21Z" fill="url(#v6metal)" stroke="#afafba" stroke-opacity=".37" stroke-width=".65"></path><path d="M-17-181-12-193H12L17-181Z" fill="url(#v6guard)" stroke="#a4a4af" stroke-opacity=".5" stroke-width=".6"></path><path d="M-16-168 17-153-18-137 18-121-19-105 19-88-20-72 20-54" stroke="#090d12" stroke-width="6"></path><path d="M17-166-17-151 18-135-18-120 19-104-19-87 20-71-20-55" stroke="#91a0b0" stroke-opacity=".22" stroke-width="1"></path><path d="M-10-172V-45" stroke="#aaa9b5" stroke-opacity=".26" stroke-width=".6"></path><path d="M-21-37H21V-19H-21Z" fill="#12171f" stroke="#9398a7" stroke-opacity=".4" stroke-width=".6"></path><path d="M-59-20H49L59-10 48-2H-57L-64-11Z" fill="url(#v6guard)" stroke="#abb3c1" stroke-opacity=".4" stroke-width=".7"></path><path d="M-54-18H44M-55-6H46" stroke="#9ca5b5" stroke-opacity=".34" stroke-width=".7"></path><path d="M-22-1H22V20H-22Z" fill="#29212b"></path></g>
+<g class="sheath-left"><g clip-path="url(#v7leftShell)"><path d="M-25 20H25L21 150 15 175 20 192 13 432 3 502-8 539-23 446-26 194-17 172-26 151Z" fill="url(#v6metal)" stroke="url(#v6edge)" stroke-width=".9"></path><path d="M-25 20H-3L-5 150-10 173-5 193-8 504-8 539-23 446-26 194-17 172-26 151Z" fill="url(#v6face)"></path><path d="M-23 56H23M-23 61H23M-23 347H16M-23 354H16" stroke="#818c9e" stroke-opacity=".28" stroke-width=".65"></path><path d="M21 20 17 149 11 174 16 196 9 430 1 500-8 539" stroke="url(#v6edge)" stroke-width="1.1"></path><path d="M-24 148 20 149M-25 194 20 194" stroke="#9ea5b6" stroke-opacity=".34" stroke-width=".8"></path><path d="M-17 154H13L9 175 13 188H-18L-10 173Z" fill="#080c12" stroke="#778798" stroke-opacity=".4" stroke-width=".6"></path><path d="M-10 159H7v25H-10Zm2 4H5m-13 5H5m-13 5H5m-13 5H5" stroke="#ff344c" stroke-opacity=".6" stroke-width=".7"></path><path d="M-17 217v35m4-33v16m0 7v15m-4 10v13" stroke="#9aa8b7" stroke-opacity=".25" stroke-width=".65"></path><path d="M-18 408H9L4 443-5 476-15 440Z" stroke="#9aa8b7" stroke-opacity=".22" stroke-width=".65"></path><path d="M-25 20H25" filter="url(#v6glow)" opacity=".45" stroke="#ff344c" stroke-width="6"></path><path d="M-25 20H25" stroke="#ff344c" stroke-width="1.9"></path><path d="M-19 19.4H10" stroke="#ffc3c3" stroke-opacity=".85" stroke-width=".5"></path></g></g>
+<g class="sheath-right"><g clip-path="url(#v7rightShell)"><path d="M-25 20H25L21 150 15 175 20 192 13 432 3 502-8 539-23 446-26 194-17 172-26 151Z" fill="url(#v6metal)" stroke="url(#v6edge)" stroke-width=".9"></path><path d="M-25 20H-3L-5 150-10 173-5 193-8 504-8 539-23 446-26 194-17 172-26 151Z" fill="url(#v6face)"></path><path d="M-23 56H23M-23 61H23M-23 347H16M-23 354H16" stroke="#818c9e" stroke-opacity=".28" stroke-width=".65"></path><path d="M21 20 17 149 11 174 16 196 9 430 1 500-8 539" stroke="url(#v6edge)" stroke-width="1.1"></path><path d="M-24 148 20 149M-25 194 20 194" stroke="#9ea5b6" stroke-opacity=".34" stroke-width=".8"></path><path d="M-17 154H13L9 175 13 188H-18L-10 173Z" fill="#080c12" stroke="#778798" stroke-opacity=".4" stroke-width=".6"></path><path d="M-10 159H7v25H-10Zm2 4H5m-13 5H5m-13 5H5m-13 5H5" stroke="#ff344c" stroke-opacity=".6" stroke-width=".7"></path><path d="M-17 217v35m4-33v16m0 7v15m-4 10v13" stroke="#9aa8b7" stroke-opacity=".25" stroke-width=".65"></path><path d="M-18 408H9L4 443-5 476-15 440Z" stroke="#9aa8b7" stroke-opacity=".22" stroke-width=".65"></path><path d="M-25 20H25" filter="url(#v6glow)" opacity=".45" stroke="#ff344c" stroke-width="6"></path><path d="M-25 20H25" stroke="#ff344c" stroke-width="1.9"></path><path d="M-19 19.4H10" stroke="#ffc3c3" stroke-opacity=".85" stroke-width=".5"></path></g></g>
+</g>
+<g class="sword-section" fill="none" stroke="#a3b2c5" stroke-width=".75">
+<path d="m39 148 11 6-6 21 6 19-11 6M-40 148l-11 6 6 21-6 19 11 6" opacity=".6"></path>
+<path d="M25 154h25M20 192h30M-25 154h-26M-25 192h-26" opacity=".28" stroke-dasharray="2 4"></path>
+<path d="m52 149 14 6-5 20 5 20-14 6" opacity=".3"></path>
+<path d="M65 175h77l20-20h43" opacity=".35"></path>
+</g>
+</g>
+<g class="sword-root">
+<path d="M455 278h-29m29 0h28" stroke="#ff344c" stroke-opacity=".65" stroke-width="1"></path>
+<circle cx="455" cy="278" fill="#ff344c" r="3"></circle>
+<circle cx="455" cy="278" r="8" stroke="#ff344c" stroke-opacity=".3" stroke-width=".75"></circle>
+</g>
+<circle class="atlas-pulse" fill="#ff5264" opacity="0" r="2.5"></circle>
+<g fill="#7f8d9f" font-family="monospace" font-size="8" letter-spacing="1.5">
+<text opacity=".6" x="326" y="104">FORM / 01</text><text opacity=".55" x="452" y="459">SECTION A—A</text>
+<text opacity=".45" x="92" y="585">BUILD IN THE OPEN</text>
+</g>
+<path d="M105 687H286l27-27h88" opacity=".2" stroke="#718093" stroke-width=".7"></path>
+</svg>
+<span aria-hidden="true" class="atlas-node node-harness" data-project="harness"><span aria-hidden="true" class="node-pin"></span><span class="node-name">Harness</span><small>AGENT FRAMEWORK</small></span>
+<span aria-hidden="true" class="atlas-node node-cstx" data-project="cstx"><span aria-hidden="true" class="node-pin"></span><span class="node-name">图谱引擎</span><small>TOPOLOGY</small></span>
+<span aria-hidden="true" class="atlas-node node-ioa" data-project="ioa"><span aria-hidden="true" class="node-pin"></span><span class="node-name">协作协议</span><small>COLLABORATION</small></span>
+<span aria-hidden="true" class="atlas-node node-gogo" data-project="gogo"><span aria-hidden="true" class="node-pin"></span><span class="node-name">扫描器</span><small>DISCOVERY</small></span>
+<p class="atlas-vertical">藏锋于鞘 · 蓄势于内</p><span aria-hidden="true" class="atlas-seal">内外<br/>兼修</span></div>
+<div class="atlas-caption"><span aria-hidden="true" class="atlas-caption-index">↳</span><div><span class="mono" id="atlas-project-name">小核心 · 可组合</span><p id="atlas-project-line">连接模型、工具与反馈，让能力发生连锁。</p></div><a aria-label="查看开源生态（在新标签页打开）" href="https://github.com/chainreactors" id="atlas-source" rel="noopener noreferrer" target="_blank">开源 <span aria-hidden="true">↗</span></a></div>
+<div class="atlas-note">能力图谱 · 概念表达，非依赖关系</div>
+</div>
+<div class="hero-bottom"><p class="company">CHAINREACTORS<br/>AI 原生攻防安全公司</p><a aria-label="向下阅读招募帖" class="scroll-cue" href="#world">SCROLL TO ENTER <span aria-hidden="true" class="scroll-line"></span></a></div>
+<div aria-hidden="true" class="hero-bottomline"></div>
+</div>
+</section>
+<div class="wrap">
+<section aria-labelledby="world-title" class="prologue" id="world">
+<div class="reveal">
+<p class="eyebrow"><span class="index">序</span><span class="cn">江湖 / THE WORK</span></p>
+<h2 id="world-title"><span class="dim">让推演</span><br/>成为现实。</h2>
+</div>
+<div class="prologue-copy reveal">
+<p>我们做 AI 原生攻防安全。<br/>从模型与人的推演，到可验证、可交付的能力。</p>
+<p>用研究理解边界，用工程让新的可能进入真实工作。</p>
+<div class="ambition"><i aria-hidden="true"></i><span>目标：AI 原生攻防安全领域的第一名。</span></div>
+</div>
+</section>
+</div>
+<div class="principle-strip"><div class="wrap principle-strip-inner"><span class="mono strip-label">CHAINREACTORS / DESIGN ETHOS</span><div><span>小核心</span><i aria-hidden="true"></i><span>可组合</span><i aria-hidden="true"></i><span>可验证</span><i aria-hidden="true"></i><span>开放协作</span></div><a href="https://github.com/chainreactors" rel="noopener noreferrer" target="_blank">GITHUB <span aria-hidden="true">↗</span></a></div></div>
+<div class="wrap">
+<section aria-labelledby="practice-title" class="section practice-section" id="practice">
+<div class="section-head reveal">
+<div><p class="eyebrow"><span class="index">01</span><span class="cn">内外功 / THE PRACTICE</span></p><h2 id="practice-title">根基在内，<br/>锋芒有据。</h2></div>
+<p class="section-aside">知其如何成立，<br/>也知其何处失效。</p>
+</div>
+<div class="skill-duel reveal">
+<article aria-labelledby="internal-title" class="skill-panel internal-panel">
+<p class="skill-meta"><span class="sword-no">INTERNAL / 01</span><span>不可见之力</span></p>
+<div class="skill-main"><h3 class="skill-character" id="internal-title">内功</h3><p class="skill-title">理解系统。<small>THE ROOT</small></p></div>
+<p class="skill-definition">计算机的理论基础<br/>技术哲学 · 架构设计能力</p>
+<div aria-label="内功结构概念图" class="meridian spatial-meridian" data-mode="internal" data-step="0" role="group">
+<div class="meridian-header"><span>结构 / STRUCTURE</span><span class="scene-caption">立其本</span></div>
+<svg aria-hidden="true" class="meridian-svg" fill="none" viewBox="0 0 520 334"><path d="M61 190 283 238 463 149 241 103Z M61 163 283 211 463 122 241 76Z M61 136 283 184 463 95 241 49Z" fill="#0d121a" stroke="#8fa1ba" stroke-opacity=".5" stroke-width=".8"></path><path d="M137 177 224 196 280 168V137L346 104" fill="none" stroke="#ff344c" stroke-width="1.3"></path></svg>
+<div aria-label="结构层次" class="meridian-controls" style="--step-count:3"><span class="meridian-step" data-step="0"><span aria-hidden="true" class="step-marker"></span>理论</span><span class="meridian-step" data-step="1"><span aria-hidden="true" class="step-marker"></span>抽象</span><span class="meridian-step" data-step="2"><span aria-hidden="true" class="step-marker"></span>架构</span></div></div>
+<dl class="discipline-list">
+<div><dt><span>01</span>理论基础</dt><dd>操作系统、网络协议、编译原理、数据结构、内存与并发。从现象追到机制。</dd></div>
+<div><dt><span>02</span>技术哲学</dt><dd>理解抽象与边界，讲清技术假设、选择与代价。</dd></div>
+<div><dt><span>03</span>架构设计</dt><dd>理清约束、接口与取舍，考虑失败方式，设计可靠、可演进的系统。</dd></div>
+</dl>
+
+</article>
+<div aria-hidden="true" class="duel-seal">兼修</div>
+<article aria-labelledby="external-title" class="skill-panel external-panel">
+<p class="skill-meta"><span class="sword-no">EXTERNAL / 02</span><span>可见之锋</span></p>
+<div class="skill-main"><h3 class="skill-character" id="external-title">外功</h3><p class="skill-title">验证判断。<small>THE EDGE</small></p></div>
+<p class="skill-definition">黑客技术 · 安全技术<br/><span>审计、分析、验证与工具化</span></p>
+<div aria-label="外功研究轨迹概念图" class="meridian spatial-meridian" data-mode="external" data-step="0" role="group">
+<div class="meridian-header"><span>轨迹 / TRACE</span><span class="scene-caption">见其真</span></div>
+<svg aria-hidden="true" class="meridian-svg" fill="none" viewBox="0 0 520 334"><path d="M61 190 283 238 463 149 241 103Z M61 163 283 211 463 122 241 76Z M61 136 283 184 463 95 241 49Z" fill="#0d121a" stroke="#8fa1ba" stroke-opacity=".5" stroke-width=".8"></path><path d="M137 177 224 196 280 168V137L346 104" fill="none" stroke="#ff344c" stroke-width="1.3"></path></svg>
+<div aria-label="研究阶段" class="meridian-controls" style="--step-count:4"><span class="meridian-step" data-step="0"><span aria-hidden="true" class="step-marker"></span>问题</span><span class="meridian-step" data-step="1"><span aria-hidden="true" class="step-marker"></span>假设</span><span class="meridian-step" data-step="2"><span aria-hidden="true" class="step-marker"></span>验证</span><span class="meridian-step" data-step="3"><span aria-hidden="true" class="step-marker"></span>证据</span></div></div>
+<dl class="discipline-list">
+<div><dt><span>01</span>审计与分析</dt><dd>代码审计、逆向与协议分析，找到决定结果的边界。</dd></div>
+<div><dt><span>02</span>攻防与验证</dt><dd>在授权环境中验证与复现，讲清条件，让结论有据可验。</dd></div>
+<div><dt><span>03</span>工具与工程</dt><dd>将研究沉淀为方法与工具，便于验证和复用。</dd></div>
+</dl>
+
+</article>
+</div>
+<div class="duel-conclusion reveal">
+<p class="duel-quote">由现象追到机制，<span>让判断留下证据。</span></p>
+
+</div>
+<div class="mindset reveal">
+<div class="mindset-heading"><p class="eyebrow"><span class="index">↳</span><span class="cn">工作方式 / AI NATIVE</span></p><h3>与智能<span class="red">共事</span>。</h3></div>
+<div class="mindset-body"><p>用 AI 推进研究、开发与市场工作；用 Harness 组织模型、工具与反馈。<strong>充分借力，独立判断，也对结果负责。</strong></p><div aria-label="AI 工作循环：观察、行动、验证，持续迭代" class="loop">OBSERVE <span>→</span> ACT <span>→</span> VERIFY <span>↺</span></div></div>
+</div>
+</section>
+<section aria-labelledby="arsenal-title" class="arsenal-section" id="arsenal">
+<div class="arsenal-heading"><div><p class="eyebrow"><span class="index">谱</span><span class="cn">开源 / BUILT IN THE OPEN</span></p><h2 id="arsenal-title">器有所长，<span>彼此相连。</span></h2></div><a class="text-link" href="https://github.com/chainreactors" rel="noopener noreferrer" target="_blank">开源生态 <span aria-hidden="true" class="arrow">↗</span></a></div>
+
+<div class="arsenal-browser" id="arsenal-browser">
+<div aria-label="能力组件一览" class="arsenal-projects" role="list"><div class="arsenal-project selected" data-project="harness" id="project-harness" role="listitem"><span class="project-number">01</span><svg aria-hidden="true" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1" viewbox="0 0 36 36"><path d="M16 3 29 10.5v15L16 33 3 25.5v-15Z"></path><path d="m16 11 6 3.5v7L16 25l-6-3.5v-7Z"></path><path d="M16 3v8m13-.5-7 4m7 11-7-4M16 25v8M3 25.5l7-4M3 10.5l7 4"></path></svg><span class="project-text"><strong><a aria-label="查看 Harness 的开源实现（在新标签页打开）" class="capability-source" href="https://github.com/chainreactors/cyber-harness" rel="noopener noreferrer" target="_blank">Harness</a></strong><small>Agent 编排</small></span><span aria-hidden="true" class="project-point"></span><span class="project-static-line">连接模型、工具与反馈，让能力可以组合。</span></div><div class="arsenal-project" data-project="cstx" id="project-cstx" role="listitem"><span class="project-number">02</span><svg aria-hidden="true" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1" viewbox="0 0 36 36"><path d="m5 25 11-17 15 17H5Zm11-17v24"></path><circle cx="5" cy="25" r="3"></circle><circle cx="16" cy="8" r="3"></circle><circle cx="31" cy="25" r="3"></circle><circle cx="16" cy="32" r="2"></circle></svg><span class="project-text"><strong><a aria-label="查看 图谱引擎 的开源实现（在新标签页打开）" class="capability-source" href="https://github.com/chainreactors/libcstx" rel="noopener noreferrer" target="_blank">图谱引擎</a></strong><small>拓扑与知识表示</small></span><span aria-hidden="true" class="project-point"></span><span class="project-static-line">将赛博空间组织成可理解的结构。</span></div><div class="arsenal-project" data-project="ioa" id="project-ioa" role="listitem"><span class="project-number">03</span><svg aria-hidden="true" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1" viewbox="0 0 36 36"><path d="M9 9 27 27M27 9 9 27"></path><circle cx="9" cy="9" r="5"></circle><circle cx="27" cy="9" r="5"></circle><circle cx="9" cy="27" r="5"></circle><circle cx="27" cy="27" r="5"></circle></svg><span class="project-text"><strong><a aria-label="查看 协作协议 的开源实现（在新标签页打开）" class="capability-source" href="https://github.com/chainreactors/ioa" rel="noopener noreferrer" target="_blank">协作协议</a></strong><small>人与 Agent 协作</small></span><span aria-hidden="true" class="project-point"></span><span class="project-static-line">让人和 Agent 在同一套语义中协作。</span></div><div class="arsenal-project" data-project="ui" id="project-ui" role="listitem"><span class="project-number">04</span><svg aria-hidden="true" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1" viewbox="0 0 36 36"><path d="M3 5h30v25H3Zm0 8h30M13 13v17"></path><path d="M7 9h2m3 0h2m3 0h2M18 19h10m-10 5h6"></path></svg><span class="project-text"><strong><a aria-label="查看 交互组件 的开源实现（在新标签页打开）" class="capability-source" href="https://github.com/chainreactors/cyber-ui" rel="noopener noreferrer" target="_blank">交互组件</a></strong><small>图谱与轨迹可视化</small></span><span aria-hidden="true" class="project-point"></span><span class="project-static-line">把图谱、轨迹与协作变成可见的界面。</span></div><div class="arsenal-project" data-project="gogo" id="project-gogo" role="listitem"><span class="project-number">05</span><svg aria-hidden="true" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1" viewbox="0 0 36 36"><path d="M5 14V5h9m8 0h9v9m0 8v9h-9m-8 0H5v-9"></path><circle cx="18" cy="18" r="7"></circle><path d="M18 1v10m17 7H25M18 25v10M1 18h10"></path></svg><span class="project-text"><strong><a aria-label="查看 扫描器 的开源实现（在新标签页打开）" class="capability-source" href="https://github.com/chainreactors/gogo" rel="noopener noreferrer" target="_blank">扫描器</a></strong><small>服务与信息发现</small></span><span aria-hidden="true" class="project-point"></span><span class="project-static-line">发现服务与信息，为判断提供依据。</span></div><div class="arsenal-project" data-project="spray" id="project-spray" role="listitem"><span class="project-number">06</span><svg aria-hidden="true" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1" viewbox="0 0 36 36"><path d="M3 18h9L23 7h10M12 18l11 11h10m-10-11h10"></path><circle cx="12" cy="18" r="3"></circle></svg><span class="project-text"><strong><a aria-label="查看 Fuzzer 的开源实现（在新标签页打开）" class="capability-source" href="https://github.com/chainreactors/spray" rel="noopener noreferrer" target="_blank">Fuzzer</a></strong><small>HTTP 模糊测试</small></span><span aria-hidden="true" class="project-point"></span><span class="project-static-line">从请求与响应中辨认系统的边界。</span></div><div class="arsenal-project" data-project="rem" id="project-rem" role="listitem"><span class="project-number">07</span><svg aria-hidden="true" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1" viewbox="0 0 36 36"><path d="M2 8h10v20H2Zm22 0h10v20H24ZM12 13h12M12 23h12"></path><path d="m16 10 3 3-3 3m4 4-3 3 3 3"></path></svg><span class="project-text"><strong><a aria-label="查看 网络隧道 的开源实现（在新标签页打开）" class="capability-source" href="https://github.com/chainreactors/rem" rel="noopener noreferrer" target="_blank">网络隧道</a></strong><small>连接与流量组织</small></span><span aria-hidden="true" class="project-point"></span><span class="project-static-line">连接不同环境，组织网络与流量。</span></div><div class="arsenal-project" data-project="iom" id="project-iom" role="listitem"><span class="project-number">08</span><svg aria-hidden="true" class="project-glyph" fill="none" stroke="currentColor" stroke-width="1" viewbox="0 0 36 36"><path d="m18 3 15 8-15 8-15-8Zm-15 15 15 8 15-8M3 25l15 8 15-8"></path></svg><span class="project-text"><strong><a aria-label="查看 执行框架 的开源实现（在新标签页打开）" class="capability-source" href="https://github.com/chainreactors/malice-network" rel="noopener noreferrer" target="_blank">执行框架</a></strong><small>安全能力执行</small></span><span aria-hidden="true" class="project-point"></span><span class="project-static-line">为安全能力提供可组合的执行支撑。</span></div></div>
+<div class="arsenal-detail" id="arsenal-detail"><div class="arsenal-detail-id"><span class="mono" id="project-kind">AGENT FRAMEWORK</span><h3 id="project-title">Harness</h3></div><p id="project-description">以精简的 Agent 核心组织工具、评估与反馈，探索 AI 原生安全工程。</p><a aria-label="查看 Harness 的开源实现（在新标签页打开）" class="text-link" href="https://github.com/chainreactors/cyber-harness" id="project-source" rel="noopener noreferrer" target="_blank">查看源码 <span aria-hidden="true" class="arrow">↗</span></a></div>
+</div>
+<div class="arsenal-bottom"><span class="arsenal-auto-meta">能力一览 <span id="arsenal-counter">01 / 08</span></span><a href="#roles">一起做出<strong>下一件。</strong><span aria-hidden="true">↘</span></a></div>
+</section>
+<section aria-labelledby="roles-title" class="section roles-section" id="roles">
+<div class="section-head reveal">
+<div><p class="eyebrow"><span class="index">02</span><span class="cn">岗位 / OPEN ROLES</span></p><h2 id="roles-title">独当一面，<br/>并肩成事。</h2></div>
+<p class="section-aside">角色是分工，不是边界。</p>
+</div>
+<div class="role-common reveal" aria-labelledby="role-common-title">
+<div class="role-common-heading"><p class="mono">共同要求 / ALL ROLES</p><h3 id="role-common-title"><span class="red">AI Native</span>，不分岗位。</h3></div>
+<p class="role-common-copy">分工不同，工作方式相同：用 AI 拆解问题、推进工作、验证结果。</p>
+</div>
+<div class="role-list reveal">
+<article aria-labelledby="role-engineer-title" class="role">
+<div class="role-heading"><span class="role-number">01</span><span class="role-alias">工程</span><h3 class="role-name" id="role-engineer-title">Engineer</h3><span class="role-tag">GOLANG / RUST</span></div>
+
+<div class="role-stage-body"><figure class="role-figure" data-role-scene="engineer"><svg aria-hidden="true" viewbox="0 0 360 186"><path d="M35 110 102 76 170 109 102 144Z M126 92 193 58 261 91 193 126Z M217 74 284 40 351 73 284 108Z" fill="none" stroke="#8b9db5" stroke-width="1"></path><path d="M20 124 102 124 193 106 284 88H336" fill="none" stroke="#ff344c" stroke-width="1"></path></svg><figcaption><span>ASSEMBLE / 结构成形</span><span class="role-phase">AI NATIVE</span></figcaption></figure><div class="role-detail">
+<div><h4>你来造什么</h4><p>将模型与工具组织成可靠的系统、引擎与产品。</p></div>
+<div><h4>我们看重什么</h4><p>Golang / Rust；扎实的计算机基础、架构判断与交付能力。</p></div>
+</div></div></article>
+<article aria-labelledby="role-hacker-title" class="role">
+<div class="role-heading"><span class="role-number">02</span><span class="role-alias">研究</span><h3 class="role-name" id="role-hacker-title">Hacker</h3><span class="role-tag">RESEARCH / SECURITY</span></div>
+
+<div class="role-stage-body"><figure class="role-figure" data-role-scene="hacker"><svg aria-hidden="true" viewbox="0 0 360 186"><path d="M35 110 102 76 170 109 102 144Z M126 92 193 58 261 91 193 126Z M217 74 284 40 351 73 284 108Z" fill="none" stroke="#8b9db5" stroke-width="1"></path><path d="M20 124 102 124 193 106 284 88H336" fill="none" stroke="#ff344c" stroke-width="1"></path></svg><figcaption><span>TRACE / 形成证据</span><span class="role-phase">AI NATIVE</span></figcaption></figure><div class="role-detail">
+<div><h4>你来研究什么</h4><p>在授权环境中做审计、分析与验证，沉淀证据和工具。</p></div>
+<div><h4>我们看重什么</h4><p>扎实的黑客与安全技术；能追到原理，让结果可复现。</p></div>
+</div></div></article>
+<article aria-labelledby="role-market-title" class="role">
+<div class="role-heading"><span class="role-number">03</span><span class="role-alias">市场</span><h3 class="role-name" id="role-market-title">Go to market</h3><span class="role-tag">PRODUCT / GROWTH</span></div>
+
+<div class="role-stage-body"><figure class="role-figure" data-role-scene="gtm"><svg aria-hidden="true" viewbox="0 0 360 186"><path d="M35 110 102 76 170 109 102 144Z M126 92 193 58 261 91 193 126Z M217 74 284 40 351 73 284 108Z" fill="none" stroke="#8b9db5" stroke-width="1"></path><path d="M20 124 102 124 193 106 284 88H336" fill="none" stroke="#ff344c" stroke-width="1"></path></svg><figcaption><span>FEEDBACK / 反馈闭环</span><span class="role-phase">AI NATIVE</span></figcaption></figure><div class="role-detail">
+<div><h4>你来推动什么</h4><p>找到真实需求，讲清技术价值，让产品走向用户。</p></div>
+<div><h4>我们看重什么</h4><p>理解技术、产品与市场，能把用户反馈转成行动。</p></div>
+</div></div></article>
+</div>
+<p class="role-footnote"><span>全部岗位 · 实习 / 全职 · 杭州余杭 · 不设学历门槛</span><span class="mono">THREE ROLES. ONE AI-NATIVE STANDARD.</span></p>
+</section>
+<section aria-labelledby="manifesto-title" class="manifesto">
+<div class="reveal">
+<p class="eyebrow"><span class="index">择</span><span class="cn">看重 / WHAT MATTERS</span></p>
+<h2 class="manifesto-title" id="manifesto-title">从你的经历，<br/>认识你的判断。</h2>
+</div>
+<div class="asked reveal">
+
+<div class="principle"><strong>原理</strong><p>底层讲得明，取舍说得清。</p></div>
+<div class="principle"><strong>实证</strong><p>拿得出实证，讲得清边界。</p></div>
+<div class="principle"><strong>投入</strong><p>把值得的事做深、做久。</p></div>
+</div>
+</section>
+<section aria-labelledby="pact-title" class="section pact-section" id="pact">
+<div class="section-head reveal">
+<div><p class="eyebrow"><span class="index">03</span><span class="cn">明约 / THE PACT</span></p><h2 id="pact-title">同道有约</h2></div>
+</div>
+<div class="pact-grid reveal">
+<article class="pact-item"><span class="mono">01 / ORGANIZATION</span><h3>无层级</h3><p>对问题负责，不向头衔汇报。</p></article>
+<article class="pact-item"><span class="mono">02 / OWNERSHIP</span><h3>无 KPI</h3><p>把力气花在真正有价值的事上。</p></article>
+<article class="pact-item"><span class="mono">03 / COMPUTE</span><h3><span class="inf">∞</span> token</h3><p>无限 token，用于探索与验证。</p></article>
+<article class="pact-item"><span class="mono">04 / COMPENSATION</span><h3>透明薪酬</h3><p>坦诚谈价值，明白谈回报。</p></article>
+<article class="pact-item"><span class="mono">05 / EQUITY</span><h3>期权锁定</h3><p>期权按当期估值锁定。</p></article>
+<article class="pact-item"><span class="mono">06 / OPPORTUNITY</span><h3>不设学历门槛</h3><p>实习 / 全职。以作品交流。</p></article>
+</div>
+</section>
+<section aria-labelledby="apply-title" class="apply-section dialogue-section" id="apply">
+  <div class="apply-copy reveal">
+    <p class="eyebrow"><span class="index">04</span><span class="cn">论道 / IN CONVERSATION</span></p>
+    <h2 id="apply-title">各有所见，<br/>共问<span class="red">其理</span>。</h2>
+    <p>从一段真实经历开始，交换判断，也共同推演。<br/>你了解我们如何做事，我们也认识你的思考。</p>
+    <figure class="conversation-figure" id="open-position" aria-label="两种视角围绕同一个问题展开交流的概念动画">
+      <svg viewBox="0 0 520 230" aria-hidden="true" focusable="false">
+        <path d="M36 98H198L232 118H288L322 98H484M260 88V48H350M260 148V188H170" fill="none" stroke="#788696" stroke-opacity=".45" stroke-width="1"/>
+        <path d="M232 118 260 90 288 118 260 146Z" fill="#10131a" stroke="#e34056" stroke-width="1.2"/>
+        <circle cx="36" cy="98" r="5" fill="#0d1117" stroke="#b4bbc5"/>
+        <circle cx="484" cy="98" r="5" fill="#0d1117" stroke="#b4bbc5"/>
+        <text x="260" y="122" text-anchor="middle" fill="#ece9e3" font-size="14">问题</text>
+        <g fill="#9c9eab" font-size="13"><text x="36" y="132">经历</text><text x="484" y="132" text-anchor="end">视角</text><text x="350" y="35" text-anchor="end">取舍</text><text x="170" y="216">推演</text></g>
+      </svg>
+      <figcaption><span>答案未必相同，<br/>但可以把问题看得更深。</span><span class="conversation-phase" aria-hidden="true">从经历开始</span></figcaption>
+    </figure>
+  </div>
+  <div class="discussion-box reveal">
+    <div class="discussion-heading"><span class="mono">THE CONVERSATION</span><span>交流的起点</span></div>
+    <div class="discussion-topics">
+      <article class="discussion-item" data-topic="0"><span class="discussion-number" aria-hidden="true">01</span><div><h3>经历</h3><p>当时面对什么，最终做成什么。</p></div></article>
+      <article class="discussion-item" data-topic="1"><span class="discussion-number" aria-hidden="true">02</span><div><h3>取舍</h3><p>为什么这样选择，又如何验证。</p></div></article>
+      <article class="discussion-item" data-topic="2"><span class="discussion-number" aria-hidden="true">03</span><div><h3>推演</h3><p>条件改变之后，判断是否仍然成立。</p></div></article>
+    </div>
+    <div class="discussion-action">
+      <p>带上简历，从一件熟悉的事开始。<br/><span>项目、研究、产品或一次复盘，都可以成为话题。</span></p>
+      <button class="button open-application">准备交流材料 <span aria-hidden="true" class="arrow">↗</span></button>
+      <p class="discussion-note">补充材料不限形式；涉及保密内容，请先脱敏。</p>
+    </div>
+  </div>
+</section>
+<section aria-labelledby="closing-title" class="closing">
+<div class="closing-top"><span>FOR THE NEXT DECADE</span><span aria-hidden="true" class="small-line"></span></div>
+<h2 class="closing-quote reveal" id="closing-title">十年之后，<br/><span class="indent">这一剑依然<span class="red">值得</span>。</span></h2>
+<div class="closing-bottom reveal">
+<p>理想主义者从不孤单，只是还没聚到一起。<span>Welcome to the chain, the knights-errant.</span></p>
+<button class="closing-cta open-application">参与招募 <span aria-hidden="true" class="arrow">↗</span></button>
+</div>
+</section>
+<footer class="site-footer"><span class="footer-brand">© CHAINREACTORS</span><span class="footer-center">霓虹为月，代码为马。</span><button aria-pressed="false" class="motion-toggle" id="motion-toggle" type="button">动态已开</button><a href="#top">BACK TO TOP ↑</a></footer>
+</div>
+</main>
+<dialog aria-labelledby="application-title" id="application-dialog">
+<div class="dialog-head"><div><span class="mono">CHAINREACTORS / APPLICATION</span><h2 id="application-title">从这里开始交流。</h2></div><button aria-label="关闭交流材料窗口" class="dialog-close" id="close-dialog">×</button></div>
+<div class="dialog-body">
+<div class="config-note" id="config-note">本页尚未配置真实投递渠道。目前可整理、复制或保存交流材料，不会发送任何信息。</div>
+<form id="application-form">
+<div class="form-grid">
+<div class="field"><label for="app-name">如何称呼你 <small>选填</small></label><input autocomplete="nickname" id="app-name" maxlength="60" name="name" placeholder="真名或常用 ID"/></div>
+<div class="field"><label for="app-contact">如何联系你 <small>必填</small></label><input autocomplete="off" id="app-contact" maxlength="160" name="contact" placeholder="邮箱 / 微信 / 其他联系方式" required=""/></div>
+<div class="field"><label for="app-role">意向岗位 <small>均要求 AI Native</small></label><select id="app-role" name="role"><option>Engineer</option><option>Hacker</option><option>Go to market</option></select></div>
+<div class="field"><label for="app-mode">应聘方式</label><select id="app-mode" name="mode"><option value="fulltime">全职</option><option value="intern">实习</option><option value="open">待沟通</option></select></div>
+<div class="field full resume-field"><label for="app-resume">简历链接 <small>或投递时另附文件</small></label><input id="app-resume" name="resume" type="url" inputmode="url" autocomplete="off" required="" maxlength="1000" placeholder="https://…" aria-describedby="resume-hint"/><label class="resume-choice" for="app-resume-later"><input type="checkbox" id="app-resume-later" name="resumeLater"/><span>投递时另附简历</span></label><p id="resume-hint">本页不上传文件；选择另附后，请在实际投递渠道附上简历。</p></div>
+<div class="field full"><label for="app-work">补充材料链接 <small>选填，不限形式</small></label><input autocomplete="off" id="app-work" inputmode="url" maxlength="1000" name="work" placeholder="https://…" type="url"/></div>
+<div class="field full"><label for="app-note">想聊的经历或问题 <small>选填，也可以面试时展开</small></label><textarea id="app-note" name="note" maxlength="3000" placeholder="一段经历、一个判断，或一个还没想清楚的问题。"></textarea></div>
+</div>
+<div class="form-footer"><p>简历与话题。仅在本页整理，<br/>不会自动发送或持久保存。</p><button class="button" type="submit">生成交流材料 <span aria-hidden="true" class="arrow">→</span></button></div>
+</form>
+<section aria-labelledby="result-title" hidden="" id="application-result">
+<h3 class="result-title" id="result-title">交流材料已整理。尚未发送。</h3>
+<p class="result-note" id="result-note">可先复制或保存下方文本。发布方配置投递渠道后，才能继续投递。</p>
+<label class="visually-hidden" for="result-text" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0">生成的交流材料文本</label>
+<textarea class="result-text" id="result-text" readonly=""></textarea>
+<div class="result-actions">
+<button class="button" id="copy-application" type="button">复制全文 <span aria-hidden="true" class="arrow">↗</span></button>
+<button class="button secondary" id="save-application" type="button">保存为文本</button>
+<a class="button secondary" hidden="" id="mail-application">用邮箱投递 ↗</a>
+<a class="button secondary" hidden="" id="external-application" rel="noopener noreferrer" target="_blank">打开投递页面 ↗</a>
+</div>
+<p aria-live="polite" class="copy-status" id="copy-status" role="status"></p>
+<button class="back-edit" id="edit-application" type="button">← 返回修改</button>
+</section>
+</div>
+</dialog>
+<div aria-live="polite" class="toast" id="toast" role="status"></div>
+<noscript><p class="wrap" style="padding-block:20px;color:#c2c0b9;font-size:12px">正文、岗位内容与开源入口可正常阅读。滚动动画与交流材料整理需要 JavaScript；投递渠道由发布方配置。</p></noscript>
+<script src="./recruitment/recruitment-data.js?v=20261209-ext"></script>
+<script id="recruitment-i18n" src="./recruitment/recruitment-i18n.js?v=20261209-ext"></script>
+<script src="./recruitment/recruitment-app.js?v=20261209-ext"></script>
+<script id="scroll-motion-engine" src="./recruitment/recruitment-motion.js?v=20261209-ext"></script>
+</body>
+</html>
