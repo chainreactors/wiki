@@ -1,0 +1,234 @@
+<!doctype html>
+<html data-cr-page="reactor" lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ChainReactors — 开源武器库、产品总览与攻防研究</title>
+  <meta name="description" content="ChainReactors 实战红队开源武器库与 AI 攻防产品矩阵：覆盖外网测绘、边界突破、隐蔽隧道、后渗透驻留与自主智能体，驱动 Cyber、恶联网（IoM）与面壁者（CyberGuard）。">
+  <meta property="og:title" content="ChainReactors — 开源武器库、产品总览与攻防研究">
+  <meta name="theme-color" content="#050505">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="./favicon.png">
+  <link rel="stylesheet" href="./reactor.css?v=20261209-ext">
+
+<!-- cr:shared:start -->
+<link rel="stylesheet" href="/shared/site.css?v=20261210-demo-contact">
+<script src="/shared/site.js?v=20261210-demo-contact" defer></script>
+<!-- cr:shared:end -->
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mk" viewBox="0 0 328 240">
+    <g fill="none" stroke="#f2eeea" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="39.5" cy="122.5" r="25" fill="#ff2d2d" stroke="none"/>
+      <path d="M125 77.3 L176 122.5 L125 168.4" stroke-width="25"/>
+      <path d="M200.5 24.1 V66" stroke-width="27"/>
+      <path d="M199.7 179.7 V219.6" stroke-width="27"/>
+      <path d="M245.9 91.3 L273.7 64.6" stroke-width="25" stroke="#ff2d2d"/>
+      <path d="M245.4 168 L272.7 194.6" stroke-width="24" stroke="#ff2d2d"/>
+      <path d="M256.3 129.9 H298.1" stroke-width="24" stroke="#ff2d2d"/>
+    </g>
+  </symbol>
+  <symbol id="arr" viewBox="0 0 16 16"><path d="M2 8h11M9 3.5L13.5 8 9 12.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="bolt" viewBox="0 0 16 16"><path d="M9.5 1L3 9h4.5L6.5 15 13 7H8.5z" fill="currentColor"/></symbol>
+</svg>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="fallback" aria-hidden="true"></div>
+<div class="anchors" id="anchors" aria-hidden="true"></div>
+<div class="boot" id="boot" aria-hidden="true">
+  <div class="boot-box"><div id="bootLines"></div><div class="boot-bar"><i id="bootBar"></i></div></div>
+</div>
+<a class="skip" href="#main" data-t="skip"></a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#ignite" aria-label="ChainReactors.ai">
+    <svg class="mark" aria-hidden="true"><use href="#mk"/></svg>
+    <span class="brand-t">CHAIN<b>REACTORS</b><i>.AI</i></span>
+  </a>
+  <nav class="links" aria-label="primary">
+    <a href="../" data-t="nav.portal"></a>
+    <a href="#open-source" data-t="nav.openSource" data-sc="1"></a>
+    <a href="#reactor" data-t="nav.arch" data-sc="2"></a>
+    <a href="#products" data-t="nav.products" data-sc="3"></a>
+    <a href="#blog" data-t="nav.blog" data-sc="4"></a>
+    <a href="#critical" data-t="nav.crit" data-sc="5"></a>
+    <a href="https://www.chainreactors.ai/wiki/" target="_blank" rel="noopener" data-t="nav.wiki"></a>
+  </nav>
+  <div class="nav-r">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="zh" aria-pressed="true">中</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="ja" aria-pressed="false">JP</button>
+    </div>
+    <a class="btn btn-red btn-sm" href="https://github.com/chainreactors" target="_blank" rel="noopener" data-t="nav.cta"></a>
+  </div>
+</header>
+
+<nav class="rail" id="rail" aria-label="sections"></nav>
+
+<div class="hud" id="hud" aria-hidden="true">
+  <div class="hint" id="hint"><i></i><span data-t="hero.hint"></span></div>
+  <canvas id="spark" width="336" height="52"></canvas>
+  <div class="hud-row more"><span>cells <b id="hCells">—</b></span><span>gen <b id="hGen">0</b></span><span>t+ <b id="hT">00:00</b></span></div>
+  <div class="hud-row"><span>k<sub>eff</sub> <b id="hK">0.000</b></span><span data-t="hud.rate"></span><b id="hRate">0</b><span class="st" id="hSt"><i></i><span id="hStT"></span></span></div>
+</div>
+
+<div class="reticle" id="reticle" aria-hidden="true"><i></i><span data-t="ret.ignite"></span></div>
+
+<main id="main">
+  <section class="sec s-hero" id="ignite" data-scene="0">
+    <h1 class="hero-name"><span class="sr">ChainReactors · Open Source &amp; Security Research</span><span aria-hidden="true">ChainReactors</span></h1>
+    <div class="hero-copy">
+      <p class="kick" data-t="hero.kick"></p>
+      <p class="hero-tag" data-th="hero.tag"></p>
+      <p class="hero-sub" data-t="hero.sub"></p>
+      <div class="ctas">
+        <a class="btn btn-red" href="#open-source" data-sc="1"><span data-t="hero.explore"></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+        <a class="btn btn-ghost" href="#products" data-sc="3"><span data-t="hero.prodBtn"></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+        <button type="button" class="btn btn-ghost" id="igniteBtn"><svg aria-hidden="true"><use href="#bolt"/></svg><span data-t="hero.ignite"></span></button>
+      </div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><span data-t="hero.scroll"></span><i></i></div>
+  </section>
+
+  <section class="sec s-modules" id="open-source" data-scene="1">
+    <div class="panel reveal">
+      <p class="kick" data-t="mod.kick"></p>
+      <div class="mod-head">
+        <h2 class="h2" data-th="mod.title"></h2>
+      </div>
+      <p class="lead" data-t="mod.lead"></p>
+      <div class="mod-filters" id="modFilters" role="tablist" aria-label="Filter repositories"></div>
+      <div class="chips" id="chips"></div>
+      <div class="mod-foot">
+        <span>github.com/chainreactors</span>
+        <a href="https://github.com/chainreactors" target="_blank" rel="noopener" data-t="mod.github"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec s-reactor s-right" id="reactor" data-scene="2">
+    <div class="panel reveal">
+      <p class="kick" data-t="reactor.kick"></p>
+      <h2 class="h2" data-th="reactor.title"></h2>
+      <ol class="triad">
+        <li><span class="n">01</span><div><h3><span data-t="reactor.t1"></span></h3><p data-t="reactor.d1"></p></div></li>
+        <li><span class="n">02</span><div><h3><span data-t="reactor.t2"></span></h3><p data-t="reactor.d2"></p></div></li>
+        <li><span class="n">03</span><div><h3><span data-t="reactor.t3"></span></h3><p data-t="reactor.d3"></p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec s-next s-bottom" id="products" data-scene="3">
+    <div class="prod-wrap reveal">
+      <div class="products-heading">
+        <div class="next-head">
+          <p class="kick" data-t="prod.kick"></p>
+          <h2 class="h2" data-th="prod.title"></h2>
+          <p class="lead" data-t="prod.lead"></p>
+        </div>
+        <button class="product-motion-toggle" type="button" aria-pressed="false" hidden></button>
+      </div>
+      <div class="next-grid" id="prodGrid"></div>
+      <div class="prod-upcoming">
+        <div class="upcoming-head">
+          <span class="soon-dot" aria-hidden="true"></span>
+          <span class="upcoming-label" data-t="prod.upcoming"></span>
+          <span class="upcoming-line" aria-hidden="true"></span>
+        </div>
+        <div class="upcoming-grid" id="upcomingGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec s-blog" id="blog" data-scene="4">
+    <div class="panel blog-panel reveal">
+      <p class="kick" data-t="blog.kick"></p>
+      <h2 class="h2" data-th="blog.title"></h2>
+      <p class="lead" data-t="blog.lead"></p>
+      <div class="blog-list" id="blogList"></div>
+      <div class="eco-links">
+        <a class="eco-card" href="https://github.com/chainreactors" target="_blank" rel="noopener">
+          <span data-t="eco.ghLabel"></span>
+          <b>github.com/chainreactors ↗</b>
+        </a>
+        <a class="eco-card" href="https://www.chainreactors.ai/wiki/" target="_blank" rel="noopener">
+          <span data-t="eco.wikiLabel"></span>
+          <b data-t="eco.wikiTitle"></b>
+        </a>
+        <a class="eco-card" href="https://www.chainreactors.ai/blog/" target="_blank" rel="noopener">
+          <span data-t="eco.blogLabel"></span>
+          <b>chainreactors.ai/blog ↗</b>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec s-critical s-bottom" id="critical" data-scene="5">
+    <div class="crit reveal" id="detonate">
+      <p class="kick" data-t="crit.kick"></p>
+      <h2 class="crit-t" data-th="crit.title"></h2>
+      <p class="lead" data-t="crit.lead"></p>
+      <p class="critical-status" id="criticalStatus" data-t="crit.ready" aria-live="polite"></p>
+      <div class="ctas">
+        <button type="button" class="btn btn-red" id="igniteBtn2"><svg aria-hidden="true"><use href="#bolt"/></svg><span data-t="crit.again"></span></button>
+        <a class="btn btn-ghost" href="#products" data-sc="3"><span data-t="nav.products"></span><svg aria-hidden="true"><use href="#arr"/></svg></a>
+        <a class="btn btn-ghost" href="#contact"><span data-t="crit.contact"></span></a>
+      </div>
+    </div>
+  </section>
+  <div class="reactor-contact" id="contact">
+      <div class="contact-grid">
+        <a class="contact-card" href="mailto:business@chainreactors.ai">
+          <span class="contact-label" data-t="contact.businessLabel"></span>
+          <span class="contact-email">business@chainreactors.ai ↗</span>
+          <span class="contact-note" data-t="contact.businessNote"></span>
+        </a>
+        <a class="contact-card" href="mailto:opensource@chainreactors.ai">
+          <span class="contact-label" data-t="contact.openSourceLabel"></span>
+          <span class="contact-email">opensource@chainreactors.ai ↗</span>
+          <span class="contact-note" data-t="contact.openSourceNote"></span>
+        </a>
+        <a class="contact-card" href="mailto:joinus@chainreactors.ai">
+          <span class="contact-label" data-t="contact.joinLabel"></span>
+          <span class="contact-email">joinus@chainreactors.ai ↗</span>
+          <span class="contact-note" data-t="contact.joinCopy"></span>
+        </a>
+      </div>
+    <div class="contact-actions">
+      <a href="../recruitment.html" data-t="crit.joinBtn"></a>
+      <a href="../" data-t="crit.homeBtn"></a>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <a class="brand" href="#ignite" data-sc="0" aria-label="ChainReactors.ai"><img class="mark" src="/shared/brand.svg" alt="" width="32" height="32"><span class="brand-t">CHAIN<b>REACTORS</b><i>.AI</i></span></a>
+  <span data-t="foot.tag"></span>
+  <span class="sp"></span>
+  <span data-t="foot.copy"></span>
+  <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">浙ICP备2026093804号</a>
+  <a href="../" data-t="nav.portal"></a>
+  <a href="https://github.com/chainreactors" target="_blank" rel="noopener">GITHUB ↗</a>
+  <a href="https://www.chainreactors.ai/wiki/" target="_blank" rel="noopener">WIKI ↗</a>
+  <a href="#ignite" data-sc="0" data-t="foot.top"></a>
+</footer>
+
+<div class="tip" id="tip" aria-hidden="true"><div class="tn"></div><div class="tr"></div><div class="ts"></div><div class="tk" data-t="tip.click"></div></div>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drTitle" hidden>
+  <div class="dr-top">
+    <span id="drIdx"></span><span class="sp"></span>
+    <button type="button" id="drPrev" aria-label="previous">←</button>
+    <button type="button" id="drNext" aria-label="next">→</button>
+    <button type="button" id="drClose" data-t="dr.close"></button>
+  </div>
+  <div class="dr-body" id="drBody"></div>
+</aside>
+
+<noscript><p style="position:relative;z-index:20;padding:120px 24px;text-align:center">ChainReactors — 请启用 JavaScript 以查看完整页面 / Enable JavaScript to view this page.</p></noscript>
+<script src="./reactor-data.js?v=20261209-ext"></script>
+<script src="./reactor-previews.js?v=20261209-ext"></script>
+<script src="./reactor-app.js?v=20261209-ext"></script>
+</body>
+</html>

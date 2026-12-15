@@ -1,0 +1,144 @@
+<!doctype html>
+<html data-cr-page="home" lang="zh-CN" data-lang="zh" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/svg+xml" href="/shared/home-favicon.svg">
+<title>链式反应 ChainReactors｜AI 安全研究与开源工具</title>
+<link rel="canonical" href="https://www.chainreactors.cn/">
+<meta name="description" content="链式反应（ChainReactors）专注 AI 与进攻性安全研究。在这里了解 Cyber、IoM 和 CyberGuard，查阅团队的开源工具、技术文档和研究文章。">
+<!-- Organization Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "链式反应 ChainReactors",
+  "legalName": "杭州链式反应科技有限公司",
+  "alternateName": ["ChainReactors", "链式反应", "chainreactors.cn"],
+  "url": "https://www.chainreactors.cn/",
+  "logo": "https://www.chainreactors.cn/assets/chainreactors-favicon.png",
+  "description": "链式反应（ChainReactors）专注 AI 与进攻性安全研究。在这里了解 Cyber、IoM 和 CyberGuard，查阅团队的开源工具、技术文档和研究文章。",
+  "sameAs": [
+    "https://www.chainreactors.ai/",
+    "https://github.com/chainreactors"
+  ]
+}
+</script>
+<link rel="stylesheet" href="/shared/home-core.css?v=20261209-ext">
+
+<!-- cr:shared:start -->
+<link rel="stylesheet" href="/shared/site.css?v=20261210-demo-contact">
+<script src="/shared/site.js?v=20261210-demo-contact" defer></script>
+<link rel="stylesheet" href="/shared/home.css?v=20261207-lang-menu">
+<script src="/shared/home-scroll.js?v=20261207-lang-menu" defer></script>
+<!-- cr:shared:end -->
+</head>
+<body>
+<div id="story-stage">
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="scrim" aria-hidden="true"></div>
+<a class="ui mark" href="./" aria-label="CHAINREACTORS.AI"><svg aria-hidden="true" focusable="false" viewBox="-47 -41 82 82"><defs><linearGradient id="crFadeTop" gradientUnits="userSpaceOnUse" x1="-48.20" y1="0" x2="-10" y2="0"><stop offset="0.0" stop-color="#FFFFFF" stop-opacity="0.000"/><stop offset="0.2" stop-color="#FFFFFF" stop-opacity="0.104"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.500"/><stop offset="0.8" stop-color="#FFFFFF" stop-opacity="0.896"/><stop offset="1.0" stop-color="#FFFFFF" stop-opacity="1.000"/></linearGradient></defs><path fill="url(#crFadeTop)" d="M-44 4.20L-10 4.20A4.2 4.2 0 0 0 -10 -4.20L-44 -4.20A4.2 4.2 0 0 0 -44 4.20ZM-7.03 -2.97L-19.03 -14.97A4.2 4.2 0 0 0 -24.97 -9.03L-12.97 2.97A4.2 4.2 0 0 0 -7.03 -2.97ZM-12.97 -2.97L-24.97 9.03A4.2 4.2 0 0 0 -19.03 14.97L-7.03 2.97A4.2 4.2 0 0 0 -12.97 -2.97Z"/><path fill="#FFFFFF" d="M5.8 -21L5.8 -30A3.8 3.8 0 0 0 -1.8 -30L-1.8 -21A3.8 3.8 0 0 0 5.8 -21ZM19.81 -9.43L26.69 -16.31A3.8 3.8 0 0 0 21.31 -21.69L14.43 -14.81A3.8 3.8 0 0 0 19.81 -9.43ZM14.43 14.81L21.31 21.69A3.8 3.8 0 0 0 26.69 16.31L19.81 9.43A3.8 3.8 0 0 0 14.43 14.81ZM-1.8 21L-1.8 30A3.8 3.8 0 0 0 5.8 30L5.8 21A3.8 3.8 0 0 0 -1.8 21Z"/><path fill="#D61534" d="M20 3.8L30 3.8A3.8 3.8 0 0 0 30 -3.8L20 -3.8A3.8 3.8 0 0 0 20 3.8Z"/></svg><span><b>CHAINREACTORS</b><i>.AI</i></span></a>
+<div class="ui tr">
+  <div class="sys"><button type="button" class="sysb" aria-expanded="false" aria-controls="sysm"><span data-i18n="sys">探索</span><i aria-hidden="true"></i></button>
+    <nav class="sysm" id="sysm" aria-label="Explore" hidden>
+      <a href="https://cyber.chainreactors.cn/login">Cyber</a>
+      <a href="./reactor/#products">IoM<span class="pn" data-i18n="pnIomShort">恶联网</span></a>
+      <a href="./reactor/#products">CyberGuard<span class="pn" data-i18n="pnGuardShort">面壁者</span></a>
+      <a href="./reactor/">Open Source<span class="pn" data-i18n="pnOs">开源生态</span></a>
+      <div class="sysd" role="separator"></div>
+      <a href="./reactor/#blog">Blog</a>
+      <a href="https://github.com/chainreactors" target="_blank" rel="noopener">GitHub<span class="ext">↗</span></a>
+      <a href="./recruitment.html">Join Us<span class="pn" data-i18n="pnJoin">加入我们</span></a>
+    </nav>
+  </div>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-set="zh" aria-pressed="true">中</button><i>/</i><button type="button" data-set="en" aria-pressed="false">EN</button><i>/</i><button type="button" data-set="ja" aria-pressed="false">JP</button></div>
+</div>
+<div class="ui gauge" aria-hidden="true">
+  <span class="tk t1"></span><span class="tk t4"></span><span class="tk t3"></span><span class="tk t2"></span><span class="tk t0"></span>
+  <span class="lb l1">10<sup>14</sup></span><span class="lb l0">10<sup>0</sup></span>
+  <span class="nd"></span>
+  <span class="kv"><b>10</b><sup class="kn">0.0</sup><em>临界</em></span>
+  <span class="sc"></span>
+</div>
+<section class="copy">
+  <div class="beat" data-k="b0">
+    <h1 class="hero-title"><span class="l">致力于创造能攻破</span><span class="l">全球所有系统的<strong class="kw">AI黑客</strong></span></h1>
+    <nav class="pr hero-products" aria-label="Explore">
+      <a class="cyber-link" href="./demo/?source=home_hero"><span class="product-name"><i aria-hidden="true"></i>Cyber</span><span class="trial-note" data-i18n="cyberTrial">预约演示</span><em aria-hidden="true">↗</em></a>
+      <a href="./reactor/#products">IoM<span class="pn" data-i18n="pnIom">恶联网 · 敬请期待</span></a>
+      <a href="./reactor/#products">CyberGuard<span class="pn" data-i18n="pnGuard">面壁者 · 敬请期待</span></a>
+      <a href="./reactor/">Open Source<span class="pn" data-i18n="pnOs">开源生态</span><em aria-hidden="true">↗</em></a>
+      <a class="guardian-link" href="./guardian/"><i aria-hidden="true"></i>Guardian<span class="pn" data-i18n="pnGuardian">开源守护计划</span><em aria-hidden="true">↗</em></a>
+    </nav>
+  </div>
+  <p class="beat" data-k="b1"></p>
+  <p class="beat sm" data-k="b3"></p>
+  <p class="beat sm" data-k="b5"></p>
+  <p class="beat sm" data-k="c6"></p>
+  <p class="beat sm" data-k="c11"></p>
+</section>
+<div class="fin" role="region" aria-label="CHAINREACTORS">
+  <i class="ax al" aria-hidden="true"></i><i class="ax ar" aria-hidden="true"></i>
+  <svg class="mk" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-47 -41 82 82" role="img"><g><defs><linearGradient id="crFadeEnd" gradientUnits="userSpaceOnUse" x1="-47.70" y1="0" x2="-10" y2="0"><stop offset="0.0" stop-color="#FFFFFF" stop-opacity="0.000"/><stop offset="0.1" stop-color="#FFFFFF" stop-opacity="0.028"/><stop offset="0.2" stop-color="#FFFFFF" stop-opacity="0.104"/><stop offset="0.3" stop-color="#FFFFFF" stop-opacity="0.216"/><stop offset="0.4" stop-color="#FFFFFF" stop-opacity="0.352"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.500"/><stop offset="0.6" stop-color="#FFFFFF" stop-opacity="0.648"/><stop offset="0.7" stop-color="#FFFFFF" stop-opacity="0.784"/><stop offset="0.8" stop-color="#FFFFFF" stop-opacity="0.896"/><stop offset="0.9" stop-color="#FFFFFF" stop-opacity="0.972"/><stop offset="1.0" stop-color="#FFFFFF" stop-opacity="1.000"/></linearGradient></defs><path fill="url(#crFadeEnd)" d="M-44 3.70L-10 3.70A3.7 3.7 0 0 0 -10 -3.70L-44 -3.70A3.7 3.7 0 0 0 -44 3.70ZM-7.38 -2.62L-19.38 -14.62A3.7 3.7 0 0 0 -24.62 -9.38L-12.62 2.62A3.7 3.7 0 0 0 -7.38 -2.62ZM-12.62 -2.62L-24.62 9.38A3.7 3.7 0 0 0 -19.38 14.62L-7.38 2.62A3.7 3.7 0 0 0 -12.62 -2.62Z"/><path fill="#FFFFFF" d="M5.4 -18L5.4 -30A3.4 3.4 0 0 0 -1.4 -30L-1.4 -18A3.4 3.4 0 0 0 5.4 -18ZM17.4 -7.6L26.4 -16.6A3.4 3.4 0 0 0 21.6 -21.4L12.6 -12.4A3.4 3.4 0 0 0 17.4 -7.6ZM12.6 12.4L21.6 21.4A3.4 3.4 0 0 0 26.4 16.6L17.4 7.6A3.4 3.4 0 0 0 12.6 12.4ZM-1.4 18L-1.4 30A3.4 3.4 0 0 0 5.4 30L5.4 18A3.4 3.4 0 0 0 -1.4 18Z"/><path fill="#D61534" d="M17 3.4L30 3.4A3.4 3.4 0 0 0 30 -3.4L17 -3.4A3.4 3.4 0 0 0 17 3.4Z"/></g></svg>
+  <div class="ft">
+    <div class="nm">CHAINREACTORS</div>
+    <p class="tg"></p>
+    <p class="sub"></p>
+    <nav class="pr" aria-label="Explore">
+      <a class="cyber-link" href="./demo/?source=home_footer"><span class="product-name"><i aria-hidden="true"></i>Cyber</span><span class="trial-note" data-i18n="cyberTrial">预约演示</span><em aria-hidden="true">↗</em></a>
+      <a href="./reactor/#products">IoM<span class="pn" data-i18n="pnIom">恶联网 · 敬请期待</span></a>
+      <a href="./reactor/#products">CyberGuard<span class="pn" data-i18n="pnGuard">面壁者 · 敬请期待</span></a>
+      <a href="./reactor/">Open Source<span class="pn" data-i18n="pnOs">开源生态</span><em aria-hidden="true">↗</em></a>
+      <a class="guardian-link" href="./guardian/"><i aria-hidden="true"></i>Guardian<span class="pn" data-i18n="pnGuardian">开源守护计划</span><em aria-hidden="true">↗</em></a>
+    </nav>
+  </div>
+
+  <footer class="site-foot" id="footer">
+    <div class="f-in">
+      <div class="f-grid">
+        <div class="f-col">
+          <a class="f-brand" href="./"><b>CHAINREACTORS</b><i>.AI</i></a>
+          <p class="f-desc" data-i18n="fdesc">专注 AI 与进攻性安全。从实战出发，做开源工具、Agent 与安全产品。</p>
+          <div class="f-pills">
+            <a href="https://github.com/chainreactors" target="_blank" rel="noopener">GITHUB <em>↗</em></a>
+          </div>
+        </div>
+        <div class="f-col">
+          <h3 data-i18n="fexp">探索</h3>
+          <ul class="f-links">
+            <li><a href="./reactor/#open-source" data-i18n="fmos">开源生态</a></li>
+            <li><a href="./guardian/" data-i18n="fmgu">开源守护计划</a></li>
+            <li><a href="./reactor/#blog">Blog</a></li>
+            <li><a href="./reactor/#products" data-i18n="fmpt">产品总览</a></li>
+            <li><a href="https://www.chainreactors.cn/wiki/" target="_blank" rel="noopener" data-i18n="fmnx">Wiki ↗</a></li>
+          </ul>
+        </div>
+        <div class="f-col">
+          <h3 data-i18n="fcnt">联系我们</h3>
+          <ul class="f-links mono">
+            <li><a href="mailto:business@chainreactors.ai">business@chainreactors.ai</a></li>
+            <li><a href="mailto:opensource@chainreactors.ai">opensource@chainreactors.ai</a></li>
+            <li><a href="mailto:joinus@chainreactors.ai">joinus@chainreactors.ai</a></li>
+          </ul>
+        </div>
+        <div class="f-col">
+          <h3 data-i18n="fjoin">加入我们</h3>
+          <p class="f-join-p" data-i18n="fjoinp">实习与全职长期开放，欢迎一起来做有意思的事。</p>
+          <a class="f-join-a" href="./recruitment.html"><span data-i18n="fjoina">查看在招岗位</span> <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="f-bar">
+        <span class="f-copy" data-i18n="fcopy">© 2026 CHAINREACTORS · 杭州链式反应科技有限公司</span>
+        <a class="f-icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">浙ICP备2026093804号</a>
+        <button type="button" class="f-top" id="topBtn"><span data-i18n="ftop">返回顶部</span> <i>↑</i></button>
+      </div>
+    </div>
+  </footer>
+</div>
+<div class="ui hint" aria-hidden="true"><span data-i18n="hint">向下</span><i></i></div>
+</div>
+<main id="track"></main>
+<script src="/shared/home-story.js?v=20261209-ext"></script>
+</body>
+</html>

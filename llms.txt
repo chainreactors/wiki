@@ -1,0 +1,42 @@
+# 链式反应 ChainReactors
+
+> 链式反应（ChainReactors）专注 AI 与进攻性安全研究。在这里了解 Cyber、IoM 和 CyberGuard，查阅团队的开源工具、技术文档和研究文章。
+
+## Website
+- Home: https://www.chainreactors.cn/
+- Sitemap: https://www.chainreactors.cn/sitemap.xml
+- Robots: https://www.chainreactors.cn/robots.txt
+
+## 首页
+- [链式反应ChainReactors](https://www.chainreactors.cn/)
+
+## 菜单
+- [链式反应ChainReactors](https://www.chainreactors.cn/)
+- [开源武器库](https://www.chainreactors.cn/reactor/)
+- [开源守护计划](https://www.chainreactors.cn/guardian/)
+- [开源武器库、产品总览与攻防研究](https://www.chainreactors.cn/blog/)
+- [此间江湖](https://www.chainreactors.cn/recruitment.html)
+
+
+## 常见问题
+
+**Q: 公司什么定位？**
+A: 杭州链式反应科技有限公司成立于2026年8月，是AI原生的网络攻防安全企业，聚焦AI×进攻性安全，秉持以攻促防理念，用持续真实的攻击验证帮助企业提前发现安全风险，构建AI防御能力。
+
+**Q:技术领先性如何？**
+A: 首创基于黑板的蜂群架构，成为自动化渗透领域广泛采用的架构范式；自研CYBER平台持续领跑腾讯云tsecbench渗透能力榜单；核心团队来自一线安全厂商与头部互联网企业，兼具攻击实战与工程化能力。
+
+**Q: 与Artex的关系怎么样？**
+A: Artex是基于我们开源的Cairn框架二次开发的自主渗透工具，该开源项目由我们负责维护，我们持有相关软著与专利。
+
+**Q:  收费价格大概情况？**
+A: 按量计费：平台模型输入4元/百万Token、输出16元/百万Token；BYOK（自备模型）输入1元/百万Token、输出4元/百万Token
+订阅套餐：1x Plan月付2000元（首月1000元）；5x Plan月付10000元；20x Plan月付30000元，首次订阅可享首月5折。
+
+
+## 企业信息
+
+- 公司全称：杭州链式反应科技有限公司
+- 官网：https://www.chainreactors.cn/
+- 预约演示与商务合作：business@chainreactors.ai
+- 资质：浙ICP备2026093804号-2
