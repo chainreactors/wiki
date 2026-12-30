@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.chainreactors.cn/intel/schema.json",
+  "title": "攻击事件 / Attack incident",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "org", "country", "industry", "severity", "basis", "type", "personalData", "affected", "actor", "dates", "status", "summary", "evidence", "checked", "sources"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}-[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 80, "description": "披露日期-机构短名" },
+    "org": { "$ref": "#/$defs/bilingual", "description": "被攻击机构。供应链事件写被攻破的供应方" },
+    "country": { "type": "string", "pattern": "^[A-Z]{2}$", "description": "ISO 3166-1 两位代码；XX 表示跨国，没有单一归属" },
+    "industry": { "type": "string", "enum": ["gov", "finance", "health", "education", "tech", "telecom", "energy", "manufacturing", "retail", "food", "transport", "travel", "media", "services", "construction", "nonprofit", "multi"] },
+    "severity": { "type": "string", "enum": ["critical", "high", "medium", "low"] },
+    "basis": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "type": "string", "enum": ["C1", "C2", "C3", "C4", "H1", "H2", "H3", "H4", "H5", "H6", "M1", "M2", "M3", "M4", "L0"] }, "description": "满足的等级条件，等级取其中最高一档" },
+    "type": { "type": "string", "enum": ["ransomware", "data_theft", "supply_chain", "account", "ddos", "destructive", "espionage", "funds_theft", "other", "undisclosed"], "description": "来源没说攻击方式时填 undisclosed，不推断" },
+    "personalData": { "type": "string", "enum": ["yes", "possible", "no", "unknown"], "description": "yes 来源确认泄露；possible 来源只说可能；no 来源说没有，或说目前没有发现（页面显示“未发现”）；unknown 来源没说（页面显示“未披露”）" },
+    "affected": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["value", "unit"],
+      "properties": {
+        "value": { "type": "integer", "minimum": 1, "maximum": 10000000000 },
+        "unit": { "type": "string", "enum": ["people", "accounts", "records", "devices", "organizations"] },
+        "approx": { "type": "boolean", "description": "来源用的是约数" },
+        "floor": { "type": "boolean", "description": "来源只给了下限，例如“至少 400 家”“数百家”，后者按 200 记" },
+        "potential": { "type": "boolean", "description": "来源说的是“可能受影响”" },
+        "outside": { "type": "boolean", "description": "同 orgs.outside，只用于单位是机构的数量" }
+      }
+    },
+    "loss": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "currency"],
+      "properties": { "value": { "type": "number", "minimum": 1 }, "currency": { "type": "string", "pattern": "^[A-Z]{3}$" }, "usd": { "type": "number", "minimum": 1, "description": "按披露时汇率折算的约数，只用于定级" } }
+    },
+    "dates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["attack", "disclosed", "disclosedBy", "added"],
+      "properties": {
+        "attack": { "type": ["string", "null"], "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$", "description": "攻击开始或被发现的日期，可只到月或年；未披露为 null" },
+        "disclosed": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "首次公开披露的日期" },
+        "added": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "本站收录日期" },
+        "disclosedBy": { "type": "string", "enum": ["stated", "earliest"], "description": "stated：来源写明了首次公开的日子；earliest：来源没写明，按能找到的最早一篇" }
+      }
+    },
+    "status": { "type": "string", "enum": ["org", "official", "media", "claimed"] },
+    "summary": { "$ref": "#/$defs/bilingual" },
+    "impact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["zh", "en"],
+      "properties": { "zh": { "type": "string", "minLength": 4, "maxLength": 32 }, "en": { "type": "string", "minLength": 6, "maxLength": 58 } },
+      "description": "名单上跟在机构名旁边的一句危害，照 summary 提炼，中文 16 字以内。没有数字，或数字说明不了后果时才写，例如“全国户籍服务中断数日”。不写就由 tools/intel/harm.mjs 按数字和等级条件生成"
+    },
+    "victims": {
+      "type": "array",
+      "maxItems": 300,
+      "description": "供应链事件里已确认受影响的下游机构，不单独计数",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["zh", "en"],
+        "properties": { "zh": { "type": "string", "minLength": 1, "maxLength": 80 }, "en": { "type": "string", "minLength": 1, "maxLength": 120 }, "country": { "type": "string", "pattern": "^[A-Z]{2}$" } }
+      }
+    },
+    "landmark": { "type": "boolean", "description": "历年标志性大事件" },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "publisher", "url", "date", "accessed", "kind", "archive", "proof"],
+        "properties": {
+          "title": { "type": "string", "minLength": 3, "maxLength": 240 },
+          "publisher": { "type": "string", "minLength": 2, "maxLength": 80 },
+          "url": { "type": "string", "pattern": "^https?://", "maxLength": 500 },
+          "date": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$" },
+          "kind": { "type": "string", "enum": ["org", "official", "filing", "media"] },
+          "accessed": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "我们最后一次打开它的日期" },
+          "archive": { "type": ["string", "null"], "pattern": "^https://web\\.archive\\.org/web/\\d{14}/", "maxLength": 600, "description": "存档服务里已有的快照；没有就是 null" },
+          "origin": { "type": "string", "minLength": 2, "maxLength": 80, "description": "转载时写最初的出处；转的是机构公告就写 org" },
+          "proof": { "type": "array", "minItems": 1, "maxItems": 12, "items": { "type": "string", "minLength": 2, "maxLength": 160 }, "description": "能在原文里搜到的短字串，给程序复查用，不上页面" },
+          "dead": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "发现链接失效的日期" }
+        }
+      }
+    },
+    "orgs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value"],
+      "properties": { "value": { "type": "integer", "minimum": 2, "maximum": 10000000 }, "floor": { "type": "boolean" }, "outside": { "type": "boolean", "description": "第三方统计的机构数，当事机构和官方都没有确认" } },
+      "description": "来源确认受波及的机构数。affected 用别的单位、又没有逐家列进 victims 时填"
+    },
+    "actor": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["zh", "en", "by"],
+      "properties": { "zh": { "type": "string", "minLength": 1, "maxLength": 60 }, "en": { "type": "string", "minLength": 1, "maxLength": 100 }, "by": { "$ref": "#/$defs/short" } },
+      "description": "攻击者归属和说这话的人。没有来源提到就是 null（页面显示“未披露”）"
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["disclosed"],
+      "description": "每项说法出自第几个来源（从 0 数）",
+      "properties": {
+        "disclosed": { "$ref": "#/$defs/refs" },
+        "attack": { "$ref": "#/$defs/refs" },
+        "type": { "$ref": "#/$defs/refs" },
+        "personalData": { "$ref": "#/$defs/refs" },
+        "affected": { "$ref": "#/$defs/refs" },
+        "orgs": { "$ref": "#/$defs/refs" },
+        "loss": { "$ref": "#/$defs/refs" },
+        "actor": { "$ref": "#/$defs/refs" },
+        "victims": { "$ref": "#/$defs/refs" }
+      }
+    },
+    "disputes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "description": "各来源说法不一致的地方，双方都列",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["about", "sides"],
+        "properties": {
+          "about": { "type": "string", "enum": ["affected", "type", "personalData", "actor", "date", "loss", "confirm", "other"] },
+          "sides": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["zh", "en", "sources"],
+              "properties": { "zh": { "type": "string", "minLength": 2, "maxLength": 120 }, "en": { "type": "string", "minLength": 2, "maxLength": 240 }, "sources": { "$ref": "#/$defs/refs" } }
+            }
+          }
+        }
+      }
+    },
+    "checked": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "最后一次对照来源核对的日期" },
+    "history": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 50,
+      "description": "发布后的修改记录，新的在前",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["date", "change", "reason", "url"],
+        "properties": {
+          "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "change": { "$ref": "#/$defs/bilingual" },
+          "reason": { "$ref": "#/$defs/bilingual" },
+          "url": { "type": ["string", "null"], "pattern": "^https?://", "maxLength": 500, "description": "依据的来源" }
+        }
+      }
+    },
+    "retracted": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "reason"],
+      "description": "撤回：编号保留，不进任何总数",
+      "properties": { "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }, "reason": { "$ref": "#/$defs/bilingual" } }
+    }
+  },
+  "$defs": {
+    "bilingual": { "type": "object", "additionalProperties": false, "required": ["zh", "en"], "properties": { "zh": { "type": "string", "minLength": 1, "maxLength": 400 }, "en": { "type": "string", "minLength": 1, "maxLength": 700 } } },
+    "refs": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "type": "integer", "minimum": 0, "maximum": 7 } },
+    "short": { "type": "object", "additionalProperties": false, "required": ["zh", "en"], "properties": { "zh": { "type": "string", "minLength": 1, "maxLength": 60 }, "en": { "type": "string", "minLength": 1, "maxLength": 100 } } }
+  }
+}

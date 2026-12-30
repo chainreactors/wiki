@@ -1,144 +1,140 @@
 <!doctype html>
-<html data-cr-page="home" lang="zh-CN" data-lang="zh" class="nojs">
+<html lang="zh-CN" data-page="home">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#000000">
-<link rel="icon" type="image/svg+xml" href="/shared/home-favicon.svg">
-<title>链式反应 ChainReactors｜AI 安全研究与开源工具</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>链式反应 CHAINREACTORS｜AI 原生进攻性安全</title>
+<meta name="description" content="CYBER 在明确授权边界内，围绕目标开展智能侦察、漏洞验证与攻击路径探索。">
+<meta name="theme-color" content="#111214">
+<meta property="og:title" content="链式反应 CHAINREACTORS｜AI 原生进攻性安全">
+<meta property="og:description" content="CYBER 在明确授权边界内，围绕目标开展智能侦察、漏洞验证与攻击路径探索。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.chainreactors.cn/assets/og.jpg">
 <link rel="canonical" href="https://www.chainreactors.cn/">
-<meta name="description" content="链式反应（ChainReactors）专注 AI 与进攻性安全研究。在这里了解 Cyber、IoM 和 CyberGuard，查阅团队的开源工具、技术文档和研究文章。">
-<!-- Organization Schema -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "链式反应 ChainReactors",
-  "legalName": "杭州链式反应科技有限公司",
-  "alternateName": ["ChainReactors", "链式反应", "chainreactors.cn"],
-  "url": "https://www.chainreactors.cn/",
-  "logo": "https://www.chainreactors.cn/assets/chainreactors-favicon.png",
-  "description": "链式反应（ChainReactors）专注 AI 与进攻性安全研究。在这里了解 Cyber、IoM 和 CyberGuard，查阅团队的开源工具、技术文档和研究文章。",
-  "sameAs": [
-    "https://www.chainreactors.ai/",
-    "https://github.com/chainreactors"
-  ]
-}
-</script>
-<link rel="stylesheet" href="/shared/home-core.css?v=20261209-ext">
-
-<!-- cr:shared:start -->
-<link rel="stylesheet" href="/shared/site.css?v=20261210-demo-contact">
-<script src="/shared/site.js?v=20261210-demo-contact" defer></script>
-<link rel="stylesheet" href="/shared/home.css?v=20261207-lang-menu">
-<script src="/shared/home-scroll.js?v=20261207-lang-menu" defer></script>
-<!-- cr:shared:end -->
+<link rel="alternate" hreflang="en" href="https://www.chainreactors.cn/en/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/sc-0.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.afa78d8f.css">
+<link rel="modulepreload" href="/assets/js.808bc2c0/arc.js"><link rel="modulepreload" href="/assets/js.808bc2c0/blog.js"><link rel="modulepreload" href="/assets/js.808bc2c0/cg.js"><link rel="modulepreload" href="/assets/js.808bc2c0/cy.js"><link rel="modulepreload" href="/assets/js.808bc2c0/dial.js"><link rel="modulepreload" href="/assets/js.808bc2c0/fission.js"><link rel="modulepreload" href="/assets/js.808bc2c0/guard.js"><link rel="modulepreload" href="/assets/js.808bc2c0/intel.js"><link rel="modulepreload" href="/assets/js.808bc2c0/pills.js"><link rel="modulepreload" href="/assets/js.808bc2c0/reel.js"><link rel="modulepreload" href="/assets/js.808bc2c0/stone.js"><link rel="modulepreload" href="/assets/js.808bc2c0/swarm.js">
+<script type="module" src="/assets/js.808bc2c0/main.js"></script>
 </head>
-<body>
-<div id="story-stage">
-<canvas id="gl" aria-hidden="true"></canvas>
-<div class="scrim" aria-hidden="true"></div>
-<a class="ui mark" href="./" aria-label="CHAINREACTORS.AI"><svg aria-hidden="true" focusable="false" viewBox="-47 -41 82 82"><defs><linearGradient id="crFadeTop" gradientUnits="userSpaceOnUse" x1="-48.20" y1="0" x2="-10" y2="0"><stop offset="0.0" stop-color="#FFFFFF" stop-opacity="0.000"/><stop offset="0.2" stop-color="#FFFFFF" stop-opacity="0.104"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.500"/><stop offset="0.8" stop-color="#FFFFFF" stop-opacity="0.896"/><stop offset="1.0" stop-color="#FFFFFF" stop-opacity="1.000"/></linearGradient></defs><path fill="url(#crFadeTop)" d="M-44 4.20L-10 4.20A4.2 4.2 0 0 0 -10 -4.20L-44 -4.20A4.2 4.2 0 0 0 -44 4.20ZM-7.03 -2.97L-19.03 -14.97A4.2 4.2 0 0 0 -24.97 -9.03L-12.97 2.97A4.2 4.2 0 0 0 -7.03 -2.97ZM-12.97 -2.97L-24.97 9.03A4.2 4.2 0 0 0 -19.03 14.97L-7.03 2.97A4.2 4.2 0 0 0 -12.97 -2.97Z"/><path fill="#FFFFFF" d="M5.8 -21L5.8 -30A3.8 3.8 0 0 0 -1.8 -30L-1.8 -21A3.8 3.8 0 0 0 5.8 -21ZM19.81 -9.43L26.69 -16.31A3.8 3.8 0 0 0 21.31 -21.69L14.43 -14.81A3.8 3.8 0 0 0 19.81 -9.43ZM14.43 14.81L21.31 21.69A3.8 3.8 0 0 0 26.69 16.31L19.81 9.43A3.8 3.8 0 0 0 14.43 14.81ZM-1.8 21L-1.8 30A3.8 3.8 0 0 0 5.8 30L5.8 21A3.8 3.8 0 0 0 -1.8 21Z"/><path fill="#D61534" d="M20 3.8L30 3.8A3.8 3.8 0 0 0 30 -3.8L20 -3.8A3.8 3.8 0 0 0 20 3.8Z"/></svg><span><b>CHAINREACTORS</b><i>.AI</i></span></a>
-<div class="ui tr">
-  <div class="sys"><button type="button" class="sysb" aria-expanded="false" aria-controls="sysm"><span data-i18n="sys">探索</span><i aria-hidden="true"></i></button>
-    <nav class="sysm" id="sysm" aria-label="Explore" hidden>
-      <a href="https://cyber.chainreactors.cn/login">Cyber</a>
-      <a href="./reactor/#products">IoM<span class="pn" data-i18n="pnIomShort">恶联网</span></a>
-      <a href="./reactor/#products">CyberGuard<span class="pn" data-i18n="pnGuardShort">面壁者</span></a>
-      <a href="./reactor/">Open Source<span class="pn" data-i18n="pnOs">开源生态</span></a>
-      <div class="sysd" role="separator"></div>
-      <a href="./reactor/#blog">Blog</a>
-      <a href="https://github.com/chainreactors" target="_blank" rel="noopener">GitHub<span class="ext">↗</span></a>
-      <a href="./recruitment.html">Join Us<span class="pn" data-i18n="pnJoin">加入我们</span></a>
-    </nav>
-  </div>
-  <div class="lang" role="group" aria-label="Language"><button type="button" data-set="zh" aria-pressed="true">中</button><i>/</i><button type="button" data-set="en" aria-pressed="false">EN</button><i>/</i><button type="button" data-set="ja" aria-pressed="false">JP</button></div>
-</div>
-<div class="ui gauge" aria-hidden="true">
-  <span class="tk t1"></span><span class="tk t4"></span><span class="tk t3"></span><span class="tk t2"></span><span class="tk t0"></span>
-  <span class="lb l1">10<sup>14</sup></span><span class="lb l0">10<sup>0</sup></span>
-  <span class="nd"></span>
-  <span class="kv"><b>10</b><sup class="kn">0.0</sup><em>临界</em></span>
-  <span class="sc"></span>
-</div>
-<section class="copy">
-  <div class="beat" data-k="b0">
-    <h1 class="hero-title"><span class="l">致力于创造能攻破</span><span class="l">全球所有系统的<strong class="kw">AI黑客</strong></span></h1>
-    <nav class="pr hero-products" aria-label="Explore">
-      <a class="cyber-link" href="./demo/?source=home_hero"><span class="product-name"><i aria-hidden="true"></i>Cyber</span><span class="trial-note" data-i18n="cyberTrial">预约演示</span><em aria-hidden="true">↗</em></a>
-      <a href="./reactor/#products">IoM<span class="pn" data-i18n="pnIom">恶联网 · 敬请期待</span></a>
-      <a href="./reactor/#products">CyberGuard<span class="pn" data-i18n="pnGuard">面壁者 · 敬请期待</span></a>
-      <a href="./reactor/">Open Source<span class="pn" data-i18n="pnOs">开源生态</span><em aria-hidden="true">↗</em></a>
-      <a class="guardian-link" href="./guardian/"><i aria-hidden="true"></i>Guardian<span class="pn" data-i18n="pnGuardian">开源守护计划</span><em aria-hidden="true">↗</em></a>
-    </nav>
-  </div>
-  <p class="beat" data-k="b1"></p>
-  <p class="beat sm" data-k="b3"></p>
-  <p class="beat sm" data-k="b5"></p>
-  <p class="beat sm" data-k="c6"></p>
-  <p class="beat sm" data-k="c11"></p>
-</section>
-<div class="fin" role="region" aria-label="CHAINREACTORS">
-  <i class="ax al" aria-hidden="true"></i><i class="ax ar" aria-hidden="true"></i>
-  <svg class="mk" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-47 -41 82 82" role="img"><g><defs><linearGradient id="crFadeEnd" gradientUnits="userSpaceOnUse" x1="-47.70" y1="0" x2="-10" y2="0"><stop offset="0.0" stop-color="#FFFFFF" stop-opacity="0.000"/><stop offset="0.1" stop-color="#FFFFFF" stop-opacity="0.028"/><stop offset="0.2" stop-color="#FFFFFF" stop-opacity="0.104"/><stop offset="0.3" stop-color="#FFFFFF" stop-opacity="0.216"/><stop offset="0.4" stop-color="#FFFFFF" stop-opacity="0.352"/><stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.500"/><stop offset="0.6" stop-color="#FFFFFF" stop-opacity="0.648"/><stop offset="0.7" stop-color="#FFFFFF" stop-opacity="0.784"/><stop offset="0.8" stop-color="#FFFFFF" stop-opacity="0.896"/><stop offset="0.9" stop-color="#FFFFFF" stop-opacity="0.972"/><stop offset="1.0" stop-color="#FFFFFF" stop-opacity="1.000"/></linearGradient></defs><path fill="url(#crFadeEnd)" d="M-44 3.70L-10 3.70A3.7 3.7 0 0 0 -10 -3.70L-44 -3.70A3.7 3.7 0 0 0 -44 3.70ZM-7.38 -2.62L-19.38 -14.62A3.7 3.7 0 0 0 -24.62 -9.38L-12.62 2.62A3.7 3.7 0 0 0 -7.38 -2.62ZM-12.62 -2.62L-24.62 9.38A3.7 3.7 0 0 0 -19.38 14.62L-7.38 2.62A3.7 3.7 0 0 0 -12.62 -2.62Z"/><path fill="#FFFFFF" d="M5.4 -18L5.4 -30A3.4 3.4 0 0 0 -1.4 -30L-1.4 -18A3.4 3.4 0 0 0 5.4 -18ZM17.4 -7.6L26.4 -16.6A3.4 3.4 0 0 0 21.6 -21.4L12.6 -12.4A3.4 3.4 0 0 0 17.4 -7.6ZM12.6 12.4L21.6 21.4A3.4 3.4 0 0 0 26.4 16.6L17.4 7.6A3.4 3.4 0 0 0 12.6 12.4ZM-1.4 18L-1.4 30A3.4 3.4 0 0 0 5.4 30L5.4 18A3.4 3.4 0 0 0 -1.4 18Z"/><path fill="#D61534" d="M17 3.4L30 3.4A3.4 3.4 0 0 0 30 -3.4L17 -3.4A3.4 3.4 0 0 0 17 3.4Z"/></g></svg>
-  <div class="ft">
-    <div class="nm">CHAINREACTORS</div>
-    <p class="tg"></p>
-    <p class="sub"></p>
-    <nav class="pr" aria-label="Explore">
-      <a class="cyber-link" href="./demo/?source=home_footer"><span class="product-name"><i aria-hidden="true"></i>Cyber</span><span class="trial-note" data-i18n="cyberTrial">预约演示</span><em aria-hidden="true">↗</em></a>
-      <a href="./reactor/#products">IoM<span class="pn" data-i18n="pnIom">恶联网 · 敬请期待</span></a>
-      <a href="./reactor/#products">CyberGuard<span class="pn" data-i18n="pnGuard">面壁者 · 敬请期待</span></a>
-      <a href="./reactor/">Open Source<span class="pn" data-i18n="pnOs">开源生态</span><em aria-hidden="true">↗</em></a>
-      <a class="guardian-link" href="./guardian/"><i aria-hidden="true"></i>Guardian<span class="pn" data-i18n="pnGuardian">开源守护计划</span><em aria-hidden="true">↗</em></a>
-    </nav>
-  </div>
-
-  <footer class="site-foot" id="footer">
-    <div class="f-in">
-      <div class="f-grid">
-        <div class="f-col">
-          <a class="f-brand" href="./"><b>CHAINREACTORS</b><i>.AI</i></a>
-          <p class="f-desc" data-i18n="fdesc">专注 AI 与进攻性安全。从实战出发，做开源工具、Agent 与安全产品。</p>
-          <div class="f-pills">
-            <a href="https://github.com/chainreactors" target="_blank" rel="noopener">GITHUB <em>↗</em></a>
-          </div>
-        </div>
-        <div class="f-col">
-          <h3 data-i18n="fexp">探索</h3>
-          <ul class="f-links">
-            <li><a href="./reactor/#open-source" data-i18n="fmos">开源生态</a></li>
-            <li><a href="./guardian/" data-i18n="fmgu">开源守护计划</a></li>
-            <li><a href="./reactor/#blog">Blog</a></li>
-            <li><a href="./reactor/#products" data-i18n="fmpt">产品总览</a></li>
-            <li><a href="https://www.chainreactors.cn/wiki/" target="_blank" rel="noopener" data-i18n="fmnx">Wiki ↗</a></li>
-          </ul>
-        </div>
-        <div class="f-col">
-          <h3 data-i18n="fcnt">联系我们</h3>
-          <ul class="f-links mono">
-            <li><a href="mailto:business@chainreactors.ai">business@chainreactors.ai</a></li>
-            <li><a href="mailto:opensource@chainreactors.ai">opensource@chainreactors.ai</a></li>
-            <li><a href="mailto:joinus@chainreactors.ai">joinus@chainreactors.ai</a></li>
-          </ul>
-        </div>
-        <div class="f-col">
-          <h3 data-i18n="fjoin">加入我们</h3>
-          <p class="f-join-p" data-i18n="fjoinp">实习与全职长期开放，欢迎一起来做有意思的事。</p>
-          <a class="f-join-a" href="./recruitment.html"><span data-i18n="fjoina">查看在招岗位</span> <span aria-hidden="true">↗</span></a>
+<body data-ground="ink">
+<a class="skip" href="#main">跳到正文</a>
+<div class="banner"><p>让企业防御在攻防循环中自我进化——先于攻击者，构建AI防御. <a href="/cyber/">了解 CYBER →</a></p></div>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="logo" href="/"><img src="/assets/logo.png" width="960" height="129" alt="CHAINREACTORS"></a>
+    <button class="burger" aria-expanded="false" aria-controls="menu"><span class="sr">菜单</span><i></i><i></i></button>
+    <nav id="menu" aria-label="主导航">
+      <div class="drop">
+        <button aria-expanded="false" aria-controls="drop-products">产品<svg class="ar caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button>
+        <div class="drop-panel" id="drop-products">
+          <a href="/cyber/" data-tone="wine"><b>CYBER</b><span>企业安全验证平台</span></a>
+          <a href="/cyberguard/" data-tone="red"><b>CyberGuard</b><span>智能体行动护栏</span></a>
         </div>
       </div>
-      <div class="f-bar">
-        <span class="f-copy" data-i18n="fcopy">© 2026 CHAINREACTORS · 杭州链式反应科技有限公司</span>
-        <a class="f-icp" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">浙ICP备2026093804号</a>
-        <button type="button" class="f-top" id="topBtn"><span data-i18n="ftop">返回顶部</span> <i>↑</i></button>
+      <a href="/guardian/">开源守护计划</a>
+      <a href="/intel/">全球攻击日报</a>
+      <a href="/blog/">BLOG</a>
+      <a href="/join/">加入我们</a>
+      <a href="https://github.com/chainreactors" target="_blank" rel="noopener">GitHub<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
+      <a class="lang" href="/en/" lang="en">EN</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero" data-arc="home">
+  <canvas aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <div class="hero-title">
+      <p class="lead-en" lang="en">AI-NATIVE OFFENSIVE SECURITY</p>
+      <h1>过去、现在、未来，<br>进攻始终是最好的防御</h1>
+    </div>
+    <div class="hero-side">
+      <p>CYBER 在明确授权边界内，围绕目标开展智能侦察、漏洞验证与攻击路径探索，让安全团队看到风险如何发生，并获得可回溯的证据与修复依据。</p>
+      <a class="btn btn-solid" href="https://cyber.chainreactors.cn/register" target="_blank" rel="noopener"><span>注册 CYBER</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M12.5 5.5 19 12l-6.5 6.5"/></svg></a>
+    </div>
+  </div>
+</section>
+<div class="or" style="--ra0:2;--la0:1;--ra1:3;--la1:1;--ra2:5;--la2:1;--rb0:4;--lb0:1;--rb1:4;--lb1:1;--rb2:7;--lb2:1;--from:-23.05deg;--to:7.83deg">
+  <div class="or-in">
+    <svg class="or-arc" viewBox="-500 -140 2000 900" aria-hidden="true"><defs>
+<radialGradient id="or-1" gradientUnits="userSpaceOnUse" cx="800" cy="2350" r="2470"><stop offset="0.82996" stop-color="#6E1224" stop-opacity="0"/><stop offset="0.90688" stop-color="#6E1224" stop-opacity="0.22"/><stop offset="0.94332" stop-color="#8c1628" stop-opacity="0.5"/><stop offset="0.95121" stop-color="#D61534" stop-opacity="0.62"/><stop offset="0.95162" stop-color="#D61534" stop-opacity="0.34"/><stop offset="0.96356" stop-color="#D61534" stop-opacity="0.13"/><stop offset="1.00000" stop-color="#D61534" stop-opacity="0"/></radialGradient>
+<radialGradient id="or-2" gradientUnits="userSpaceOnUse" cx="800" cy="2350" r="2400"><stop offset="0.95833" stop-color="#FF8F28" stop-opacity="0"/><stop offset="0.97417" stop-color="#FF8F28" stop-opacity="0.22"/><stop offset="0.97896" stop-color="#FFB060" stop-opacity="0.8"/><stop offset="0.97938" stop-color="#FFB060" stop-opacity="0.5"/><stop offset="0.98250" stop-color="#FF8F28" stop-opacity="0.16"/><stop offset="1.00000" stop-color="#FF8F28" stop-opacity="0"/></radialGradient>
+<linearGradient id="or-3" gradientUnits="userSpaceOnUse" x1="-60" x2="1500" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0.1"/><stop offset="0.3" stop-color="#fff" stop-opacity="0.55"/><stop offset="0.55" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0.2"/></linearGradient><linearGradient id="or-4" gradientUnits="userSpaceOnUse" x1="-60" x2="1500" y1="0" y2="0"><stop offset="0.12" stop-color="#fff" stop-opacity="0"/><stop offset="0.4" stop-color="#fff" stop-opacity="0.4"/><stop offset="0.55" stop-color="#fff" stop-opacity="1"/><stop offset="0.7" stop-color="#fff" stop-opacity="0.6"/><stop offset="1" stop-color="#fff" stop-opacity="0.1"/></linearGradient>
+<linearGradient id="or-5" gradientUnits="userSpaceOnUse" x1="-60" x2="1500" y1="0" y2="0"><stop offset="0" stop-color="#6E1224" stop-opacity="0"/><stop offset="0.22" stop-color="#D61534" stop-opacity="0.85"/><stop offset="0.42" stop-color="#FF8F28" stop-opacity="1"/><stop offset="0.55" stop-color="#FFF0DC" stop-opacity="1"/><stop offset="0.69" stop-color="#FFB877" stop-opacity="1"/><stop offset="1" stop-color="#D61534" stop-opacity="0.2"/></linearGradient></defs>
+<mask id="or-3m" maskUnits="userSpaceOnUse" x="-500" y="-140" width="2000" height="900"><rect x="-500" y="-140" width="2000" height="900" fill="url(#or-3)"/></mask><rect x="-500" y="-140" width="2000" height="900" fill="url(#or-1)" mask="url(#or-3m)"/><mask id="or-4m" maskUnits="userSpaceOnUse" x="-500" y="-140" width="2000" height="900"><rect x="-500" y="-140" width="2000" height="900" fill="url(#or-4)"/></mask><rect x="-500" y="-140" width="2000" height="900" fill="url(#or-2)" mask="url(#or-4m)"/><path d="M-500 392.32280495481064A2350 2350 0 0 1 1500 106.67657258254425" fill="none" stroke="url(#or-5)" vector-effect="non-scaling-stroke"/></svg><span class="or-run" aria-hidden="true"></span>
+    <section class="or-a" aria-labelledby="or-a"><h2 id="or-a" style="--f0:inline;--f1:inline;--f2:inline"><span>先攻击者</span><span>一步的企业</span></h2><ul role="list" style="--k0:1.0296;--k1:1.0998;--k2:0.968"><li style="--x0:0.1;--o0:50.2;--y0:0.1067;--e0:-15.7;--r0:1;--d0:0.59s;--n0:0.08;--x1:0.272;--o1:16.0;--y1:0.0601;--e1:-3.7;--r1:2;--d1:0.99s;--n1:0.23;--x2:0.5;--o2:-19.0;--y2:0.0192;--e2:2.4;--r2:4;--d2:1.50s;--n2:0.52"><i role="img" aria-label="拓竹科技" style="--w:97.5646;--h:28.2505;--m:url('/assets/logos/bambu-lab.svg')"></i></li><li style="--x0:0.2427;--o0:50.3;--y0:0.067;--e0:-12.3;--r0:1;--d0:0.86s;--n0:0.21;--x1:0.5;--o1:9.3;--y1:0.0192;--e1:-1.2;--r1:2;--d1:1.39s;--n1:0.62;--x2:0.945;--o2:-76.8;--y2:0.0045;--e2:-4.7;--r2:4;--d2:2.09s;--n2:1.00"><i role="img" aria-label="微众银行" style="--w:158.6072;--h:15.7622;--m:url('/assets/logos/webank.png')"></i></li><li style="--x0:0.3853;--o0:48.8;--y0:0.0369;--e0:-8.8;--r0:1;--d0:1.12s;--n0:0.44;--x1:0.728;--o1:-11.1;--y1:0.0011;--e1:0.3;--r1:2;--d1:1.76s;--n1:0.96;--x2:0.055;--o2:57.8;--y2:0.1212;--e2:-19.3;--r2:3;--d2:0.87s;--n2:0.11"><i role="img" aria-label="拉卡拉" style="--w:94.4316;--h:20.5016;--m:url('/assets/logos/lakala.png')"></i></li><li style="--x0:0.528;--o0:12.0;--y0:0.0158;--e0:-1.4;--r0:1;--d0:1.34s;--n0:0.67;--x1:0.956;--o1:-59.4;--y1:0.0052;--e1:-4.0;--r1:2;--d1:2.07s;--n1:0.96;--x2:0.5;--o2:-19.0;--y2:0.0192;--e2:2.4;--r2:3;--d2:1.40s;--n2:0.52"><b>传化集团</b></li><li style="--x0:0.6707;--o0:-22.0;--y0:0.0036;--e0:1.2;--r0:1;--d0:1.55s;--n0:0.89;--x1:0.044;--o1:55.0;--y1:0.1249;--e1:-18.7;--r1:1;--d1:0.54s;--n1:0.07;--x2:0.945;--o2:-76.8;--y2:0.0045;--e2:-4.7;--r2:3;--d2:1.99s;--n2:1.00"><b class="or-abc">PalmPay</b></li><li style="--x0:0.8133;--o0:-40.9;--y0:0;--e0:-0.2;--r0:1;--d0:1.79s;--n0:1.00;--x1:0.272;--o1:16.0;--y1:0.0601;--e1:-3.7;--r1:1;--d1:0.89s;--n1:0.23;--x2:0.055;--o2:57.8;--y2:0.1212;--e2:-19.3;--r2:2;--d2:0.77s;--n2:0.11"><i role="img" aria-label="刀锋互娱" style="--w:119.3985;--h:24.4224;--m:url('/assets/logos/dofun.png')"></i></li><li style="--x0:0.956;--o0:-55.6;--y0:0.0052;--e0:-3.7;--r0:1;--d0:2.03s;--n0:0.92;--x1:0.5;--o1:9.3;--y1:0.0192;--e1:-1.2;--r1:1;--d1:1.29s;--n1:0.62;--x2:0.5;--o2:-19.0;--y2:0.0192;--e2:2.4;--r2:2;--d2:1.30s;--n2:0.52"><b>万宗网络</b></li><li style="--x0:0.1;--o0:50.2;--y0:0.1067;--e0:-15.7;--r0:0;--d0:0.49s;--n0:0.08;--x1:0.728;--o1:-11.1;--y1:0.0011;--e1:0.3;--r1:1;--d1:1.66s;--n1:0.96;--x2:0.945;--o2:-76.8;--y2:0.0045;--e2:-4.7;--r2:2;--d2:1.89s;--n2:1.00"><b>思而听</b></li><li style="--x0:0.2427;--o0:50.3;--y0:0.067;--e0:-12.3;--r0:0;--d0:0.76s;--n0:0.21;--x1:0.956;--o1:-59.4;--y1:0.0052;--e1:-4.0;--r1:1;--d1:1.97s;--n1:0.96;--x2:0.055;--o2:57.8;--y2:0.1212;--e2:-19.3;--r2:1;--d2:0.67s;--n2:0.11"><b>美天科技</b></li><li style="--x0:0.3853;--o0:48.8;--y0:0.0369;--e0:-8.8;--r0:0;--d0:1.02s;--n0:0.44;--x1:0.044;--o1:55.0;--y1:0.1249;--e1:-18.7;--r1:0;--d1:0.44s;--n1:0.07;--x2:0.5;--o2:-19.0;--y2:0.0192;--e2:2.4;--r2:1;--d2:1.20s;--n2:0.52"><b>素泰铠瓴</b></li><li style="--x0:0.528;--o0:12.0;--y0:0.0158;--e0:-1.4;--r0:0;--d0:1.24s;--n0:0.67;--x1:0.272;--o1:16.0;--y1:0.0601;--e1:-3.7;--r1:0;--d1:0.79s;--n1:0.23;--x2:0.945;--o2:-76.8;--y2:0.0045;--e2:-4.7;--r2:1;--d2:1.79s;--n2:1.00"><b>碧凌安全</b></li><li style="--x0:0.6707;--o0:-22.0;--y0:0.0036;--e0:1.2;--r0:0;--d0:1.45s;--n0:0.89;--x1:0.5;--o1:9.3;--y1:0.0192;--e1:-1.2;--r1:0;--d1:1.19s;--n1:0.62;--x2:0.055;--o2:57.8;--y2:0.1212;--e2:-19.3;--r2:0;--d2:0.57s;--n2:0.11"><b>晓安科技</b></li><li style="--x0:0.8133;--o0:-40.9;--y0:0;--e0:-0.2;--r0:0;--d0:1.69s;--n0:1.00;--x1:0.728;--o1:-11.1;--y1:0.0011;--e1:0.3;--r1:0;--d1:1.56s;--n1:0.96;--x2:0.5;--o2:-19.0;--y2:0.0192;--e2:2.4;--r2:0;--d2:1.10s;--n2:0.52"><b>中金安服</b></li><li style="--x0:0.956;--o0:-55.6;--y0:0.0052;--e0:-3.7;--r0:0;--d0:1.93s;--n0:0.92;--x1:0.956;--o1:-59.4;--y1:0.0052;--e1:-4.0;--r1:0;--d1:1.87s;--n1:0.96;--x2:0.945;--o2:-76.8;--y2:0.0045;--e2:-4.7;--r2:0;--d2:1.69s;--n2:1.00"><i role="img" aria-label="荣登信息" style="--w:108;--h:27;--m:url('/assets/logos/topping.png')"></i></li></ul></section>
+    <section class="or-b" aria-labelledby="or-b"><h2 id="or-b" style="--f0:inline;--f1:inline;--f2:inline"><span>先行一步的</span><span>工程师，来自</span></h2><ul role="list" class="or-left" style="--k0:0.92;--k1:0.92;--k2:0.94"><li style="--x0:0.4977;--o0:7.8;--y0:0.0195;--e0:-1.0;--r0:0;--d0:1.54s;--n0:0.68;--x1:0.272;--o1:7.8;--y1:0.0381;--e1:-1.1;--r1:0;--d1:1.18s;--n1:0.30;--x2:0.055;--o2:0.0;--y2:0.0453;--e2:0.0;--r2:0;--d2:0.84s;--n2:0.10;--l:54"><i role="img" aria-label="字节跳动" style="--w:108.7321;--h:27.8207;--m:url('/assets/logos/bytedance.svg')"></i></li><li style="--x0:0.6505;--o0:-2.0;--y0:0.0048;--e0:0.1;--r0:0;--d0:1.80s;--n0:0.92;--x1:0.5;--o1:-2.0;--y1:0.0136;--e1:0.2;--r1:0;--d1:1.56s;--n1:0.70;--x2:0.5;--o2:-22.9;--y2:0.0096;--e2:1.0;--r2:0;--d2:1.54s;--n2:0.68;--l:45"><b>科大讯飞</b></li><li style="--x0:0.956;--o0:-75.6;--y0:0.0052;--e0:-5.0;--r0:0;--d0:2.25s;--n0:0.91;--x1:0.956;--o1:-75.6;--y1:0.0052;--e1:-3.0;--r1:0;--d1:2.22s;--n1:0.93;--x2:0.945;--o2:-84.6;--y2:0.0045;--e2:-1.8;--r2:0;--d2:2.11s;--n2:0.99;--l:41"><i role="img" aria-label="滴滴" style="--w:82.193;--h:24.6371;--m:url('/assets/logos/didi-zh.svg')"></i></li><li style="--x0:0.6505;--o0:-2.0;--y0:0.0048;--e0:0.1;--r0:1;--d0:1.90s;--n0:0.92;--x1:0.5;--o1:-2.0;--y1:0.0136;--e1:0.2;--r1:1;--d1:1.66s;--n1:0.70;--x2:0.5;--o2:-22.9;--y2:0.0096;--e2:1.0;--r2:1;--d2:1.66s;--n2:0.70;--l:48"><i role="img" aria-label="比亚迪" style="--w:96.8447;--h:18.651;--m:url('/assets/logos/byd.svg')"></i></li><li style="--x0:0.4977;--o0:7.8;--y0:0.0195;--e0:-1.0;--r0:1;--d0:1.64s;--n0:0.67;--x1:0.272;--o1:7.8;--y1:0.0381;--e1:-1.1;--r1:1;--d1:1.27s;--n1:0.30;--x2:0.5;--o2:-22.9;--y2:0.0096;--e2:1.0;--r2:2;--d2:1.76s;--n2:0.70;--l:50"><i role="img" aria-label="联想" style="--w:100.6231;--h:20.1246;--m:url('/assets/logos/lenovo.png')"></i></li><li style="--x0:0.956;--o0:-75.6;--y0:0.0052;--e0:-5.0;--r0:1;--d0:2.34s;--n0:0.92;--x1:0.956;--o1:-75.6;--y1:0.0052;--e1:-3.0;--r1:1;--d1:2.30s;--n1:0.94;--x2:0.945;--o2:-84.6;--y2:0.0045;--e2:-1.8;--r2:1;--d2:2.18s;--n2:0.99;--l:34"><b>米哈游</b></li><li style="--x0:0.8033;--o0:-35.7;--y0:0;--e0:-0.0;--r0:0;--d0:2.03s;--n0:1.00;--x1:0.728;--o1:-35.7;--y1:0.0027;--e1:0.7;--r1:0;--d1:1.90s;--n1:0.98;--x2:0.945;--o2:-84.6;--y2:0.0045;--e2:-1.8;--r2:2;--d2:2.32s;--n2:0.98;--l:44"><i role="img" aria-label="Shopee" style="--w:88.9887;--h:28.0935;--m:url('/assets/logos/shopee.svg')"></i></li><li style="--x0:0.6505;--o0:-2.0;--y0:0.0048;--e0:0.1;--r0:2;--d0:2.00s;--n0:0.92;--x1:0.5;--o1:-2.0;--y1:0.0136;--e1:0.2;--r1:2;--d1:1.76s;--n1:0.70;--x2:0.5;--o2:-22.9;--y2:0.0096;--e2:1.0;--r2:3;--d2:1.84s;--n2:0.68;--l:45"><b>安克创新</b></li><li style="--x0:0.8033;--o0:-35.7;--y0:0;--e0:-0.0;--r0:1;--d0:2.13s;--n0:1.00;--x1:0.728;--o1:-35.7;--y1:0.0027;--e1:0.7;--r1:1;--d1:2.00s;--n1:0.98;--x2:0.5;--o2:-22.9;--y2:0.0096;--e2:1.0;--r2:4;--d2:1.94s;--n2:0.68;--l:45"><b>正泰集团</b></li><li style="--x0:0.8033;--o0:-35.7;--y0:0;--e0:-0.0;--r0:2;--d0:2.23s;--n0:1.00;--x1:0.728;--o1:-35.7;--y1:0.0027;--e1:0.7;--r1:2;--d1:2.10s;--n1:0.98;--x2:0.945;--o2:-84.6;--y2:0.0045;--e2:-1.8;--r2:3;--d2:2.42s;--n2:0.98;--l:45"><b>长飞光纤</b></li><li style="--x0:0.345;--o0:0.0;--y0:0.0445;--e0:0.0;--r0:0;--d0:1.27s;--n0:0.38;--x1:0.044;--o1:0.0;--y1:0.077;--e1:0.0;--r1:0;--d1:0.76s;--n1:0.07;--x2:0.055;--o2:0.0;--y2:0.0453;--e2:0.0;--r2:1;--d2:1.00s;--n2:0.12;--l:69"><i role="img" aria-label="米其林" style="--w:138.6506;--h:25.9646;--m:url('/assets/logos/michelin.svg')"></i></li><li style="--x0:0.4977;--o0:7.8;--y0:0.0195;--e0:-1.0;--r0:2;--d0:1.75s;--n0:0.69;--x1:0.272;--o1:7.8;--y1:0.0381;--e1:-1.1;--r1:2;--d1:1.39s;--n1:0.32;--x2:0.055;--o2:0.0;--y2:0.0453;--e2:0.0;--r2:2;--d2:1.07s;--n2:0.11;--l:61"><i role="img" aria-label="药明康德" style="--w:122.8566;--h:26.9115;--m:url('/assets/logos/wuxi-apptec.png')"></i></li><li style="--x0:0.956;--o0:-75.6;--y0:0.0052;--e0:-5.0;--r0:2;--d0:2.44s;--n0:0.92;--x1:0.956;--o1:-75.6;--y1:0.0052;--e1:-3.0;--r1:2;--d1:2.40s;--n1:0.94;--x2:0.945;--o2:-84.6;--y2:0.0045;--e2:-1.8;--r2:4;--d2:2.48s;--n2:0.99;--l:33"><i role="img" aria-label="得力集团" style="--w:66.9428;--h:23.901;--m:url('/assets/logos/deli.svg')"></i></li><li style="--x0:0.345;--o0:0.0;--y0:0.0445;--e0:0.0;--r0:1;--d0:1.37s;--n0:0.38;--x1:0.044;--o1:0.0;--y1:0.077;--e1:0.0;--r1:1;--d1:0.86s;--n1:0.07;--x2:0.055;--o2:0.0;--y2:0.0453;--e2:0.0;--r2:3;--d2:1.20s;--n2:0.12;--l:69"><i role="img" aria-label="中科创达" style="--w:138.2494;--h:18.0833;--m:url('/assets/logos/thundersoft.png')"></i></li><li style="--x0:0.8033;--o0:-35.7;--y0:0;--e0:-0.0;--r0:3;--d0:2.33s;--n0:1.00;--x1:0.728;--o1:-35.7;--y1:0.0027;--e1:0.7;--r1:3;--d1:2.20s;--n1:0.98;--x2:0.945;--o2:-84.6;--y2:0.0045;--e2:-1.8;--r2:5;--d2:2.62s;--n2:0.98;--l:45"><b>软通动力</b></li><li style="--x0:0.345;--o0:0.0;--y0:0.0445;--e0:0.0;--r0:2;--d0:1.47s;--n0:0.39;--x1:0.044;--o1:0.0;--y1:0.077;--e1:0.0;--r1:2;--d1:0.97s;--n1:0.07;--x2:0.055;--o2:0.0;--y2:0.0453;--e2:0.0;--r2:4;--d2:1.30s;--n2:0.12;--l:71"><i role="img" aria-label="网宿科技" style="--w:141.8729;--h:23.3043;--m:url('/assets/logos/wangsu.svg')"></i></li><li style="--x0:0.4977;--o0:7.8;--y0:0.0195;--e0:-1.0;--r0:3;--d0:1.84s;--n0:0.68;--x1:0.272;--o1:7.8;--y1:0.0381;--e1:-1.1;--r1:3;--d1:1.48s;--n1:0.31;--x2:0.055;--o2:0.0;--y2:0.0453;--e2:0.0;--r2:5;--d2:1.35s;--n2:0.10;--l:56"><i role="img" aria-label="鱼跃医疗" style="--w:112.162;--h:20.116;--m:url('/assets/logos/yuwell.png')"></i></li><li style="--x0:0.956;--o0:-75.6;--y0:0.0052;--e0:-5.0;--r0:3;--d0:2.55s;--n0:0.91;--x1:0.956;--o1:-75.6;--y1:0.0052;--e1:-3.0;--r1:3;--d1:2.51s;--n1:0.94;--x2:0.945;--o2:-84.6;--y2:0.0045;--e2:-1.8;--r2:6;--d2:2.70s;--n2:0.99;--l:39"><i role="img" aria-label="58同城" style="--w:77.477;--h:26.1368;--m:url('/assets/logos/58.png')"></i></li><li style="--x0:0.6505;--o0:-2.0;--y0:0.0048;--e0:0.1;--r0:3;--d0:2.10s;--n0:0.92;--x1:0.5;--o1:-2.0;--y1:0.0136;--e1:0.2;--r1:3;--d1:1.86s;--n1:0.70;--x2:0.5;--o2:-22.9;--y2:0.0096;--e2:1.0;--r2:5;--d2:2.05s;--n2:0.69;--l:46"><i role="img" aria-label="e签宝" style="--w:92.8157;--h:24.3089;--m:url('/assets/logos/esign.svg')"></i></li></ul></section>
+    
+  </div>
+</div>
+
+<section class="story has-word" data-ground="ink">
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <h2 class="word"><span class="sr">CYBER</span><svg class="wm" viewBox="0 -74.7 338.2 78.4" aria-hidden="true"><path class="wm-g" d="M70.1 -11.4A39.2 39.2 0 1 1 70.1 -59.6L60.4 -52.1A26.9 26.9 0 1 0 60.4 -18.9Z"/><path class="wm-g" d="M113.2 0V-28L88.4 -71H103L119.8 -40.8L136.4 -71H151L126.3 -28V0ZM160 0V-71H186.6Q199.6 -71 206.4 -66.4Q213.1 -61.8 213.1 -51.8Q213.1 -47.3 211.3 -44Q209.4 -40.6 205.9 -38.7Q202.3 -36.8 197.3 -36.6L197.3 -36.8Q206.3 -36.5 211.2 -31.8Q216.1 -27.2 216.1 -19.5Q216.1 -9.7 209.4 -4.9Q202.6 0 190.2 0ZM173 -11H189.7Q195.8 -11 199.3 -13.5Q202.9 -16 202.9 -20.9Q202.9 -25.8 199.4 -28.4Q195.8 -31 189.7 -31H173ZM173 -41.2H186.3Q192.6 -41.2 196.3 -43.6Q199.9 -46 199.9 -50.6Q199.9 -55.4 196.4 -57.7Q192.9 -60 186.3 -60H173ZM225.1 0V-71H272.9V-59.7H238.1V-41.2H271.7V-30H238.1V-11.3H273.7V0ZM282.7 0V-71H312.4Q320.1 -71 325.7 -68.4Q331.4 -65.8 334.4 -61Q337.5 -56.2 337.5 -49.7Q337.5 -44.8 335.4 -41Q333.3 -37.2 329.7 -34.9Q326.2 -32.6 321.9 -32.1L321.4 -33.1Q328.3 -33.1 332.1 -30Q335.8 -26.9 336.3 -20.5L338.2 0H324.9L323.5 -18.6Q323.1 -22.8 320.7 -24.8Q318.3 -26.8 312.7 -26.8H295.7V0ZM295.7 -38.2H311.6Q317.5 -38.2 320.8 -41Q324.1 -43.8 324.1 -48.9Q324.1 -54.1 320.7 -56.9Q317.4 -59.7 311 -59.7H295.7Z"/><circle class="wm-dot" cx="39.2" cy="-35.5" r="11.3"/></svg></h2>
+    <p class="beat"><span class="part">具备真实攻击能力的<wbr> AI Hacker</span> <span class="part">正无休止地<wbr>成群涌现、<wbr>泛滥成灾，</span></p>
+    <p class="beat"><span class="part">网络空间</span> <span class="part">逼近临界质量，</span></p>
+    <p class="beat"><span class="part">AI 时代的<wbr>攻防形态</span> <span class="part">将彻底不同往日。</span></p>
+    <div class="beat film">
+      <p class="say"><span class="part">未来的攻击者正在到来，</span> <span class="part">而我们此刻<wbr>就能解决您的安全问题</span></p>
+      <div class="screen"><img src="/assets/covers/film.webp" alt="" loading="lazy"><p><a class="reel-play" href="/assets/video/promo-desk-zh.mp4" data-tall="/assets/video/promo-phone-zh.mp4" data-wide-img="/assets/video/promo-desk-zh.jpg" data-tall-img="/assets/video/promo-phone-zh.jpg" data-close="关闭" data-name="CYBER 宣传片：先于攻击者，找到漏洞" data-note="片中界面为真实产品，界面里的数据为演示。"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>播放宣传片</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="stats" data-ground="ink">
+  <div class="wrap">
+    <div class="head"><h2>来自 CYBER 的统计</h2><a class="more" href="/cyber/">了解 CYBER<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M12.5 5.5 19 12l-6.5 6.5"/></svg></a></div>
+    <div class="stat-row">
+      <article data-tone="red"><canvas data-pills="4337" data-lit="4337" aria-hidden="true"></canvas>
+        <h3>累计发现漏洞</h3><strong>4,337</strong><p>2026 年 10 月 8 日开放申请以来</p></article>
+      <article data-tone="orange"><canvas data-pills="4337" data-lit="1433" aria-hidden="true"></canvas>
+        <h3>高危及以上漏洞</h3><strong>1,433</strong><p>约占全部漏洞的 33%</p></article>
+      <article data-tone="cream"><canvas data-pills="140" data-lit="126" aria-hidden="true"></canvas>
+        <h3>受测企业存在高危及以上风险</h3><strong>90%</strong><p>140 家中的 126 家</p></article>
+    </div>
+    <p class="note">每一格代表一个漏洞或一家企业。数据来自内测期间，见 <a href="/blog/2026/11/09/cyber_1_0_release/">CYBER 1.0 发布文章</a></p>
+  </div>
+</section>
+
+<section class="releases" data-ground="ink">
+  <div class="wrap">
+    <div class="head"><h2>文章</h2><a class="more" href="/blog/?cat=cyber">全部文章<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M12.5 5.5 19 12l-6.5 6.5"/></svg></a></div>
+    <div class="rel-row">
+      <a class="rel" href="/blog/2026/11/09/cyber_1_0_release/"><b>1.0</b><img src="/assets/covers/2026-11-09-cyber_1_0_release.webp" alt="" loading="lazy"><h3>CYBER <wbr>1.0 <wbr>发布：<wbr>AI<wbr>黑<wbr>客<wbr>正式<wbr>走入<wbr>企业<wbr>级<wbr>生产<wbr>环境</h3><time datetime="2026-11-09">2026.11.09</time></a><div class="rel rel-next"><b>1.1</b><p>发布文章敬请期待</p></div><div class="rel rel-next"><b>1.2</b><p>发布文章敬请期待</p></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a class="logo" href="/"><img src="/assets/logo.png" width="960" height="129" alt="CHAINREACTORS" loading="lazy"></a>
+      <div class="socs">
+        <button class="soc soc-wecom" aria-label="企业微信" popovertarget="pop-wecom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m17.326 8.158l-.003-.007a6.6 6.6 0 0 0-1.178-1.674c-1.266-1.307-3.067-2.19-5.102-2.417a9.3 9.3 0 0 0-2.124 0h-.001c-2.061.228-3.882 1.107-5.14 2.405a6.7 6.7 0 0 0-1.194 1.682A5.7 5.7 0 0 0 2 10.657c0 1.106.332 2.218.988 3.201l.006.01c.391.594 1.092 1.39 1.637 1.83l.983.793l-.208.875l.527-.267l.708-.358l.761.225c.467.137.955.227 1.517.29h.005q.515.06 1.026.059c.355 0 .724-.02 1.095-.06a9 9 0 0 0 1.346-.258c.095.7.43 1.337.932 1.81c-.658.208-1.352.358-2.061.436c-.442.048-.883.072-1.312.072q-.627 0-1.253-.072a10.7 10.7 0 0 1-1.861-.36l-2.84 1.438s-.29.131-.44.131c-.418 0-.702-.285-.702-.704c0-.252.067-.598.128-.84l.394-1.653c-.728-.586-1.563-1.544-2.052-2.287A7.76 7.76 0 0 1 0 10.658a7.7 7.7 0 0 1 .787-3.39a8.7 8.7 0 0 1 1.551-2.19c1.61-1.665 3.878-2.73 6.359-3.006a11.3 11.3 0 0 1 2.565 0c2.47.275 4.712 1.353 6.323 3.017a8.6 8.6 0 0 1 1.539 2.192c.466.945.769 1.937.769 2.978a3.06 3.06 0 0 0-2-.005c-.001-.644-.189-1.329-.564-2.09zm4.125 6.977l-.024-.024l-.024-.018l-.024-.018l-.096-.095a4.24 4.24 0 0 1-1.169-2.192q0-.038-.006-.075l-.006-.056l-.035-.144a1.3 1.3 0 0 0-.358-.61a1.386 1.386 0 0 0-1.957 0a1.4 1.4 0 0 0 0 1.963c.191.191.418.311.668.371c.024.012.06.012.084.012q.019 0 .041.006q.023.005.042.006a4.24 4.24 0 0 1 2.231 1.186c.048.048.096.095.131.143a.323.323 0 0 0 .466 0a.35.35 0 0 0 .036-.455m-1.05 4.37l-.025.025c-.119.096-.31.096-.453-.036a.326.326 0 0 1 0-.467c.047-.036.094-.083.141-.13l.002-.002a4.27 4.27 0 0 0 1.187-2.28q.005-.024.006-.043c0-.024 0-.06.012-.084a1.386 1.386 0 0 1 2.326-.67a1.4 1.4 0 0 1 0 1.964c-.167.18-.382.299-.608.359l-.143.036l-.057.005q-.035.006-.075.007a4.2 4.2 0 0 0-2.183 1.173l-.095.096q-.009.01-.018.024t-.018.024m-4.392-1.053l.024.024l.024.018q.015.009.024.018l.096.096a4.25 4.25 0 0 1 1.169 2.19q0 .04.006.076q.005.03.006.057l.035.143c.06.228.18.443.358.611c.537.539 1.42.539 1.957 0a1.4 1.4 0 0 0 0-1.964a1.4 1.4 0 0 0-.668-.371c-.024-.012-.06-.012-.084-.012q-.018 0-.041-.006l-.042-.006a4.25 4.25 0 0 1-2.231-1.185a1.4 1.4 0 0 1-.131-.144a.323.323 0 0 0-.466 0a.325.325 0 0 0-.036.455m1.039-4.358l.024-.024a.32.32 0 0 1 .453.035a.326.326 0 0 1 0 .467c-.047.036-.094.083-.141.13l-.002.002a4.27 4.27 0 0 0-1.187 2.281l-.006.042c0 .024 0 .06-.012.084a1.386 1.386 0 0 1-2.326.67a1.4 1.4 0 0 1 0-1.963c.166-.18.381-.3.608-.36l.143-.035q.026 0 .056-.006q.037-.005.075-.006a4.2 4.2 0 0 0 2.183-1.174l.096-.095l.018-.025z"/></svg></button><div class="pop" id="pop-wecom" popover><div><img src="/assets/wecom-qr.png" width="200" height="200" alt="企业微信二维码" loading="lazy">扫码添加企业微信</div></div>
+        <button class="soc soc-douyin" aria-label="抖音" popovertarget="pop-douyin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02c.08 1.53.63 3.09 1.75 4.17c1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97c-.57-.26-1.1-.59-1.62-.93c-.01 2.92.01 5.84-.02 8.75c-.08 1.4-.54 2.79-1.35 3.94c-1.31 1.92-3.58 3.17-5.91 3.21c-1.43.08-2.86-.31-4.08-1.03c-2.02-1.19-3.44-3.37-3.65-5.71c-.02-.5-.03-1-.01-1.49c.18-1.9 1.12-3.72 2.58-4.96c1.66-1.44 3.98-2.13 6.15-1.72c.02 1.48-.04 2.96-.04 4.44c-.99-.32-2.15-.23-3.02.37c-.63.41-1.11 1.04-1.36 1.75c-.21.51-.15 1.07-.14 1.61c.24 1.64 1.82 3.02 3.5 2.87c1.12-.01 2.19-.66 2.77-1.61c.19-.33.4-.67.41-1.06c.1-1.79.06-3.57.07-5.36c.01-4.03-.01-8.05.02-12.07"/></svg></button><div class="pop" id="pop-douyin" popover><div>抖音<br>敬请期待</div></div>
+        <button class="soc soc-xhs" aria-label="小红书" popovertarget="pop-xhs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.405 9.879c.002.016.01.02.07.019h.725a.797.797 0 0 0 .78-.972a.794.794 0 0 0-.884-.618a.795.795 0 0 0-.692.794c0 .101-.002.666.001.777m-11.509 4.808c-.203.001-1.353.004-1.685.003a2.5 2.5 0 0 1-.766-.126a.025.025 0 0 0-.03.014L7.7 16.127a.025.025 0 0 0 .01.032c.111.06.336.124.495.124c.66.01 1.32.002 1.981 0q.017 0 .023-.015l.712-1.545a.025.025 0 0 0-.024-.036zM.477 9.91c-.071 0-.076.002-.076.01l-.01.08c-.027.397-.038.495-.234 3.06c-.012.24-.034.389-.135.607c-.026.057-.033.042.003.112c.046.092.681 1.523.787 1.74c.008.015.011.02.017.02c.008 0 .033-.026.047-.044q.219-.282.371-.606c.306-.635.44-1.325.486-1.706c.014-.11.021-.22.03-.33l.204-2.616l.022-.293c.003-.029 0-.033-.03-.034zm7.203 3.757a1.4 1.4 0 0 1-.135-.607c-.004-.084-.031-.39-.235-3.06a.4.4 0 0 0-.01-.082c-.004-.011-.052-.008-.076-.008h-1.48c-.03.001-.034.005-.03.034l.021.293q.114 1.473.233 2.946c.05.4.186 1.085.487 1.706c.103.215.223.419.37.606c.015.018.037.051.048.049c.02-.003.742-1.642.804-1.765c.036-.07.03-.055.003-.112m3.861-.913h-.872a.126.126 0 0 1-.116-.178l1.178-2.625a.025.025 0 0 0-.023-.035l-1.318-.003a.148.148 0 0 1-.135-.21l.876-1.954a.025.025 0 0 0-.023-.035h-1.56q-.017 0-.024.015l-.926 2.068c-.085.169-.314.634-.399.938a.5.5 0 0 0-.02.191a.46.46 0 0 0 .23.378a1 1 0 0 0 .46.119h.59c.041 0-.688 1.482-.834 1.972a.5.5 0 0 0-.023.172a.47.47 0 0 0 .23.398c.15.092.342.12.475.12l1.66-.001q.017 0 .023-.015l.575-1.28a.025.025 0 0 0-.024-.035m-6.93-4.937H3.1a.032.032 0 0 0-.034.033c0 1.048-.01 2.795-.01 6.829c0 .288-.269.262-.28.262h-.74c-.04.001-.044.004-.04.047c.001.037.465 1.064.555 1.263c.01.02.03.033.051.033c.157.003.767.009.938-.014c.153-.02.3-.06.438-.132c.3-.156.49-.419.595-.765c.052-.172.075-.353.075-.533q.003-3.495-.007-6.991a.03.03 0 0 0-.032-.032zm11.784 6.896q-.002-.02-.024-.022h-1.465c-.048-.001-.049-.002-.05-.049v-4.66c0-.072-.005-.07.07-.07h.863c.08 0 .075.004.075-.074V8.393c0-.082.006-.076-.08-.076h-3.5c-.064 0-.075-.006-.075.073v1.445c0 .083-.006.077.08.077h.854c.075 0 .07-.004.07.07v4.624c0 .095.008.084-.085.084c-.37 0-1.11-.002-1.304 0c-.048.001-.06.03-.06.03l-.697 1.519s-.014.025-.008.036s.013.008.058.008q2.622.003 5.243.002c.03-.001.034-.006.035-.033zm4.177-3.43q0 .021-.02.024c-.346.006-.692.004-1.037.004q-.021-.003-.022-.024q-.006-.651-.01-1.303c0-.072-.006-.071.07-.07l.733-.003c.041 0 .081.002.12.015c.093.025.16.107.165.204c.006.431.002 1.153.001 1.153m2.67.244a1.95 1.95 0 0 0-.883-.222h-.18c-.04-.001-.04-.003-.042-.04V10.21q.001-.198-.025-.394a1.8 1.8 0 0 0-.153-.53a1.53 1.53 0 0 0-.677-.71a2.2 2.2 0 0 0-1-.258c-.153-.003-.567 0-.72 0c-.07 0-.068.004-.068-.065V7.76c0-.031-.01-.041-.046-.039H17.93s-.016 0-.023.007q-.008.008-.008.023v.546c-.008.036-.057.015-.082.022h-.95c-.022.002-.028.008-.03.032v1.481c0 .09-.004.082.082.082h.913c.082 0 .072.128.072.128v1.148s.003.117-.06.117h-1.482c-.068 0-.06.082-.06.082v1.445s-.01.068.064.068h1.457c.082 0 .076-.006.076.079v3.225c0 .088-.007.081.082.081h1.43c.09 0 .082.007.082-.08v-3.27c0-.029.006-.035.033-.035l2.323-.003a.7.7 0 0 1 .28.061a.46.46 0 0 1 .274.407c.008.395.003.79.003 1.185c0 .259-.107.367-.33.367h-1.218c-.023.002-.029.008-.028.033q.276.655.57 1.303a.05.05 0 0 0 .04.026c.17.005.34.002.51.003c.15-.002.517.004.666-.01a2 2 0 0 0 .408-.075c.59-.18.975-.698.976-1.313v-1.981q.001-.191-.034-.38c0 .078-.029-.641-.724-.998"/></svg></button><div class="pop" id="pop-xhs" popover><div>小红书<br>敬请期待</div></div>
       </div>
     </div>
-  </footer>
-</div>
-<div class="ui hint" aria-hidden="true"><span data-i18n="hint">向下</span><i></i></div>
-</div>
-<main id="track"></main>
-<script src="/shared/home-story.js?v=20261209-ext"></script>
+    <div class="foot-cols">
+      <div><h2>探索</h2>
+        <a href="/cyber/">CYBER</a><a href="/cyberguard/">CyberGuard</a><a href="/guardian/">开源守护计划</a><a href="/intel/">全球攻击日报</a><a href="/join/#about">关于公司</a><a href="https://www.chainreactors.cn/demo/" target="_blank" rel="noopener">预约演示</a></div>
+      <div><h2>联系</h2>
+        <a href="mailto:business@chainreactors.ai">联系我们</a><a href="/join/">加入我们</a></div>
+      <div><h2>关注</h2>
+        <a href="https://github.com/chainreactors" target="_blank" rel="noopener">GitHub</a><a href="/blog/">Blog</a><a href="https://www.chainreactors.cn/wiki/" target="_blank" rel="noopener">Wiki</a></div>
+      <p>以更强大的攻击能力，定义赛博空间的安全标准。</p>
+    </div>
+    <div class="foot-end">
+      <span>© Copyright 2026 - CHAINREACTORS · 杭州链式反应科技有限公司</span>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">浙ICP备2026093804号</a>
+      <a class="totop" href="#top">返回顶部 ↑</a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

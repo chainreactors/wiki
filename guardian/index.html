@@ -1,269 +1,165 @@
 <!doctype html>
-<html data-cr-page="guardian" lang="zh-CN" data-lang="zh">
+<html lang="zh-CN" data-page="guardian">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>开源守护计划 · Open Source Guardian Program · 链式反应 CHAINREACTORS</title>
-<meta name="description" content="链式反应「开源守护计划」：面向开源社区的基础设施类产品，免费提供 AI 自动化安全检测、配置审计与专业安全咨询修复服务。价值 3 万元 / 月的 CYBER 平台额度，赠送 3 个月。">
-<meta name="theme-color" content="#000000">
-<link rel="icon" href="../shared/brand.svg" type="image/svg+xml">
-<link rel="canonical" href="https://www.chainreactors.cn/guardian/">
-<meta property="og:title" content="开源守护计划 · 链式反应">
-<meta property="og:description" content="免费向开源基础设施提供 AI 安全防护服务。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开源守护计划｜链式反应</title>
+<meta name="description" content="链式反应免费向开源基础设施提供 AI 安全防护服务。">
+<meta name="theme-color" content="#111214">
+<meta property="og:title" content="开源守护计划｜链式反应">
+<meta property="og:description" content="链式反应免费向开源基础设施提供 AI 安全防护服务。">
 <meta property="og:type" content="website">
-<script>
-/* Resolve language before first paint (same sources as ../shared/site.js), and make the hidden
-   [data-gd-locale] buttons that site.js clicks work even before the 3D bundle has loaded. */
-(function () {
-  var r = document.documentElement, q = location.search, l = null;
-  r.classList.add('gd-js');
-  if (/[?&]still\b/.test(q)) r.classList.add('gd-still');
-  function set(x) {
-    var lg = x === 'en' ? 'en' : x === 'ja' ? 'ja' : 'zh';
-    r.lang = lg === 'zh' ? 'zh-CN' : lg;
-    r.setAttribute('data-lang', lg);
-  }
-  function detect() {
-    var v = '';
-    try {
-      var m = q.match(/[?&]lang=([^&#]*)/i);
-      if (m) v = decodeURIComponent(m[1]).trim().toLowerCase();
-    } catch (e) {}
-    if (v === 'zh' || v === 'en' || v === 'ja') return v;
-    try {
-      var s = (localStorage.getItem('cr-lang') || localStorage.getItem('cr-sustain-lang') || '').trim().toLowerCase();
-      if (s === 'zh' || s === 'en' || s === 'ja') return s;
-    } catch (e) {}
-    try {
-      var list = (Array.isArray(navigator.languages) && navigator.languages.length)
-        ? navigator.languages
-        : (navigator.language ? [navigator.language] : []);
-      if (!list.length) return 'zh';
-      for (var i = 0; i < list.length; i++) {
-        var c = String(list[i] || '').trim().toLowerCase();
-        if (!c) continue;
-        if (c === 'ja' || c.indexOf('ja-') === 0 || c.indexOf('ja_') === 0) return 'ja';
-        if (c === 'zh' || c.indexOf('zh-') === 0 || c.indexOf('zh_') === 0) return 'zh';
-        if (c === 'en' || c.indexOf('en-') === 0 || c.indexOf('en_') === 0) return 'en';
-      }
-      return 'en';
-    } catch (e) {}
-    return 'zh';
-  }
-  l = detect();
-  if (l === 'en' || l === 'ja') { set(l); r.classList.add('gd-l10n-wait'); setTimeout(function () { r.classList.remove('gd-l10n-wait'); }, 3000); }
-  document.addEventListener('click', function (e) {
-    var b = e.target && e.target.closest && e.target.closest('[data-gd-locale]');
-    if (b) set(b.getAttribute('data-gd-locale'));
-  });
-})();
-</script>
-<link rel="stylesheet" href="../shared/site.css?v=20261210-demo-contact">
-<link rel="stylesheet" href="./guardian.css?v=20261211-direct-apply">
-<script src="../shared/site.js?v=20261210-demo-contact" defer></script>
-<script src="./guardian-3d.js?v=20261211-direct-apply" defer></script>
+<meta property="og:image" content="https://www.chainreactors.cn/assets/og.jpg">
+<link rel="canonical" href="https://www.chainreactors.cn/guardian/">
+<link rel="alternate" hreflang="en" href="https://www.chainreactors.cn/en/guardian/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/sc-0.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.afa78d8f.css">
+<link rel="modulepreload" href="/assets/js.808bc2c0/arc.js"><link rel="modulepreload" href="/assets/js.808bc2c0/blog.js"><link rel="modulepreload" href="/assets/js.808bc2c0/cg.js"><link rel="modulepreload" href="/assets/js.808bc2c0/cy.js"><link rel="modulepreload" href="/assets/js.808bc2c0/dial.js"><link rel="modulepreload" href="/assets/js.808bc2c0/fission.js"><link rel="modulepreload" href="/assets/js.808bc2c0/guard.js"><link rel="modulepreload" href="/assets/js.808bc2c0/intel.js"><link rel="modulepreload" href="/assets/js.808bc2c0/pills.js"><link rel="modulepreload" href="/assets/js.808bc2c0/reel.js"><link rel="modulepreload" href="/assets/js.808bc2c0/stone.js"><link rel="modulepreload" href="/assets/js.808bc2c0/swarm.js">
+<script type="module" src="/assets/js.808bc2c0/main.js"></script>
 </head>
-<body id="gd-top">
-<div class="gd-locale" hidden><button type="button" data-gd-locale="zh">中</button><button type="button" data-gd-locale="en">EN</button><button type="button" data-gd-locale="ja">JP</button></div>
+<body data-ground="ink">
+<a class="skip" href="#main">跳到正文</a>
 
-<!-- 3D 舞台：WebGL 不可用时退化为 CSS 暗红晕背景 -->
-<div class="gd-stage" aria-hidden="true">
-  <canvas id="gd-canvas"></canvas>
-  <div class="gd-stage-veil"></div>
-</div>
-
-<nav class="fallback-nav" aria-label="站点导航" data-i18n-attr="aria-label:a.fallback">
-  <a class="fb-brand" href="../">CHAINREACTORS<em>.AI</em></a>
-  <span>
-    <a href="../reactor/" data-i18n="nav.os">开源生态</a>
-    <a href="../reactor/#blog">Blog</a>
-    <a href="https://github.com/chainreactors" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-  </span>
-</nav>
-
-<!-- 右侧章节进度标尺 -->
-<nav class="gd-rail" aria-label="章节导航" data-i18n-attr="aria-label:a.rail">
-  <ol>
-    <li><a href="#hero" data-rail="0"><i></i><b>01</b><span data-i18n="rail.0">守护计划</span></a></li>
-    <li><a href="#risk" data-rail="1"><i></i><b>02</b><span data-i18n="rail.1">风险态势</span></a></li>
-    <li><a href="#origin" data-rail="2"><i></i><b>03</b><span data-i18n="rail.2">开源渊源</span></a></li>
-    <li><a href="#plan" data-rail="3"><i></i><b>04</b><span data-i18n="rail.3">守护方案</span></a></li>
-    <li><a href="#apply" data-rail="4"><i></i><b>05</b><span data-i18n="rail.4">申请加入</span></a></li>
-  </ol>
-</nav>
-
-<!-- 底部章节 HUD 与动效开关 -->
-<div class="gd-hud" aria-hidden="true">
-  <span class="gd-hud-idx"><b>01</b>/05</span>
-  <span class="gd-hud-name">OPEN SOURCE GUARDIAN</span>
-  <span class="gd-hud-bar"><i></i></span>
-</div>
-<button class="gd-motion" type="button" aria-pressed="false"><i aria-hidden="true"></i><span>暂停 3D 动效</span></button>
-
-<main id="cr-main">
-
-  <!-- 01 HERO -->
-  <section class="gd-sec gd-hero" id="hero" data-chapter="0" aria-labelledby="hero-title">
-    <div class="wrap">
-      <div class="hero-copy">
-        <p class="eyebrow rv"><i class="dot"></i><span data-i18n="hero.eyebrow">OPEN SOURCE GUARDIAN PLAN · <span class="cjk">开源守护计划</span></span></p>
-        <h1 id="hero-title" class="hero-title rv" data-i18n="hero.title">开源<em>守护</em>计划</h1>
-        <p class="hero-sub rv" data-i18n="hero.sub">链式反应：免费向开源基础设施提供 <em>AI 安全防护服务</em></p>
-        <p class="lead rv" data-i18n="hero.lead">近期，链式反应关注到全球多个开源社区和开发者基础设施正在遭受AI恶意攻击，不少开源项目的维护者被迫投入大量精力应对安全问题甚至停运，基础设施承压严重。</p>
-        <div class="pr rv">
-          <a class="primary" href="#apply"><span data-i18n="hero.cta">申请加入守护计划</span><span class="ar">↓</span></a>
-          <a href="https://cyber.chainreactors.cn/login" target="_blank" rel="noopener noreferrer"><span data-i18n="hero.cyber">了解 CYBER</span><span class="ar">↗</span></a>
-          <a href="../reactor/"><span data-i18n="hero.os">开源生态</span><span class="ar">↗</span></a>
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="logo" href="/"><img src="/assets/logo.png" width="960" height="129" alt="CHAINREACTORS"></a>
+    <button class="burger" aria-expanded="false" aria-controls="menu"><span class="sr">菜单</span><i></i><i></i></button>
+    <nav id="menu" aria-label="主导航">
+      <div class="drop">
+        <button aria-expanded="false" aria-controls="drop-products">产品<svg class="ar caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button>
+        <div class="drop-panel" id="drop-products">
+          <a href="/cyber/" data-tone="wine"><b>CYBER</b><span>企业安全验证平台</span></a>
+          <a href="/cyberguard/" data-tone="red"><b>CyberGuard</b><span>智能体行动护栏</span></a>
         </div>
       </div>
-      <ul class="perks rv" aria-label="关键权益速览" data-i18n-attr="aria-label:a.perks">
-        <li><span class="k" data-i18n="perk.k1">价值</span><strong class="fig" data-i18n="perk.v1"><b>3</b><small>万元 / 月</small></strong><span class="c" data-i18n="perk.c1">CYBER 平台免费额度</span></li>
-        <li><span class="k" data-i18n="perk.k2">赠送</span><strong class="fig" data-i18n="perk.v2"><b>3</b><small>个月</small></strong><span class="c" data-i18n="perk.c2">免费赠送周期</span></li>
-        <li><span class="k" data-i18n="perk.k3">附加</span><strong data-i18n="perk.v3">专业安全团队</strong><span class="c" data-i18n="perk.c3">修复方案及协助修复</span></li>
-        <li><span class="k" data-i18n="perk.k4">门槛</span><strong data-i18n="perk.v4">零复杂流程</strong><span class="c" data-i18n="perk.c4">服务开源社区即可申请</span></li>
-      </ul>
+      <a href="/guardian/" aria-current="page">开源守护计划</a>
+      <a href="/intel/">全球攻击日报</a>
+      <a href="/blog/">BLOG</a>
+      <a href="/join/">加入我们</a>
+      <a href="https://github.com/chainreactors" target="_blank" rel="noopener">GitHub<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
+      <a class="lang" href="/en/guardian/" lang="en">EN</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="gw">
+  <div class="gw-rail"><div class="gw-view"><canvas aria-hidden="true"></canvas><svg class="gw-still" viewBox="-900 -500 1800 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="gw-g"><stop stop-color="#ff8f28" stop-opacity=".55"/><stop offset=".35" stop-color="#d61534" stop-opacity=".2"/><stop offset="1" stop-color="#d61534" stop-opacity="0"/></radialGradient><linearGradient id="gw-f" x2="0" y2="1"><stop stop-color="#111214"/><stop offset="1" stop-color="#111214" stop-opacity="0"/></linearGradient></defs><g class="gw-still-g"><ellipse cx="0" cy="81" rx="620" ry="60" fill="url(#gw-g)"/><path fill="#642010" d="M-256 -903L-120 -966L-15 -858L-142 -808z"/><path fill="#501810" d="M-262 -728L-182 -759L-65 -673L-141 -649z"/><path fill="#541c10" d="M-267 -833L-223 -848L-113 -746L-153 -735z"/><path fill="#682410" d="M-315 -875L-225 -911L-92 -783L-174 -757z"/><path fill="#642010" d="M-268 -665L-167 -697L-78 -631L-174 -605z"/><path fill="#541c10" d="M-236 -910L-58 -972L4 -886L-163 -834z"/><path fill="#682410" d="M-297 -776L-165 -821L-80 -742L-204 -705zM-222 -849L-127 -882L-23 -770L-109 -744z"/><path fill="#541c10" d="M-118 -966L72 -1054L163 -926L-12 -858z"/><path fill="#642010" d="M-180 -760L-103 -789L2 -701L-69 -678z"/><path fill="#5c1c10" d="M-223 -911L-118 -953L7 -812L-87 -781z"/><path fill="#682410" d="M-459 -1072L-406 -1104L-208 -927L-258 -904z"/><path fill="#581c10" d="M-165 -698L-93 -721L-10 -652L-78 -633z"/><path fill="#642010" d="M-269 -641L-192 -664L-77 -584L-149 -566z"/><path fill="#682410" d="M-56 -973L120 -1034L173 -930L11 -880z"/><path fill="#5c1c10" d="M-125 -883L-6 -925L88 -800L-19 -768zM-164 -822L-53 -860L28 -770L-75 -739z"/><path fill="#541c10" d="M-102 -790L-10 -826L92 -727L7 -700z"/><path fill="#682410" d="M-91 -721L-36 -739L44 -666L-7 -652z"/><path fill="#642010" d="M-429 -834L-384 -856L-224 -745L-267 -728z"/><path fill="#682410" d="M74 -1055L187 -1108L266 -971L163 -930z"/><path fill="#5c1c10" d="M-404 -1105L-330 -1151L-138 -959L-207 -928z"/><path fill="#642010" d="M-424 -863L-320 -905L-209 -808L-306 -774zM-349 -901L-272 -931L-197 -859L-270 -833z"/><path fill="#501810" d="M-116 -954L33 -1014L141 -856L9 -813zM-4 -925L49 -944L136 -817L88 -803z"/><path fill="#5c1c10" d="M-360 -1048L-214 -1109L-99 -960L-231 -913zM122 -1035L257 -1082L296 -973L173 -934zM-34 -739L20 -757L98 -679L48 -665z"/><path fill="#501810" d="M-437 -987L-358 -1025L-235 -909L-309 -879z"/><path fill="#682410" d="M-8 -826L73 -857L166 -754L92 -730z"/><path fill="#581c10" d="M-190 -665L-29 -714L78 -617L-69 -580z"/><path fill="#501810" d="M-122 -610L-34 -637L45 -579L-38 -557zM-397 -745L-237 -806L-120 -713L-271 -665z"/><path fill="#642010" d="M51 -945L152 -981L226 -847L136 -820z"/><path fill="#501810" d="M-50 -861L112 -917L177 -818L27 -773zM260 -1083L376 -1124L403 -1009L298 -976z"/><path fill="#581c10" d="M-312 -715L-147 -762L-31 -649L-179 -615z"/><path fill="#5c1c10" d="M190 -1109L453 -1230L503 -1064L268 -972z"/><path fill="#3c1010" d="M376 -1124L403 -1009L403 -1028L376 -1145z"/><path fill="#541c10" d="M-382 -857L-299 -897L-144 -775L-223 -745z"/><path fill="#501810" d="M22 -757L87 -778L161 -695L101 -679z"/><path fill="#441410" d="M453 -1230L503 -1064L503 -1109L453 -1282z"/><path fill="#501810" d="M-328 -1152L-229 -1213L-46 -1002L-136 -960z"/><path fill="#5c1c10" d="M75 -858L136 -882L226 -769L171 -751z"/><path fill="#602010" d="M-353 -470L-198 -498L-71 -422L-210 -401z"/><path fill="#642010" d="M36 -1015L213 -1086L298 -906L144 -856z"/><path fill="#682010" d="M-291 -383L-218 -396L-88 -342L-155 -332z"/><path fill="#501810" d="M-315 -593L-204 -620L-56 -514L-154 -495z"/><path fill="#541c10" d="M155 -982L310 -1036L367 -882L232 -842z"/><path fill="#642010" d="M-213 -492L-115 -513L-53 -476L-146 -457zM-356 -1026L-310 -1048L-190 -926L-233 -909z"/><path fill="#541c10" d="M-270 -932L-115 -994L-48 -912L-195 -860z"/><path fill="#5c1c10" d="M-222 -318L-92 -335L-48 -316L-173 -301z"/><path fill="#642010" d="M-401 -668L-347 -688L-183 -593L-234 -578z"/><path fill="#501810" d="M138 -882L206 -909L289 -791L227 -771z"/><path fill="#642010" d="M-221 -538L-115 -563L-37 -512L-138 -491zM-107 -634L119 -686L147 -648L-69 -601z"/><path fill="#541c10" d="M-318 -906L-161 -970L-61 -859L-207 -809z"/><path fill="#642010" d="M-338 -831L-264 -863L-180 -794L-252 -768zM89 -779L220 -821L279 -734L159 -700zM115 -918L272 -972L322 -862L179 -819z"/><path fill="#501810" d="M-212 -1110L13 -1206L104 -1031L-97 -960z"/><path fill="#642010" d="M-32 -637L86 -673L158 -609L46 -580z"/><path fill="#682410" d="M313 -1037L433 -1080L472 -921L367 -889zM-620 -1010L-575 -1034L-384 -881L-427 -864z"/><path fill="#441410" d="M522 -1111L549 -939L549 -965L522 -1142z"/><path fill="#642010" d="M-334 -685L-183 -735L-121 -687L-267 -643z"/><path fill="#5c1c10" d="M436 -1081L522 -1111L549 -939L475 -917z"/><path fill="#642010" d="M-227 -1214L-126 -1275L46 -1045L-44 -1003z"/><path fill="#5c1c10" d="M-368 -715L-313 -730L-170 -621L-220 -609z"/><path fill="#541c10" d="M216 -1087L413 -1166L468 -964L299 -909z"/><path fill="#682410" d="M-297 -898L-212 -939L-63 -807L-142 -776z"/><path fill="#541c10" d="M-308 -1049L-213 -1094L-101 -962L-188 -927z"/><path fill="#642010" d="M209 -910L375 -973L441 -836L293 -789z"/><path fill="#501810" d="M511 -1205L550 -991L550 -1046L511 -1271z"/><path fill="#682410" d="M-27 -714L155 -769L239 -662L76 -621z"/><path fill="#5c1c10" d="M-216 -396L-140 -410L-18 -353L-88 -343zM-317 -420L-137 -452L-2 -379L-163 -356z"/><path fill="#742814" d="M-208 -264L-155 -271L-96 -255L-148 -249z"/><path fill="#541c10" d="M275 -973L494 -1049L522 -916L327 -858z"/><path fill="#682410" d="M416 -1167L511 -1205L550 -991L470 -966zM9 -863L215 -939L300 -799L117 -743z"/><path fill="#401010" d="M494 -1049L522 -916L522 -952L494 -1090z"/><path fill="#5c1c10" d="M-606 -1196L-371 -1371L-233 -1213L-460 -1074z"/><path fill="#642010" d="M-202 -620L-100 -645L34 -531L-55 -514z"/><path fill="#682410" d="M-145 -762L57 -819L148 -691L-29 -650z"/><path fill="#581c10" d="M223 -821L400 -878L444 -774L284 -730zM-346 -689L-276 -715L-117 -613L-182 -594z"/><path fill="#642010" d="M-235 -807L-105 -856L1 -752L-119 -714z"/><path fill="#501810" d="M-494 -1177L-281 -1284L-171 -1131L-369 -1047z"/><path fill="#581c10" d="M89 -673L161 -695L231 -624L164 -606z"/><path fill="#5c1c10" d="M-540 -847L-444 -892L-297 -785L-388 -750z"/><path fill="#541c10" d="M-124 -1277L-55 -1319L108 -1073L48 -1046z"/><path fill="#581c10" d="M-262 -863L-185 -896L-105 -822L-178 -795zM-113 -514L30 -545L84 -503L-51 -477z"/><path fill="#501810" d="M-196 -499L-76 -521L33 -441L-74 -425z"/><path fill="#581c10" d="M121 -686L247 -715L270 -674L150 -648z"/><path fill="#682410" d="M-112 -994L57 -1062L113 -969L-46 -913z"/><path fill="#541c10" d="M377 -975L493 -1019L543 -875L441 -842z"/><path fill="#401010" d="M493 -1019L543 -875L543 -906L493 -1056z"/><path fill="#5c1c10" d="M-209 -940L-169 -960L-23 -822L-61 -808z"/><path fill="#501810" d="M-620 -1010L-575 -1034L-575 -1075L-620 -1050z"/><path fill="#441410" d="M-606 -1196L-371 -1371L-371 -1432L-606 -1249z"/><path fill="#642010" d="M-601 -1130L-456 -1216L-300 -1055L-436 -990z"/><path fill="#5c1c10" d="M-572 -1035L-474 -1086L-291 -919L-383 -882z"/><path fill="#6c2410" d="M-143 -300L-84 -307L-17 -279L-72 -274z"/><path fill="#682410" d="M-159 -971L-54 -1014L38 -893L-59 -860z"/><path fill="#581c10" d="M-113 -563L38 -599L107 -540L-33 -511z"/><path fill="#501810" d="M-311 -731L-190 -765L-61 -646L-168 -621zM516 -915L546 -809L546 -845L516 -957z"/><path fill="#541c10" d="M-579 -1106L-403 -1201L-189 -966L-346 -904z"/><path fill="#682410" d="M-211 -1095L-101 -1147L3 -1004L-98 -963zM402 -879L516 -915L546 -809L444 -780z"/><path fill="#702414" d="M-90 -335L65 -356L103 -334L-45 -316z"/><path fill="#5c1c10" d="M-645 -977L-581 -1019L-465 -936L-528 -901z"/><path fill="#642010" d="M15 -1207L324 -1337L374 -1126L106 -1032z"/><path fill="#682410" d="M-53 -1320L63 -1391L211 -1121L111 -1074z"/><path fill="#581c10" d="M-301 -540L-208 -563L-123 -513L-211 -493z"/><path fill="#6c2414" d="M-138 -410L-20 -430L93 -366L-12 -351z"/><path fill="#501810" d="M-166 -961L-112 -987L29 -842L-21 -823z"/><path fill="#642010" d="M-427 -802L-309 -841L-203 -747L-312 -716z"/><path fill="#682410" d="M163 -696L309 -739L368 -658L234 -623z"/><path fill="#3c1010" d="M-494 -1177L-281 -1284L-281 -1309L-494 -1199z"/><path fill="#682410" d="M250 -716L457 -764L469 -714L273 -672z"/><path fill="#5c1c10" d="M218 -940L438 -1022L495 -854L305 -796z"/><path fill="#4c1810" d="M324 -1337L374 -1126L374 -1147L324 -1362z"/><path fill="#5c1c10" d="M157 -770L396 -842L452 -713L242 -661z"/><path fill="#441410" d="M-645 -977L-581 -1019L-581 -1055L-645 -1012z"/><path fill="#581c10" d="M-98 -646L33 -677L148 -553L36 -532z"/><path fill="#4c1810" d="M-601 -1130L-456 -1216L-456 -1284L-601 -1193z"/><path fill="#501810" d="M457 -764L469 -714L469 -735L457 -786z"/><path fill="#541810" d="M-379 -370L-311 -382L-164 -326L-227 -318z"/><path fill="#682410" d="M-183 -897L-103 -930L-28 -851L-103 -823z"/><path fill="#642010" d="M-74 -521L4 -536L105 -449L38 -439z"/><path fill="#682410" d="M-274 -716L-187 -749L-34 -638L-115 -614z"/><path fill="#682010" d="M-153 -271L-31 -287L26 -268L-92 -254z"/><path fill="#5c1c10" d="M59 -820L267 -879L330 -731L152 -690z"/><path fill="#441410" d="M438 -1022L495 -854L495 -875L438 -1047z"/><path fill="#5c1c10" d="M59 -1063L183 -1111L229 -1010L115 -970z"/><path fill="#782814" d="M-197 -185L-92 -192L-46 -180L-146 -174z"/><path fill="#5c1c10" d="M-51 -1015L44 -1053L126 -924L40 -894z"/><path fill="#501810" d="M-508 -965L-438 -1003L-268 -863L-334 -835z"/><path fill="#6c2414" d="M-363 -412L-310 -422L-238 -393L-289 -384z"/><path fill="#601c10" d="M-82 -307L32 -320L92 -290L-14 -279z"/><path fill="#581c10" d="M-181 -736L-3 -795L51 -739L-119 -688z"/><path fill="#441410" d="M-572 -1035L-474 -1086L-474 -1128L-572 -1075z"/><path fill="#581c10" d="M-103 -857L57 -918L149 -800L3 -753z"/><path fill="#5c1c10" d="M66 -1393L205 -1478L331 -1177L213 -1122zM-99 -1149L35 -1213L126 -1053L5 -1005z"/><path fill="#6c2410" d="M-135 -453L-26 -472L95 -392L0 -379z"/><path fill="#581c10" d="M-494 -778L-299 -858L-159 -745L-342 -684z"/><path fill="#501810" d="M399 -843L523 -880L561 -739L455 -712z"/><path fill="#3c1010" d="M523 -880L561 -739L561 -763L523 -909z"/><path fill="#6c2410" d="M32 -545L186 -579L232 -531L87 -503z"/><path fill="#642010" d="M-287 -1297L-173 -1356L-65 -1176L-168 -1132zM-188 -766L-75 -798L40 -669L-59 -646z"/><path fill="#581c10" d="M-435 -498L-362 -517L-217 -452L-286 -437z"/><path fill="#501810" d="M-99 -476L115 -522L211 -447L18 -413zM-584 -1023L-527 -1060L-408 -968L-463 -937z"/><path fill="#682410" d="M-427 -657L-356 -677L-253 -609L-321 -593z"/><path fill="#5c1c10" d="M312 -740L440 -778L483 -695L366 -664z"/><path fill="#501810" d="M-460 -1076L-337 -1139L-177 -966L-289 -920z"/><path fill="#642010" d="M-110 -988L21 -1052L149 -889L31 -843z"/><path fill="#501810" d="M-442 -893L-323 -949L-183 -828L-296 -785z"/><path fill="#3c1010" d="M387 -913L430 -756L430 -791L387 -955z"/><path fill="#501810" d="M270 -880L387 -913L430 -756L331 -733zM46 -1054L138 -1092L212 -953L128 -925z"/><path fill="#682410" d="M35 -678L143 -704L241 -571L150 -554z"/><path fill="#501810" d="M185 -1112L395 -1195L424 -1079L232 -1011z"/><path fill="#3c1010" d="M352 -1568L453 -1233L453 -1285L352 -1634z"/><path fill="#682410" d="M40 -600L228 -645L282 -575L111 -539z"/><path fill="#602010" d="M-18 -431L62 -445L162 -378L92 -368z"/><path fill="#401010" d="M-579 -1106L-403 -1201L-403 -1235L-579 -1138z"/><path fill="#5c1c10" d="M-101 -931L-5 -971L65 -885L-26 -852z"/><path fill="#501810" d="M-354 -1357L-227 -1450L-110 -1289L-231 -1215zM208 -1480L352 -1568L453 -1233L334 -1178zM-526 -557L-436 -578L-267 -486L-349 -471z"/><path fill="#581c10" d="M-307 -842L-228 -868L-128 -769L-201 -748zM7 -536L201 -572L274 -474L108 -449z"/><path fill="#501810" d="M443 -779L536 -807L571 -714L488 -692z"/><path fill="#642010" d="M-636 -906L-488 -985L-399 -916L-544 -848z"/><path fill="#3c1010" d="M536 -807L571 -714L571 -734L536 -830z"/><path fill="#501810" d="M38 -1214L106 -1246L190 -1079L129 -1054zM-595 -762L-474 -821L-296 -710L-412 -665z"/><path fill="#682410" d="M-399 -1200L-273 -1268L-77 -1011L-187 -967z"/><path fill="#3c1010" d="M-584 -1023L-527 -1060L-527 -1098L-584 -1060z"/><path fill="#4c1810" d="M506 -1239L525 -1115L525 -1146L506 -1275z"/><path fill="#642010" d="M-131 -171L-68 -175L12 -157L-46 -153zM67 -356L298 -387L324 -362L105 -335z"/><path fill="#602010" d="M-308 -422L-244 -435L-175 -404L-236 -393z"/><path fill="#6c2410" d="M-153 -345L-65 -357L16 -321L-65 -310z"/><path fill="#642010" d="M-442 -1009L-373 -1046L-201 -891L-266 -864zM398 -1197L506 -1239L525 -1115L427 -1080z"/><path fill="#3c1010" d="M-508 -965L-438 -1003L-438 -1027L-508 -989z"/><path fill="#6c2410" d="M-206 -564L-71 -598L6 -541L-121 -513z"/><path fill="#4c1810" d="M-636 -906L-488 -985L-488 -1030L-636 -948z"/><path fill="#682410" d="M59 -919L139 -949L224 -823L151 -800z"/><path fill="#5c1c10" d="M-185 -750L-71 -793L71 -669L-32 -638z"/><path fill="#581c10" d="M-72 -799L0 -820L105 -684L42 -670z"/><path fill="#3c1010" d="M-354 -1357L-227 -1450L-227 -1513L-354 -1416z"/><path fill="#6c2410" d="M-309 -382L-184 -403L-50 -341L-162 -326z"/><path fill="#742414" d="M35 -321L184 -338L233 -303L96 -289z"/><path fill="#642010" d="M141 -1093L325 -1168L377 -1011L214 -954z"/><path fill="#5c1c10" d="M-122 -248L-44 -257L91 -218L20 -211z"/><path fill="#602010" d="M189 -580L294 -603L332 -551L235 -532z"/><path fill="#5c2010" d="M145 -705L279 -737L353 -595L242 -573z"/><path fill="#4c1810" d="M-287 -1297L-173 -1356L-173 -1382L-287 -1323z"/><path fill="#541810" d="M64 -445L131 -457L222 -387L163 -379z"/><path fill="#642010" d="M-521 -1058L-467 -1093L-353 -998L-406 -969z"/><path fill="#541c10" d="M-163 -1346L58 -1457L137 -1261L-62 -1177zM-454 -1218L-183 -1378L-49 -1175L-298 -1056z"/><path fill="#642010" d="M109 -1248L301 -1339L362 -1147L193 -1080z"/><path fill="#602010" d="M-24 -473L147 -503L243 -414L96 -393z"/><path fill="#682410" d="M-1 -796L94 -827L142 -767L53 -740z"/><path fill="#541c10" d="M24 -1053L152 -1115L265 -933L152 -889z"/><path fill="#6c2010" d="M-90 -192L84 -205L123 -190L-42 -180z"/><path fill="#6c2410" d="M-416 -346L-335 -358L-168 -298L-240 -290z"/><path fill="#682410" d="M-353 -995L-173 -1095L-87 -1002L-260 -918z"/><path fill="#682010" d="M-328 -296L-197 -316L-83 -281L-207 -265z"/><path fill="#3c1010" d="M-460 -1076L-337 -1139L-337 -1184L-460 -1119z"/><path fill="#642010" d="M-344 -1151L-276 -1187L-113 -992L-175 -967z"/><path fill="#501810" d="M-3 -972L124 -1026L186 -930L67 -886z"/><path fill="#401010" d="M461 -1223L496 -1052L496 -1092L461 -1269z"/><path fill="#581c10" d="M-572 -912L-478 -950L-340 -833L-428 -804z"/><path fill="#5c2010" d="M-354 -678L-252 -707L-156 -633L-251 -610z"/><path fill="#541c10" d="M328 -1169L461 -1223L496 -1052L380 -1012z"/><path fill="#602010" d="M230 -645L423 -691L459 -612L284 -576z"/><path fill="#3c1010" d="M474 -785L513 -623L513 -679L474 -855z"/><path fill="#5c1c10" d="M142 -950L262 -996L333 -858L226 -824z"/><path fill="#6c2410" d="M203 -572L402 -609L443 -499L276 -474z"/><path fill="#682410" d="M2 -820L111 -851L200 -706L107 -684z"/><path fill="#401010" d="M478 -1423L515 -1209L515 -1273L478 -1499z"/><path fill="#501810" d="M281 -738L474 -785L513 -623L356 -593z"/><path fill="#4c1810" d="M-521 -1058L-467 -1093L-467 -1133L-521 -1097z"/><path fill="#842c14" d="M-172 -97L-61 -102L16 -93L-90 -89z"/><path fill="#581c10" d="M-29 -288L141 -310L186 -289L24 -270z"/><path fill="#642010" d="M-434 -579L-384 -590L-220 -495L-265 -487z"/><path fill="#501810" d="M297 -603L424 -631L453 -574L335 -551z"/><path fill="#682410" d="M-226 -869L-94 -913L-5 -803L-126 -769z"/><path fill="#3c1010" d="M424 -631L453 -574L453 -609L424 -669z"/><path fill="#642010" d="M-321 -950L-217 -998L-86 -866L-181 -829z"/><path fill="#682010" d="M133 -457L223 -473L303 -399L224 -388z"/><path fill="#642010" d="M-238 -1471L-108 -1568L13 -1364L-107 -1290z"/><path fill="#3c1010" d="M-595 -762L-474 -821L-474 -844L-595 -783z"/><path fill="#481410" d="M423 -691L459 -612L459 -640L423 -722z"/><path fill="#541c10" d="M304 -1341L478 -1423L515 -1209L365 -1149z"/><path fill="#481410" d="M495 -626L520 -509L520 -544L495 -669z"/><path fill="#581c10" d="M-359 -1037L-259 -1091L-106 -931L-199 -892z"/><path fill="#7c2814" d="M-66 -175L59 -184L129 -164L13 -157z"/><path fill="#602010" d="M405 -609L495 -626L520 -509L446 -498z"/><path fill="#6c2410" d="M-360 -517L-233 -551L-97 -478L-216 -452z"/><path fill="#541c10" d="M-265 -1179L-215 -1205L-65 -1011L-111 -993z"/><path fill="#682010" d="M117 -523L319 -566L392 -478L214 -447z"/><path fill="#581c10" d="M-219 -650L-106 -683L5 -593L-98 -568z"/><path fill="#682410" d="M155 -1117L246 -1160L347 -965L268 -934z"/><path fill="#5c1c10" d="M-273 -1272L-91 -1371L80 -1073L-75 -1012z"/><path fill="#682010" d="M186 -338L342 -356L377 -318L235 -303z"/><path fill="#401010" d="M-454 -1218L-183 -1378L-183 -1452L-454 -1283z"/><path fill="#4c1810" d="M-442 -1009L-373 -1046L-373 -1072L-442 -1034z"/><path fill="#501810" d="M-68 -794L17 -826L150 -693L73 -670z"/><path fill="#601c10" d="M-63 -358L73 -378L147 -336L21 -320z"/><path fill="#5c1c10" d="M-528 -823L-306 -901L-172 -772L-374 -714z"/><path fill="#541810" d="M300 -387L518 -416L530 -390L324 -364z"/><path fill="#401010" d="M-163 -1346L58 -1457L58 -1485L-163 -1372z"/><path fill="#541810" d="M-242 -435L-128 -457L-64 -424L-173 -404z"/><path fill="#5c1c10" d="M226 -473L302 -487L373 -407L307 -398z"/><path fill="#682410" d="M57 -1469L277 -1581L332 -1344L140 -1262z"/><path fill="#541c10" d="M-461 -1091L-383 -1141L-276 -1041L-351 -999z"/><path fill="#5c1c10" d="M113 -852L244 -890L313 -732L203 -706z"/><path fill="#682410" d="M-641 -867L-450 -962L-315 -854L-498 -779z"/><path fill="#401010" d="M518 -416L530 -390L530 -438L518 -468z"/><path fill="#501810" d="M265 -997L475 -1077L519 -918L336 -859zM-399 -1200L-273 -1268L-273 -1304L-399 -1234z"/><path fill="#5c1c10" d="M-182 -403L-111 -415L15 -350L-48 -342z"/><path fill="#3c1010" d="M475 -1077L519 -918L519 -960L475 -1126z"/><path fill="#4c1810" d="M-238 -1471L-108 -1568L-108 -1636L-238 -1535z"/><path fill="#6c2410" d="M-360 -365L-247 -385L-148 -346L-254 -330z"/><path fill="#642010" d="M127 -1027L286 -1093L335 -986L188 -931z"/><path fill="#501810" d="M277 -1581L332 -1344L332 -1369L277 -1610z"/><path fill="#8c3018" d="M-130 -61L-67 -63L-1 -59L-62 -57z"/><path fill="#401010" d="M-572 -912L-478 -950L-478 -994L-572 -955z"/><path fill="#5c1c10" d="M96 -828L326 -904L361 -833L145 -768z"/><path fill="#842c18" d="M-125 -15L-20 -16L31 -15L-68 -14z"/><path fill="#6c2410" d="M-460 -484L-257 -528L-126 -455L-313 -422z"/><path fill="#6c2414" d="M-464 -447L-298 -484L-209 -443L-368 -412z"/><path fill="#5c1c10" d="M249 -1162L409 -1239L487 -1019L350 -966z"/><path fill="#441410" d="M409 -1239L487 -1019L487 -1056L409 -1284z"/><path fill="#742414" d="M-370 -249L-218 -270L-129 -247L-276 -230z"/><path fill="#401010" d="M-461 -1091L-383 -1141L-383 -1182L-461 -1130z"/><path fill="#4c1810" d="M-344 -1151L-276 -1187L-276 -1234L-344 -1197z"/><path fill="#742414" d="M-42 -258L156 -281L267 -235L92 -218z"/><path fill="#581c10" d="M-381 -591L-282 -614L-130 -512L-218 -495z"/><path fill="#6c2414" d="M305 -487L430 -509L481 -423L374 -408z"/><path fill="#702410" d="M-370 -186L-285 -193L-164 -169L-242 -164z"/><path fill="#581810" d="M345 -356L481 -372L500 -333L377 -320z"/><path fill="#501810" d="M-249 -707L-157 -733L-69 -654L-154 -633z"/><path fill="#742410" d="M-95 -140L22 -146L115 -126L11 -121z"/><path fill="#782814" d="M-360 -221L-297 -227L-141 -189L-198 -185z"/><path fill="#5c1c10" d="M-91 -914L43 -959L118 -838L-3 -804z"/><path fill="#501810" d="M247 -890L425 -941L464 -767L316 -733z"/><path fill="#682410" d="M-216 -1212L-73 -1286L63 -1064L-63 -1012z"/><path fill="#401010" d="M481 -372L500 -333L500 -354L481 -396z"/><path fill="#602010" d="M-68 -598L169 -657L228 -589L8 -541z"/><path fill="#642010" d="M19 -827L106 -860L229 -717L152 -694z"/><path fill="#702410" d="M62 -184L144 -190L206 -168L132 -164z"/><path fill="#3c1010" d="M425 -941L464 -767L464 -789L425 -968z"/><path fill="#702410" d="M143 -310L213 -319L256 -296L190 -288z"/><path fill="#581c10" d="M322 -566L498 -604L546 -503L395 -477zM289 -1095L387 -1136L428 -1020L338 -987zM-215 -999L-107 -1050L16 -904L-83 -867z"/><path fill="#401010" d="M387 -1136L428 -1020L428 -1045L387 -1164z"/><path fill="#501810" d="M-641 -867L-450 -962L-450 -993L-641 -896z"/><path fill="#642010" d="M-593 -760L-492 -795L-332 -686L-426 -659z"/><path fill="#682410" d="M-104 -684L-35 -703L69 -608L7 -593zM-297 -859L-33 -967L83 -826L-157 -746z"/><path fill="#602010" d="M433 -510L541 -528L574 -436L484 -423z"/><path fill="#642010" d="M-478 -825L-342 -892L-165 -759L-294 -710z"/><path fill="#441410" d="M498 -604L546 -503L546 -532L498 -639z"/><path fill="#581c10" d="M-522 -703L-417 -741L-260 -640L-358 -612z"/><path fill="#481410" d="M541 -528L574 -436L574 -458L541 -555z"/><path fill="#6c2410" d="M-506 -642L-302 -709L-122 -586L-308 -540z"/><path fill="#401010" d="M-359 -1037L-259 -1091L-259 -1118L-359 -1064z"/><path fill="#602010" d="M-648 -610L-567 -632L-459 -574L-535 -556z"/><path fill="#682410" d="M-175 -1372L13 -1482L122 -1257L-47 -1176z"/><path fill="#702410" d="M-59 -102L30 -106L98 -97L15 -93z"/><path fill="#601c10" d="M-333 -359L-165 -383L-18 -315L-166 -298z"/><path fill="#541c10" d="M-96 -1555L274 -1828L351 -1572L16 -1366z"/><path fill="#702414" d="M76 -378L143 -388L207 -346L145 -338z"/><path fill="#802c14" d="M86 -205L388 -226L408 -209L125 -190z"/><path fill="#401010" d="M-265 -1179L-215 -1205L-215 -1252L-265 -1225z"/><path fill="#682410" d="M-475 -950L-292 -1024L-169 -890L-338 -834z"/><path fill="#501810" d="M57 -1469L277 -1581L277 -1610L57 -1497zM329 -905L510 -966L531 -884L363 -834z"/><path fill="#702414" d="M-567 -437L-505 -450L-320 -381L-378 -372z"/><path fill="#602010" d="M-231 -551L-176 -566L-45 -489L-95 -478z"/><path fill="#481410" d="M-528 -823L-306 -901L-306 -927L-528 -847z"/><path fill="#3c1010" d="M510 -966L531 -884L531 -913L510 -997z"/><path fill="#a03c20" d="M-18 -16L39 -16L87 -15L33 -15z"/><path fill="#682410" d="M-265 -1101L-69 -1206L72 -1006L-104 -932z"/><path fill="#501810" d="M-90 -1378L259 -1568L365 -1186L83 -1074z"/><path fill="#401010" d="M274 -1828L351 -1572L351 -1639L274 -1906z"/><path fill="#581c10" d="M-484 -985L-249 -1109L-170 -1023L-397 -917z"/><path fill="#501810" d="M-617 -573L-499 -612L-323 -528L-436 -499zM46 -960L169 -1000L230 -870L121 -839z"/><path fill="#702414" d="M-109 -415L54 -442L160 -369L17 -350z"/><path fill="#5c1c10" d="M-171 -1096L74 -1231L146 -1115L-84 -1003z"/><path fill="#581c10" d="M109 -861L232 -907L338 -749L231 -717z"/><path fill="#682010" d="M-125 -458L-18 -479L40 -442L-62 -424z"/><path fill="#842c14" d="M146 -190L290 -200L338 -176L209 -168z"/><path fill="#682410" d="M-394 -1155L-269 -1237L-154 -1109L-274 -1043z"/><path fill="#642010" d="M146 -389L237 -402L294 -356L212 -345z"/><path fill="#401010" d="M-96 -1555L274 -1828L274 -1906L-96 -1622z"/><path fill="#642010" d="M-155 -734L-55 -762L25 -677L-66 -655z"/><path fill="#481410" d="M-648 -610L-567 -632L-567 -676L-648 -653z"/><path fill="#441410" d="M-273 -1272L-91 -1371L-91 -1410L-273 -1308z"/><path fill="#601c10" d="M388 -226L408 -209L408 -251L388 -272z"/><path fill="#6c2410" d="M-279 -615L-196 -635L-54 -526L-128 -512z"/><path fill="#581c10" d="M-195 -317L-6 -346L94 -304L-81 -281z"/><path fill="#5c1c10" d="M-76 -1297L87 -1383L206 -1122L66 -1065z"/><path fill="#782814" d="M-65 -63L102 -68L160 -63L2 -59z"/><path fill="#401010" d="M-484 -985L-249 -1109L-249 -1160L-484 -1031z"/><path fill="#501810" d="M-175 -1372L13 -1482L13 -1561L-175 -1444z"/><path fill="#4c1810" d="M-593 -760L-492 -795L-492 -867L-593 -829z"/><path fill="#501810" d="M-304 -902L-204 -938L-79 -799L-169 -773z"/><path fill="#601c10" d="M-245 -385L-144 -403L-51 -360L-146 -346z"/><path fill="#602010" d="M-33 -704L130 -751L217 -643L72 -609z"/><path fill="#682010" d="M-582 -532L-505 -552L-392 -500L-466 -484z"/><path fill="#501810" d="M-216 -1212L-73 -1286L-73 -1336L-216 -1259z"/><path fill="#682410" d="M-104 -1051L66 -1131L171 -964L18 -905z"/><path fill="#8c3018" d="M32 -106L137 -111L201 -100L103 -96z"/><path fill="#642010" d="M172 -1001L331 -1054L373 -911L233 -871z"/><path fill="#4c1810" d="M331 -1054L373 -911L373 -952L331 -1102z"/><path fill="#682410" d="M235 -909L323 -942L416 -773L341 -750z"/><path fill="#501810" d="M-394 -1155L-269 -1237L-269 -1281L-394 -1196zM-475 -950L-292 -1024L-292 -1071L-475 -994z"/><path fill="#401410" d="M-522 -703L-417 -741L-417 -774L-522 -735z"/><path fill="#6c2010" d="M-295 -227L-127 -242L8 -200L-140 -189z"/><path fill="#4c1810" d="M-478 -825L-342 -892L-342 -917L-478 -849z"/><path fill="#782414" d="M293 -200L386 -206L423 -181L340 -176z"/><path fill="#501810" d="M172 -658L383 -711L423 -632L231 -590z"/><path fill="#581810" d="M240 -403L400 -426L442 -373L299 -355z"/><path fill="#5c1c10" d="M17 -1482L430 -1725L481 -1429L125 -1258z"/><path fill="#441410" d="M430 -1725L481 -1429L481 -1508L430 -1820z"/><path fill="#581c10" d="M-482 -791L-377 -827L-234 -714L-330 -686z"/><path fill="#581810" d="M386 -206L423 -181L423 -205L386 -233z"/><path fill="#90341c" d="M41 -16L202 -17L241 -16L90 -15z"/><path fill="#5c1c10" d="M-631 -514L-511 -547L-346 -475L-460 -450z"/><path fill="#682010" d="M158 -282L413 -312L488 -257L268 -236z"/><path fill="#642010" d="M57 -443L130 -455L225 -378L162 -370z"/><path fill="#501810" d="M-567 -633L-473 -659L-367 -596L-457 -575zM-174 -566L-24 -606L93 -519L-43 -489z"/><path fill="#401010" d="M400 -426L442 -373L442 -395L400 -452z"/><path fill="#3c1010" d="M383 -711L423 -632L423 -669L383 -752z"/><path fill="#5c1c10" d="M326 -943L479 -1001L547 -812L419 -774z"/><path fill="#8c3018" d="M-372 -148L-218 -158L-115 -139L-258 -132z"/><path fill="#3c1010" d="M-617 -573L-499 -612L-499 -646L-617 -604z"/><path fill="#581c10" d="M-53 -763L100 -806L166 -711L28 -678z"/><path fill="#481410" d="M479 -1001L547 -812L547 -836L479 -1030z"/><path fill="#501810" d="M-506 -642L-302 -709L-302 -750L-506 -679z"/><path fill="#3c1010" d="M390 -1523L454 -1223L454 -1271L390 -1582z"/><path fill="#642010" d="M-500 -450L-391 -473L-218 -398L-318 -382z"/><path fill="#501810" d="M-582 -532L-505 -552L-505 -593L-582 -571z"/><path fill="#702410" d="M-485 -333L-281 -372L-143 -326L-336 -295z"/><path fill="#602010" d="M-295 -485L-175 -511L-93 -465L-207 -443z"/><path fill="#501810" d="M-265 -1101L-69 -1206L-69 -1235L-265 -1128z"/><path fill="#5c1c10" d="M-15 -479L110 -503L160 -463L42 -442zM-449 -964L-293 -1042L-166 -916L-313 -855z"/><path fill="#541810" d="M-567 -437L-505 -450L-505 -506L-567 -491z"/><path fill="#642010" d="M-493 -410L-387 -433L-260 -384L-361 -366z"/><path fill="#581c10" d="M-346 -898L-232 -955L-58 -800L-163 -760z"/><path fill="#602010" d="M-193 -635L-56 -667L66 -548L-52 -526z"/><path fill="#642010" d="M-200 -938L-84 -978L26 -829L-77 -800z"/><path fill="#501810" d="M284 -1468L390 -1523L454 -1223L367 -1187z"/><path fill="#682010" d="M-216 -271L-101 -286L-18 -261L-127 -248z"/><path fill="#5c1c10" d="M-257 -1228L-121 -1316L-23 -1182L-151 -1110z"/><path fill="#742414" d="M-163 -384L4 -408L127 -332L-16 -315z"/><path fill="#8c3018" d="M-349 -115L-270 -120L-99 -100L-171 -97z"/><path fill="#682410" d="M-425 -748L-269 -805L-115 -682L-258 -641z"/><path fill="#5c1c10" d="M-66 -1207L182 -1341L291 -1098L75 -1007z"/><path fill="#6c2010" d="M202 -17L241 -16L241 -61L202 -66z"/><path fill="#4c1410" d="M413 -312L488 -257L488 -305L413 -370z"/><path fill="#7c2814" d="M139 -111L242 -116L297 -104L202 -101z"/><path fill="#501810" d="M133 -752L356 -816L414 -690L220 -644z"/><path fill="#5c1c10" d="M-31 -969L255 -1086L337 -910L86 -826z"/><path fill="#441410" d="M17 -1482L430 -1725L430 -1820L17 -1564z"/><path fill="#682010" d="M-535 -283L-373 -311L-218 -271L-373 -250z"/><path fill="#501810" d="M77 -1233L353 -1386L405 -1241L149 -1117z"/><path fill="#441410" d="M-76 -1297L87 -1383L87 -1438L-76 -1349z"/><path fill="#3c1010" d="M-567 -633L-473 -659L-473 -707L-567 -679z"/><path fill="#602010" d="M-298 -709L-165 -752L-2 -616L-120 -587z"/><path fill="#94341c" d="M105 -68L217 -71L267 -65L162 -63z"/><path fill="#541810" d="M132 -455L313 -485L381 -399L228 -378z"/><path fill="#702414" d="M-141 -403L-26 -423L58 -377L-49 -361z"/><path fill="#3c1010" d="M-304 -902L-204 -938L-204 -965L-304 -929zM-90 -1378L259 -1568L259 -1611L-90 -1415z"/><path fill="#5c1c10" d="M-288 -1025L2 -1142L94 -978L-167 -891z"/><path fill="#401410" d="M-482 -791L-377 -827L-377 -902L-482 -862z"/><path fill="#5c1c10" d="M69 -1132L398 -1286L460 -1074L174 -965z"/><path fill="#3c1010" d="M356 -816L414 -690L414 -721L356 -852z"/><path fill="#5c1c10" d="M242 -116L297 -104L297 -137L242 -152z"/><path fill="#441410" d="M-257 -1228L-121 -1316L-121 -1362L-257 -1271z"/><path fill="#5c1c10" d="M-499 -551L-400 -576L-296 -521L-390 -500z"/><path fill="#602010" d="M-254 -529L28 -591L129 -501L-123 -456z"/><path fill="#3c1010" d="M353 -1386L405 -1241L405 -1286L353 -1436z"/><path fill="#682010" d="M-486 -608L-382 -643L-223 -555L-321 -529z"/><path fill="#702410" d="M-3 -346L97 -362L188 -317L96 -305z"/><path fill="#481410" d="M-449 -964L-293 -1042L-293 -1077L-449 -997z"/><path fill="#441410" d="M-631 -514L-511 -547L-511 -574L-631 -540zM398 -1286L460 -1074L460 -1123L398 -1344z"/><path fill="#501810" d="M-53 -668L20 -685L131 -560L69 -549z"/><path fill="#702410" d="M217 -71L267 -65L267 -102L217 -111z"/><path fill="#682410" d="M103 -807L331 -872L373 -762L168 -712z"/><path fill="#6c2414" d="M113 -504L234 -528L276 -483L163 -463z"/><path fill="#802c14" d="M-125 -242L-15 -252L104 -206L10 -200z"/><path fill="#682410" d="M-382 -834L-269 -874L-129 -743L-232 -714z"/><path fill="#581c10" d="M-88 -989L32 -1031L133 -860L28 -830z"/><path fill="#842c18" d="M-286 -72L-191 -75L-43 -64L-130 -62z"/><path fill="#501810" d="M185 -1346L309 -1413L400 -1144L295 -1100z"/><path fill="#3c1010" d="M309 -1413L400 -1144L400 -1173L309 -1448z"/><path fill="#682010" d="M-21 -607L113 -642L215 -545L96 -519z"/><path fill="#6c2410" d="M316 -486L474 -512L515 -417L384 -399z"/><path fill="#501810" d="M-127 -1330L-25 -1396L75 -1236L-20 -1183zM474 -512L515 -417L515 -466L474 -573z"/><path fill="#4c1410" d="M-493 -410L-387 -433L-387 -458L-493 -435z"/><path fill="#682410" d="M-245 -1109L7 -1242L72 -1137L-168 -1024z"/><path fill="#481410" d="M445 -904L473 -786L473 -856L445 -983z"/><path fill="#842c14" d="M-166 -203L42 -220L132 -189L-55 -176z"/><path fill="#541810" d="M-485 -333L-281 -372L-281 -405L-485 -363z"/><path fill="#501810" d="M258 -1087L454 -1167L506 -967L340 -911z"/><path fill="#a84024" d="M-282 -18L-131 -20L10 -16L-125 -15z"/><path fill="#3c1010" d="M454 -1167L506 -967L506 -999L454 -1206z"/><path fill="#642010" d="M-23 -423L41 -434L119 -386L60 -377z"/><path fill="#401010" d="M-346 -898L-232 -955L-232 -982L-346 -924z"/><path fill="#441410" d="M-499 -551L-400 -576L-400 -618L-499 -591z"/><path fill="#642010" d="M23 -686L136 -712L229 -578L134 -561z"/><path fill="#581810" d="M-469 -407L-388 -421L-261 -370L-337 -359z"/><path fill="#5c2010" d="M334 -872L445 -904L473 -786L376 -763z"/><path fill="#3c1010" d="M284 -1468L390 -1523L390 -1582L284 -1525z"/><path fill="#782414" d="M-488 -206L-291 -224L-190 -201L-375 -186z"/><path fill="#4c1810" d="M-200 -938L-84 -978L-84 -1006L-200 -965z"/><path fill="#682410" d="M-224 -952L-52 -1036L100 -860L-55 -801z"/><path fill="#541810" d="M-394 -476L-295 -497L-127 -413L-216 -398z"/><path fill="#682010" d="M6 -409L211 -439L300 -352L129 -332z"/><path fill="#501810" d="M-425 -748L-269 -805L-269 -841L-425 -782z"/><path fill="#4c1410" d="M-500 -450L-391 -473L-391 -530L-500 -504z"/><path fill="#501810" d="M-245 -1109L7 -1242L7 -1300L-245 -1161z"/><path fill="#4c1410" d="M-535 -283L-373 -311L-373 -370L-535 -337z"/><path fill="#642010" d="M-468 -658L-290 -706L-198 -636L-365 -596z"/><path fill="#602010" d="M237 -528L354 -551L387 -503L279 -484z"/><path fill="#481410" d="M-288 -1025L2 -1142L2 -1196L-288 -1073z"/><path fill="#441410" d="M-66 -1207L182 -1341L182 -1376L-66 -1239z"/><path fill="#541810" d="M-172 -512L-15 -547L57 -494L-91 -466z"/><path fill="#642010" d="M-9 -1379L85 -1440L166 -1286L78 -1238z"/><path fill="#6c2414" d="M-520 -553L-419 -581L-250 -496L-344 -475z"/><path fill="#581810" d="M-389 -435L-291 -455L-167 -400L-258 -384z"/><path fill="#7c2814" d="M-269 -120L-143 -127L17 -106L-97 -100z"/><path fill="#3c1010" d="M-127 -1330L-25 -1396L-25 -1446L-127 -1376z"/><path fill="#602010" d="M-260 -801L-107 -857L25 -723L-113 -683z"/><path fill="#4c1810" d="M-486 -608L-382 -643L-382 -678L-486 -641z"/><path fill="#581c10" d="M116 -643L216 -669L305 -564L218 -545z"/><path fill="#682410" d="M37 -1030L375 -1150L422 -943L135 -860z"/><path fill="#802c14" d="M-454 -240L-279 -258L-199 -236L-366 -221z"/><path fill="#501810" d="M-287 -1040L-36 -1163L68 -1012L-163 -917z"/><path fill="#7c2814" d="M-216 -158L-28 -170L58 -149L-113 -139z"/><path fill="#601c10" d="M99 -362L330 -398L396 -344L190 -317z"/><path fill="#501810" d="M-382 -834L-269 -874L-269 -952L-382 -908z"/><path fill="#6c2010" d="M-470 -161L-335 -171L-249 -156L-377 -148z"/><path fill="#742410" d="M-12 -252L176 -269L266 -218L106 -207z"/><path fill="#581c10" d="M140 -713L321 -756L382 -606L232 -579z"/><path fill="#541810" d="M357 -551L518 -583L538 -529L390 -503z"/><path fill="#5c2010" d="M-264 -873L-132 -919L-9 -777L-127 -744z"/><path fill="#501810" d="M-160 -751L83 -831L211 -669L1 -617zM2 -1150L292 -1267L349 -1063L97 -979z"/><path fill="#581c10" d="M-386 -647L-296 -677L-137 -578L-221 -556z"/><path fill="#4c1810" d="M-9 -1379L85 -1440L85 -1490L-9 -1428z"/><path fill="#401010" d="M518 -583L538 -529L538 -555L518 -612z"/><path fill="#6c2010" d="M-349 -115L-270 -120L-270 -157L-349 -151z"/><path fill="#501810" d="M375 -1150L422 -943L422 -969L375 -1183z"/><path fill="#7c2814" d="M-99 -287L135 -319L204 -288L-16 -261z"/><path fill="#581810" d="M43 -435L195 -461L259 -406L121 -386z"/><path fill="#481410" d="M-298 -709L-165 -752L-165 -797L-298 -751z"/><path fill="#6c2410" d="M-396 -576L-258 -611L-164 -550L-294 -522z"/><path fill="#4c1810" d="M-468 -658L-290 -706L-290 -758L-468 -706z"/><path fill="#3c1010" d="M292 -1267L349 -1063L349 -1113L292 -1326z"/><path fill="#541810" d="M31 -592L168 -622L251 -523L131 -502z"/><path fill="#541c10" d="M83 -1453L300 -1594L367 -1398L170 -1288z"/><path fill="#501810" d="M475 -792L506 -629L506 -673L475 -847z"/><path fill="#581810" d="M214 -440L424 -471L474 -372L303 -352z"/><path fill="#6c2410" d="M219 -670L323 -698L398 -584L308 -565z"/><path fill="#401010" d="M300 -1594L367 -1398L367 -1447L300 -1650zM-88 -989L32 -1031L32 -1061L-88 -1017z"/><path fill="#6c2410" d="M325 -757L475 -792L506 -629L385 -607z"/><path fill="#3c1010" d="M185 -1346L309 -1413L309 -1448L185 -1379z"/><path fill="#6c2410" d="M79 28L190 22L190 -13L79 -15z"/><path fill="#581810" d="M-488 -206L-291 -224L-291 -254L-488 -232z"/><path fill="#481410" d="M330 -398L396 -344L396 -374L330 -433z"/><path fill="#401010" d="M424 -471L474 -372L474 -396L424 -501zM-469 -407L-388 -421L-388 -448L-469 -433z"/><path fill="#6c2410" d="M-277 -450L-219 -462L-110 -410L-164 -400zM-287 -495L-184 -517L-33 -429L-125 -414z"/><path fill="#601c10" d="M-454 -240L-279 -258L-279 -308L-454 -287z"/><path fill="#3c1010" d="M-287 -1040L-36 -1163L-36 -1202L-287 -1074z"/><path fill="#5c1c10" d="M-42 -1029L183 -1139L300 -936L103 -861z"/><path fill="#6c2410" d="M-388 -423L-262 -445L-143 -388L-259 -371z"/><path fill="#602010" d="M326 -698L452 -732L509 -608L401 -585z"/><path fill="#641c10" d="M180 -269L319 -282L383 -226L268 -218z"/><path fill="#501410" d="M-470 -161L-335 -171L-335 -220L-470 -208z"/><path fill="#481410" d="M452 -732L509 -608L509 -643L452 -774z"/><path fill="#401010" d="M-389 -435L-291 -455L-291 -482L-389 -460z"/><path fill="#641c10" d="M-286 -72L-191 -75L-191 -119L-286 -114z"/><path fill="#501810" d="M-224 -952L-52 -1036L-52 -1066L-224 -979z"/><path fill="#401010" d="M83 -1453L300 -1594L300 -1650L83 -1504z"/><path fill="#541810" d="M-520 -553L-419 -581L-419 -610L-520 -580z"/><path fill="#501810" d="M-128 -919L-31 -953L79 -802L-6 -778z"/><path fill="#601c10" d="M-278 -372L-74 -411L47 -355L-141 -326z"/><path fill="#481410" d="M319 -282L383 -226L383 -272L319 -339z"/><path fill="#541810" d="M-396 -576L-258 -611L-258 -655L-396 -617z"/><path fill="#7c2814" d="M-378 -313L-232 -339L-79 -290L-215 -271z"/><path fill="#501810" d="M-100 -854L79 -919L186 -769L28 -723z"/><path fill="#782414" d="M44 -220L343 -244L396 -207L134 -189z"/><path fill="#581c10" d="M-286 -706L-174 -736L-91 -661L-196 -636z"/><path fill="#682010" d="M171 -623L407 -675L455 -560L254 -524zM-12 -547L204 -595L258 -534L59 -495z"/><path fill="#7c2c14" d="M-204 25L-66 26L-66 -15L-204 -14z"/><path fill="#481410" d="M-264 -873L-132 -919L-132 -1000L-264 -950z"/><path fill="#401010" d="M-394 -476L-295 -497L-295 -558L-394 -534z"/><path fill="#481410" d="M-260 -801L-107 -857L-107 -896L-260 -838z"/><path fill="#98381c" d="M-128 -20L95 -21L205 -18L12 -16z"/><path fill="#3c1010" d="M2 -1150L292 -1267L292 -1326L2 -1203z"/><path fill="#9c381c" d="M-192 -76L99 -86L219 -72L-41 -64z"/><path fill="#501810" d="M407 -675L455 -560L455 -601L407 -725z"/><path fill="#602010" d="M-403 -575L-242 -620L-100 -529L-248 -497z"/><path fill="#6c2410" d="M-297 -680L-181 -719L-30 -606L-135 -578z"/><path fill="#642010" d="M86 -832L301 -902L392 -715L213 -670z"/><path fill="#441410" d="M-386 -647L-296 -677L-296 -715L-386 -684z"/><path fill="#501810" d="M37 -1030L375 -1150L375 -1183L37 -1059z"/><path fill="#802c14" d="M-282 -18L-131 -20L-131 -74L-282 -70z"/><path fill="#6c2010" d="M-26 -170L156 -181L223 -158L61 -149z"/><path fill="#4c1810" d="M301 -902L392 -715L392 -758L301 -956z"/><path fill="#601c10" d="M-220 -465L-106 -488L-2 -428L-107 -410z"/><path fill="#642010" d="M-26 -952L165 -1019L247 -850L82 -803z"/><path fill="#602010" d="M-251 -609L-119 -642L-39 -578L-162 -551z"/><path fill="#581810" d="M343 -244L396 -207L396 -235L343 -277z"/><path fill="#642010" d="M-29 -1160L404 -1372L456 -1171L71 -1013z"/><path fill="#501810" d="M-277 -450L-219 -462L-219 -489L-277 -477z"/><path fill="#943418" d="M-144 -128L119 -144L248 -116L19 -106z"/><path fill="#5c1c10" d="M-269 -120L-143 -127L-143 -167L-269 -157z"/><path fill="#441410" d="M-286 -706L-174 -736L-174 -790L-286 -757z"/><path fill="#501810" d="M176 -1158L362 -1250L460 -996L304 -937z"/><path fill="#5c1c10" d="M-185 -520L-14 -557L117 -454L-31 -429z"/><path fill="#3c1010" d="M-160 -751L83 -831L83 -879L-160 -795zM362 -1250L460 -996L460 -1024L362 -1285z"/><path fill="#742410" d="M95 -21L205 -18L205 -65L95 -80z"/><path fill="#6c2410" d="M138 -319L369 -351L419 -314L207 -288z"/><path fill="#3c1010" d="M-128 -919L-31 -953L-31 -1041L-128 -1004z"/><path fill="#5c1c10" d="M207 -596L337 -625L380 -557L261 -534z"/><path fill="#541810" d="M-388 -423L-262 -445L-262 -474L-388 -450z"/><path fill="#601c10" d="M-266 -449L-167 -467L-51 -401L-140 -388z"/><path fill="#642010" d="M75 -931L283 -1007L367 -821L189 -770z"/><path fill="#4c1810" d="M404 -1372L456 -1171L456 -1211L404 -1419z"/><path fill="#401410" d="M376 -1092L426 -901L426 -983L376 -1191z"/><path fill="#481410" d="M-42 -1029L183 -1139L183 -1172L-42 -1059z"/><path fill="#642010" d="M-285 -224L-30 -248L49 -221L-187 -201z"/><path fill="#6c2410" d="M-175 -742L22 -795L92 -704L-89 -661z"/><path fill="#581c10" d="M169 -1019L376 -1092L426 -901L251 -851z"/><path fill="#501810" d="M-287 -495L-184 -517L-184 -582L-287 -558z"/><path fill="#4c1810" d="M283 -1007L367 -821L367 -857L283 -1051z"/><path fill="#842c14" d="M159 -181L276 -189L330 -163L226 -158z"/><path fill="#481410" d="M-278 -372L-74 -411L-74 -446L-278 -404z"/><path fill="#5c1c10" d="M-378 -313L-232 -339L-232 -404L-378 -374z"/><path fill="#742410" d="M-273 -258L-5 -285L54 -259L-197 -236z"/><path fill="#501810" d="M369 -351L419 -314L419 -375L369 -420z"/><path fill="#3c1010" d="M-100 -854L79 -919L79 -958L-100 -891z"/><path fill="#481410" d="M-251 -609L-119 -642L-119 -688L-251 -653z"/><path fill="#842c14" d="M-333 -171L-88 -189L-16 -171L-246 -156z"/><path fill="#782814" d="M99 -86L219 -72L219 -112L99 -135z"/><path fill="#481410" d="M-403 -575L-242 -620L-242 -651L-403 -605z"/><path fill="#6c2410" d="M-64 26L79 28L79 -15L-64 -15z"/><path fill="#642010" d="M276 -189L330 -163L330 -211L276 -244z"/><path fill="#4c1810" d="M-29 -1160L404 -1372L404 -1419L-29 -1199z"/><path fill="#541810" d="M-124 -649L-51 -668L32 -594L-36 -579zM-297 -680L-181 -719L-181 -760L-297 -719z"/><path fill="#4c1810" d="M-26 -952L165 -1019L165 -1112L-26 -1039z"/><path fill="#702410" d="M119 -144L248 -116L248 -154L119 -190z"/><path fill="#602010" d="M-177 -718L37 -790L163 -657L-27 -607z"/><path fill="#702414" d="M-103 -489L54 -521L142 -453L1 -429z"/><path fill="#481410" d="M-220 -465L-106 -488L-106 -518L-220 -493z"/><path fill="#742414" d="M-160 -465L-59 -483L42 -415L-49 -402z"/><path fill="#501810" d="M-175 -742L22 -795L22 -853L-175 -795z"/><path fill="#541810" d="M-250 -627L-42 -685L87 -571L-98 -530z"/><path fill="#702414" d="M-11 -557L231 -609L324 -488L120 -454z"/><path fill="#541810" d="M-273 -258L-5 -285L-5 -343L-273 -310z"/><path fill="#682010" d="M-45 -667L86 -701L154 -621L35 -594z"/><path fill="#4c1810" d="M86 -832L301 -902L301 -956L86 -882z"/><path fill="#782814" d="M-192 -76L99 -86L99 -135L-192 -119z"/><path fill="#742814" d="M-74 -413L242 -474L332 -400L50 -356z"/><path fill="#642010" d="M-333 -171L-88 -189L-88 -241L-333 -219z"/><path fill="#4c1410" d="M-285 -224L-30 -248L-30 -281L-285 -253z"/><path fill="#3c1010" d="M176 -1158L362 -1250L362 -1285L176 -1191z"/><path fill="#602010" d="M26 -796L278 -864L321 -758L95 -705z"/><path fill="#401410" d="M169 -1019L376 -1092L376 -1191L169 -1112z"/><path fill="#481410" d="M-266 -449L-167 -467L-167 -498L-266 -479z"/><path fill="#742410" d="M-128 -20L95 -21L95 -80L-128 -73z"/><path fill="#3c1010" d="M-124 -649L-51 -668L-51 -717L-124 -697z"/><path fill="#6c2410" d="M-233 -340L60 -391L188 -327L-76 -291z"/><path fill="#4c1810" d="M75 -931L283 -1007L283 -1051L75 -972z"/><path fill="#441410" d="M-185 -520L-14 -557L-14 -624L-185 -583z"/><path fill="#642010" d="M54 -524L190 -552L266 -475L145 -454z"/><path fill="#501810" d="M39 -793L141 -828L255 -681L166 -658z"/><path fill="#4c1410" d="M394 -645L457 -510L457 -572L394 -722z"/><path fill="#642010" d="M235 -610L394 -645L457 -510L327 -489z"/><path fill="#682010" d="M-51 -481L180 -522L250 -446L45 -416z"/><path fill="#581810" d="M-103 -489L54 -521L54 -551L-103 -517z"/><path fill="#702410" d="M-144 -128L119 -144L119 -190L-144 -169z"/><path fill="#481410" d="M-177 -718L37 -790L37 -834L-177 -758z"/><path fill="#501810" d="M-45 -667L86 -701L86 -750L-45 -714z"/><path fill="#581c10" d="M242 -474L332 -400L332 -433L242 -513z"/><path fill="#581810" d="M197 -550L276 -566L340 -487L270 -475z"/><path fill="#5c1c10" d="M180 -717L372 -766L409 -677L235 -639z"/><path fill="#481410" d="M26 -796L278 -864L278 -925L26 -852z"/><path fill="#401010" d="M276 -566L340 -487L340 -516L276 -600z"/><path fill="#581c10" d="M-160 -465L-59 -483L-59 -515L-160 -496z"/><path fill="#441410" d="M372 -766L409 -677L409 -727L372 -822z"/><path fill="#641c10" d="M-8 -288L273 -316L313 -282L57 -259z"/><path fill="#7c2814" d="M-30 -250L283 -280L334 -244L52 -221z"/><path fill="#682010" d="M144 -830L369 -906L449 -733L258 -682zM-37 -685L192 -749L289 -616L90 -572z"/><path fill="#401010" d="M-250 -627L-42 -685L-42 -721L-250 -660z"/><path fill="#4c1810" d="M369 -906L449 -733L449 -773L369 -956z"/><path fill="#742410" d="M-85 -189L215 -211L263 -189L-13 -171z"/><path fill="#581810" d="M184 -522L373 -555L417 -471L253 -447z"/><path fill="#481410" d="M273 -316L313 -282L313 -338L273 -379z"/><path fill="#581c10" d="M-74 -413L242 -474L242 -513L-74 -448z"/><path fill="#401010" d="M373 -555L417 -471L417 -502L373 -592z"/><path fill="#501810" d="M-233 -340L60 -391L60 -468L-233 -407z"/><path fill="#601c10" d="M283 -280L334 -244L334 -277L283 -317z"/><path fill="#541810" d="M-11 -557L231 -609L231 -683L-11 -625z"/><path fill="#4c1410" d="M54 -524L190 -552L190 -584L54 -554z"/><path fill="#441410" d="M180 -717L372 -766L372 -822L180 -770z"/><path fill="#3c1010" d="M39 -793L141 -828L141 -873L39 -837z"/><path fill="#5c1c10" d="M67 -390L264 -424L362 -351L191 -327z"/><path fill="#4c1410" d="M-51 -481L180 -522L180 -554L-51 -511z"/><path fill="#581810" d="M215 -211L263 -189L263 -243L215 -272z"/><path fill="#481410" d="M-8 -288L273 -316L273 -379L-8 -345z"/><path fill="#5c1c10" d="M193 -755L448 -826L504 -664L292 -616z"/><path fill="#401010" d="M197 -550L276 -566L276 -600L197 -582z"/><path fill="#441410" d="M448 -826L504 -664L504 -696L448 -867zM264 -424L362 -351L362 -418L264 -506z"/><path fill="#581810" d="M-85 -189L215 -211L215 -272L-85 -244z"/><path fill="#601c10" d="M-30 -250L283 -280L283 -317L-30 -283z"/><path fill="#4c1410" d="M235 -610L394 -645L394 -722L235 -684z"/><path fill="#4c1810" d="M144 -830L369 -906L369 -956L144 -876z"/><path fill="#501810" d="M-37 -685L192 -749L192 -788L-37 -720z"/><path fill="#401010" d="M184 -522L373 -555L373 -592L184 -556z"/><path fill="#441410" d="M67 -390L264 -424L264 -506L67 -465zM193 -755L448 -826L448 -867L193 -792z"/><path d="M-204 25L-66 26M79 28L190 22M-128 -20L95 -21M202 -17L241 -16M-349 -115L-270 -120M-144 -128L119 -144M276 -189L330 -163M-285 -224L-30 -248M283 -280L334 -244M-8 -288L273 -316M319 -282L383 -226M-535 -283L-373 -311M264 -424L362 -351M413 -312L488 -257M-278 -372L-74 -411M330 -398L396 -344M-51 -481L180 -522M-493 -410L-387 -433M-277 -450L-219 -462M-287 -495L-184 -517M-11 -557L231 -609M394 -645L457 -510M474 -512L515 -417M-520 -553L-419 -581M518 -583L538 -529M-396 -576L-258 -611M-124 -649L-51 -668M-617 -573L-499 -612M39 -793L141 -828M498 -604L546 -503M-567 -633L-473 -659M-286 -706L-174 -736M495 -626L520 -509M383 -711L423 -632M-522 -703L-417 -741M-260 -801L-107 -857M423 -691L459 -612M-264 -873L-132 -919M-26 -952L165 -1019M376 -1092L426 -901M445 -904L473 -786M-478 -825L-342 -892M-200 -938L-84 -978M37 -1030L375 -1150M457 -764L469 -714M-641 -867L-450 -962M404 -1372L456 -1171M523 -880L561 -739M-475 -950L-292 -1024M2 -1150L292 -1267M387 -913L430 -756M475 -1077L519 -918M-508 -965L-438 -1003M-359 -1037L-259 -1091M309 -1413L400 -1144M387 -1136L428 -1020M-461 -1091L-383 -1141M-257 -1228L-121 -1316M300 -1594L367 -1398M409 -1239L487 -1019M-572 -1035L-474 -1086M-76 -1297L87 -1383M-273 -1272L-91 -1371M-601 -1130L-456 -1216M430 -1725L481 -1429M511 -1205L550 -991M-287 -1297L-173 -1356M57 -1469L277 -1581M324 -1337L374 -1126" stroke="#ff8f28" stroke-width="2.2" opacity=".75"/><circle cx="0" cy="51" r="230" fill="url(#gw-g)"/><path fill="#fff0dc" d="M-46 82L14 84L45 80L45 23L14 24L-46 24z"/></g><rect x="-900" y="-500" width="1800" height="260" fill="url(#gw-f)"/></svg></div></div>
+  <section class="gw-hero" id="hero">
+    <h1>开源<br>守护计划</h1>
+    <div class="gw-lede">
+      <p>链式反应免费向<wbr>开源基础设施<wbr>提供&nbsp;AI&nbsp;安全防护服务。</p>
+      <div class="btns"><a class="btn btn-solid" href="#apply"><span>申请加入</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5.5 12.5 12 19l6.5-6.5"/></svg></a><a class="btn btn-line" href="#plan"><span>查看支持方案</span></a></div>
     </div>
   </section>
-
-  <!-- 02 RISK -->
-  <section class="gd-sec gd-risk" id="risk" data-chapter="1" aria-labelledby="risk-title">
-    <div class="wrap">
-      <header class="sec-head rv">
-        <p class="eyebrow"><b class="no">02</b><span data-i18n="risk.eyebrow">THREAT LANDSCAPE · <span class="cjk">行业背景</span></span></p>
-        <h2 id="risk-title" data-i18n="risk.title">开源基础设施正承受<em>严峻安全压力</em></h2>
-        <p class="lead" data-i18n="risk.lead">近期，全球多个开源社区与开发者基础设施接连遭遇严重安全事件，维护者被迫投入大量精力进行应急响应与架构止损，基础设施承压严重。</p>
-      </header>
-      <blockquote class="manifesto rv"><p data-i18n="risk.manifesto">任何一个开源基础设施出现安全失守，都会给整个社区带来<em>难以挽回的损失</em>。</p></blockquote>
-    </div>
+  <section class="gw-beat" id="risk" data-light="dark">
+    <h2>任何一个<wbr>开源基础设施<wbr>出现安全失守，<wbr>都会给<wbr>整个社区<wbr>带来<wbr>难以挽回的<wbr>损失</h2>
+    <p>近期，全球多个开源社区与开发者基础设施接连遭遇严重安全事件，维护者被迫投入<span class="gw-nb">大量精力</span>进行应急响应与架构止损，基础设施承压严重。</p>
   </section>
-
-  <!-- 03 ORIGIN -->
-  <section class="gd-sec gd-origin" id="origin" data-chapter="2" aria-labelledby="origin-title">
-    <div class="wrap">
-      <div class="panel col rv">
-        <p class="eyebrow"><b class="no">03</b><span data-i18n="origin.eyebrow">ORIGIN · <span class="cjk">渊源与理念</span></span></p>
-        <h2 id="origin-title" data-i18n="origin.title">生于开源，<em>回馈开源</em></h2>
-        <p class="body" data-i18n="origin.body">作为一家基于 ChainReactors 开源社区成长起来的技术团队，我们的技术、产品与工程文化都得益于开源生态的建设与发展，因此我们有责任协助提升开源社区基础设施的整体安全韧性。</p>
-        <ol class="timeline">
-          <li>
-            <time data-i18n="origin.t1"><span class="num">2026</span> 年 <span class="num">4</span> 月</time>
-            <p data-i18n="origin.p1">链式反应开源通用多智能体协作框架 <strong class="red">Cairn</strong></p>
-          </li>
-          <li>
-            <time data-i18n="origin.t2">社区生态 <span class="note">均为第三方独立开发</span></time>
-            <p data-i18n="origin.p2">随后社区中陆续诞生了 <strong>Artex</strong>、<strong>VulnFlow IoT</strong>、<strong>WorkerAnt</strong> 等多个 Cairn-Like 开源安全框架。</p>
-            <ul class="chips" aria-label="社区生态（第三方独立开发）" data-i18n-attr="aria-label:a.chips"><li>Artex</li><li>VulnFlow IoT</li><li>WorkerAnt</li></ul>
-          </li>
-        </ol>
-        <blockquote class="belief"><p data-i18n="origin.belief">链式反应致力于赋予防御者更前沿的自动化安全检测能力，让开源项目在风险发生之前<em>先一步发现并解决问题</em>。</p></blockquote>
-      </div>
-    </div>
+  <section class="gw-beat" data-light="lit">
+    <h2>我们来守住<wbr>底下那一块</h2>
+    <p>链式反应把更前沿的自动化安全检测能力交到<span class="gw-nb">防御者手里，</span>让开源项目在风险发生之前，<span class="gw-nb">先一步</span>发现并解决问题。</p>
   </section>
+</div>
 
-  <!-- 04 PLAN -->
-  <section class="gd-sec gd-plan" id="plan" data-chapter="3" aria-labelledby="plan-title">
-    <div class="wrap">
-      <header class="sec-head col rv">
-        <p class="eyebrow"><b class="no">04</b><span data-i18n="plan.eyebrow">SUPPORT PLAN · <span class="cjk">免费支持方案</span></span></p>
-        <h2 id="plan-title" data-i18n="plan.title">「开源守护计划」<em>免费支持方案</em></h2>
-        <p class="lead" data-i18n="plan.lead">基于此，我们正式启动「开源守护计划」，面向开源社区的基础设施类产品，免费提供 AI 自动化安全检测以及专业安全咨询服务：</p>
-      </header>
-      <ol class="offers">
-        <li class="card rv"><span class="n num">01</span><h3 data-i18n="offer.h1">免费额度</h3><p data-i18n="offer.p1">价值 <strong class="red"><span class="num">3</span> 万元 / 月</strong> 的 <strong>CYBER</strong> 平台智能体集群 Token 额度</p></li>
-        <li class="card rv"><span class="n num">02</span><h3 data-i18n="offer.h2">附加服务</h3><p data-i18n="offer.p2"><strong>专业安全团队</strong>提供定制化安全修复方案并全程协助修复验证</p></li>
-        <li class="card rv"><span class="n num">03</span><h3 data-i18n="offer.h3">赠送时长</h3><p data-i18n="offer.p3"><strong class="fig red big"><b>3</b><small>个月</small></strong></p></li>
-        <li class="card rv"><span class="n num">04</span><h3 data-i18n="offer.h4">申请对象</h3><p data-i18n="offer.p4"><strong>开源项目及其背后的开发与维护团队</strong></p></li>
-      </ol>
-      <blockquote class="pledge rv"><p data-i18n="plan.pledge">无需复杂的流程，只要你的项目服务于开源社区，即可申请使用。我们希望用更强、更可靠的产品能力，帮开源维护者们减轻后顾之忧，<em>把精力留给真正重要的创造</em>。</p></blockquote>
+<section class="gw-plan" id="plan">
+  <div class="wrap">
+    <h2>免费支持方案</h2>
+    <div class="gw-sum">
+      <p><span><b>3</b><i>万元 / 月</i></span>CYBER 平台智能体集群 Token 额度</p>
+      <p><span><b>3</b><i>个月</i></span>赠送时长</p>
     </div>
-  </section>
+    <dl class="gw-give">
+      <div><dt>AI 自动化安全检测</dt><dd>面向开源社区的基础设施类产品，在风险发生之前<span class="gw-nb">先一步</span>发现问题。</dd></div>
+      <div><dt>定制化修复方案</dt><dd>专业安全团队针对你的项目制定，并提供安全咨询。</dd></div>
+      <div><dt>协助修复验证</dt><dd>从修复到确认，安全团队全程协助。</dd></div>
+    </dl>
+  </div>
+</section>
 
-  <!-- 05 APPLY -->
-  <section class="gd-sec gd-apply" id="apply" data-chapter="4" aria-labelledby="apply-title">
-    <div class="wrap">
-      <header class="sec-head rv">
-        <p class="eyebrow"><b class="no">05</b><span data-i18n="apply.eyebrow">APPLY · <span class="cjk">申请加入</span></span></p>
-        <h2 id="apply-title" data-i18n="apply.title">申请加入<em>开源守护计划</em></h2>
-      </header>
-      <ol class="steps rv" aria-label="申请流程" data-i18n-attr="aria-label:a.steps">
-        <li><span class="num">01</span><span data-i18n="step.1">提交项目信息</span></li>
-        <li><span class="num">02</span><span data-i18n="step.2">团队快速对接</span></li>
-        <li><span class="num">03</span><span data-i18n="step.3">开通额度与修复支持</span></li>
-      </ol>
+<section class="gw-origin" id="origin">
+  <div class="wrap">
+    <div class="gw-born">
+      <h2>生于开源，<br>回馈开源</h2>
+      <p>我们是从 ChainReactors 开源社区成长起来的<span class="gw-nb">技术团队。</span>技术、产品与工程文化，都得益于开源生态的<span class="gw-nb">建设与发展，</span>所以我们有责任帮开源社区把基础设施守得更稳。</p>
+    </div>
+    <ol class="gw-line">
+      <li><b><a href="https://github.com/oritera/Cairn" target="_blank" rel="noopener">Cairn<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></b><p>2026 年 4 月，链式反应开源了这套通用多智能体协作框架。</p></li>
+      <li><b>Artex<br>VulnFlow IoT<br>WorkerAnt</b><p>随后，社区里陆续诞生了多个 <span class="gw-nb">Cairn-Like</span> <span class="gw-nb">开源安全框架</span>，均为第三方独立开发。</p></li>
+    </ol>
+  </div>
+</section>
 
-      <div class="channels">
-        <article class="panel ch ch-form rv" aria-labelledby="ch1-title">
-          <p class="ch-k" data-i18n="ch.k1">方式一</p>
-          <h3 id="ch1-title" data-i18n="ch.h1">在线表单直达</h3>
-          <p class="ch-desc" data-i18n="ch.desc1">无需扫码或登录，点击下方按钮即可直接打开申请表，提交项目信息与防护需求。</p>
-          <div class="pr ch-cta">
-            <a class="primary" href="https://bjp3dghbpmjb.jp.larksuite.com/share/base/form/shrjpnuGD8ya9E3oQtUspBwHRQg" target="_blank" rel="noopener noreferrer"><span data-i18n="ch.cta1">在线填写申请表</span><span class="ar">↗</span></a>
-          </div>
-          <ul class="ch-list" aria-label="申请表说明" data-i18n-attr="aria-label:a.formlist">
-            <li data-i18n="ch.li1">免登录直填，桌面端与手机浏览器均可直接提交</li>
-            <li data-i18n="ch.li2">填写项目名称、仓库链接、联系人及所需安全服务</li>
-            <li data-i18n="ch.li3">提交后由安全团队按预留联系方式快速对接</li>
-          </ul>
-          <p class="ch-note" data-i18n="ch.note1">点击将在新标签页打开 Lark 在线申请表。</p>
-        </article>
+<section class="gw-apply" id="apply">
+  <div class="wrap">
+    <h2>只要你的项目<wbr>服务于开源社区，<wbr>就可以申请</h2>
+    <p class="gw-who">开源项目及其背后的开发与维护团队，都可以提交。</p>
+    <div class="gw-way">
+      <h3>填一张表</h3>
+      <div><p>无需扫码或登录，桌面端与手机浏览器都能直接提交。需要填写项目名称、<span class="gw-nb">仓库链接、</span>联系人及所需安全服务，提交后由安全团队按预留联系方式对接。</p>
+      <a class="btn btn-solid" href="https://bjp3dghbpmjb.jp.larksuite.com/share/base/form/shrjpnuGD8ya9E3oQtUspBwHRQg" target="_blank" rel="noopener"><span>打开在线申请表</span><svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a></div>
+    </div>
+    <div class="gw-way">
+      <h3>或者，<wbr>写封邮件</h3>
+      <form class="gw-letter" data-mail="opensource@chainreactors.ai" data-subject="开源守护计划申请" data-body="你好，我们是 {name} 的开发与维护团队，想申请加入开源守护计划。
 
-        <article class="panel ch ch-mail rv" aria-labelledby="ch2-title">
-          <p class="ch-k" data-i18n="ch.k2">方式二</p>
-          <h3 id="ch2-title" data-i18n="ch.h2">邮件直连与本地申请整理</h3>
-          <div class="mailrow">
-            <a class="mail num" href="mailto:opensource@chainreactors.ai">opensource@chainreactors.ai</a>
-            <button type="button" class="mini" data-copy="opensource@chainreactors.ai" data-i18n="mail.copy">复制邮箱</button>
-          </div>
-          <form class="apply-form" novalidate>
-            <div class="f2">
-              <label><span data-i18n="f.name">项目名称</span><input name="name" autocomplete="off" placeholder="例如：your-project" data-i18n-attr="placeholder:p.name"></label>
-              <label><span data-i18n="f.url">仓库 / 官网 URL</span><input name="url" type="url" inputmode="url" autocomplete="off" placeholder="https://github.com/…"></label>
-            </div>
-            <label><span data-i18n="f.desc">项目简介与基础设施定位</span><textarea name="desc" rows="3" placeholder="项目做什么、服务哪些开源用户、部署形态与关键基础设施" data-i18n-attr="placeholder:p.desc"></textarea></label>
-            <label><span data-i18n="f.contact">联系人 / 联系方式</span><input name="contact" autocomplete="off" placeholder="姓名 · 邮箱 / 微信" data-i18n-attr="placeholder:p.contact"></label>
-            <div class="pr form-actions">
-              <a class="primary" id="mailto" href="mailto:opensource@chainreactors.ai"><span data-i18n="f.send">生成邮件并发送</span><span class="ar">↗</span></a>
-              <button type="button" id="copy-app"><span data-i18n="f.copy">复制整理文本</span><span class="ar">⧉</span></button>
-            </div>
-            <p class="privacy" data-i18n="f.privacy">表单仅在你的浏览器本地整理文本，不上传任何数据。</p>
-          </form>
-          <p class="toast" role="status" aria-live="polite"></p>
-        </article>
-      </div>
-    </div>
-  </section>
-</main>
+仓库或官网：{url}
 
-<footer class="site-foot" id="contact">
-  <div class="wrap foot-grid">
-    <div class="fcol brand-col">
-      <p class="fbrand">CHAINREACTORS<em>.AI</em></p>
-      <p class="fdesc" data-i18n="foot.desc">专注 AI 与安全研究。从实战出发，做开源工具、Agent 与安全产品。</p>
-      <a class="flink" href="https://github.com/chainreactors" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
-    </div>
-    <div class="fcol">
-      <p class="fh" data-i18n="foot.explore">探索</p>
-      <a href="../reactor/#open-source" data-i18n="foot.os">开源生态</a>
-      <a href="../reactor/#blog">Blog</a>
-      <a href="../reactor/#products" data-i18n="foot.products">产品总览</a>
-      <a href="https://www.chainreactors.cn/wiki/" target="_blank" rel="noopener noreferrer">Wiki ↗</a>
-    </div>
-    <div class="fcol">
-      <p class="fh" data-i18n="foot.contact">联系我们</p>
-      <a class="num" href="mailto:business@chainreactors.ai">business@chainreactors.ai</a>
-      <a class="num" href="mailto:opensource@chainreactors.ai">opensource@chainreactors.ai</a>
-      <a class="num" href="mailto:joinus@chainreactors.ai">joinus@chainreactors.ai</a>
-    </div>
-    <div class="fcol">
-      <p class="fh" data-i18n="foot.join">加入我们</p>
-      <p class="fdesc" data-i18n="foot.joindesc">实习与全职长期开放，欢迎一起来做有意思的事。</p>
-      <a class="flink" href="../recruitment.html" data-i18n="foot.roles">查看在招岗位 ↗</a>
+项目简介与基础设施定位：{about}
+
+联系人与联系方式：{contact}" data-sent="正在打开你的邮件应用。没有反应的话，可以复制申请内容再发。" data-fail="复制失败，请手动复制">
+        <p class="gw-to">收件人 <a href="mailto:opensource@chainreactors.ai">opensource@chainreactors.ai</a><button type="button" data-copy="opensource@chainreactors.ai" data-done="已复制邮箱">复制邮箱</button></p>
+        <p>你好，我们是 <input name="name" aria-label="项目名称" placeholder="项目名称" autocomplete="off" maxlength="120"> 的开发与维护团队，想申请加入开源守护计划。项目在 <span class="gw-nb"><input name="url" aria-label="仓库或官网链接" placeholder="https://" autocomplete="off" inputmode="url" spellcheck="false">。</span></p>
+        <p>它是这样一个项目：<textarea name="about" aria-label="项目简介与基础设施定位" placeholder="项目做什么、服务哪些开源用户、部署形态与关键基础设施" rows="1" ></textarea></p>
+        <p>可以这样联系我们：<input name="contact" aria-label="联系人与联系方式" placeholder="姓名 · 邮箱 / 微信" autocomplete="off" ></p>
+        <div class="btns"><button class="btn btn-solid" type="submit"><span>生成邮件</span></button><button class="btn btn-line" type="button" data-copy data-done="已复制申请内容"><span>复制申请内容</span></button></div>
+        <p class="gw-note" role="status">内容只在你的浏览器里整理，不会上传。没填的地方会留空位，可以到邮件里再补。</p>
+      </form>
     </div>
   </div>
-  <div class="wrap foot-bar">
-    <span data-i18n="foot.copy">© 2026 CHAINREACTORS · 杭州链式反应科技有限公司</span>
-    <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">浙ICP备2026093804号</a>
-    <a href="#gd-top" class="totop" data-i18n="foot.top">返回顶部 ↑</a>
+</section>
+
+<section class="gw-faq" id="faq">
+  <div class="wrap">
+    <h2>常见问题</h2>
+    <div><details open><summary>额度用在哪里？<i aria-hidden="true"></i></summary><p>用在 CYBER 平台的智能体集群上，每月 3 万元 Token 额度，赠送 3 个月。</p></details><details><summary>申请时要准备什么？<i aria-hidden="true"></i></summary><p>项目名称、仓库链接、联系人，以及你需要哪些安全服务。</p></details><details><summary>提交之后会怎样？<i aria-hidden="true"></i></summary><p>安全团队按你留下的联系方式对接，随后开通额度与修复支持。</p></details><details><summary>邮件里填的内容会上传吗？<i aria-hidden="true"></i></summary><p>不会。内容只在你的浏览器里整理，最后由你自己的邮箱发出。</p></details></div>
+  </div>
+</section>
+
+<section class="gw-end">
+  <canvas aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2>把精力留给<wbr>真正重要的创造</h2>
+    <a class="btn btn-solid" href="#apply"><span>申请加入</span></a>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a class="logo" href="/"><img src="/assets/logo.png" width="960" height="129" alt="CHAINREACTORS" loading="lazy"></a>
+      <div class="socs">
+        <button class="soc soc-wecom" aria-label="企业微信" popovertarget="pop-wecom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m17.326 8.158l-.003-.007a6.6 6.6 0 0 0-1.178-1.674c-1.266-1.307-3.067-2.19-5.102-2.417a9.3 9.3 0 0 0-2.124 0h-.001c-2.061.228-3.882 1.107-5.14 2.405a6.7 6.7 0 0 0-1.194 1.682A5.7 5.7 0 0 0 2 10.657c0 1.106.332 2.218.988 3.201l.006.01c.391.594 1.092 1.39 1.637 1.83l.983.793l-.208.875l.527-.267l.708-.358l.761.225c.467.137.955.227 1.517.29h.005q.515.06 1.026.059c.355 0 .724-.02 1.095-.06a9 9 0 0 0 1.346-.258c.095.7.43 1.337.932 1.81c-.658.208-1.352.358-2.061.436c-.442.048-.883.072-1.312.072q-.627 0-1.253-.072a10.7 10.7 0 0 1-1.861-.36l-2.84 1.438s-.29.131-.44.131c-.418 0-.702-.285-.702-.704c0-.252.067-.598.128-.84l.394-1.653c-.728-.586-1.563-1.544-2.052-2.287A7.76 7.76 0 0 1 0 10.658a7.7 7.7 0 0 1 .787-3.39a8.7 8.7 0 0 1 1.551-2.19c1.61-1.665 3.878-2.73 6.359-3.006a11.3 11.3 0 0 1 2.565 0c2.47.275 4.712 1.353 6.323 3.017a8.6 8.6 0 0 1 1.539 2.192c.466.945.769 1.937.769 2.978a3.06 3.06 0 0 0-2-.005c-.001-.644-.189-1.329-.564-2.09zm4.125 6.977l-.024-.024l-.024-.018l-.024-.018l-.096-.095a4.24 4.24 0 0 1-1.169-2.192q0-.038-.006-.075l-.006-.056l-.035-.144a1.3 1.3 0 0 0-.358-.61a1.386 1.386 0 0 0-1.957 0a1.4 1.4 0 0 0 0 1.963c.191.191.418.311.668.371c.024.012.06.012.084.012q.019 0 .041.006q.023.005.042.006a4.24 4.24 0 0 1 2.231 1.186c.048.048.096.095.131.143a.323.323 0 0 0 .466 0a.35.35 0 0 0 .036-.455m-1.05 4.37l-.025.025c-.119.096-.31.096-.453-.036a.326.326 0 0 1 0-.467c.047-.036.094-.083.141-.13l.002-.002a4.27 4.27 0 0 0 1.187-2.28q.005-.024.006-.043c0-.024 0-.06.012-.084a1.386 1.386 0 0 1 2.326-.67a1.4 1.4 0 0 1 0 1.964c-.167.18-.382.299-.608.359l-.143.036l-.057.005q-.035.006-.075.007a4.2 4.2 0 0 0-2.183 1.173l-.095.096q-.009.01-.018.024t-.018.024m-4.392-1.053l.024.024l.024.018q.015.009.024.018l.096.096a4.25 4.25 0 0 1 1.169 2.19q0 .04.006.076q.005.03.006.057l.035.143c.06.228.18.443.358.611c.537.539 1.42.539 1.957 0a1.4 1.4 0 0 0 0-1.964a1.4 1.4 0 0 0-.668-.371c-.024-.012-.06-.012-.084-.012q-.018 0-.041-.006l-.042-.006a4.25 4.25 0 0 1-2.231-1.185a1.4 1.4 0 0 1-.131-.144a.323.323 0 0 0-.466 0a.325.325 0 0 0-.036.455m1.039-4.358l.024-.024a.32.32 0 0 1 .453.035a.326.326 0 0 1 0 .467c-.047.036-.094.083-.141.13l-.002.002a4.27 4.27 0 0 0-1.187 2.281l-.006.042c0 .024 0 .06-.012.084a1.386 1.386 0 0 1-2.326.67a1.4 1.4 0 0 1 0-1.963c.166-.18.381-.3.608-.36l.143-.035q.026 0 .056-.006q.037-.005.075-.006a4.2 4.2 0 0 0 2.183-1.174l.096-.095l.018-.025z"/></svg></button><div class="pop" id="pop-wecom" popover><div><img src="/assets/wecom-qr.png" width="200" height="200" alt="企业微信二维码" loading="lazy">扫码添加企业微信</div></div>
+        <button class="soc soc-douyin" aria-label="抖音" popovertarget="pop-douyin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02c.08 1.53.63 3.09 1.75 4.17c1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97c-.57-.26-1.1-.59-1.62-.93c-.01 2.92.01 5.84-.02 8.75c-.08 1.4-.54 2.79-1.35 3.94c-1.31 1.92-3.58 3.17-5.91 3.21c-1.43.08-2.86-.31-4.08-1.03c-2.02-1.19-3.44-3.37-3.65-5.71c-.02-.5-.03-1-.01-1.49c.18-1.9 1.12-3.72 2.58-4.96c1.66-1.44 3.98-2.13 6.15-1.72c.02 1.48-.04 2.96-.04 4.44c-.99-.32-2.15-.23-3.02.37c-.63.41-1.11 1.04-1.36 1.75c-.21.51-.15 1.07-.14 1.61c.24 1.64 1.82 3.02 3.5 2.87c1.12-.01 2.19-.66 2.77-1.61c.19-.33.4-.67.41-1.06c.1-1.79.06-3.57.07-5.36c.01-4.03-.01-8.05.02-12.07"/></svg></button><div class="pop" id="pop-douyin" popover><div>抖音<br>敬请期待</div></div>
+        <button class="soc soc-xhs" aria-label="小红书" popovertarget="pop-xhs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.405 9.879c.002.016.01.02.07.019h.725a.797.797 0 0 0 .78-.972a.794.794 0 0 0-.884-.618a.795.795 0 0 0-.692.794c0 .101-.002.666.001.777m-11.509 4.808c-.203.001-1.353.004-1.685.003a2.5 2.5 0 0 1-.766-.126a.025.025 0 0 0-.03.014L7.7 16.127a.025.025 0 0 0 .01.032c.111.06.336.124.495.124c.66.01 1.32.002 1.981 0q.017 0 .023-.015l.712-1.545a.025.025 0 0 0-.024-.036zM.477 9.91c-.071 0-.076.002-.076.01l-.01.08c-.027.397-.038.495-.234 3.06c-.012.24-.034.389-.135.607c-.026.057-.033.042.003.112c.046.092.681 1.523.787 1.74c.008.015.011.02.017.02c.008 0 .033-.026.047-.044q.219-.282.371-.606c.306-.635.44-1.325.486-1.706c.014-.11.021-.22.03-.33l.204-2.616l.022-.293c.003-.029 0-.033-.03-.034zm7.203 3.757a1.4 1.4 0 0 1-.135-.607c-.004-.084-.031-.39-.235-3.06a.4.4 0 0 0-.01-.082c-.004-.011-.052-.008-.076-.008h-1.48c-.03.001-.034.005-.03.034l.021.293q.114 1.473.233 2.946c.05.4.186 1.085.487 1.706c.103.215.223.419.37.606c.015.018.037.051.048.049c.02-.003.742-1.642.804-1.765c.036-.07.03-.055.003-.112m3.861-.913h-.872a.126.126 0 0 1-.116-.178l1.178-2.625a.025.025 0 0 0-.023-.035l-1.318-.003a.148.148 0 0 1-.135-.21l.876-1.954a.025.025 0 0 0-.023-.035h-1.56q-.017 0-.024.015l-.926 2.068c-.085.169-.314.634-.399.938a.5.5 0 0 0-.02.191a.46.46 0 0 0 .23.378a1 1 0 0 0 .46.119h.59c.041 0-.688 1.482-.834 1.972a.5.5 0 0 0-.023.172a.47.47 0 0 0 .23.398c.15.092.342.12.475.12l1.66-.001q.017 0 .023-.015l.575-1.28a.025.025 0 0 0-.024-.035m-6.93-4.937H3.1a.032.032 0 0 0-.034.033c0 1.048-.01 2.795-.01 6.829c0 .288-.269.262-.28.262h-.74c-.04.001-.044.004-.04.047c.001.037.465 1.064.555 1.263c.01.02.03.033.051.033c.157.003.767.009.938-.014c.153-.02.3-.06.438-.132c.3-.156.49-.419.595-.765c.052-.172.075-.353.075-.533q.003-3.495-.007-6.991a.03.03 0 0 0-.032-.032zm11.784 6.896q-.002-.02-.024-.022h-1.465c-.048-.001-.049-.002-.05-.049v-4.66c0-.072-.005-.07.07-.07h.863c.08 0 .075.004.075-.074V8.393c0-.082.006-.076-.08-.076h-3.5c-.064 0-.075-.006-.075.073v1.445c0 .083-.006.077.08.077h.854c.075 0 .07-.004.07.07v4.624c0 .095.008.084-.085.084c-.37 0-1.11-.002-1.304 0c-.048.001-.06.03-.06.03l-.697 1.519s-.014.025-.008.036s.013.008.058.008q2.622.003 5.243.002c.03-.001.034-.006.035-.033zm4.177-3.43q0 .021-.02.024c-.346.006-.692.004-1.037.004q-.021-.003-.022-.024q-.006-.651-.01-1.303c0-.072-.006-.071.07-.07l.733-.003c.041 0 .081.002.12.015c.093.025.16.107.165.204c.006.431.002 1.153.001 1.153m2.67.244a1.95 1.95 0 0 0-.883-.222h-.18c-.04-.001-.04-.003-.042-.04V10.21q.001-.198-.025-.394a1.8 1.8 0 0 0-.153-.53a1.53 1.53 0 0 0-.677-.71a2.2 2.2 0 0 0-1-.258c-.153-.003-.567 0-.72 0c-.07 0-.068.004-.068-.065V7.76c0-.031-.01-.041-.046-.039H17.93s-.016 0-.023.007q-.008.008-.008.023v.546c-.008.036-.057.015-.082.022h-.95c-.022.002-.028.008-.03.032v1.481c0 .09-.004.082.082.082h.913c.082 0 .072.128.072.128v1.148s.003.117-.06.117h-1.482c-.068 0-.06.082-.06.082v1.445s-.01.068.064.068h1.457c.082 0 .076-.006.076.079v3.225c0 .088-.007.081.082.081h1.43c.09 0 .082.007.082-.08v-3.27c0-.029.006-.035.033-.035l2.323-.003a.7.7 0 0 1 .28.061a.46.46 0 0 1 .274.407c.008.395.003.79.003 1.185c0 .259-.107.367-.33.367h-1.218c-.023.002-.029.008-.028.033q.276.655.57 1.303a.05.05 0 0 0 .04.026c.17.005.34.002.51.003c.15-.002.517.004.666-.01a2 2 0 0 0 .408-.075c.59-.18.975-.698.976-1.313v-1.981q.001-.191-.034-.38c0 .078-.029-.641-.724-.998"/></svg></button><div class="pop" id="pop-xhs" popover><div>小红书<br>敬请期待</div></div>
+      </div>
+    </div>
+    <div class="foot-cols">
+      <div><h2>探索</h2>
+        <a href="/cyber/">CYBER</a><a href="/cyberguard/">CyberGuard</a><a href="/guardian/">开源守护计划</a><a href="/intel/">全球攻击日报</a><a href="/join/#about">关于公司</a><a href="https://www.chainreactors.cn/demo/" target="_blank" rel="noopener">预约演示</a></div>
+      <div><h2>联系</h2>
+        <a href="mailto:business@chainreactors.ai">联系我们</a><a href="/join/">加入我们</a></div>
+      <div><h2>关注</h2>
+        <a href="https://github.com/chainreactors" target="_blank" rel="noopener">GitHub</a><a href="/blog/">Blog</a><a href="https://www.chainreactors.cn/wiki/" target="_blank" rel="noopener">Wiki</a></div>
+      <p>以更强大的攻击能力，定义赛博空间的安全标准。</p>
+    </div>
+    <div class="foot-end">
+      <span>© Copyright 2026 - CHAINREACTORS · 杭州链式反应科技有限公司</span>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">浙ICP备2026093804号</a>
+      <a class="totop" href="#top">返回顶部 ↑</a>
+    </div>
   </div>
 </footer>
 </body>
