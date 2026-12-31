@@ -55,30 +55,42 @@ const PAD = 24;
 export const GRID = [97, 57, 33];
 // 五个只在开场用一次的程序。交给调用的人去编译，编译好了再传进 quarry
 export const TOOLS = style => { const sub = s => Object.entries(style).reduce((a, [k, v]) => a.replaceAll('STY_' + k, Number(v).toFixed(4)), s); return [HEIGHT, NORMAL, FIELD, SHARD, LAVA].map(s => [TRI, sub(s)]); };
-// 分步算，每个 yield 之间是一小份活，调用的人一帧做一份，不会卡住页面。sets：几套断裂方式，每套 { seeds, core }
-// 'skin' 之后整颗的石头就能画了，全部做完才有碎块。out 里是贴图，和每块碎石在 ATLAS 里的位置
-export function* quarry(gl, tools, sets, side, out) {
-  const T2 = gl.TEXTURE_2D, CM = gl.TEXTURE_CUBE_MAP, X = gl.TEXTURE_CUBE_MAP_POSITIVE_X, fine = gl.getExtension('EXT_color_buffer_float'), half = side >> 1, [hp, np, fp, sp, lp] = tools;
+// 分步算，每个 yield 之间是一小份活，不会卡住页面，也不会把显卡一口气堵住。sets：几套断裂方式，每套 { seeds, core }
+// timed：量显卡做完手上的活用了多久。每份做多少行，按上一份实际用的时间来定：快的显卡一份做一大片，慢的只做几行
+// 'skin' 之后整颗的石头就能画了，全部做完才有碎块。out 里是贴图，和每块碎石在 ATLAS 里的位置。显卡慢得没救时 out.slow 为真，什么也不留下
+const SHARE = 12, RATE = { hp: .05, np: .03, fp: .03, lp: .8, s0: .08, s1: .06, s2: .04 }; // SHARE：一份最多占显卡几毫秒；一帧本来就拖得长的机器放宽一些，不然几百份排下来要等很久。RATE：每行先按多少毫秒估
+export function* quarry(gl, tools, sets, side, out, timed) {
+  const T2 = gl.TEXTURE_2D, CM = gl.TEXTURE_CUBE_MAP, X = gl.TEXTURE_CUBE_MAP_POSITIVE_X, fine = gl.getExtension('EXT_color_buffer_float'), [hp, np, fp, sp, lp] = tools;
   const par = (t, min, mag, wrap = gl.CLAMP_TO_EDGE) => { gl.texParameteri(t, gl.TEXTURE_MIN_FILTER, min); gl.texParameteri(t, gl.TEXTURE_MAG_FILTER, mag); for (const k of ['S', 'T', 'R']) gl.texParameteri(t, gl['TEXTURE_WRAP_' + k], wrap); };
   const tex = (t, f) => { const x = gl.createTexture(); gl.bindTexture(t, x); f(); return x; }, fb = gl.createFramebuffer(), vao = gl.createVertexArray(), lv = s => Math.log2(s) + 1 | 0;
-  const on = () => { gl.activeTexture(gl.TEXTURE0); gl.bindVertexArray(vao); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.disable(gl.SCISSOR_TEST); }; on(); // 中间插着画别的，每次接着做之前先把状态摆好
-  const full = side + PAD * 2, tmp = tex(T2, () => { gl.texStorage2D(T2, 1, fine ? gl.R32F : gl.R16F, full, full); par(T2, gl.NEAREST, gl.NEAREST); });
+  const on = () => { gl.activeTexture(gl.TEXTURE0); gl.bindVertexArray(vao); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.enable(gl.SCISSOR_TEST); }; // 中间插着画别的，每次接着做之前先把状态摆好
+  const go = (p, w, h, set) => { gl.useProgram(p.p); gl.viewport(0, 0, w, h); set(p.u); gl.drawArrays(gl.TRIANGLES, 0, 3); }, rate = { ...RATE }, used = new Set(); let due = 0, idle = 1e9, share = SHARE;
+  const pay = function* () { if (!due) return; const t = performance.now(), ms = yield* timed(); share = Math.max(SHARE, Math.min(45, (performance.now() - t) * .4)); idle = Math.min(idle, ms * .8); const k = Math.min(3, Math.max(.2, (ms - idle) / due)); for (const n of used) rate[n] *= k; used.clear(); due = 0; };
+  // 一共 all 行，画第 y 行起的 n 行。idle：什么都不做也要等这么久，不能算在活的头上。再慢一份也不少于八分之一（碎块是一半），机器忙的时候才不会越切越碎、做不完
+  const lay = function* (name, all, draw) { const least = Math.ceil(all / (name[0] === 's' ? 2 : 8)); for (let y = 0; y < all;) { let n = Math.min(all - y, Math.floor((share - due) / rate[name])); if (n < Math.min(all - y, least)) { if (due) { yield* pay(); continue; } n = Math.min(all - y, least); } on(); draw(y, n); y += n; due += n * rate[name]; used.add(name); } };
+  const onto = (kind, t, src) => { gl.bindTexture(T2, src); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, kind, t, 0); };
+  const sheet = n => tex(T2, () => { gl.texStorage2D(T2, 1, fine ? gl.R32F : gl.R16F, n, n); par(T2, gl.NEAREST, gl.NEAREST); }), height = (n, f) => u => { gl.uniform1i(u.f, f); gl.uniform1f(u.n, n); gl.uniform1f(u.b, PAD); gl.uniform4fv(u['facet[0]'], FACETS); };
+  // 程序头一回用，显卡进程要先准备它，这时候去问进度会把主线程一起拖住：五个各画一个点，放着过几帧再问
+  { const F = fine ? gl.RGBA32F : gl.RGBA16F, t = [fine ? gl.R32F : gl.R16F, gl.RGBA8, gl.RGBA16F, F, gl.RGBA8].map((f, i) => { const x = tex(T2, () => gl.texStorage2D(T2, 1, f, 1, 1)); on(); onto(T2, x, null); gl.scissor(0, 0, 1, 1); go(tools[i], 1, 1, () => {}); return x; }); gl.flush(); for (let i = 0; i < 8; i++) yield 1; t.forEach(x => gl.deleteTexture(x)); }
+  // 再拿一小条试手：慢十倍以上的显卡贴图减半，慢上百倍的就别做了
+  { const t = sheet(512); on(); onto(T2, t, null); gl.scissor(0, 192, 512, 128); go(hp, 512, 512, height(464, 4)); const ms = yield* timed(); gl.deleteTexture(t); if (ms > 16) side = 512; if (ms > 160) { out.slow = true; gl.deleteFramebuffer(fb); gl.deleteVertexArray(vao); return; } for (const k in rate) rate[k] *= Math.max(1, ms / 4); }
+  const half = side >> 1, full = side + PAD * 2, tmp = sheet(full);
   const A = tex(CM, () => { gl.texStorage2D(CM, lv(side), gl.RGBA8, side, side); par(CM, gl.LINEAR_MIPMAP_LINEAR, gl.LINEAR); }), B = tex(CM, () => { gl.texStorage2D(CM, lv(half), gl.RGBA16F, half, half); par(CM, gl.LINEAR_MIPMAP_LINEAR, gl.LINEAR); });
   const L = tex(gl.TEXTURE_3D, () => { gl.texStorage3D(gl.TEXTURE_3D, 7, gl.RGBA8, 64, 64, 64); par(gl.TEXTURE_3D, gl.LINEAR_MIPMAP_LINEAR, gl.LINEAR, gl.REPEAT); });
-  const go = (p, x, y, w, h, set) => { gl.useProgram(p.p); gl.viewport(x, y, w, h); set(p.u); gl.drawArrays(gl.TRIANGLES, 0, 3); };
   const seeds = s => { const a = new Float32Array(160); s.seeds.forEach((o, i) => a.set(o.c, i * 4)); return a; }, first = seeds(sets[0]);
   for (let f = 0; f < 6; f++) {
-    gl.bindTexture(T2, null); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, T2, tmp, 0); for (const k of [0, 1]) { if (k) { yield; on(); gl.bindTexture(T2, null); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, T2, tmp, 0); } gl.enable(gl.SCISSOR_TEST); gl.scissor(0, k * full / 2, full, full / 2); go(hp, 0, 0, full, full, u => { gl.uniform1i(u.f, f); gl.uniform1f(u.n, side); gl.uniform1f(u.b, PAD); gl.uniform4fv(u['facet[0]'], FACETS); }); } gl.disable(gl.SCISSOR_TEST);
-    gl.bindTexture(T2, tmp); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, X + f, A, 0); go(np, 0, 0, side, side, u => { gl.uniform1i(u.f, f); gl.uniform1f(u.n, side); gl.uniform1f(u.b, PAD); gl.uniform1i(u.S, 0); });
-    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, X + f, B, 0); go(fp, 0, 0, half, half, u => { gl.uniform1i(u.f, f); gl.uniform1i(u.K, sets[0].seeds.length); gl.uniform1f(u.n, side); gl.uniform1f(u.m, half); gl.uniform1f(u.b, PAD); gl.uniform1i(u.S, 0); gl.uniform4fv(u['seed[0]'], first); }); yield; on();
+    yield* lay('hp', full, (y, n) => { onto(T2, tmp, null); gl.scissor(0, y, full, n); go(hp, full, full, height(side, f)); });
+    yield* lay('np', side, (y, n) => { onto(X + f, A, tmp); gl.scissor(0, y, side, n); go(np, side, side, u => { gl.uniform1i(u.f, f); gl.uniform1f(u.n, side); gl.uniform1f(u.b, PAD); gl.uniform1i(u.S, 0); }); });
+    yield* lay('fp', half, (y, n) => { onto(X + f, B, tmp); gl.scissor(0, y, half, n); go(fp, half, half, u => { gl.uniform1i(u.f, f); gl.uniform1i(u.K, sets[0].seeds.length); gl.uniform1f(u.n, side); gl.uniform1f(u.m, half); gl.uniform1f(u.b, PAD); gl.uniform1i(u.S, 0); gl.uniform4fv(u['seed[0]'], first); }); });
   }
-  gl.bindTexture(T2, null); for (const t of [A, B]) { gl.bindTexture(CM, t); gl.generateMipmap(CM); }
-  yield; on(); for (let z = 0; z < 64; z++) { gl.framebufferTextureLayer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, L, 0, z); go(lp, 0, 0, 64, 64, u => gl.uniform1f(u.z, z)); } gl.bindTexture(gl.TEXTURE_3D, L); gl.generateMipmap(gl.TEXTURE_3D); gl.deleteTexture(tmp); Object.assign(out, { A, B, L }); yield 'skin';
+  yield* lay('lp', 64, (y, n) => { gl.bindTexture(T2, null); gl.scissor(0, 0, 64, 64); for (let z = y; z < y + n; z++) { gl.framebufferTextureLayer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, L, 0, z); go(lp, 64, 64, u => gl.uniform1f(u.z, z)); } });
+  yield* pay(); on(); gl.bindTexture(T2, null); for (const t of [A, B]) { gl.bindTexture(CM, t); gl.generateMipmap(CM); } gl.bindTexture(gl.TEXTURE_3D, L); gl.generateMipmap(gl.TEXTURE_3D); gl.deleteTexture(tmp); Object.assign(out, { A, B, L }); yield 'skin';
   // 排版：每块占 3×2 格，格子边长按块头大小分三档
   const W = 2048, list = []; let x = 0, y = 0, row = 0; sets.forEach((s, k) => { for (let i = -1; i < s.seeds.length; i++) { const z = i < 0 ? .5 : s.seeds[i].size; list.push({ k, i, g: s.grid ?? (z > .46 ? 0 : z > .30 ? 1 : 2) }); } }); list.sort((a, b) => a.g - b.g);
   for (const o of list) { o.n = GRID[o.g]; if (x + o.n * 3 > W) { x = 0; y += row; row = 0; } o.x = x; o.y = y; x += o.n * 3; row = Math.max(row, o.n * 2); }
-  on(); const atlas = tex(T2, () => { gl.texStorage2D(T2, 1, fine ? gl.RGBA32F : gl.RGBA16F, W, y + row); par(T2, gl.NEAREST, gl.NEAREST); }); gl.bindTexture(T2, null); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, T2, atlas, 0); gl.bindTexture(CM, B); gl.enable(gl.SCISSOR_TEST);
-  for (const [i, o] of list.entries()) { if (i && i % 7 === 0) { yield; on(); gl.enable(gl.SCISSOR_TEST); gl.bindTexture(CM, B); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, T2, atlas, 0); } gl.scissor(o.x, o.y, o.n * 3, o.n * 2); go(sp, 0, 0, W, y + row, u => { gl.uniform1i(u.B, 0); gl.uniform4fv(u['seed[0]'], seeds(sets[o.k])); gl.uniform1i(u.K, sets[o.k].seeds.length); gl.uniform1i(u.me, o.i); gl.uniform1f(u.n, o.n); gl.uniform1f(u.core, sets[o.k].core); gl.uniform2f(u.at, o.x, o.y); }); }
+  on(); const atlas = tex(T2, () => { gl.texStorage2D(T2, 1, fine ? gl.RGBA32F : gl.RGBA16F, W, y + row); par(T2, gl.NEAREST, gl.NEAREST); });
+  for (const o of list) yield* lay('s' + o.g, o.n * 2, (at, n) => { onto(T2, atlas, null); gl.bindTexture(CM, B); gl.scissor(o.x, o.y + at, o.n * 3, n); go(sp, W, y + row, u => { gl.uniform1i(u.B, 0); gl.uniform4fv(u['seed[0]'], seeds(sets[o.k])); gl.uniform1i(u.K, sets[o.k].seeds.length); gl.uniform1i(u.me, o.i); gl.uniform1f(u.n, o.n); gl.uniform1f(u.core, sets[o.k].core); gl.uniform2f(u.at, o.x, o.y); }); });
+  yield* pay();
   gl.disable(gl.SCISSOR_TEST); gl.deleteFramebuffer(fb); gl.deleteVertexArray(vao); for (const p of tools) gl.deleteProgram(p.p);
   Object.assign(out, { atlas, slot: (k, i) => list.find(o => o.k === k && o.i === i) });
 }

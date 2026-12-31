@@ -2,8 +2,9 @@
 // 陨石是真的网格（形状、表面和断面见 rock.js），碎块各有自己的断面，会互相遮挡、互相投影。一切都是（种子、时间）的函数，可以直接跳到任意时刻。
 import { seek } from './arc.js';
 import { quarry, TOOLS, GRID } from './rock.js';
+import { pace, compiled, later } from './pace.js';
 
-const REST = 15, Z0 = 9, HIT = 1.7, CORE = .47, BREAK = .42; // REST：余温稳定下来的时刻，静止画面取这一帧。BREAK：撞上之后裂纹爬多久才崩开
+const REST = 15, PEAK = 6.3, Z0 = 9, HIT = 1.7, CORE = .47, BREAK = .42; // REST：余温稳定下来的时刻，静止画面取这一帧。BREAK：撞上之后裂纹爬多久才崩开。PEAK：最费显卡的时刻，附近的都裂开了
 const PAL = `const vec3 INK=vec3(.0056,.0061,.0070),WINE=vec3(.156,.0060,.0176),RED=vec3(.672,.0075,.0343),ORG=vec3(1.,.2747,.0212),APR=vec3(1.,.6445,.4233),CRM=vec3(1.,.8714,.7157);
 vec3 ramp(float h){ vec3 c=mix(WINE,RED,smoothstep(.0,.30,h)); c=mix(c,ORG,smoothstep(.26,.58,h)); c=mix(c,APR,smoothstep(.56,.84,h)); return mix(c,CRM,smoothstep(.82,1.05,h)); }`;
 // 相机：Z0 是距离，F 是焦距，C 是构图中心，RO 是随指针的轻微平移。长度单位是画布高度
@@ -75,21 +76,21 @@ const DF = `#version 300 es
 precision highp float; in vec2 q; in vec3 col; flat in vec2 lr; out vec4 o;
 void main(){ float x=max(abs(q.x)-lr.x,0.),k=smoothstep(4.,9.,lr.x/lr.y),h=mix(1.,clamp(q.x/lr.x*.5+.5,0.,1.),k),w=lr.y*mix(.35,1.,h); vec3 c=col*exp(-(x*x+q.y*q.y)/(w*w)*1.15)*h*h*h*mix(1.,3.,k); o=vec4(c/(1.+max(c.r,max(c.g,c.b))),0); }`;
 
-/* ——— 辉光与色调 ——— 石头那一层先压进 0 到 1 再合并采样点，亮边才不会有锯齿；到这里再展开 */
+/* ——— 辉光与色调 ——— 每张贴图可能只用到左下角一块：K 是用到的比例，E 是一个像素的大小。石头那一层先压进 0 到 1 再合并采样点，亮边才不会有锯齿；到这里再展开 */
 const PV = `#version 300 es
 out vec2 u; void main(){ vec2 p=vec2(gl_VertexID==1?3:-1,gl_VertexID==2?3:-1); u=p*.5+.5; gl_Position=vec4(p,0,1); }`;
 const OPEN = `vec3 open(vec3 c){ return c/max(1.-max(c.r,max(c.g,c.b)),.03); }`;
 const DOWN = `#version 300 es
-precision highp float; uniform sampler2D S; uniform vec2 E; uniform float first; in vec2 u; out vec4 o; ${OPEN} vec3 t(float x,float y){ vec3 c=texture(S,u+vec2(x,y)*E).rgb; return first>0.?open(c):c; }
+precision highp float; uniform sampler2D S; uniform vec2 E,K; uniform float first; in vec2 u; out vec4 o; ${OPEN} vec3 t(float x,float y){ vec3 c=texture(S,min(u*K+vec2(x,y)*E,K-.5*E)).rgb; return first>0.?open(c):c; }
 void main(){ o=vec4((t(-1.,-1.)+t(1.,-1.)+t(-1.,1.)+t(1.,1.)+t(0.,0.))*.125+(t(-2.,-2.)+t(2.,-2.)+t(-2.,2.)+t(2.,2.))*.03125+(t(0.,-2.)+t(0.,2.)+t(-2.,0.)+t(2.,0.))*.0625,1); }`;
 const UP = `#version 300 es
-precision highp float; uniform sampler2D S; uniform vec2 E; in vec2 u; out vec4 o; vec3 t(float x,float y){ return texture(S,u+vec2(x,y)*E).rgb; }
+precision highp float; uniform sampler2D S; uniform vec2 E,K; in vec2 u; out vec4 o; vec3 t(float x,float y){ return texture(S,min(u*K+vec2(x,y)*E,K-.5*E)).rgb; }
 void main(){ o=vec4((t(0.,0.)*4.+(t(-1.,0.)+t(1.,0.)+t(0.,-1.)+t(0.,1.))*2.+t(-1.,-1.)+t(1.,-1.)+t(-1.,1.)+t(1.,1.))/16.,1); }`;
 const POST = `#version 300 es
-precision highp float; uniform sampler2D S,B; in vec2 u; out vec4 o; ${PAL}${OPEN}
+precision highp float; uniform sampler2D S,B; uniform vec2 E,K,KB; in vec2 u; out vec4 o; ${PAL}${OPEN}
 float h21(vec2 p){ p=fract(p*vec2(234.34,435.345)); p+=dot(p,p+34.23); return fract(p.x*p.y); }
 vec3 film(vec3 c){ float m=max(c.r,max(c.g,c.b)),k=1.-exp(-m*.98); return mix(c/max(m,1e-4),vec3(1.,.82,.58),smoothstep(1.2,9.,m)*.62)*k; } // 越亮越往奶油色走，但不冲成一片白
-void main(){ vec3 c=open(texture(S,u).rgb)+texture(B,u).rgb*vec3(1.,.56,.44)*.030; c=min(c,INK)+film(max(c-INK,0.)); float f=smoothstep(0.,.14,u.y)*smoothstep(1.,.93,u.y); c=mix(INK,c,f);
+void main(){ vec3 c=open(texture(S,min(u*K,K-.5*E)).rgb)+texture(B,min(u*KB,KB-.5/vec2(textureSize(B,0)))).rgb*vec3(1.,.56,.44)*.030; c=min(c,INK)+film(max(c-INK,0.)); float f=smoothstep(0.,.14,u.y)*smoothstep(1.,.93,u.y); c=mix(INK,c,f);
   c=mix(c*12.92,1.055*pow(max(c,0.),vec3(1./2.4))-.055,step(.0031308,c)); o=vec4(c+(h21(gl_FragCoord.xy)-.5)*.016*f,1); }`;
 
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], add = (a, b, k = 1) => a.map((v, i) => v + b[i] * k), sub = (a, b) => add(a, b, -1), mul = (a, k) => a.map(v => v * k), norm = a => mul(a, 1 / (Math.hypot(...a) || 1));
@@ -127,7 +128,7 @@ precision highp float; precision highp sampler3D; uniform sampler3D L; uniform f
 void main(){ float r=dot(q,q); if(r>1.) discard; if(sd<0.){ o=vec4(col*(exp(-r*90.)*3.+exp(-r*13.)*.35+pow(1.-r,3.)*.035)*30.,0); return; } float n=texture(L,vec3(q*.30+sd,sd*.7+T*.006)).b*.65+texture(L,vec3(q*.8-sd,sd+T*.01)).b*.35; o=vec4(col*pow(1.-r,1.6)*smoothstep(.36,.72,n)*30.,0); }`;
 // 光柱：把亮处朝核的方向拖开，被碎块挡住的地方就暗，尘里于是有了一道道光
 const RAY = `#version 300 es
-precision highp float; uniform sampler2D S; uniform vec2 O; uniform float len; in vec2 u; out vec4 o; void main(){ vec3 c=vec3(0); float w=1.,s=0.; for(int i=0;i<12;i++){ c+=min(texture(S,mix(u,O,float(i)/12.*len)).rgb,vec3(9.))*w; s+=w; w*=.90; } o=vec4(c/s,1); }`;
+precision highp float; uniform sampler2D S; uniform vec2 O,E,K; uniform float len; in vec2 u; out vec4 o; void main(){ vec3 c=vec3(0); float w=1.,s=0.; for(int i=0;i<12;i++){ c+=min(texture(S,clamp(mix(u,O,float(i)/12.*len)*K,vec2(0),K-.5*E)).rgb,vec3(9.))*w; s+=w; w*=.90; } o=vec4(c/s,1); }`;
 
 // 断裂方式：每四个数是一块的中心和块头（百分之一半径），撞击点附近又小又密，背面又大又少。由 rock.js 的 shatter 算出后抄在这里
 const cut = a => a.length ? [{ c: a.slice(0, 3).map(v => v / 100), size: a[3] / 100 }, ...cut(a.slice(4))] : [];
@@ -169,18 +170,25 @@ export function join(host) {
   const have = document.querySelector('.jr-have'), copy = document.querySelector('[data-jr-copy]'), say = copy.querySelector('span'), rest = say.textContent; let timer;
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { have.toggleAttribute('data-dim', true); new IntersectionObserver(([e], io) => { if (e.isIntersecting) { have.toggleAttribute('data-dim', false); io.disconnect(); } }, { threshold: .55 }).observe(have); }
   copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(copy.dataset.jrCopy); say.textContent = copy.dataset.ok; } catch { say.textContent = copy.dataset.fail; } clearTimeout(timer); timer = setTimeout(() => { say.textContent = rest; }, 1800); });
-  fission(host);
+  later(() => fission(host));
 }
 
 function fission(host) {
-  const cv = host.querySelector('canvas'), again = host.querySelector('[data-again]'), fail = () => host.classList.add('no-gl');
+  const cv = host.querySelector('canvas'), again = host.querySelector('[data-again]'), still = matchMedia('(prefers-reduced-motion: reduce)').matches, small = Math.min(innerWidth, innerHeight) < 700; let dead = false, veil = null, raf = 0, busy = true;
+  // 静止画面：动画来不及、显卡太慢时盖在画布上，渐渐显出来；动画好了再渐渐撤掉。中途出错就直接换过去
+  const cover = () => { if (veil) return; const v = veil = new Image(); v.className = 'jr-still is-soft'; v.alt = ''; v.src = '/assets/covers/join.webp'; cv.after(v); v.decode().catch(() => {}).then(() => requestAnimationFrame(() => v.classList.toggle('on', v === veil))); };
+  const uncover = () => { const v = veil; if (!v) return; veil = null; v.classList.remove('on'); setTimeout(() => v.remove(), 1000); };
+  const fail = () => { dead = true; host.classList.add('no-gl'); }, quit = () => { if (dead) return; dead = true; cancelAnimationFrame(raf); again?.removeAttribute('data-on'); cover(); setTimeout(() => { fail(); gl.getExtension('WEBGL_lose_context')?.loseContext(); }, 1200); };
   const gl = cv.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' }); if (!gl || !(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'))) return fail(); const khr = gl.getExtension('KHR_parallel_shader_compile');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, small = Math.min(innerWidth, innerHeight) < 700; let W = 0, H = 0, D = 1, cap = small ? 2 : 1.5; const top = cap;
-  const fit = () => { const b = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, cap), w = Math.round(b.width), h = Math.round(b.height); if (!w || !h || (w === W && h === H && d === D)) return false; W = w; H = h; D = d; cv.width = Math.round(W * D); cv.height = Math.round(H * D); return true; }; fit(); cv.style.opacity = 0; // 第一帧画好之前先不露面，不然是一块黑。改画布大小要等显卡，赶在提交编译之前做完
+  // A 是画布的清晰度（一个 CSS 像素画几个点），只随窗口变；q 是眼下用到画布的几成，慢了就降它，画布不用重建。D 是两者相乘，画石头用的是它。再大的窗口也不超过 450 万个点，不然光画布就要几百兆显存
+  let W = 0, H = 0, A = 1, D = 1, q = 1;
+  const fit = () => { const b = cv.getBoundingClientRect(), w = Math.round(b.width), h = Math.round(b.height), d = Math.min(devicePixelRatio || 1, small ? 2 : 1.5, Math.sqrt(4.5e6 / (w * h))); if (!w || !h || (w === W && h === H && d === A)) return false; W = w; H = h; A = d; cv.width = Math.round(W * A); cv.height = Math.round(H * A); return true; }; fit(); cv.style.opacity = 0; // 第一帧画好之前先不露面，不然是一块黑。改画布大小要等显卡，赶在提交编译之前做完
   // 编译交出去就走，不当场要结果：一要，主线程就得停下来等它编完。先等信号，再问“编完了吗”（这一句不用等），编完一个收一个。先只交来路和辉光，第一帧靠它们；石头的等第一帧画出来再分三批交，一起交的话第一帧得排在后面
   const make = (v, f) => { const p = gl.createProgram(), hs = [[gl.VERTEX_SHADER, v], [gl.FRAGMENT_SHADER, f]].map(([t, s]) => { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); return h; }); gl.linkProgram(p); return { p, u: {}, hs }; };
-  const born = performance.now(), sign = () => gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0), done = p => !khr || performance.now() - born > 6000 || gl.getProgramParameter(p.p, khr.COMPLETION_STATUS_KHR);
-  const take = ({ p, u, hs }) => { if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { for (const h of hs) if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(h)); dead = true; fail(); return; } for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i--;) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); } }; let dead = false;
+  const sign = () => gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0), met = s => gl.getSyncParameter(s, gl.SYNC_STATUS) === gl.SIGNALED, done = p => compiled(gl, khr, p.p);
+  const take = ({ p, u, hs }) => { if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { for (const h of hs) if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(h)); quit(); return; } for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i--;) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); } };
+  // 量显卡做完手上的活用了多久。另开一条消息循环盯着，比等下一帧准；拖久了就盯得松一点。chain：烘焙时一帧拖得很长的话，做完一份不等下一帧，直接接着做，最多接三份，中间留空给页面
+  let wait = 0, chain = -1, last = 0; const timed = function* () { const s = sign(), t0 = wait = performance.now(), ch = new MessageChannel(); let ms = 0; gl.flush(); const look = () => { const t = performance.now() - t0; if (dead || t > 5000 || met(s)) { ms = Math.max(t, .1); wait = 0; gl.deleteSync(s); if (chain >= 0 && chain < 3 && !dead && performance.now() - last > 34 && !document.hidden) { chain++; work(); } } else t < 24 ? ch.port2.postMessage(0) : (gl.flush(), setTimeout(look, 4)); }; ch.port1.onmessage = look; ch.port2.postMessage(0); while (!ms) yield 1; ch.port1.close(); return ms; };
   const trail = make(IV, DF), shard = make(EV, DF), down = make(PV, DOWN), up = make(PV, UP), post = make(PV, POST), tools = [], sent = sign(); gl.flush(); let rock, cast, spark, dust, ray;
   let z = 20260814; const r = () => { z = (Math.imul(z, 1664525) + 1013904223) >>> 0; return z / 4294967296; };
 
@@ -195,12 +203,13 @@ function fission(host) {
   const bits = [...Array(260)].map(() => { const first = r() < .22, s = sets[0].seeds[12 + Math.floor(r() * 16)], g = r() * 6.2832, y = r() * 2 - 1, d = [Math.sqrt(1 - y * y) * Math.cos(g), y, Math.sqrt(1 - y * y) * Math.sin(g)], k = first ? 1.2 : .9 * r(), v = norm(add(mul(d, first ? .9 : 1), IMP, k)), size = .035 + .22 * r() ** 4; v[2] *= .7; return { s, from: norm(add(d, IMP, first ? 5 : k * 1.4)), dir: v, amp: (.25 + 2.3 * r() ** 1.7) * (1.15 - size * 2), rate: 1.4 + 2.6 * r(), size, wait: first ? -BREAK : .02 + .16 * r(), axis: norm([r() - .5, r() - .5, r() - .5]), ang: (2 + 9 * r()) * (r() < .5 ? -1 : 1), ph: r() * 6.28 }; });
   const all = field(r), N = all.length, info = gl.createTexture(), data = new Float32Array(N * 12); gl.bindTexture(gl.TEXTURE_2D, info); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA32F, N, 3); for (const k of ['MIN_FILTER', 'MAG_FILTER']) gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], gl.NEAREST);
 
-  // ——— 网格 ——— 同一块石头有几档精度，离得远就隔几个顶点取一个
-  const mesh = [], tri = k => mesh[k] ??= (() => { const n = GRID[k >> 2], s = 1 << (k & 3), m = (n - 1) / s, a = new Uint32Array(m * m * 36); let i = 0; for (let f = 0; f < 6; f++) for (let y = 0; y < m; y++) for (let x = 0; x < m; x++) { const k = f * n * n + (y * n + x) * s, b = k + s, c = k + s * n, d = c + s, o = (x + y) & 1; a[i++] = k; a[i++] = c; a[i++] = o ? b : d; a[i++] = o ? b : k; a[i++] = o ? c : d; a[i++] = o ? d : b; } const e = gl.createBuffer(); gl.bindVertexArray(null); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, e); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, a, gl.STATIC_DRAW); return { e, count: a.length }; })();
-  const SIZE = 36, inst = gl.createBuffer(), vao = gl.createVertexArray(), none = gl.createVertexArray(), bins = [...Array(12)].map(() => ({ a: new Float32Array(SIZE * 32), n: 0 })); let room = 0; gl.bindVertexArray(vao); for (let i = 0; i < 9; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribDivisor(i, 1); }
+  // ——— 网格 ——— 同一块石头有几档精度，离得远就隔几个顶点取一个。LAST：三种网格各能隔到第几档，远处几个点大的碎块只画几十个三角形
+  const LAST = [5, 3, 4], mesh = [], tri = k => mesh[k] ??= (() => { const n = GRID[k / 6 | 0], s = 1 << k % 6, m = (n - 1) / s, a = new Uint32Array(m * m * 36); let i = 0; for (let f = 0; f < 6; f++) for (let y = 0; y < m; y++) for (let x = 0; x < m; x++) { const k = f * n * n + (y * n + x) * s, b = k + s, c = k + s * n, d = c + s, o = (x + y) & 1; a[i++] = k; a[i++] = c; a[i++] = o ? b : d; a[i++] = o ? b : k; a[i++] = o ? c : d; a[i++] = o ? d : b; } const e = gl.createBuffer(); gl.bindVertexArray(null); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, e); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, a, gl.STATIC_DRAW); return { e, count: a.length }; })();
+  const SIZE = 36, inst = gl.createBuffer(), vao = gl.createVertexArray(), none = gl.createVertexArray(), bins = [...Array(18)].map(() => ({ a: new Float32Array(SIZE * 32), n: 0 })); let room = 0; gl.bindVertexArray(vao); for (let i = 0; i < 9; i++) { gl.enableVertexAttribArray(i); gl.vertexAttribDivisor(i, 1); }
   const WHOLE = { g: 0, n: GRID[0], x: 0, y: 0 }, NIL = [0, 0, 0], QI = [0, 0, 0, 1];
-  // px 是这块石头在屏幕上的半径（像素），用来挑精度
-  const stone = (o, s, kind, px, at, scale, off, x, q, u, crack, own) => { const k = s.g * 4 + clamp(Math.floor(Math.log2(4.6 * (s.n - 1) / Math.max(px, 1))), 0, 3), b = bins[k]; if ((b.n + 1) * SIZE > b.a.length) { const a = new Float32Array(b.a.length * 2); a.set(b.a); b.a = a; } const a = b.a; let i = SIZE * b.n++;
+  // px 是这块石头在屏幕上的半径（像素），用来挑精度。lean：显卡吃力时三角形画粗一档
+  let lean = 0;
+  const stone = (o, s, kind, px, at, scale, off, x, q, u, crack, own) => { const k = s.g * 6 + clamp(Math.floor(Math.log2((lean ? 9.2 : 4.6) * (s.n - 1) / Math.max(px, 1))), 0, LAST[s.g]), b = bins[k]; if ((b.n + 1) * SIZE > b.a.length) { const a = new Float32Array(b.a.length * 2); a.set(b.a); b.a = a; } const a = b.a; let i = SIZE * b.n++;
     const c = o.pos, w = o.rot, l = o.lit; a[i] = c[0]; a[i + 1] = c[1]; a[i + 2] = c[2]; a[i + 3] = o.r; a[i + 4] = w[0]; a[i + 5] = w[1]; a[i + 6] = w[2]; a[i + 7] = w[3]; a[i + 8] = at[0]; a[i + 9] = at[1]; a[i + 10] = at[2]; a[i + 11] = scale; a[i + 12] = kind ? s.x : Math.max(0, 6.5 - Math.log2(Math.max(px, 4))); a[i + 13] = s.y; a[i + 14] = s.n; a[i + 15] = kind; a[i + 16] = off[0]; a[i + 17] = off[1]; a[i + 18] = off[2]; a[i + 19] = x; a[i + 20] = q[0]; a[i + 21] = q[1]; a[i + 22] = q[2]; a[i + 23] = q[3]; a[i + 24] = u; a[i + 25] = crack; a[i + 26] = own; a[i + 27] = o.seed || 0; a[i + 28] = l[0]; a[i + 29] = l[1]; a[i + 30] = l[2]; a[i + 31] = o.r; a[i + 32] = l[3]; a[i + 33] = l[4]; a[i + 34] = l[5]; a[i + 35] = l[3] > 1e-4 ? 1 : 0; };
   // 影子只算主角这一片
   const SHADE = 1536, shade = gl.createTexture(), sf = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, shade); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, SHADE, SHADE); for (const [k, v] of [['MIN_FILTER', 'LINEAR'], ['MAG_FILTER', 'LINEAR'], ['WRAP_S', 'CLAMP_TO_EDGE'], ['WRAP_T', 'CLAMP_TO_EDGE'], ['COMPARE_MODE', 'COMPARE_REF_TO_TEXTURE'], ['COMPARE_FUNC', 'LEQUAL']]) gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], gl[v]); gl.bindFramebuffer(gl.FRAMEBUFFER, sf); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, shade, 0); gl.drawBuffers([gl.NONE]);
@@ -213,13 +222,15 @@ function fission(host) {
   const from = { P0: [-7.5, -.5, 3.2], P1: [-2.9, -1.35, 1.9] }, goal = o => add(o.c, o.imp, o.r * .98); let runs = [{ ...from, P2: goal(all[0]), t0: HIT, end: 1e9, i: 0 }];
 
   // ——— 画布 ———
-  let F = 1, C = [0, 0], LY = 0, main, mips = [], beam, T = still ? REST : seek || .86; const eye = [0, 0], want = [0, 0];
-  const drop = m => { gl.deleteTexture(m.t); gl.deleteFramebuffer(m.f); if (m.b) { gl.deleteFramebuffer(m.m); m.b.forEach(x => gl.deleteRenderbuffer(x)); } };
+  let F = 1, C = [0, 0], LY = 0, main = null, mips = [], beam = null, T = still ? REST : seek || .86; const eye = [0, 0], want = [0, 0];
+  const drop = m => { if (!m) return; gl.deleteTexture(m.t); gl.deleteFramebuffer(m.f); if (m.b) { gl.deleteFramebuffer(m.m); m.b.forEach(x => gl.deleteRenderbuffer(x)); } };
   const target = (w, h, deep) => { const t = gl.createTexture(), f = gl.createFramebuffer(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA16F, w, h); for (const [k, v] of [['MIN_FILTER', 'LINEAR'], ['MAG_FILTER', 'LINEAR'], ['WRAP_S', 'CLAMP_TO_EDGE'], ['WRAP_T', 'CLAMP_TO_EDGE']]) gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + k], gl[v]); gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); const o = { t, f, w, h };
     if (deep) { o.m = gl.createFramebuffer(); o.b = [gl.createRenderbuffer(), gl.createRenderbuffer()]; gl.bindFramebuffer(gl.FRAMEBUFFER, o.m); [[gl.RGBA16F, gl.COLOR_ATTACHMENT0], [gl.DEPTH_COMPONENT24, gl.DEPTH_ATTACHMENT]].forEach(([k, at], i) => { gl.bindRenderbuffer(gl.RENDERBUFFER, o.b[i]); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, 4, k, w, h); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, at, gl.RENDERBUFFER, o.b[i]); }); } return o; };
+  const crop = () => { D = A * q; let x = main.vw = Math.max(16, Math.round(main.w * q)), y = main.vh = Math.max(16, Math.round(main.h * q)); for (const m of mips) { x = m.vw = Math.ceil(x / 2); y = m.vh = Math.ceil(y / 2); } beam.vw = mips[1].vw; beam.vh = mips[1].vh; }; // 每一层实际用到左下角多大一块
+  const shed = () => { [main, beam, ...mips].forEach(drop); main = beam = null; mips = []; }; // 没人看的时候把显存还回去，画布上留着最后一帧
   const size = () => {
-    if (!fit() && main || !W) return; const b = cv.getBoundingClientRect(), w = W, h = H;
-    if (main) [main, beam, ...mips].forEach(drop); main = target(cv.width, cv.height, true); mips = []; for (let x = cv.width, y = cv.height; mips.length < 7 && Math.min(x, y) > 8;) mips.push(target(x = Math.ceil(x / 2), y = Math.ceil(y / 2))); beam = target(mips[1].w, mips[1].h);
+    if (dead || !fit() && main || !W) return; const b = cv.getBoundingClientRect(), w = W, h = H;
+    shed(); main = target(cv.width, cv.height, true); mips = []; for (let x = cv.width, y = cv.height; mips.length < 7 && Math.min(x, y) > 8;) mips.push(target(x = Math.ceil(x / 2), y = Math.ceil(y / 2))); beam = target(mips[1].w, mips[1].h); crop();
     const a = W / H; if (a > 1.05) { const k = Math.min(1, .55 + .45 * (a - 1.05) / .55); F = 1.95 * k; C = [a * .205, -.06 - (1 - k) * .30]; LY = 0; } else { F = Math.min(1.35, 2.05 * a); C = [a * .09, Math.max(-.22, -.5 + F * .255)]; LY = .19 * F; }
     words = [...host.querySelectorAll('h1, .wrap p, .btn, .jr-again')].map(e => { const t = document.createRange(); t.selectNodeContents(e); const q = (e.matches('.btn, .jr-again') ? e : t).getBoundingClientRect(); return [(q.left - b.left - w / 2) / h, (h / 2 - q.bottom + b.top) / h, (q.right - b.left - w / 2) / h, (h / 2 - q.top + b.top) / h]; }); plate.fill(0); words.slice(0, 4).forEach((w, i) => plate.set(w, i * 4)); all.forEach((o, i) => { o.off = i > 0 && clear(o.c, o.r * 1.25) < .4; });
     draw();
@@ -236,8 +247,8 @@ function fission(host) {
   const draw = () => {
     if (!main || !post.on) return; for (const b of bins) b.n = b.own = 0; all.forEach(pose); const hero = all[0], stony = stock.atlas ? 2 : stock.L && T < HIT + BREAK ? 1 : 0;
     all.forEach((o, i) => { data.set([...o.pos, o.r], i * 4); data.set([...o.imp, o.on ? o.hit : 1e9], (N + i) * 4); data.set([o.off || !i ? 0 : o.x, o.out, 0, 0], (2 * N + i) * 4); }); gl.bindTexture(gl.TEXTURE_2D, info); gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, N, 3, gl.RGBA, gl.FLOAT, data);
-    const crumbs = () => {
-      if (hero.on && stony > 1) for (const b of bits) { const t = hero.out - b.wait + (b.wait < 0 ? Math.min(0, T - hero.hit - BREAK) : 0); if (t <= 0) continue; const k = 1 - Math.exp(-b.rate * t), d = b.amp * k, a = b.from, g = hero.gap * Math.min(1, t * 12) * clear(add(hero.pos, add(a, b.dir, d), hero.r), hero.r * b.size * .5), x = hero.x * (.25 + .75 * Math.exp(-t * (.9 - b.size * 2))), s = b.s; stone(hero, s, 1, s.size * b.size * 250, s.c, b.size * g, [a[0] * .92 - s.c[0] + b.dir[0] * d + .02 * Math.sin(T * .3 + b.ph), a[1] * .92 - s.c[1] + b.dir[1] * d + .02 * Math.sin(T * .26 + b.ph * 2), a[2] * .92 - s.c[2] + b.dir[2] * d], x, spin(b.axis, b.ang * (k + t * .012)), t + 2, 1, hero.light); }
+    const wide = hero.r * F / (Z0 - hero.c[2]) * H * D * .71, crumbs = () => {
+      if (hero.on && stony > 1) for (const b of bits) { const t = hero.out - b.wait + (b.wait < 0 ? Math.min(0, T - hero.hit - BREAK) : 0); if (t <= 0) continue; const k = 1 - Math.exp(-b.rate * t), d = b.amp * k, a = b.from, g = hero.gap * Math.min(1, t * 12) * clear(add(hero.pos, add(a, b.dir, d), hero.r), hero.r * b.size * .5), x = hero.x * (.25 + .75 * Math.exp(-t * (.9 - b.size * 2))), s = b.s; stone(hero, s, 1, s.size * b.size * wide, s.c, b.size * g, [a[0] * .92 - s.c[0] + b.dir[0] * d + .02 * Math.sin(T * .3 + b.ph), a[1] * .92 - s.c[1] + b.dir[1] * d + .02 * Math.sin(T * .26 + b.ph * 2), a[2] * .92 - s.c[2] + b.dir[2] * d], x, spin(b.axis, b.ang * (k + t * .012)), t + 2, 1, hero.light); }
       for (const b of bins) b.own = b.n; };
     if (stony) for (const o of all) { if (o.off) continue; if (o.set) { const g = F / (Z0 - o.c[2]), m = o.r * 1.7 * g; if (Math.abs(C[0] + (o.c[0] - eye[0]) * g) > W / H / 2 + m || Math.abs(C[1] + (o.c[1] - eye[1]) * g + rise(o.c[2])) > .5 + m) continue; }
       const px = o.r * F / (Z0 - o.c[2]) * H * D, l = o.lit = [0, 0, 0, 0, 0, 0]; let sum = 0; for (const [w, j] of o.near) { const p = all[j], k = w * p.light; if (k < 1e-5) continue; sum += k; for (let a = 0; a < 3; a++) l[a] += p.c[a] * k; } if (sum) { for (let a = 0; a < 3; a++) l[a] /= sum; const c = Math.min(sum * 9, 3); l[3] = c; l[4] = c * .30; l[5] = c * .07; }
@@ -257,50 +268,73 @@ function fission(host) {
     if (stony) { bind(0, gl.TEXTURE_2D, stock.atlas || null); bind(1, gl.TEXTURE_CUBE_MAP, stock.A); bind(2, gl.TEXTURE_CUBE_MAP, stock.B); bind(3, gl.TEXTURE_3D, stock.L); bind(4, gl.TEXTURE_2D, null); bind(5, gl.TEXTURE_2D, info); }
     gl.disable(gl.SCISSOR_TEST); gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.enable(gl.CULL_FACE); gl.frontFace(gl.CCW); gl.depthMask(true); // 石料分批做，歇手时可能还开着裁剪，不关掉这一帧只画出一小块，别处全黑
     let u; if (stony) { gl.bindFramebuffer(gl.FRAMEBUFFER, sf); gl.viewport(0, 0, SHADE, SHADE); gl.clear(gl.DEPTH_BUFFER_BIT); u = use(cast); gl.uniform1f(u.SH, 1); stones(u, true); bind(4, gl.TEXTURE_2D, shade); }
-    gl.bindFramebuffer(gl.FRAMEBUFFER, main.m); gl.viewport(0, 0, main.w, main.h); gl.clearColor(.0056, .0061, .0070, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, main.m); gl.viewport(0, 0, main.vw, main.vh); gl.clearColor(.0056, .0061, .0070, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     if (stony) { u = use(rock); gl.uniform1f(u.SH, 0); gl.uniform1f(u.KEYI, 5 * step(0, .9, lit)); gl.uniform3f(u.IMP, ...IMP); gl.uniform4f(u.HD, ...(since ? w.P2 : at), k > 0 ? (since ? .5 * Math.exp(-since * 6) : .16 * Math.min(1, k * 4)) : 0); gl.uniform4f(u.HL, ...hero.pos, hero.light * 5); stones(u); } gl.disable(gl.CULL_FACE);
     gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE_MINUS_DST_COLOR, gl.ONE); use(shard); quads(flights, paths.length / 8); if (stony) { u = use(spark); gl.uniform1i(u.ND, 5); quads(sparks, ids.length / 4); }
     for (const w of runs) { u = use(trail); for (const k of ['P0', 'P1', 'P2']) gl.uniform3f(u[k], ...w[k]); gl.uniform2f(u.TT, w.t0 - 1.2, w.t0); gl.uniform1f(u.U, Math.exp(-Math.max(0, T - w.end) * 1.6)); quads(trails, way); } gl.disable(gl.BLEND);
-    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, main.m); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, main.f); gl.blitFramebuffer(0, 0, main.w, main.h, 0, 0, main.w, main.h, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, main.m); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, main.f); gl.blitFramebuffer(0, 0, main.vw, main.vh, 0, 0, main.vw, main.vh, gl.COLOR_BUFFER_BIT, gl.NEAREST);
     // 辉光：逐级缩小，再逐级叠回来；尘和光柱在四分之一大小的那一层上加进去
     gl.disable(gl.DEPTH_TEST); gl.activeTexture(gl.TEXTURE0);
-    const pass = (p, src, dst, set) => { gl.bindVertexArray(none); gl.bindFramebuffer(gl.FRAMEBUFFER, dst ? dst.f : null); gl.viewport(0, 0, dst ? dst.w : cv.width, dst ? dst.h : cv.height); gl.useProgram(p.p); gl.bindTexture(gl.TEXTURE_2D, src.t); if (p.u.first) gl.uniform1f(p.u.first, +(src === main)); if (p.u.E) gl.uniform2f(p.u.E, 1 / src.w, 1 / src.h); set?.(p.u); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+    const pass = (p, src, dst, set) => { gl.bindVertexArray(none); gl.bindFramebuffer(gl.FRAMEBUFFER, dst ? dst.f : null); gl.viewport(0, 0, dst ? dst.vw : cv.width, dst ? dst.vh : cv.height); gl.useProgram(p.p); gl.bindTexture(gl.TEXTURE_2D, src.t); if (p.u.first) gl.uniform1f(p.u.first, +(src === main)); if (p.u.E) gl.uniform2f(p.u.E, 1 / src.w, 1 / src.h); if (p.u.K) gl.uniform2f(p.u.K, src.vw / src.w, src.vh / src.h); set?.(p.u); gl.drawArrays(gl.TRIANGLES, 0, 3); };
     const add2 = v => { v ? gl.enable(gl.BLEND) : gl.disable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); };
     pass(down, main, mips[0]); pass(down, mips[0], mips[1]); const g = F / (Z0 - hero.pos[2]), sun = [((CC[0] + hero.pos[0] * g) * H / W) + .5, CC[1] + hero.pos[1] * g + .5];
     if (stony && hero.light > .001) { pass(ray, mips[1], beam, u => { gl.uniform2f(u.O, ...sun); gl.uniform1f(u.len, .10); }); add2(1); gl.blendColor(0, 0, 0, 0); gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE); gl.blendColor(0, 0, 0, .12 + .38 * Math.exp(-hero.out * .7)); pass(ray, beam, mips[1], u => { gl.uniform2f(u.O, ...sun); gl.uniform1f(u.len, .72); }); }
-    if (stony && hero.on) { add2(1); u = use(dust); gl.uniform1i(u.L, 3); gl.uniform4f(u.HC, ...hero.pos, hero.r); gl.uniform3f(u.IMP, ...IMP); gl.uniform1f(u.U, T - hero.hit); gl.uniform1f(u.X, hero.x); gl.uniform1f(u.BR, BREAK); gl.bindFramebuffer(gl.FRAMEBUFFER, mips[1].f); gl.viewport(0, 0, mips[1].w, mips[1].h); quads(fog, FOG + 1); }
+    if (stony && hero.on) { add2(1); u = use(dust); gl.uniform1i(u.L, 3); gl.uniform4f(u.HC, ...hero.pos, hero.r); gl.uniform3f(u.IMP, ...IMP); gl.uniform1f(u.U, T - hero.hit); gl.uniform1f(u.X, hero.x); gl.uniform1f(u.BR, BREAK); gl.bindFramebuffer(gl.FRAMEBUFFER, mips[1].f); gl.viewport(0, 0, mips[1].vw, mips[1].vh); quads(fog, FOG + 1); }
     add2(0); for (let i = 2; i < mips.length; i++) pass(down, mips[i - 1], mips[i]); add2(1); for (let i = mips.length - 1; i > 0; i--) pass(up, mips[i], mips[i - 1]); add2(0);
-    bind(1, gl.TEXTURE_2D, mips[0].t); gl.activeTexture(gl.TEXTURE0); pass(post, main, null, u => { gl.uniform1i(u.S, 0); gl.uniform1i(u.B, 1); });
+    bind(1, gl.TEXTURE_2D, mips[0].t); gl.activeTexture(gl.TEXTURE0); pass(post, main, null, u => { gl.uniform1i(u.S, 0); gl.uniform1i(u.B, 1); gl.uniform2f(u.KB, mips[0].vw / mips[0].w, mips[0].vh / mips[0].h); });
   };
 
-  // ——— 时间 ——— 停下来以后余热还在慢慢起伏，所以一直在画；滚出画面或切走标签就停
-  let raf = 0, last = 0, seen = true, slow = 14, warm = 0, ease = 0, need = 240, rose = false, lit = seek || still ? 1 : 0;
+  // ——— 时间 ——— 停下来以后余热还在慢慢起伏，所以一直在画，但减到每秒三十帧；滚出画面或切走标签就停
+  let seen = true, lit = seek || still ? 1 : 0, spent = 0; const beats = [];
+  // ——— 清晰度 ——— 慢了先降到七成五，再把三角形画粗，再降到六成；降到底还是每秒不到十五帧，就换成静止画面，不让人一直卡着。顺了几秒再一档一档升回去，升了又慢就等更久
+  const meter = pace(); let ease = 0, need = 4000, rose = false, sunk = 0, calm = false, run0 = null, full = false;
+  const set = (d, l) => { q = Math.min(1, Math.max(d, .6) / A); lean = l; crop(); meter.reset(); };
+  const tune = m => {
+    const beat = meter.beat;
+    if (calm) { if (full) return; if (m > beat * 1.32) { full = true; set(...run0); } else if (q < 1 || lean) set(D * 1.2, 0); return; } // 停下来以后每帧时间宽裕一倍，能升就升
+    if (m > beat * 1.32) {
+      if (rose) need = Math.min(need * 2, 64000); rose = false; ease = 0;
+      if (meter.thrift(m)) return set(A, 0);
+      const low = D < .61 || q === 1 && A < .61; if (low && lean) { sunk = m > 66 ? sunk + meter.span : 0; if (sunk > 2500) quit(); return; }
+      if (m > 110) set(.6, 1); else if (D > .76) set(Math.max(.75, D * clamp(Math.sqrt(beat * .92 / m), .6, .86)), lean); else if (!lean) set(D, 1); else set(.6, 1);
+    } else { sunk = 0; meter.smooth(); ease = m < beat * 1.07 ? ease + meter.span : 0; if (ease > need && (q < 1 || lean)) { ease = 0; rose = true; if (D < .74) set(.75, 1); else set(lean ? D : D * 1.2, 0); } }
+  };
   // 开场分步：yield 1 表示交给显卡一份活，这一帧就到此为止；yield 0 表示有空可以接着做
   const boot = (function* () {
-    while (gl.getSyncParameter(sent, gl.SYNC_STATUS) !== gl.SIGNALED && performance.now() - born < 4000) yield 1;
-    for (const p of [trail, shard, down, up, post]) { while (!done(p)) yield 1; take(p); } if (dead) return; post.on = true; cv.style.opacity = ''; yield 1;
+    const t0 = performance.now(); while (!met(sent) && performance.now() - t0 < 1000) { gl.flush(); yield 1; }
+    for (const p of [trail, shard, down, up, post]) { while (!done(p)) yield 1; take(p); if (dead) return; if (!khr) yield 1; } post.on = true; cv.style.opacity = ''; yield 1;
     rock = make(RV, RF); gl.flush(); yield 1; for (const [v, f] of TOOLS(STYLE)) tools.push(make(v, f)); gl.flush(); yield 1; cast = make(RV, '#version 300 es\nprecision lowp float; void main(){}'); spark = make(SV, DF); dust = make(MV, MF); ray = make(PV, RAY); gl.flush(); yield 1;
-    for (const p of [...tools, spark, dust, ray, cast, rock]) { while (!done(p)) yield 1; take(p); if (dead) return; yield 0; }
-    const px = 1.3 * F / Z0 * H * D; for (const s of quarry(gl, tools, sets, clamp(Math.ceil(px * 2.8 / 256) * 256, 512, 1024), stock)) yield 1;
-    sets.forEach((s, k) => { s.core = stock.slot(k, -1); s.seeds.forEach((o, i) => Object.assign(o, stock.slot(k, i))); }); for (let i = 0; i < 12; i++) { tri(i); yield 0; }
-    if (!seek && !still) { const t = T; T = HIT + BREAK + .3; draw(); T = t; } yield 1; // 崩开要用的程序先空跑一遍，免得撞上那一下才头一次用
-  })(); let busy = true;
-  const work = () => { const t = performance.now(); while (busy && performance.now() - t < 5) { const s = boot.next(); if (s.done) busy = false; if (s.done || s.value) break; } };
+    for (const p of [...tools, spark, dust, ray, cast, rock]) { while (!done(p)) yield 1; take(p); if (dead) return; yield +!khr; } spent = 0; rock.on = true; // 等编译不占显卡，页面是顺的，慢一点也值得等；从这里开始才算显卡的账
+    const px = 1.3 * F / Z0 * H * A; for (const s of quarry(gl, tools, sets, clamp(Math.ceil(px * 2.8 / 256) * 256, 512, 1024), stock, timed)) { chain = Math.max(chain, 0); yield 1; } chain = -1; if (stock.slow) return quit();
+    sets.forEach((s, k) => { s.core = stock.slot(k, -1); s.seeds.forEach((o, i) => Object.assign(o, stock.slot(k, i))); }); for (let i = 0; i < 18; i++) if (i % 6 <= LAST[i / 6 | 0]) { tri(i); yield 0; }
+    // 最费显卡的是崩开以后那几秒。撞上之前先在幕后把那一刻画几遍，量出要多久，挑好清晰度再放；不然崩到一半才发现慢，正好卡在最好看的那一下。头一遍还要准备程序，不算数
+    if (!seek && !still) {
+      const kept = all.map(o => [o.hit, o.next, o.mend]), peek = at => { const t = T; T = at; draw(); T = t; all.forEach((o, i) => { [o.hit, o.next, o.mend] = kept[i]; }); }; for (const t of [HIT + BREAK + .3, PEAK]) { peek(t); gl.flush(); for (let i = 0; i < 6; i++) yield 1; }
+      let idle = 1e9; for (let i = 0; i < 3; i++) idle = Math.min(idle, yield* timed()); // 什么都不画也要等这么久，扣掉
+      for (let i = 0; i < 4; i++) { let ms = 1e9; for (let k = 0; k < 3 && ms > 14; k++) { peek(PEAK); ms = Math.min(ms, (yield* timed()) - idle); } if (dead) return; if (ms < 14) { const b = beats.sort((x, y) => x - y)[beats.length >> 1]; if (b > 28 && b < 38) meter.beat = b; break; } if (D < .61 && lean) { if (ms > 66) return quit(); break; } if (ms > 45) set(.6, 1); else set(D * Math.sqrt(clamp((13 / ms - .4) / .6, .2, .9)), ms > 28 ? 1 : lean); }
+    }
+    if (veil) { T = REST; lit = 1; draw(); uncover(); if (!still) setTimeout(() => strike(0), 1800); } yield 1; // 已经换成静止画面了，就从那一刻接上，再从头撞一次
+  })();
+  const work = () => { const t = performance.now(); while (busy && performance.now() - t < 5) { let s; try { s = boot.next(); } catch (e) { console.error(e); return quit(); } if (s.done || dead) { busy = false; meter.reset(8); } if (s.done || s.value) break; } };
   const tick = now => {
-    raf = 0; if (!seen || document.hidden) return; const ms = now - last, dt = Math.min(.05, ms / 1000 || .016), hit = T - runs.at(-1).t0; last = now; if (busy) { work(); if (dead) return; } if (still) { if (busy) raf = requestAnimationFrame(tick); else draw(); return; }
+    raf = 0; if (dead || !seen || document.hidden) return; if (!main) { size(); meter.reset(6); } if (calm && now - last < 30) { raf = requestAnimationFrame(tick); return; }
+    const ms = now - last, dt = Math.min(.1, ms / 1000 || .016), hit = T - runs.at(-1).t0; last = now; if (busy) { beats.push(ms); if ((spent += Math.min(ms, 500)) > (!rock?.on ? 40000 : stock.L ? 12000 : 7000)) return quit(); if (chain > 0) chain = 0; work(); if (dead) return; } if (still) { if (busy) raf = requestAnimationFrame(tick); else draw(); return; }
     if (stock.L) lit += dt; T = Math.min(T + dt * (hit > 0 && hit < .03 ? .28 : stock.L || seek ? 1 : .4), busy ? seek || HIT - .05 : 1e9); again?.toggleAttribute('data-on', hit > 7); // 撞上的那一瞬顿一下
-    if (!busy && ms < 180 && ++warm > 10) { slow = slow * .88 + Math.min(ms, 34) * .12; ease = slow < 17.6 ? ease + 1 : 0; const down = slow > 22 && cap > .62; if (down && rose) need *= 2; if (down || (ease > need && cap < top)) { cap = down ? Math.max(.6, Math.min(cap, D) * .76) : Math.min(top, cap / .76); rose = !down; ease = warm = 0; slow = 14; size(); } } // 连着慢才降分辨率，偶尔卡一下不算；顺了四秒再升回去一档，升了又慢就等更久
+    if (!busy) { const m = meter.frame(calm ? ms / 2 : ms); if (m) tune(m); if (dead) return; const c = hit > 9 && Math.hypot(want[0] - eye[0], want[1] - eye[1]) < .004; if (c !== calm) { calm = c; ease = 0; if (c) { run0 = [D, lean]; meter.reset(); } else set(...run0); } }
     for (const i of [0, 1]) eye[i] += (want[i] - eye[i]) * Math.min(1, dt * 2.2);
-    draw(); raf = requestAnimationFrame(tick);
+    if (!(busy && wait && now - wait > 40)) draw(); raf = requestAnimationFrame(tick); // 显卡还在忙开场的活，来路就少画几帧，别再往上堆
   };
-  const run = () => { if (!raf && (!still || busy) && seen && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  const run = () => { if (raf || dead || still && !busy || !seen || document.hidden) return; last = performance.now(); meter.reset(); raf = requestAnimationFrame(tick); };
   // 再撞一次：碎块先合拢，再从画面外飞向选中的那一块
   const strike = i => {
-    const w = runs.at(-1); if (still || T < w.t0 + 3) return; const o = all[i], t0 = T + 1.25; w.end = T; for (const p of all) if (p.hit < 1e8) p.mend = Math.min(p.mend, T); runs = [w, { P0: from.P0, P1: from.P1.map((v, k) => k === 2 ? Math.min(1.9, (o.c[2] + from.P0[2]) / 2 + .3) : v + o.c[k] * .5), P2: goal(o), t0, end: 1e9, i }];
+    const w = runs.at(-1); if (still || dead || T < w.t0 + 3) return; full = false; const o = all[i], t0 = T + 1.25; w.end = T; for (const p of all) if (p.hit < 1e8) p.mend = Math.min(p.mend, T); runs = [w, { P0: from.P0, P1: from.P1.map((v, k) => k === 2 ? Math.min(1.9, (o.c[2] + from.P0[2]) / 2 + .3) : v + o.c[k] * .5), P2: goal(o), t0, end: 1e9, i }];
     paths = react(all, i, t0, r); gl.bindBuffer(gl.ARRAY_BUFFER, flights.bufs[0]); gl.bufferData(gl.ARRAY_BUFFER, paths, gl.DYNAMIC_DRAW); again?.removeAttribute('data-on'); run();
   };
-  new ResizeObserver(() => { slow = 14; warm = 0; size(); }).observe(cv); new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(host); document.addEventListener('visibilitychange', run);
-  cv.addEventListener('webglcontextlost', () => { seen = false; fail(); });
+  new ResizeObserver(() => { meter.reset(6); size(); }).observe(cv); new IntersectionObserver(l => { seen = l.at(-1).isIntersecting; run(); }).observe(host);
+  let idle; document.addEventListener('visibilitychange', () => { clearTimeout(idle); if (document.hidden) idle = setTimeout(shed, 5000); else run(); }); // 切走一会儿就还显存，切回来再要（见 tick）
+  addEventListener('pagehide', shed); addEventListener('pageshow', e => { if (e.persisted) { size(); run(); } }); cv.addEventListener('webglcontextlost', fail);
+  // 编译好以后，七秒还没做出石头的表面、十二秒还没全好（见 tick），就留在静止画面上，把显卡让出来
+  if (still) cover(); else for (const [ms, late] of [[1200, () => !post.on], [2500, () => !stock.L], [5000, () => busy]]) setTimeout(() => { if (!dead && late()) cover(); }, ms); // 第一帧、石头、开撞，哪一样迟迟不来，都先给静止画面，不让人对着空场景等
   if (!still) {
     host.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const b = cv.getBoundingClientRect(); want[0] = ((e.clientX - b.left) / b.width - .5) * .7; want[1] = (.5 - (e.clientY - b.top) / b.height) * .4; });
     host.addEventListener('pointerleave', () => { want[0] = want[1] = 0; });

@@ -1,4 +1,5 @@
 import { seek } from './arc.js';
+import { pace, compiled, later } from './pace.js';
 
 // 文章列表：分类和搜索，状态写进地址栏，方便分享和后退；指到哪一行，右边的黑里就亮出哪一篇的题图
 export function blog() { if (document.querySelector('.bl')) index(); if (document.querySelector('.po')) post(); const live = document.querySelector('.bl-lead [data-live]'); if (live) lead(live); }
@@ -101,18 +102,29 @@ precision highp float; in vec2 k; out vec4 o; void main() { vec2 d = gl_PointCoo
 
 function lead(pic) {
   const calm = matchMedia('(prefers-reduced-motion: reduce)'), img = pic.querySelector('img'), host = pic.parentElement, data = JSON.parse(pic.dataset.live), still = () => { img.style.animation = 'none'; }; if (calm.matches) return still(); // still：不动了，把静止的图亮出来
-  const cv = document.createElement('canvas'), gl = cv.getContext('webgl2', { alpha: false, antialias: false }); cv.setAttribute('aria-hidden', 'true'); if (!gl) return still();
-  const make = ([vs, fs], at) => { const p = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(h)); return null; } gl.attachShader(p, h); } at.forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p); return { p, u: Object.fromEntries(['H', 'G', 'W', 'T', 'P', 'L', 'S'].map(k => [k, gl.getUniformLocation(p, k)])) }; };
-  const A = make(PIC, ['q']), B = make(DOT, ['a', 'b']); if (!A || !B) return still();
+  // 页面先露面再碰显卡；着色器交出去就走，编好了再接着往下
+  later(() => {
+    const cv = document.createElement('canvas'), gl = cv.getContext('webgl2', { alpha: false, antialias: false }); cv.setAttribute('aria-hidden', 'true'); if (!gl) return still();
+    const khr = gl.getExtension('KHR_parallel_shader_compile'), make = ([vs, fs], at) => { const p = gl.createProgram(), hs = [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].map(([t, s]) => { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); gl.attachShader(p, h); return h; }); at.forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p); return { p, hs }; };
+    const A = make(PIC, ['q']), B = make(DOT, ['a', 'b']), t0 = performance.now(); gl.flush();
+    const look = () => {
+      if (gl.isContextLost() || performance.now() - t0 > 15000) return still(); if (!compiled(gl, khr, A.p) || !compiled(gl, khr, B.p)) return setTimeout(look, 16);
+      for (const m of [A, B]) { if (!gl.getProgramParameter(m.p, gl.LINK_STATUS)) { for (const h of m.hs) if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(h)); return still(); } m.u = Object.fromEntries(['H', 'G', 'W', 'T', 'P', 'L', 'S'].map(k => [k, gl.getUniformLocation(m.p, k)])); }
+      play({ pic, img, host, data, still, calm, cv, gl, A, B });
+    }; setTimeout(look);
+  });
+}
+
+function play({ pic, img, host, data, still, calm, cv, gl, A, B }) {
   const quad = gl.createBuffer(), rods = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.blendFunc(gl.ONE, gl.ONE);
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
-  let hz = null, lean = null, count = 0, T = 0, G = 0, last = 0, raf = 0, seen = false, cap = 1, slow = 0, warm = 0, on = false; const ptr = { x: .5, k: 0, want: 0 };
+  let hz = null, lean = null, count = 0, T = 0, G = 0, last = 0, raf = 0, seen = false, cap = 1, on = false, dead = false; const ptr = { x: .5, k: 0, want: 0 };
 
   // 画布和图一样大小、一样裁切，所以位置天然对齐；屏幕用不到那么细时画小一点
   const size = () => { const r = cv.getBoundingClientRect(), w = img.naturalWidth, h = img.naturalHeight; if (!w || !r.width) return; const k = Math.min(1, Math.max(r.width / w, r.height / h) * Math.min(devicePixelRatio || 1, 2)) * cap, W = Math.round(w * k), H = Math.round(h * k); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } gl.viewport(0, 0, W, H); };
   const load = () => {
     const d = data[/-lead-m\.webp/.test(img.currentSrc) ? 'tall' : 'wide']; if (!d || !img.naturalWidth) return false;
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img); hz = d.hz; lean = d.lean; const v = [], q = 4096; let n = 0;
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img); /* 别改成先 createImageBitmap 再传：能省十几毫秒，但 Safari 忙的时候偶尔给一张空图，柱子就全没了 */ hz = d.hz; lean = d.lean; const v = [], q = 4096; let n = 0;
     for (let i = 0; i < d.rods.length; i += 4) { const at = (i / 4 * .618034) % 1, every = 9 + (i / 4 * .7548) % 1 * 9; for (let j = 0; j < 18; j++, n++) v.push(d.rods[i] / q, d.rods[i + 1] / q, d.rods[i + 2] / q, d.rods[i + 3] / q, at, every, j); }
     gl.bindBuffer(gl.ARRAY_BUFFER, rods); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW); count = n; size(); return true;
   };
@@ -121,19 +133,25 @@ function lead(pic) {
     set(A); gl.disable(gl.BLEND); gl.bindBuffer(gl.ARRAY_BUFFER, quad); gl.disableVertexAttribArray(1); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
     set(B); gl.enable(gl.BLEND); gl.bindBuffer(gl.ARRAY_BUFFER, rods); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(0, 4, gl.FLOAT, false, 28, 0); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 28, 16); gl.drawArrays(gl.POINTS, 0, count);
   };
+  // 慢了就降清晰度，顺了几秒再升回去，升了又慢就等更久；降到底还是每秒不到十五帧，就停在静止的图上
+  const meter = pace(); let ease = 0, need = 5000, rose = false, sunk = 0; const grade = c => { cap = c; size(); meter.reset(); };
+  const tune = m => {
+    if (m > meter.beat * 1.4) { ease = 0; if (rose) need = Math.min(need * 2, 80000); rose = false; if (meter.thrift(m)) return grade(1); if (cap > .5) return grade(m > 110 ? .5 : Math.max(.5, cap * .75)); sunk = m > 66 ? sunk + meter.span : 0; if (sunk > 2500) stop(); }
+    else { sunk = 0; meter.smooth(); ease = m < meter.beat * 1.07 ? ease + meter.span : 0; if (ease > need && cap < 1) { ease = 0; rose = true; grade(Math.min(1, cap / .75)); } }
+  };
   const tick = now => {
     raf = 0; if (!seen || !on || document.hidden) return; const ms = now - last, dt = Math.min(.25, ms / 1000); last = now; G += dt; T += dt; ptr.k += (ptr.want - ptr.k) * Math.min(1, dt * 3);
-    if (ms < 200 && ++warm > 40) { slow = slow * .95 + ms * .05; if (slow > 26 && cap > .5) { cap *= .75; slow = 14; warm = 0; size(); } } // 帧率不够时自动降分辨率
+    const m = meter.frame(ms); if (m) tune(m); if (dead) return;
     draw(); raf = requestAnimationFrame(tick);
   };
-  const run = () => { if (!raf && on) { last = performance.now(); raf = requestAnimationFrame(tick); } };
-  const stop = () => { on = false; still(); host.classList.remove('is-live'); cv.remove(); };
+  const run = () => { if (!raf && on && seen && !document.hidden) { last = performance.now(); meter.reset(); raf = requestAnimationFrame(tick); } };
+  const stop = () => { on = false; dead = true; still(); host.classList.remove('is-live'); cv.remove(); gl.getExtension('WEBGL_lose_context')?.loseContext(); };
   const start = () => {
-    if (calm.matches || !load()) return; // 图已经亮出来了（网慢）或者人已经滚过去了，就不从头升起，直接接着起伏
+    if (calm.matches || dead || !load()) return; // 图已经亮出来了（网慢）或者人已经滚过去了，就不从头升起，直接接着起伏
     const fresh = getComputedStyle(img).opacity === '0' && scrollY < innerHeight * .5; G = seek || (fresh ? 0 : 1.7); T = seek; on = true; pic.append(cv); size(); draw(); host.classList.add('is-live'); run();
   };
-  img.decode().then(start, () => {}); img.addEventListener('load', () => { if (on) load() || stop(); else if (!hz) start(); });
-  new ResizeObserver(() => { if (on) { size(); draw(); } }).observe(pic); new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) run(); }).observe(host); document.addEventListener('visibilitychange', run);
+  img.decode().then(start, () => {}); img.addEventListener('load', () => { if (dead) return; if (on) load() || stop(); else if (!hz) start(); });
+  new ResizeObserver(() => { if (on) { size(); draw(); } }).observe(pic); new IntersectionObserver(l => { seen = l.at(-1).isIntersecting; run(); }).observe(host); document.addEventListener('visibilitychange', run);
   cv.addEventListener('webglcontextlost', stop); calm.addEventListener('change', stop);
   host.addEventListener('pointermove', e => { if (e.pointerType === 'touch' || !on) return; const r = cv.getBoundingClientRect(), k = Math.max(r.width / img.naturalWidth, r.height / img.naturalHeight) * img.naturalWidth; const x = .5 + (e.clientX - r.left - r.width / 2) / k; ptr.x = ptr.k < .05 ? x : ptr.x + (x - ptr.x) * .25; ptr.want = 1; });
   host.addEventListener('pointerleave', () => { ptr.want = 0; });
