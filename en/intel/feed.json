@@ -6,6 +6,76 @@
  "language": "en",
  "items": [
   {
+   "id": "2026-12-31-france-titres",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-31-france-titres#ledger",
+   "external_url": "https://www.clubic.com/actualite-646339-cyberattaques-impots-cadastre-permis-de-conduire-services-publics-fermes.html",
+   "title": "[High] France Titres (Agence nationale des titres sécurisés, ex-ANTS): Method not disclosed",
+   "content_text": "According to Clubic and BFMTV, the French Interior Ministry reported an intrusion at France Titres (ANTS) and suspended all online services; licence and vehicle-registration procedures were halted, with personal data possibly compromised. Media report. Source: Clubic https://www.clubic.com/actualite-646339-cyberattaques-impots-cadastre-permis-de-conduire-services-publics-fermes.html; BFMTV https://www.bfmtv.com/tech/cybersecurite/nous-avons-eu-une-intrusion-dans-le-systeme-de-france-titres-le-site-de-traitement-des-permis-de-conduire-suspendu-preventivement-apres-une-suspicion-de-cyberattaque_AD-202612310225.html. Checked 2027-01-01.",
+   "content_html": "<p>According to Clubic and BFMTV, the French Interior Ministry reported an intrusion at France Titres (ANTS) and suspended all online services; licence and vehicle-registration procedures were halted, with personal data possibly compromised.</p><p class=\"in-cite\"><span class=\"in-st\">Media report</span><span>Source: <span><a href=\"https://www.clubic.com/actualite-646339-cyberattaques-impots-cadastre-permis-de-conduire-services-publics-fermes.html\" target=\"_blank\" rel=\"noopener nofollow\">Clubic</a></span>, <span><a href=\"https://www.bfmtv.com/tech/cybersecurite/nous-avons-eu-une-intrusion-dans-le-systeme-de-france-titres-le-site-de-traitement-des-permis-de-conduire-suspendu-preventivement-apres-une-suspicion-de-cyberattaque_AD-202612310225.html\" target=\"_blank\" rel=\"noopener nofollow\">BFMTV</a></span></span><span>Checked 2027-01-01</span></p>",
+   "date_published": "2026-12-31T00:00:00+08:00",
+   "tags": [
+    "France",
+    "Government",
+    "Method not disclosed"
+   ]
+  },
+  {
+   "id": "2026-12-31-auckland-airport-collection-point",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-31-auckland-airport-collection-point#ledger",
+   "external_url": "https://www.1news.co.nz/2026/12/31/auckland-airports-the-collection-point-hit-by-customer-data-breach/",
+   "title": "[Medium] Auckland Airport: Intrusion & data theft",
+   "content_text": "Auckland Airport confirmed its duty-free shopping platform The Collection Point was breached via an unauthorised account, potentially exposing 9,400 customers' names, passport or driver licence numbers and flight details. It said affected customers and the Privacy Commissioner were notified. Confirmed by the organisation. Source: 1News https://www.1news.co.nz/2026/12/31/auckland-airports-the-collection-point-hit-by-customer-data-breach/. Checked 2027-01-01.",
+   "content_html": "<p>Auckland Airport confirmed its duty-free shopping platform The Collection Point was breached via an unauthorised account, potentially exposing 9,400 customers' names, passport or driver licence numbers and flight details. It said affected customers and the Privacy Commissioner were notified.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.1news.co.nz/2026/12/31/auckland-airports-the-collection-point-hit-by-customer-data-breach/\" target=\"_blank\" rel=\"noopener nofollow\">1News</a></span></span><span>Checked 2027-01-01</span></p>",
+   "date_published": "2026-12-31T00:00:00+08:00",
+   "tags": [
+    "New Zealand",
+    "Transport & logistics",
+    "Intrusion & data theft"
+   ]
+  },
+  {
+   "id": "2026-12-31-cheoeum-soft",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-31-cheoeum-soft#ledger",
+   "external_url": "https://www.ff14.co.kr/news/notice/view/3189?page=1",
+   "title": "[Medium] Cheoeum Soft: Intrusion & data theft",
+   "content_text": "Actoz Soft, publisher of Final Fantasy XIV in Korea, said an outside party illegally accessed the MyMailer system of its email vendor Cheoeum Soft; players' email addresses and account IDs may have leaked, the vendor halted mail service and gave no affected count. An investigation continues. Confirmed by the organisation. Source: 파이널판타지14 https://www.ff14.co.kr/news/notice/view/3189?page=1; 콕스뉴스 https://www.coxnews.co.kr/news/articleView.html?idxno=7692. Checked 2027-01-01.",
+   "content_html": "<p>Actoz Soft, publisher of Final Fantasy XIV in Korea, said an outside party illegally accessed the MyMailer system of its email vendor Cheoeum Soft; players' email addresses and account IDs may have leaked, the vendor halted mail service and gave no affected count. An investigation continues.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.ff14.co.kr/news/notice/view/3189?page=1\" target=\"_blank\" rel=\"noopener nofollow\">파이널판타지14</a></span>, <span><a href=\"https://www.coxnews.co.kr/news/articleView.html?idxno=7692\" target=\"_blank\" rel=\"noopener nofollow\">콕스뉴스</a></span></span><span>Checked 2027-01-01</span></p>",
+   "date_published": "2026-12-31T00:00:00+08:00",
+   "tags": [
+    "South Korea",
+    "Technology",
+    "Intrusion & data theft"
+   ]
+  },
+  {
+   "id": "2026-12-31-france-titres-driving-licence",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-31-france-titres-driving-licence#ledger",
+   "external_url": "https://www.security.nl/posting/968148/Franse+minister+meldt+hack+van+rijbewijzensysteem%3A+%27Geen+gegevens+gestolen%27",
+   "title": "[Medium] France Titres (ANTS): Method not disclosed",
+   "content_text": "France Titres, which runs France's driving licence system, was breached, according to reports; the interior minister said the service was suspended immediately with no data stolen and no reopening date set. Media report. Source: Security.NL https://www.security.nl/posting/968148/Franse+minister+meldt+hack+van+rijbewijzensysteem%3A+%27Geen+gegevens+gestolen%27; BFMTV https://www.bfmtv.com/politique/video-cyberattaque-contre-france-titres-immediatement-nous-avons-suspendu-ce-service-le-temps-de-proceder-aux-verifications-necessaires-annonce-laurent-nunez-ministre-de-l-interieur_VN-202612310197.html. Checked 2027-01-01.",
+   "content_html": "<p>France Titres, which runs France's driving licence system, was breached, according to reports; the interior minister said the service was suspended immediately with no data stolen and no reopening date set.</p><p class=\"in-cite\"><span class=\"in-st\">Media report</span><span>Source: <span><a href=\"https://www.security.nl/posting/968148/Franse+minister+meldt+hack+van+rijbewijzensysteem%3A+%27Geen+gegevens+gestolen%27\" target=\"_blank\" rel=\"noopener nofollow\">Security.NL</a></span>, <span><a href=\"https://www.bfmtv.com/politique/video-cyberattaque-contre-france-titres-immediatement-nous-avons-suspendu-ce-service-le-temps-de-proceder-aux-verifications-necessaires-annonce-laurent-nunez-ministre-de-l-interieur_VN-202612310197.html\" target=\"_blank\" rel=\"noopener nofollow\">BFMTV</a></span></span><span>Checked 2027-01-01</span></p>",
+   "date_published": "2026-12-31T00:00:00+08:00",
+   "tags": [
+    "France",
+    "Government",
+    "Method not disclosed"
+   ]
+  },
+  {
+   "id": "2026-12-31-goudwisselkantoor",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-31-goudwisselkantoor#ledger",
+   "external_url": "https://www.security.nl/posting/968134/Datalek+Goudwisselkantoor+raakt+gegevens+van+tienduizenden+klanten",
+   "title": "[Medium] Goudwisselkantoor: Intrusion & data theft",
+   "content_text": "Goudwisselkantoor, a Dutch gold and currency exchange chain, said an IT security incident exposed names, addresses and order details of tens of thousands of customers in the Netherlands, Belgium and Germany; service was temporarily interrupted, the company said. Confirmed by the organisation. Source: Security.NL https://www.security.nl/posting/968134/Datalek+Goudwisselkantoor+raakt+gegevens+van+tienduizenden+klanten. Checked 2027-01-01.",
+   "content_html": "<p>Goudwisselkantoor, a Dutch gold and currency exchange chain, said an IT security incident exposed names, addresses and order details of tens of thousands of customers in the Netherlands, Belgium and Germany; service was temporarily interrupted, the company said.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.security.nl/posting/968134/Datalek+Goudwisselkantoor+raakt+gegevens+van+tienduizenden+klanten\" target=\"_blank\" rel=\"noopener nofollow\">Security.NL</a></span></span><span>Checked 2027-01-01</span></p>",
+   "date_published": "2026-12-31T00:00:00+08:00",
+   "tags": [
+    "Netherlands",
+    "Finance",
+    "Intrusion & data theft"
+   ]
+  },
+  {
    "id": "2026-12-31-hkpf-recruit",
    "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-31-hkpf-recruit#ledger",
    "external_url": "https://www.info.gov.hk/gia/general/202612/31/P2026123100709.htm",
@@ -20,6 +90,76 @@
    ]
   },
   {
+   "id": "2026-12-31-hy-korea-yakult",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-31-hy-korea-yakult#ledger",
+   "external_url": "https://www.coxnews.co.kr/news/articleView.html?idxno=7690",
+   "title": "[Medium] hy (formerly Korea Yakult): Intrusion & data theft",
+   "content_text": "hy, formerly Korea Yakult, said external unauthorised access to its e-signature system exposed personal data of about 24,000 employees and delivery managers; it blocked the access path and reported to KISA. Confirmed by the organisation. Source: 콕스뉴스 https://www.coxnews.co.kr/news/articleView.html?idxno=7690; 연합뉴스 https://www.yna.co.kr/view/AKR20261231146551030. Checked 2027-01-01.",
+   "content_html": "<p>hy, formerly Korea Yakult, said external unauthorised access to its e-signature system exposed personal data of about 24,000 employees and delivery managers; it blocked the access path and reported to KISA.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.coxnews.co.kr/news/articleView.html?idxno=7690\" target=\"_blank\" rel=\"noopener nofollow\">콕스뉴스</a></span>, <span><a href=\"https://www.yna.co.kr/view/AKR20261231146551030\" target=\"_blank\" rel=\"noopener nofollow\">연합뉴스</a></span></span><span>Checked 2027-01-01</span></p>",
+   "date_published": "2026-12-31T00:00:00+08:00",
+   "tags": [
+    "South Korea",
+    "Food & agriculture",
+    "Intrusion & data theft"
+   ]
+  },
+  {
+   "id": "2026-12-31-kfc-korea",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-31-kfc-korea#ledger",
+   "external_url": "https://www.yna.co.kr/view/AKR20261231146500030",
+   "title": "[Medium] KFC Korea Co., Ltd.: Intrusion & data theft",
+   "content_text": "KFC Korea said outsiders used account credentials to break into its internal groupware from Dec 26 to 28 and downloaded files containing current and former employees' payroll details, bank account numbers and partial resident registration numbers. The number of victims was not disclosed; the company reported the breach to KISA. Confirmed by the organisation. Source: 연합뉴스 https://www.yna.co.kr/view/AKR20261231146500030; 보안뉴스 https://www.boannews.com/news/articleView.html?idxno=148383; 데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210636; 콕스뉴스 https://www.coxnews.co.kr/news/articleView.html?idxno=7691. Checked 2027-01-01.",
+   "content_html": "<p>KFC Korea said outsiders used account credentials to break into its internal groupware from Dec 26 to 28 and downloaded files containing current and former employees' payroll details, bank account numbers and partial resident registration numbers. The number of victims was not disclosed; the company reported the breach to KISA.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.yna.co.kr/view/AKR20261231146500030\" target=\"_blank\" rel=\"noopener nofollow\">연합뉴스</a></span>, <span><a href=\"https://www.boannews.com/news/articleView.html?idxno=148383\" target=\"_blank\" rel=\"noopener nofollow\">보안뉴스</a></span>, <span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210636\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span>, <span><a href=\"https://www.coxnews.co.kr/news/articleView.html?idxno=7691\" target=\"_blank\" rel=\"noopener nofollow\">콕스뉴스</a></span></span><span>Checked 2027-01-01</span></p>",
+   "date_published": "2026-12-31T00:00:00+08:00",
+   "tags": [
+    "South Korea",
+    "Food & agriculture",
+    "Intrusion & data theft"
+   ]
+  },
+  {
+   "id": "2026-12-31-peter-alexander",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-31-peter-alexander#ledger",
+   "external_url": "https://www.news.com.au/finance/business/retail/peter-alexander-data-breach-exposes-customer-names-and-email-addresses-in-australia-and-new-zealand/news-story/97ae3d4b723664c0334bf66ac9a63863",
+   "title": "[Low] Peter Alexander: Intrusion & data theft",
+   "content_text": "Australian sleepwear retailer Peter Alexander told customers that hackers accessed its systems, exposing first names and email addresses of customers in Australia and New Zealand; passwords, card details and addresses were not accessed, and stores and online shopping continue. Confirmed by the organisation. Source: news.com.au https://www.news.com.au/finance/business/retail/peter-alexander-data-breach-exposes-customer-names-and-email-addresses-in-australia-and-new-zealand/news-story/97ae3d4b723664c0334bf66ac9a63863. Checked 2027-01-01.",
+   "content_html": "<p>Australian sleepwear retailer Peter Alexander told customers that hackers accessed its systems, exposing first names and email addresses of customers in Australia and New Zealand; passwords, card details and addresses were not accessed, and stores and online shopping continue.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.news.com.au/finance/business/retail/peter-alexander-data-breach-exposes-customer-names-and-email-addresses-in-australia-and-new-zealand/news-story/97ae3d4b723664c0334bf66ac9a63863\" target=\"_blank\" rel=\"noopener nofollow\">news.com.au</a></span></span><span>Checked 2027-01-01</span></p>",
+   "date_published": "2026-12-31T00:00:00+08:00",
+   "tags": [
+    "Australia",
+    "Retail & consumer",
+    "Intrusion & data theft"
+   ]
+  },
+  {
+   "id": "2026-12-31-singapore-healthcare-sector",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-31-singapore-healthcare-sector#ledger",
+   "external_url": "https://www.cnbcindonesia.com/tech/20261231135108-37-798820/singapura-sedang-diserang-menteri-buka-bukaan-kondisi-terkini",
+   "title": "[Low] Singapore healthcare sector: Method not disclosed",
+   "content_text": "Singapore's health minister said the country is under hacker attack, with healthcare a main target; several institutions received ransom demands and some personal data may have leaked, reported CNBC Indonesia. Core operating systems remain intact. Media report. Source: CNBC Indonesia https://www.cnbcindonesia.com/tech/20261231135108-37-798820/singapura-sedang-diserang-menteri-buka-bukaan-kondisi-terkini. Checked 2027-01-01.",
+   "content_html": "<p>Singapore's health minister said the country is under hacker attack, with healthcare a main target; several institutions received ransom demands and some personal data may have leaked, reported CNBC Indonesia. Core operating systems remain intact.</p><p class=\"in-cite\"><span class=\"in-st\">Media report</span><span>Source: <span><a href=\"https://www.cnbcindonesia.com/tech/20261231135108-37-798820/singapura-sedang-diserang-menteri-buka-bukaan-kondisi-terkini\" target=\"_blank\" rel=\"noopener nofollow\">CNBC Indonesia</a></span> (single source)</span><span>Checked 2027-01-01</span></p>",
+   "date_published": "2026-12-31T00:00:00+08:00",
+   "tags": [
+    "Singapore",
+    "Healthcare",
+    "Method not disclosed"
+   ]
+  },
+  {
+   "id": "2026-12-31-smiggle",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-31-smiggle#ledger",
+   "external_url": "https://thenightly.com.au/business/smiggle-hack-beloved-australian-stationary-brand-attacked-in-data-breach-c-23356439",
+   "title": "[Low] Smiggle: Intrusion & data theft",
+   "content_text": "According to The Nightly, Australian stationery brand Smiggle told customers an unauthorised third party had accessed its systems and personal information; the scope of the breach was not disclosed. Media report. Source: The Nightly https://thenightly.com.au/business/smiggle-hack-beloved-australian-stationary-brand-attacked-in-data-breach-c-23356439. Checked 2027-01-01.",
+   "content_html": "<p>According to The Nightly, Australian stationery brand Smiggle told customers an unauthorised third party had accessed its systems and personal information; the scope of the breach was not disclosed.</p><p class=\"in-cite\"><span class=\"in-st\">Media report</span><span>Source: <span><a href=\"https://thenightly.com.au/business/smiggle-hack-beloved-australian-stationary-brand-attacked-in-data-breach-c-23356439\" target=\"_blank\" rel=\"noopener nofollow\">The Nightly</a></span> (single source)</span><span>Checked 2027-01-01</span></p>",
+   "date_published": "2026-12-31T00:00:00+08:00",
+   "tags": [
+    "Australia",
+    "Retail & consumer",
+    "Intrusion & data theft"
+   ]
+  },
+  {
    "id": "2026-12-30-tokium",
    "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-30-tokium#ledger",
    "external_url": "https://www.release.tdnet.info/inbs/140120261229504883.pdf",
@@ -31,6 +171,34 @@
     "Japan",
     "Technology",
     "Intrusion & data theft"
+   ]
+  },
+  {
+   "id": "2026-12-30-hanseatic-bank",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-30-hanseatic-bank#ledger",
+   "external_url": "https://infosecu.technews.tw/2026/12/30/german-financial-institutions-hacked-christmas-ecb-cybersecurity-reports-double/",
+   "title": "[High] Hanseatic Bank: Supply chain",
+   "content_text": "Hanseatic Bank confirmed an IT security incident; according to TechNews, online banking, its app and online applications have been unavailable since Dec 21 and remained down on Dec 30, with personal data of a limited number of customers affected. Confirmed by the organisation. Source: TechNews 科技新報 https://infosecu.technews.tw/2026/12/30/german-financial-institutions-hacked-christmas-ecb-cybersecurity-reports-double/; Hanseatic Bank https://www.hanseaticbank.de/informationen. Checked 2026-12-31.",
+   "content_html": "<p>Hanseatic Bank confirmed an IT security incident; according to TechNews, online banking, its app and online applications have been unavailable since Dec 21 and remained down on Dec 30, with personal data of a limited number of customers affected.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://infosecu.technews.tw/2026/12/30/german-financial-institutions-hacked-christmas-ecb-cybersecurity-reports-double/\" target=\"_blank\" rel=\"noopener nofollow\">TechNews 科技新報</a></span>, <span><a href=\"https://www.hanseaticbank.de/informationen\" target=\"_blank\" rel=\"noopener nofollow\">Hanseatic Bank</a></span></span><span>Checked 2026-12-31</span></p>",
+   "date_published": "2026-12-30T00:00:00+08:00",
+   "tags": [
+    "Germany",
+    "Finance",
+    "Supply chain"
+   ]
+  },
+  {
+   "id": "2026-12-30-assemblee-nationale",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-30-assemblee-nationale#ledger",
+   "external_url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaque-l-assemblee-nationale-et-le-portail-des-legislatives-victimes-d-un-defacage",
+   "title": "[Medium] Assemblée nationale: Other",
+   "content_text": "France's National Assembly confirmed on 31 December that its website and the legislative elections portal were defaced and that data was accessed, mostly already public, while visitors' personal data may have been compromised. Both sites remain offline for maintenance; the Assembly filed a criminal complaint. Confirmed by the organisation. Source: Le Monde Informatique https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaque-l-assemblee-nationale-et-le-portail-des-legislatives-victimes-d-un-defacage; Numerama https://www.numerama.com/cyberguerre/2410099-page-noire-et-cheveux-roses-un-hacker-a-defigure-les-sites-de-lassemblee-nationale-et-des-elections-legislatives-et-revendique-aussi-le-vol-du-cadastre.html; ZATAZ.COM https://www.zataz.com/cyberattaque-le-site-de-lassemblee-nationale-defigure/; heise online https://www.heise.de/news/Website-der-franzoesischen-Nationalversammlung-gekapert-11573453.html. Checked 2027-01-01.",
+   "content_html": "<p>France's National Assembly confirmed on 31 December that its website and the legislative elections portal were defaced and that data was accessed, mostly already public, while visitors' personal data may have been compromised. Both sites remain offline for maintenance; the Assembly filed a criminal complaint.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaque-l-assemblee-nationale-et-le-portail-des-legislatives-victimes-d-un-defacage\" target=\"_blank\" rel=\"noopener nofollow\">Le Monde Informatique</a></span>, <span><a href=\"https://www.numerama.com/cyberguerre/2410099-page-noire-et-cheveux-roses-un-hacker-a-defigure-les-sites-de-lassemblee-nationale-et-des-elections-legislatives-et-revendique-aussi-le-vol-du-cadastre.html\" target=\"_blank\" rel=\"noopener nofollow\">Numerama</a></span>, <span><a href=\"https://www.zataz.com/cyberattaque-le-site-de-lassemblee-nationale-defigure/\" target=\"_blank\" rel=\"noopener nofollow\">ZATAZ.COM</a></span>, <span><a href=\"https://www.heise.de/news/Website-der-franzoesischen-Nationalversammlung-gekapert-11573453.html\" target=\"_blank\" rel=\"noopener nofollow\">heise online</a></span></span><span>Checked 2027-01-01</span></p>",
+   "date_published": "2026-12-30T00:00:00+08:00",
+   "tags": [
+    "France",
+    "Government",
+    "Other"
    ]
   },
   {
@@ -76,6 +244,188 @@
    ]
   },
   {
+   "id": "2026-12-30-neoness",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-30-neoness#ledger",
+   "external_url": "https://www.clubic.com/actualite-646219-cyberattaque-neoness-gravement-compromise-avec-la-fuite-d-informations-bancaires-et-de-pieces-d-identite.html",
+   "title": "[Medium] Neoness: Intrusion & data theft",
+   "content_text": "Neoness, a French gym chain claiming over 100,000 members, confirmed a cyberattack in which client names, birth dates, ID numbers, IBAN and direct-debit details were stolen; the number of affected members is not yet known. Confirmed by the organisation. Source: Clubic https://www.clubic.com/actualite-646219-cyberattaque-neoness-gravement-compromise-avec-la-fuite-d-informations-bancaires-et-de-pieces-d-identite.html; FrenchBreaches https://frenchbreaches.com/alertes/neoness-cyberattaque-fuite-donnees-bancaires-my9zz3rfl5vxw3gqytp. Checked 2026-12-31.",
+   "content_html": "<p>Neoness, a French gym chain claiming over 100,000 members, confirmed a cyberattack in which client names, birth dates, ID numbers, IBAN and direct-debit details were stolen; the number of affected members is not yet known.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.clubic.com/actualite-646219-cyberattaque-neoness-gravement-compromise-avec-la-fuite-d-informations-bancaires-et-de-pieces-d-identite.html\" target=\"_blank\" rel=\"noopener nofollow\">Clubic</a></span>, <span><a href=\"https://frenchbreaches.com/alertes/neoness-cyberattaque-fuite-donnees-bancaires-my9zz3rfl5vxw3gqytp\" target=\"_blank\" rel=\"noopener nofollow\">FrenchBreaches</a></span></span><span>Checked 2026-12-31</span></p>",
+   "date_published": "2026-12-30T00:00:00+08:00",
+   "tags": [
+    "France",
+    "Retail & consumer",
+    "Intrusion & data theft"
+   ]
+  },
+  {
+   "id": "2026-12-30-rfef",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-30-rfef#ledger",
+   "external_url": "https://www.yna.co.kr/view/AKR20261231072900007",
+   "title": "[Medium] Royal Spanish Football Federation (RFEF): Method not disclosed",
+   "content_text": "Spain's Royal Spanish Football Federation said its Fenix platform handling player licences and registrations was affected by a cyberattack, causing delays. It reported the incident to Spain's data protection authority and is gradually restoring the system. Confirmed by the organisation. Source: 연합뉴스 https://www.yna.co.kr/view/AKR20261231072900007; 20minutos https://www.20minutos.es/. Checked 2026-12-31.",
+   "content_html": "<p>Spain's Royal Spanish Football Federation said its Fenix platform handling player licences and registrations was affected by a cyberattack, causing delays. It reported the incident to Spain's data protection authority and is gradually restoring the system.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.yna.co.kr/view/AKR20261231072900007\" target=\"_blank\" rel=\"noopener nofollow\">연합뉴스</a></span>, <span><a href=\"https://www.20minutos.es/\" target=\"_blank\" rel=\"noopener nofollow\">20minutos</a></span></span><span>Checked 2026-12-31</span></p>",
+   "date_published": "2026-12-30T00:00:00+08:00",
+   "tags": [
+    "Spain",
+    "Non-profit",
+    "Method not disclosed"
+   ]
+  },
+  {
+   "id": "2026-12-30-rs-group",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-30-rs-group#ledger",
+   "external_url": "https://www.investegate.co.uk/announcement/rns/rs-group--rs1/statement-regarding-cyber-security-incident/9947372",
+   "title": "[Medium] RS Group plc: Method not disclosed",
+   "content_text": "RS Group plc disclosed on 30 December that a cyber security incident affected its EMEA and Asia Pacific operations; digital commerce websites taken offline as a precaution were restored, and other services will return over coming weeks in phases. The company said one-off revenue impact is unlikely to exceed £100m. Confirmed by the organisation. Source: Investegate https://www.investegate.co.uk/announcement/rns/rs-group--rs1/statement-regarding-cyber-security-incident/9947372; City AM https://www.cityam.com/ftse-250-distributor-braces-for-up-to-100m-hit-from-cybersecurity-incident/. Checked 2026-12-31.",
+   "content_html": "<p>RS Group plc disclosed on 30 December that a cyber security incident affected its EMEA and Asia Pacific operations; digital commerce websites taken offline as a precaution were restored, and other services will return over coming weeks in phases. The company said one-off revenue impact is unlikely to exceed £100m.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.investegate.co.uk/announcement/rns/rs-group--rs1/statement-regarding-cyber-security-incident/9947372\" target=\"_blank\" rel=\"noopener nofollow\">Investegate</a></span>, <span><a href=\"https://www.cityam.com/ftse-250-distributor-braces-for-up-to-100m-hit-from-cybersecurity-incident/\" target=\"_blank\" rel=\"noopener nofollow\">City AM</a></span></span><span>Checked 2026-12-31</span></p>",
+   "date_published": "2026-12-30T00:00:00+08:00",
+   "tags": [
+    "United Kingdom",
+    "Retail & consumer",
+    "Method not disclosed"
+   ]
+  },
+  {
+   "id": "2026-12-30-anthropic",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-30-anthropic#ledger",
+   "external_url": "https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/",
+   "title": "[Low] Anthropic: Intrusion & data theft",
+   "content_text": "Anthropic detected and blocked intrusion attempts around the same time attackers copied code from two Google Gemini models, Reuters reported, citing a person familiar with the matter. No source code, models, model weights or customer and employee data were affected, and the company has not publicly detailed the attempts. Media report. Source: SiliconANGLE https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/; iThome https://www.ithome.com.tw/news/181836; Security Affairs https://securityaffairs.com/206971/ai/ai-giants-under-attack-google-suffers-data-theft-anthropic-stops-intrusion.html. Checked 2027-01-01.",
+   "content_html": "<p>Anthropic detected and blocked intrusion attempts around the same time attackers copied code from two Google Gemini models, Reuters reported, citing a person familiar with the matter. No source code, models, model weights or customer and employee data were affected, and the company has not publicly detailed the attempts.</p><p class=\"in-cite\"><span class=\"in-st\">Media report</span><span>Source: <span><a href=\"https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/\" target=\"_blank\" rel=\"noopener nofollow\">SiliconANGLE</a></span>, <span><a href=\"https://www.ithome.com.tw/news/181836\" target=\"_blank\" rel=\"noopener nofollow\">iThome</a></span>, <span><a href=\"https://securityaffairs.com/206971/ai/ai-giants-under-attack-google-suffers-data-theft-anthropic-stops-intrusion.html\" target=\"_blank\" rel=\"noopener nofollow\">Security Affairs</a></span></span><span>Checked 2027-01-01</span></p>",
+   "date_published": "2026-12-30T00:00:00+08:00",
+   "tags": [
+    "United States",
+    "Technology",
+    "Intrusion & data theft"
+   ]
+  },
+  {
+   "id": "2026-12-30-efteling",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-30-efteling#ledger",
+   "external_url": "https://www.efteling.com/nl/pers/belangrijke-informatie-over-een-data-incident/",
+   "title": "[Low] Efteling: Intrusion & data theft",
+   "content_text": "Efteling, the Dutch theme park, said intruders copied data from part of its systems, discovered on 21 December 2026. Names, addresses, phone numbers and emails of ticket buyers were taken; the number affected was not disclosed. It reported the incident to the Dutch data protection authority. Confirmed by the organisation. Source: Efteling https://www.efteling.com/nl/pers/belangrijke-informatie-over-een-data-incident/; Security.NL https://www.security.nl/posting/968010/Efteling+getroffen+door+datalek%2C+persoonsgegevens+bezoekers+gestolen. Checked 2026-12-31.",
+   "content_html": "<p>Efteling, the Dutch theme park, said intruders copied data from part of its systems, discovered on 21 December 2026. Names, addresses, phone numbers and emails of ticket buyers were taken; the number affected was not disclosed. It reported the incident to the Dutch data protection authority.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.efteling.com/nl/pers/belangrijke-informatie-over-een-data-incident/\" target=\"_blank\" rel=\"noopener nofollow\">Efteling</a></span>, <span><a href=\"https://www.security.nl/posting/968010/Efteling+getroffen+door+datalek%2C+persoonsgegevens+bezoekers+gestolen\" target=\"_blank\" rel=\"noopener nofollow\">Security.NL</a></span></span><span>Checked 2026-12-31</span></p>",
+   "date_published": "2026-12-30T00:00:00+08:00",
+   "tags": [
+    "Netherlands",
+    "Travel & hospitality",
+    "Intrusion & data theft"
+   ]
+  },
+  {
+   "id": "2026-12-30-gematik",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-30-gematik#ledger",
+   "external_url": "https://www.gematik.de/newsroom/news-detail/informationen-zu-einem-gematik-internen-sicherheitsvorfall",
+   "title": "[Low] gematik – Nationale Agentur für Digitale Medizin: Intrusion & data theft",
+   "content_text": "Germany's national digital health agency gematik detected unauthorised access to limited parts of its internal IT on 24 December 2026. Names and email addresses of staff and partners were viewed; the agency says the Telematikinfrastruktur network and patient care were unaffected. Confirmed by the organisation. Source: gematik https://www.gematik.de/newsroom/news-detail/informationen-zu-einem-gematik-internen-sicherheitsvorfall. Checked 2027-01-01.",
+   "content_html": "<p>Germany's national digital health agency gematik detected unauthorised access to limited parts of its internal IT on 24 December 2026. Names and email addresses of staff and partners were viewed; the agency says the Telematikinfrastruktur network and patient care were unaffected.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.gematik.de/newsroom/news-detail/informationen-zu-einem-gematik-internen-sicherheitsvorfall\" target=\"_blank\" rel=\"noopener nofollow\">gematik</a></span></span><span>Checked 2027-01-01</span></p>",
+   "date_published": "2026-12-30T00:00:00+08:00",
+   "tags": [
+    "Germany",
+    "Government",
+    "Intrusion & data theft"
+   ]
+  },
+  {
+   "id": "2026-12-30-jio-payments-bank",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-30-jio-payments-bank#ledger",
+   "external_url": "https://inc42.com/buzz/now-jio-payments-bank-hit-by-alleged-%e2%82%b93-6-cr-cyber-fraud-report/",
+   "title": "[Low] Jio Payments Bank: Theft of funds",
+   "content_text": "Jio Financial Services confirmed on Dec 30 that a third-party vendor system used by its Jio Payments Bank unit was breached. Media reported about ₹3.63 crore was diverted through unauthorised IMPS transfers; the company did not confirm the amount and said regulators were notified. Confirmed by the organisation. Source: Inc42 https://inc42.com/buzz/now-jio-payments-bank-hit-by-alleged-%e2%82%b93-6-cr-cyber-fraud-report/; The Hindu BusinessLine https://www.thehindubusinessline.com/money-and-banking/jio-financial-services-reports-cyber-incident-at-payments-bank-unit/article71871702.ece. Checked 2026-12-31.",
+   "content_html": "<p>Jio Financial Services confirmed on Dec 30 that a third-party vendor system used by its Jio Payments Bank unit was breached. Media reported about ₹3.63 crore was diverted through unauthorised IMPS transfers; the company did not confirm the amount and said regulators were notified.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://inc42.com/buzz/now-jio-payments-bank-hit-by-alleged-%e2%82%b93-6-cr-cyber-fraud-report/\" target=\"_blank\" rel=\"noopener nofollow\">Inc42</a></span>, <span><a href=\"https://www.thehindubusinessline.com/money-and-banking/jio-financial-services-reports-cyber-incident-at-payments-bank-unit/article71871702.ece\" target=\"_blank\" rel=\"noopener nofollow\">The Hindu BusinessLine</a> (from Reuters)</span></span><span>Checked 2026-12-31</span></p>",
+   "date_published": "2026-12-30T00:00:00+08:00",
+   "tags": [
+    "India",
+    "Finance",
+    "Theft of funds"
+   ]
+  },
+  {
+   "id": "2026-12-30-letuin-edu",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-30-letuin-edu#ledger",
+   "external_url": "https://www.dailysecu.com/news/articleView.html?idxno=210611",
+   "title": "[Low] Letuin Edu: Intrusion & data theft",
+   "content_text": "South Korea's Letuin Edu, an online job-training platform for STEM students, said an outside attacker accessed its member-management function on Dec 28 and leaked a member list of names, IDs and phone numbers. The company posted an apology notice on Dec 30 and reported to KISA; the number of affected members was not disclosed. Confirmed by the organisation. Source: 데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210611; 렛유인 https://www.letuin.com/support/Notice/list. Checked 2027-01-01.",
+   "content_html": "<p>South Korea's Letuin Edu, an online job-training platform for STEM students, said an outside attacker accessed its member-management function on Dec 28 and leaked a member list of names, IDs and phone numbers. The company posted an apology notice on Dec 30 and reported to KISA; the number of affected members was not disclosed.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210611\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span>, <span><a href=\"https://www.letuin.com/support/Notice/list\" target=\"_blank\" rel=\"noopener nofollow\">렛유인</a></span></span><span>Checked 2027-01-01</span></p>",
+   "date_published": "2026-12-30T00:00:00+08:00",
+   "tags": [
+    "South Korea",
+    "Education & research",
+    "Intrusion & data theft"
+   ]
+  },
+  {
+   "id": "2026-12-30-letyuin",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-30-letyuin#ledger",
+   "external_url": "https://www.coxnews.co.kr/news/articleView.html?idxno=7649",
+   "title": "[Low] LetYuin: Intrusion & data theft",
+   "content_text": "LetYuin, a South Korean engineering job-training platform, said outsiders illegally accessed its website on Dec 28 and leaked members' names, IDs and mobile phone numbers; it did not disclose how many members were affected and reported the case to KISA and the privacy commission. Confirmed by the organisation. Source: 콕스뉴스 https://www.coxnews.co.kr/news/articleView.html?idxno=7649; 렛유인 https://www.letuin.com/support/Notice/list. Checked 2027-01-01.",
+   "content_html": "<p>LetYuin, a South Korean engineering job-training platform, said outsiders illegally accessed its website on Dec 28 and leaked members' names, IDs and mobile phone numbers; it did not disclose how many members were affected and reported the case to KISA and the privacy commission.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.coxnews.co.kr/news/articleView.html?idxno=7649\" target=\"_blank\" rel=\"noopener nofollow\">콕스뉴스</a></span>, <span><a href=\"https://www.letuin.com/support/Notice/list\" target=\"_blank\" rel=\"noopener nofollow\">렛유인</a></span></span><span>Checked 2027-01-01</span></p>",
+   "date_published": "2026-12-30T00:00:00+08:00",
+   "tags": [
+    "South Korea",
+    "Education & research",
+    "Intrusion & data theft"
+   ]
+  },
+  {
+   "id": "2026-12-30-malaysia-travel-agents",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-30-malaysia-travel-agents#ledger",
+   "external_url": "https://theedgemalaysia.com/node/831497",
+   "title": "[Low] Malaysian travel and ticketing agents: Method not disclosed",
+   "content_text": "According to media reports, Malaysian travel and ticketing agents have been hit since Dec 24 by a cyberattack in which airline tickets were issued without their consent; MATTA said losses could reach millions of ringgit and the full impact is still being assessed. Media report. Source: The Edge Malaysia https://theedgemalaysia.com/node/831497; SoyaCincau https://soyacincau.com/2026/12/31/matta-warns-of-cyberattack-on-malaysian-travel-agents-losses-may-hit-millions/; Lowyat.NET https://www.lowyat.net/2026/412392/matta-monitor-cyberattack-travel-agentt/. Checked 2027-01-01.",
+   "content_html": "<p>According to media reports, Malaysian travel and ticketing agents have been hit since Dec 24 by a cyberattack in which airline tickets were issued without their consent; MATTA said losses could reach millions of ringgit and the full impact is still being assessed.</p><p class=\"in-cite\"><span class=\"in-st\">Media report</span><span>Source: <span><a href=\"https://theedgemalaysia.com/node/831497\" target=\"_blank\" rel=\"noopener nofollow\">The Edge Malaysia</a></span>, <span><a href=\"https://soyacincau.com/2026/12/31/matta-warns-of-cyberattack-on-malaysian-travel-agents-losses-may-hit-millions/\" target=\"_blank\" rel=\"noopener nofollow\">SoyaCincau</a></span>, <span><a href=\"https://www.lowyat.net/2026/412392/matta-monitor-cyberattack-travel-agentt/\" target=\"_blank\" rel=\"noopener nofollow\">Lowyat.NET</a> (from Bernama)</span></span><span>Checked 2027-01-01</span></p>",
+   "date_published": "2026-12-30T00:00:00+08:00",
+   "tags": [
+    "Malaysia",
+    "Travel & hospitality",
+    "Method not disclosed"
+   ]
+  },
+  {
+   "id": "2026-12-30-monoprix",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-30-monoprix#ledger",
+   "external_url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-canal-et-monoprix-rejoignent-la-liste-des-entreprises-victimes-de-fuites-de-donnees",
+   "title": "[Low] Monoprix: Intrusion & data theft",
+   "content_text": "According to Le Monde Informatique, French retailer Monoprix has told customers of a cyberattack in which names, postal and email addresses, phone numbers, birth dates and loyalty-account details may have been exposed; it says the incident is contained and has notified the CNIL. Media report. Source: Le Monde Informatique https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-canal-et-monoprix-rejoignent-la-liste-des-entreprises-victimes-de-fuites-de-donnees. Checked 2026-12-31.",
+   "content_html": "<p>According to Le Monde Informatique, French retailer Monoprix has told customers of a cyberattack in which names, postal and email addresses, phone numbers, birth dates and loyalty-account details may have been exposed; it says the incident is contained and has notified the CNIL.</p><p class=\"in-cite\"><span class=\"in-st\">Media report</span><span>Source: <span><a href=\"https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-canal-et-monoprix-rejoignent-la-liste-des-entreprises-victimes-de-fuites-de-donnees\" target=\"_blank\" rel=\"noopener nofollow\">Le Monde Informatique</a></span> (single source)</span><span>Checked 2026-12-31</span></p>",
+   "date_published": "2026-12-30T00:00:00+08:00",
+   "tags": [
+    "France",
+    "Retail & consumer",
+    "Intrusion & data theft"
+   ]
+  },
+  {
+   "id": "2026-12-30-seah-group",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-30-seah-group#ledger",
+   "external_url": "https://www.dailysecu.com/news/articleView.html?idxno=210633",
+   "title": "[Low] SeAH Group: Intrusion & data theft",
+   "content_text": "SeAH Group's security portal was hacked by an outside attacker, exposing affiliate employees' and retirees' names, emails and security-training results, DailySecu reported; the number affected has not been disclosed. Media report. Source: 데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210633. Checked 2027-01-01.",
+   "content_html": "<p>SeAH Group's security portal was hacked by an outside attacker, exposing affiliate employees' and retirees' names, emails and security-training results, DailySecu reported; the number affected has not been disclosed.</p><p class=\"in-cite\"><span class=\"in-st\">Media report</span><span>Source: <span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210633\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span> (single source)</span><span>Checked 2027-01-01</span></p>",
+   "date_published": "2026-12-30T00:00:00+08:00",
+   "tags": [
+    "South Korea",
+    "Manufacturing",
+    "Intrusion & data theft"
+   ]
+  },
+  {
+   "id": "2026-12-30-ubeeo",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-30-ubeeo#ledger",
+   "external_url": "https://nieuws.ns.nl/ns-informeert-over-datalek-leverancier/",
+   "title": "[Low] Ubeeo: Intrusion & data theft",
+   "content_text": "Ubeeo, the Dutch recruitment software supplier used by rail operator NS, said an intruder accessed part of its network and stole customer data, hitting tens of thousands of job applicants. Ubeeo says the cause and scope are still under investigation; NS disconnected its systems. Confirmed by the organisation. Source: NS https://nieuws.ns.nl/ns-informeert-over-datalek-leverancier/; Ubeeo https://ubeeo.nl/ubeeo-getroffen-door-een-cyberincident/; Security.NL https://www.security.nl/posting/968129/NS+waarschuwt+tienduizenden+sollicitanten+voor+datalek. Checked 2027-01-01.",
+   "content_html": "<p>Ubeeo, the Dutch recruitment software supplier used by rail operator NS, said an intruder accessed part of its network and stole customer data, hitting tens of thousands of job applicants. Ubeeo says the cause and scope are still under investigation; NS disconnected its systems.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://nieuws.ns.nl/ns-informeert-over-datalek-leverancier/\" target=\"_blank\" rel=\"noopener nofollow\">NS</a></span>, <span><a href=\"https://ubeeo.nl/ubeeo-getroffen-door-een-cyberincident/\" target=\"_blank\" rel=\"noopener nofollow\">Ubeeo</a></span>, <span><a href=\"https://www.security.nl/posting/968129/NS+waarschuwt+tienduizenden+sollicitanten+voor+datalek\" target=\"_blank\" rel=\"noopener nofollow\">Security.NL</a></span></span><span>Checked 2027-01-01</span></p>",
+   "date_published": "2026-12-30T00:00:00+08:00",
+   "tags": [
+    "Netherlands",
+    "Technology",
+    "Intrusion & data theft"
+   ]
+  },
+  {
    "id": "2026-12-30-weiyu",
    "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-30-weiyu#ledger",
    "external_url": "https://www.ithome.com.tw/news/181830",
@@ -90,12 +440,26 @@
    ]
   },
   {
+   "id": "2026-12-30-zoho",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-30-zoho#ledger",
+   "external_url": "https://www.zoho.com/blog/general/security-notice.html",
+   "title": "[Low] Zoho Corporation: Intrusion & data theft",
+   "content_text": "Zoho said two US-based employees were tricked into giving up their login credentials and an attacker copied its customer-interaction records, including contact details, invoices and contracts. Customer application data, passwords and bank account numbers were unaffected; the number of customers involved was not disclosed. Confirmed by the organisation. Source: Zoho https://www.zoho.com/blog/general/security-notice.html; iThome https://www.ithome.com.tw/news/181829; Inc42 https://inc42.com/buzz/zoho-customer-records-copied-after-hackers-breach-employee-accounts/; The Hindu BusinessLine https://www.thehindubusinessline.com/info-tech/zoho-discloses-security-incident-involving-customer-information/article71875176.ece. Checked 2027-01-01.",
+   "content_html": "<p>Zoho said two US-based employees were tricked into giving up their login credentials and an attacker copied its customer-interaction records, including contact details, invoices and contracts. Customer application data, passwords and bank account numbers were unaffected; the number of customers involved was not disclosed.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.zoho.com/blog/general/security-notice.html\" target=\"_blank\" rel=\"noopener nofollow\">Zoho</a></span>, <span><a href=\"https://www.ithome.com.tw/news/181829\" target=\"_blank\" rel=\"noopener nofollow\">iThome</a></span>, <span><a href=\"https://inc42.com/buzz/zoho-customer-records-copied-after-hackers-breach-employee-accounts/\" target=\"_blank\" rel=\"noopener nofollow\">Inc42</a></span>, <span><a href=\"https://www.thehindubusinessline.com/info-tech/zoho-discloses-security-incident-involving-customer-information/article71875176.ece\" target=\"_blank\" rel=\"noopener nofollow\">The Hindu BusinessLine</a></span></span><span>Checked 2027-01-01</span></p>",
+   "date_published": "2026-12-30T00:00:00+08:00",
+   "tags": [
+    "India",
+    "Technology",
+    "Intrusion & data theft"
+   ]
+  },
+  {
    "id": "2026-12-29-dukcapil-kemendagri",
    "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-29-dukcapil-kemendagri#ledger",
    "external_url": "https://www.cnbcindonesia.com/tech/20261229150247-37-798135/sistem-dukcapil-pulih-usai-diserang-ransomware-data-penduduk-aman",
    "title": "[Critical] Directorate General of Population and Civil Registration (Dukcapil), Indonesia: Ransomware",
-   "content_text": "Ransomware hit old servers at district and city civil registry offices and some data centre servers in Indonesia on 24 December, disrupting population administration services nationwide for days. By 29 December, 476 of 514 local offices were back. Officials said there was no sign of data leakage so far. Confirmed by the organisation. Source: CNBC Indonesia https://www.cnbcindonesia.com/tech/20261229150247-37-798135/sistem-dukcapil-pulih-usai-diserang-ransomware-data-penduduk-aman; Katadata https://katadata.co.id/digital/teknologi/6b32fc5cad3c2/ada-serangan-ransomware-ditjen-dukcapil-sebut-data-kependudukan-aman; Katadata https://katadata.co.id/digital/teknologi/6b32f2b4466ef/ransomware-ganggu-layanan-dukcapil-dpr-desak-komdigi-dan-bssn-segera-atasi. Checked 2027-01-01.",
-   "content_html": "<p>Ransomware hit old servers at district and city civil registry offices and some data centre servers in Indonesia on 24 December, disrupting population administration services nationwide for days. By 29 December, 476 of 514 local offices were back. Officials said there was no sign of data leakage so far.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.cnbcindonesia.com/tech/20261229150247-37-798135/sistem-dukcapil-pulih-usai-diserang-ransomware-data-penduduk-aman\" target=\"_blank\" rel=\"noopener nofollow\">CNBC Indonesia</a></span>, <span><a href=\"https://katadata.co.id/digital/teknologi/6b32fc5cad3c2/ada-serangan-ransomware-ditjen-dukcapil-sebut-data-kependudukan-aman\" target=\"_blank\" rel=\"noopener nofollow\">Katadata</a></span>, <span><a href=\"https://katadata.co.id/digital/teknologi/6b32f2b4466ef/ransomware-ganggu-layanan-dukcapil-dpr-desak-komdigi-dan-bssn-segera-atasi\" target=\"_blank\" rel=\"noopener nofollow\">Katadata</a></span></span><span>Checked 2027-01-01</span></p>",
+   "content_text": "Ransomware identified as \"Sorry\" hit old servers at 13 district civil registry offices and data centre servers in Indonesia on 24 December, disrupting population services nationwide. The agency said all 38 provinces and 514 districts were fully restored on 30 December, with no sign of data leakage so far. Confirmed by the organisation. Source: CNBC Indonesia https://www.cnbcindonesia.com/tech/20261229150247-37-798135/sistem-dukcapil-pulih-usai-diserang-ransomware-data-penduduk-aman; Katadata https://katadata.co.id/digital/teknologi/6b32fc5cad3c2/ada-serangan-ransomware-ditjen-dukcapil-sebut-data-kependudukan-aman; Katadata https://katadata.co.id/digital/teknologi/6b32f2b4466ef/ransomware-ganggu-layanan-dukcapil-dpr-desak-komdigi-dan-bssn-segera-atasi; Katadata https://katadata.co.id/digital/teknologi/6b35b14b80b20/sempat-lumpuh-akibat-ransomware-layanan-dukcapil-di-514-daerah-kini-pulih-100. Checked 2027-01-01.",
+   "content_html": "<p>Ransomware identified as &quot;Sorry&quot; hit old servers at 13 district civil registry offices and data centre servers in Indonesia on 24 December, disrupting population services nationwide. The agency said all 38 provinces and 514 districts were fully restored on 30 December, with no sign of data leakage so far.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.cnbcindonesia.com/tech/20261229150247-37-798135/sistem-dukcapil-pulih-usai-diserang-ransomware-data-penduduk-aman\" target=\"_blank\" rel=\"noopener nofollow\">CNBC Indonesia</a></span>, <span><a href=\"https://katadata.co.id/digital/teknologi/6b32fc5cad3c2/ada-serangan-ransomware-ditjen-dukcapil-sebut-data-kependudukan-aman\" target=\"_blank\" rel=\"noopener nofollow\">Katadata</a></span>, <span><a href=\"https://katadata.co.id/digital/teknologi/6b32f2b4466ef/ransomware-ganggu-layanan-dukcapil-dpr-desak-komdigi-dan-bssn-segera-atasi\" target=\"_blank\" rel=\"noopener nofollow\">Katadata</a></span>, <span><a href=\"https://katadata.co.id/digital/teknologi/6b35b14b80b20/sempat-lumpuh-akibat-ransomware-layanan-dukcapil-di-514-daerah-kini-pulih-100\" target=\"_blank\" rel=\"noopener nofollow\">Katadata</a></span></span><span>Checked 2027-01-01</span></p>",
    "date_published": "2026-12-29T00:00:00+08:00",
    "tags": [
     "Indonesia",
@@ -149,14 +513,14 @@
    "id": "2026-12-29-shogakukan",
    "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-29-shogakukan#ledger",
    "external_url": "https://news.web.nhk/newsweb/na/nd-20261229de99318",
-   "title": "[High] Shogakukan: Method not disclosed",
-   "content_text": "Systems run by the publisher itself, including Shogakukan ID, were breached and email addresses and names of about 2.28 million people may have leaked. In November it was also affected by the breach of its email contractor Arara. Confirmed by the organisation. Source: NHK https://news.web.nhk/newsweb/na/nd-20261229de99318; サイバーセキュリティ.com https://cybersecurity-jp.com/news/118236. Checked 2027-01-01.",
-   "content_html": "<p>Systems run by the publisher itself, including Shogakukan ID, were breached and email addresses and names of about 2.28 million people may have leaked. In November it was also affected by the breach of its email contractor Arara.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://news.web.nhk/newsweb/na/nd-20261229de99318\" target=\"_blank\" rel=\"noopener nofollow\">NHK</a></span>, <span><a href=\"https://cybersecurity-jp.com/news/118236\" target=\"_blank\" rel=\"noopener nofollow\">サイバーセキュリティ.com</a></span></span><span>Checked 2027-01-01</span></p>",
+   "title": "[High] Shogakukan: Account takeover",
+   "content_text": "Shogakukan said a third party used stolen administrator credentials to break into Shogakukan ID and related systems, possibly exposing the personal data of about 2.28 million people. The ID service was halted from 25 December and restored on 29 December. Confirmed by the organisation. Source: NHK https://news.web.nhk/newsweb/na/nd-20261229de99318; サイバーセキュリティ.com https://cybersecurity-jp.com/news/118236; 小学館 https://www.shogakukan.co.jp/storage/files/article/2026/security_incident_261225.pdf; 小学館eコミックストア https://e-comi.shogakukan.co.jp/announcements/service-failure-20261225. Checked 2027-01-01.",
+   "content_html": "<p>Shogakukan said a third party used stolen administrator credentials to break into Shogakukan ID and related systems, possibly exposing the personal data of about 2.28 million people. The ID service was halted from 25 December and restored on 29 December.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://news.web.nhk/newsweb/na/nd-20261229de99318\" target=\"_blank\" rel=\"noopener nofollow\">NHK</a></span>, <span><a href=\"https://cybersecurity-jp.com/news/118236\" target=\"_blank\" rel=\"noopener nofollow\">サイバーセキュリティ.com</a></span>, <span><a href=\"https://www.shogakukan.co.jp/storage/files/article/2026/security_incident_261225.pdf\" target=\"_blank\" rel=\"noopener nofollow\">小学館</a></span>, <span><a href=\"https://e-comi.shogakukan.co.jp/announcements/service-failure-20261225\" target=\"_blank\" rel=\"noopener nofollow\">小学館eコミックストア</a></span></span><span>Checked 2027-01-01</span></p>",
    "date_published": "2026-12-29T00:00:00+08:00",
    "tags": [
     "Japan",
     "Media & entertainment",
-    "Method not disclosed"
+    "Account takeover"
    ]
   },
   {
@@ -171,6 +535,48 @@
     "Singapore",
     "Media & entertainment",
     "Method not disclosed"
+   ]
+  },
+  {
+   "id": "2026-12-29-united-systems-software",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-29-united-systems-software#ledger",
+   "external_url": "https://dysruptionhub.com/united-systems-kentucky-utility-payments/",
+   "title": "[High] United Systems & Software: Method not disclosed",
+   "content_text": "United Systems & Software, a Kentucky billing-software vendor, confirmed cyber incidents that disrupted online bill payments at four western Kentucky water utilities from Dec. 23. The company said most services were operational again but gave no timeline for full restoration, and found no indication of a customer data breach. Confirmed by the organisation. Source: DysruptionHub https://dysruptionhub.com/united-systems-kentucky-utility-payments/; WPKY https://www.wpkyonline.com/2026/12/29/water-utilities-across-western-kentucky-reporting-payment-disruptions/news-edge/. Checked 2026-12-31.",
+   "content_html": "<p>United Systems &amp; Software, a Kentucky billing-software vendor, confirmed cyber incidents that disrupted online bill payments at four western Kentucky water utilities from Dec. 23. The company said most services were operational again but gave no timeline for full restoration, and found no indication of a customer data breach.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://dysruptionhub.com/united-systems-kentucky-utility-payments/\" target=\"_blank\" rel=\"noopener nofollow\">DysruptionHub</a></span>, <span><a href=\"https://www.wpkyonline.com/2026/12/29/water-utilities-across-western-kentucky-reporting-payment-disruptions/news-edge/\" target=\"_blank\" rel=\"noopener nofollow\">WPKY</a></span></span><span>Checked 2026-12-31</span></p>",
+   "date_published": "2026-12-29T00:00:00+08:00",
+   "tags": [
+    "United States",
+    "Technology",
+    "Method not disclosed"
+   ]
+  },
+  {
+   "id": "2026-12-30-nibc-ayvens-bng",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-30-nibc-ayvens-bng#ledger",
+   "external_url": "https://www.cnbcindonesia.com/tech/20261230111803-37-798369/tiga-bank-bobol-serempak-buka-rekening-disetop-layanan-online-tutup",
+   "title": "[High] NIBC Bank: Account takeover",
+   "content_text": "Dutch banks NIBC, Ayvens and BNG were hit by a cyberattack; NIBC's savings platform was closed again on 30 December and login was still unavailable on 31 December, according to Security.NL. The Dutch NCSC said the attacks were largely exploratory. Regulator or official notice. Source: CNBC Indonesia https://www.cnbcindonesia.com/tech/20261230111803-37-798369/tiga-bank-bobol-serempak-buka-rekening-disetop-layanan-online-tutup; Security.NL https://www.security.nl/posting/967844/NCSC%3A+onduidelijk+of+incidenten+bij+banken+met+elkaar+verband+houden; Security.NL https://www.security.nl/posting/967948/NIBC+schakelt+inloggen+op+spaarrekening+wegens+%27cyberactiviteit%27+opnieuw+uit; Security.NL https://www.security.nl/posting/968141/NIBC+laat+klanten+ook+vandaag+niet+inloggen+op+spaarrekening; Nationaal Cyber Security Centrum (NCSC) https://www.ncsc.nl/nieuws/cyberdreiging-voor-nederlandse-financiele-sector. Checked 2027-01-01.",
+   "content_html": "<p>Dutch banks NIBC, Ayvens and BNG were hit by a cyberattack; NIBC's savings platform was closed again on 30 December and login was still unavailable on 31 December, according to Security.NL. The Dutch NCSC said the attacks were largely exploratory.</p><p class=\"in-cite\"><span class=\"in-st\">Regulator or official notice</span><span>Source: <span><a href=\"https://www.cnbcindonesia.com/tech/20261230111803-37-798369/tiga-bank-bobol-serempak-buka-rekening-disetop-layanan-online-tutup\" target=\"_blank\" rel=\"noopener nofollow\">CNBC Indonesia</a></span>, <span><a href=\"https://www.security.nl/posting/967844/NCSC%3A+onduidelijk+of+incidenten+bij+banken+met+elkaar+verband+houden\" target=\"_blank\" rel=\"noopener nofollow\">Security.NL</a></span>, <span><a href=\"https://www.security.nl/posting/967948/NIBC+schakelt+inloggen+op+spaarrekening+wegens+%27cyberactiviteit%27+opnieuw+uit\" target=\"_blank\" rel=\"noopener nofollow\">Security.NL</a></span>, <span><a href=\"https://www.security.nl/posting/968141/NIBC+laat+klanten+ook+vandaag+niet+inloggen+op+spaarrekening\" target=\"_blank\" rel=\"noopener nofollow\">Security.NL</a></span>, <span><a href=\"https://www.ncsc.nl/nieuws/cyberdreiging-voor-nederlandse-financiele-sector\" target=\"_blank\" rel=\"noopener nofollow\">Nationaal Cyber Security Centrum (NCSC)</a></span></span><span>Checked 2027-01-01</span></p>",
+   "date_published": "2026-12-29T00:00:00+08:00",
+   "tags": [
+    "Netherlands",
+    "Finance",
+    "Account takeover"
+   ]
+  },
+  {
+   "id": "2026-12-29-aicrun",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-29-aicrun#ledger",
+   "external_url": "https://www.dailysecu.com/news/articleView.html?idxno=210635",
+   "title": "[Medium] AICLRUN: Intrusion & data theft",
+   "content_text": "AICLRUN, Google Cloud's official South Korean distributor, said an outside attacker accessed its partner portal, leaking partner contacts' names, emails and phone numbers, DailySecu reported; all portal access is suspended during the investigation. Confirmed by the organisation. Source: 데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210635. Checked 2027-01-01.",
+   "content_html": "<p>AICLRUN, Google Cloud's official South Korean distributor, said an outside attacker accessed its partner portal, leaking partner contacts' names, emails and phone numbers, DailySecu reported; all portal access is suspended during the investigation.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210635\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span></span><span>Checked 2027-01-01</span></p>",
+   "date_published": "2026-12-29T00:00:00+08:00",
+   "tags": [
+    "South Korea",
+    "Technology",
+    "Intrusion & data theft"
    ]
   },
   {
@@ -220,12 +626,26 @@
    "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-29-matilda-hospital#ledger",
    "external_url": "https://news.rthk.hk/rthk/ch/component/k2/1883271-20261229.htm",
    "title": "[Medium] Matilda International Hospital: Intrusion & data theft",
-   "content_text": "Some patients' names, identity card numbers and phone numbers were accessed without authorisation on Matilda Hospital's website. The privacy commissioner said about 1,170 people may be affected. The Department of Health asked for a report within four weeks. Confirmed by the organisation. Source: 香港电台 RTHK https://news.rthk.hk/rthk/ch/component/k2/1883271-20261229.htm; 香港特区政府新闻公报 https://www.info.gov.hk/gia/general/202612/29/P2026122900471.htm; 无线新闻 TVB News https://news.tvb.com/tc/1214350. Checked 2027-01-01.",
-   "content_html": "<p>Some patients' names, identity card numbers and phone numbers were accessed without authorisation on Matilda Hospital's website. The privacy commissioner said about 1,170 people may be affected. The Department of Health asked for a report within four weeks.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://news.rthk.hk/rthk/ch/component/k2/1883271-20261229.htm\" target=\"_blank\" rel=\"noopener nofollow\">香港电台 RTHK</a></span>, <span><a href=\"https://www.info.gov.hk/gia/general/202612/29/P2026122900471.htm\" target=\"_blank\" rel=\"noopener nofollow\">香港特区政府新闻公报</a></span>, <span><a href=\"https://news.tvb.com/tc/1214350\" target=\"_blank\" rel=\"noopener nofollow\">无线新闻 TVB News</a></span></span><span>Checked 2027-01-01</span></p>",
+   "content_text": "Patient data on Matilda International Hospital's website was accessed without authorisation on Dec 27. The privacy commissioner said about 1,170 people may be affected; the hospital noted ID card numbers of 1,180 people were affected. The eHealth link was suspended. Confirmed by the organisation. Source: 香港电台 https://news.rthk.hk/rthk/ch/component/k2/1883271-20261229.htm; 香港特区政府新闻公报 https://www.info.gov.hk/gia/general/202612/29/P2026122900471.htm; 无线新闻 https://news.tvb.com/tc/1214350; Hong Kong Free Press https://hongkongfp.com/2026/12/30/matilda-international-hospital-hit-by-data-breach-affecting-more-than-1100-people/. Checked 2027-01-01.",
+   "content_html": "<p>Patient data on Matilda International Hospital's website was accessed without authorisation on Dec 27. The privacy commissioner said about 1,170 people may be affected; the hospital noted ID card numbers of 1,180 people were affected. The eHealth link was suspended.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://news.rthk.hk/rthk/ch/component/k2/1883271-20261229.htm\" target=\"_blank\" rel=\"noopener nofollow\">香港电台</a></span>, <span><a href=\"https://www.info.gov.hk/gia/general/202612/29/P2026122900471.htm\" target=\"_blank\" rel=\"noopener nofollow\">香港特区政府新闻公报</a></span>, <span><a href=\"https://news.tvb.com/tc/1214350\" target=\"_blank\" rel=\"noopener nofollow\">无线新闻</a></span>, <span><a href=\"https://hongkongfp.com/2026/12/30/matilda-international-hospital-hit-by-data-breach-affecting-more-than-1100-people/\" target=\"_blank\" rel=\"noopener nofollow\">Hong Kong Free Press</a></span></span><span>Checked 2027-01-01</span></p>",
    "date_published": "2026-12-29T00:00:00+08:00",
    "tags": [
     "Hong Kong, China",
     "Healthcare",
+    "Intrusion & data theft"
+   ]
+  },
+  {
+   "id": "2026-12-29-pksha-technology",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-29-pksha-technology#ledger",
+   "external_url": "https://cybersecurity-jp.com/news/121807",
+   "title": "[Medium] PKSHA Technology Inc.: Intrusion & data theft",
+   "content_text": "According to Nikkei and other reports, a third party logged into the admin panel of PKSHA Technology's PKSHA FAQ system, exposing 110,798 customer records of its client Sofmap, which disclosed the incident on Dec 29. Media report. Source: サイバーセキュリティ.com https://cybersecurity-jp.com/news/121807; 日本経済新聞 https://www.nikkei.com/article/DGXZQOUC2926S0Z21C26A2000000/; NHK https://news.web.nhk/newsweb/na/nd-20261229de99282. Checked 2026-12-31.",
+   "content_html": "<p>According to Nikkei and other reports, a third party logged into the admin panel of PKSHA Technology's PKSHA FAQ system, exposing 110,798 customer records of its client Sofmap, which disclosed the incident on Dec 29.</p><p class=\"in-cite\"><span class=\"in-st\">Media report</span><span>Source: <span><a href=\"https://cybersecurity-jp.com/news/121807\" target=\"_blank\" rel=\"noopener nofollow\">サイバーセキュリティ.com</a></span>, <span><a href=\"https://www.nikkei.com/article/DGXZQOUC2926S0Z21C26A2000000/\" target=\"_blank\" rel=\"noopener nofollow\">日本経済新聞</a></span>, <span><a href=\"https://news.web.nhk/newsweb/na/nd-20261229de99282\" target=\"_blank\" rel=\"noopener nofollow\">NHK</a></span></span><span>Checked 2026-12-31</span></p>",
+   "date_published": "2026-12-29T00:00:00+08:00",
+   "tags": [
+    "Japan",
+    "Technology",
     "Intrusion & data theft"
    ]
   },
@@ -244,6 +664,34 @@
    ]
   },
   {
+   "id": "2026-12-29-retailtech",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-29-retailtech#ledger",
+   "external_url": "https://www.dailysecu.com/news/articleView.html?idxno=210599",
+   "title": "[Medium] RetailTech: Ransomware",
+   "content_text": "South Korean retail and logistics IT solutions provider RetailTech was hit by ransomware that encrypted databases of two work systems, which were halted, DailySecu reported. Name, phone, email and address data may have leaked; the scale is unknown and under investigation. Media report. Source: 데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210599. Checked 2026-12-31.",
+   "content_html": "<p>South Korean retail and logistics IT solutions provider RetailTech was hit by ransomware that encrypted databases of two work systems, which were halted, DailySecu reported. Name, phone, email and address data may have leaked; the scale is unknown and under investigation.</p><p class=\"in-cite\"><span class=\"in-st\">Media report</span><span>Source: <span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210599\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span> (single source)</span><span>Checked 2026-12-31</span></p>",
+   "date_published": "2026-12-29T00:00:00+08:00",
+   "tags": [
+    "South Korea",
+    "Technology",
+    "Ransomware"
+   ]
+  },
+  {
+   "id": "2026-12-29-sharp-cocoro-store",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-29-sharp-cocoro-store#ledger",
+   "external_url": "https://corporate.jp.sharp/info/notices/261229-a.html",
+   "title": "[Medium] Sharp Corporation: Intrusion & data theft",
+   "content_text": "Sharp said on Dec 29 that unauthorized access to application and survey forms on its COCORO STORE online shop exposed data of 198,466 customers, including names, addresses and phone numbers. It said no card or password data was included. The store has been suspended since Dec 27, with reopening undecided and the cause under investigation. Confirmed by the organisation. Source: シャープ https://corporate.jp.sharp/info/notices/261229-a.html; Infoseekニュース https://news.infoseek.co.jp/article/kyodo_1510545752419598837/; サイバーセキュリティ.com https://cybersecurity-jp.com/news/121809. Checked 2026-12-31.",
+   "content_html": "<p>Sharp said on Dec 29 that unauthorized access to application and survey forms on its COCORO STORE online shop exposed data of 198,466 customers, including names, addresses and phone numbers. It said no card or password data was included. The store has been suspended since Dec 27, with reopening undecided and the cause under investigation.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://corporate.jp.sharp/info/notices/261229-a.html\" target=\"_blank\" rel=\"noopener nofollow\">シャープ</a></span>, <span><a href=\"https://news.infoseek.co.jp/article/kyodo_1510545752419598837/\" target=\"_blank\" rel=\"noopener nofollow\">Infoseekニュース</a> (from Kyodo News)</span>, <span><a href=\"https://cybersecurity-jp.com/news/121809\" target=\"_blank\" rel=\"noopener nofollow\">サイバーセキュリティ.com</a></span></span><span>Checked 2026-12-31</span></p>",
+   "date_published": "2026-12-29T00:00:00+08:00",
+   "tags": [
+    "Japan",
+    "Retail & consumer",
+    "Intrusion & data theft"
+   ]
+  },
+  {
    "id": "2026-12-29-toss-securities",
    "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-29-toss-securities#ledger",
    "external_url": "https://www.boannews.com/news/articleView.html?idxno=148316",
@@ -258,26 +706,12 @@
    ]
   },
   {
-   "id": "2026-12-29-action-for-aids-singapore",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-29-action-for-aids-singapore#ledger",
-   "external_url": "https://afa.org.sg/2026-12-29-alleged-data-breach-on-monday-28-december-2026/",
-   "title": "[Low] Action for AIDS Singapore: Method not disclosed",
-   "content_text": "Action for AIDS Singapore received an anonymous email on 28 December demanding a ransom and claiming data may have been extracted from its Anonymous Testing and Mobile Testing registration system. It has told the police, is investigating whether the claim is valid, and is notifying clients whose personal data may have been compromised. Confirmed by the organisation. Source: Action for AIDS Singapore https://afa.org.sg/2026-12-29-alleged-data-breach-on-monday-28-december-2026/. Checked 2027-01-01.",
-   "content_html": "<p>Action for AIDS Singapore received an anonymous email on 28 December demanding a ransom and claiming data may have been extracted from its Anonymous Testing and Mobile Testing registration system. It has told the police, is investigating whether the claim is valid, and is notifying clients whose personal data may have been compromised.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://afa.org.sg/2026-12-29-alleged-data-breach-on-monday-28-december-2026/\" target=\"_blank\" rel=\"noopener nofollow\">Action for AIDS Singapore</a></span></span><span>Checked 2027-01-01</span></p>",
-   "date_published": "2026-12-29T00:00:00+08:00",
-   "tags": [
-    "Singapore",
-    "Non-profit",
-    "Method not disclosed"
-   ]
-  },
-  {
-   "id": "2026-12-29-apr",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-29-apr#ledger",
-   "external_url": "https://www.yna.co.kr/view/AKR20261229141151030",
-   "title": "[Low] APR: Intrusion & data theft",
-   "content_text": "South Korean beauty firm APR said leaked credentials for an external customer-service integration let intruders access the consultation systems of six brand malls, including Medicube and Aprilskin, on Dec 24. Names, phone numbers and other data may have been exposed; no actual leak confirmed, investigation ongoing. Confirmed by the organisation. Source: 연합뉴스 https://www.yna.co.kr/view/AKR20261229141151030; 연합뉴스 https://www.yna.co.kr/view/AKR20261229141100030. Checked 2027-01-01.",
-   "content_html": "<p>South Korean beauty firm APR said leaked credentials for an external customer-service integration let intruders access the consultation systems of six brand malls, including Medicube and Aprilskin, on Dec 24. Names, phone numbers and other data may have been exposed; no actual leak confirmed, investigation ongoing.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.yna.co.kr/view/AKR20261229141151030\" target=\"_blank\" rel=\"noopener nofollow\">연합뉴스</a></span>, <span><a href=\"https://www.yna.co.kr/view/AKR20261229141100030\" target=\"_blank\" rel=\"noopener nofollow\">연합뉴스</a></span></span><span>Checked 2027-01-01</span></p>",
+   "id": "2026-12-29-golf-market",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-29-golf-market#ledger",
+   "external_url": "https://www.dailysecu.com/news/articleView.html?idxno=210603",
+   "title": "[Low] Golf Market: Intrusion & data theft",
+   "content_text": "South Korean golf gear and tee-time platform Golf Market said external intruders accessed member data — emails, phone numbers, IDs and encrypted passwords — on Dec 27; the number affected was not disclosed. Confirmed by the organisation. Source: 데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210603; 콕스뉴스 https://www.coxnews.co.kr/news/articleView.html?idxno=7630. Checked 2026-12-31.",
+   "content_html": "<p>South Korean golf gear and tee-time platform Golf Market said external intruders accessed member data — emails, phone numbers, IDs and encrypted passwords — on Dec 27; the number affected was not disclosed.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210603\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span>, <span><a href=\"https://www.coxnews.co.kr/news/articleView.html?idxno=7630\" target=\"_blank\" rel=\"noopener nofollow\">콕스뉴스</a></span></span><span>Checked 2026-12-31</span></p>",
    "date_published": "2026-12-29T00:00:00+08:00",
    "tags": [
     "South Korea",
@@ -286,27 +720,27 @@
    ]
   },
   {
-   "id": "2026-12-29-bandhan-bank",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-29-bandhan-bank#ledger",
-   "external_url": "https://www.thehindubusinessline.com/money-and-banking/bandhan-bank-detects-cybersecurity-incident-says-banking-operations-remain-unaffected/article71867616.ece",
-   "title": "[Low] Bandhan Bank: Method not disclosed",
-   "content_text": "India’s Bandhan Bank told stock exchanges it had detected a cybersecurity incident on 28 December. Banking and digital payment services were unaffected and an assessment was continuing. Confirmed by the organisation. Source: The HinduBusinessLine https://www.thehindubusinessline.com/money-and-banking/bandhan-bank-detects-cybersecurity-incident-says-banking-operations-remain-unaffected/article71867616.ece; The HinduBusinessLine https://www.thehindubusinessline.com/money-and-banking/bandhan-bank-detects-cyber-security-incident-takes-necessary-steps/article71869529.ece. Checked 2027-01-01.",
-   "content_html": "<p>India’s Bandhan Bank told stock exchanges it had detected a cybersecurity incident on 28 December. Banking and digital payment services were unaffected and an assessment was continuing.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.thehindubusinessline.com/money-and-banking/bandhan-bank-detects-cybersecurity-incident-says-banking-operations-remain-unaffected/article71867616.ece\" target=\"_blank\" rel=\"noopener nofollow\">The HinduBusinessLine</a> (from ANI)</span>, <span><a href=\"https://www.thehindubusinessline.com/money-and-banking/bandhan-bank-detects-cyber-security-incident-takes-necessary-steps/article71869529.ece\" target=\"_blank\" rel=\"noopener nofollow\">The HinduBusinessLine</a></span></span><span>Checked 2027-01-01</span></p>",
-   "date_published": "2026-12-29T00:00:00+08:00",
+   "id": "2026-12-28-caselle",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-28-caselle#ledger",
+   "external_url": "https://dysruptionhub.com/caselle-cyberattack-utility-payments/",
+   "title": "[High] Caselle: Intrusion & data theft",
+   "content_text": "Caselle, a US municipal software provider, took its services offline on Dec 25 after detecting unauthorized activity. According to reports, at least 18 city and utility district customers in nine states lost online utility payments and account access; some customer data may have been accessed. Confirmed by the organisation. Source: DysruptionHub https://dysruptionhub.com/caselle-cyberattack-utility-payments/; City of Norwalk https://www.norwalk.iowa.gov/city_of_norwalk_emergency_response_hub/index.php; City of Clive https://www.cityofclive.com/news_detail_T14_R535.php; Village of Durand, Illinois https://villageofdurand.com/community-utility-payment-portal-down/. Checked 2026-12-31.",
+   "content_html": "<p>Caselle, a US municipal software provider, took its services offline on Dec 25 after detecting unauthorized activity. According to reports, at least 18 city and utility district customers in nine states lost online utility payments and account access; some customer data may have been accessed.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://dysruptionhub.com/caselle-cyberattack-utility-payments/\" target=\"_blank\" rel=\"noopener nofollow\">DysruptionHub</a></span>, <span><a href=\"https://www.norwalk.iowa.gov/city_of_norwalk_emergency_response_hub/index.php\" target=\"_blank\" rel=\"noopener nofollow\">City of Norwalk</a></span>, <span><a href=\"https://www.cityofclive.com/news_detail_T14_R535.php\" target=\"_blank\" rel=\"noopener nofollow\">City of Clive</a></span>, <span><a href=\"https://villageofdurand.com/community-utility-payment-portal-down/\" target=\"_blank\" rel=\"noopener nofollow\">Village of Durand, Illinois</a></span></span><span>Checked 2026-12-31</span></p>",
+   "date_published": "2026-12-28T00:00:00+08:00",
    "tags": [
-    "India",
-    "Finance",
-    "Method not disclosed"
+    "United States",
+    "Technology",
+    "Intrusion & data theft"
    ]
   },
   {
-   "id": "2026-12-29-cn-bank-enterprise-link",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-29-cn-bank-enterprise-link#ledger",
-   "external_url": "https://www.chinanews.com.cn/cj/2026/12-29/10756778.shtml",
-   "title": "[Low] Bank–enterprise direct links of several payment institutions (unnamed): Theft of funds",
-   "content_text": "China's Ministry of Public Security said hackers using AI tools had broken into the bank–enterprise direct-connection interfaces of several payment institutions, and money had been stolen from corporate accounts. Regulator or official notice. Source: 中国新闻网 https://www.chinanews.com.cn/cj/2026/12-29/10756778.shtml. Checked 2027-01-01.",
-   "content_html": "<p>China's Ministry of Public Security said hackers using AI tools had broken into the bank–enterprise direct-connection interfaces of several payment institutions, and money had been stolen from corporate accounts.</p><p class=\"in-cite\"><span class=\"in-st\">Regulator or official notice</span><span>Source: <span><a href=\"https://www.chinanews.com.cn/cj/2026/12-29/10756778.shtml\" target=\"_blank\" rel=\"noopener nofollow\">中国新闻网</a></span></span><span>Checked 2027-01-01</span></p>",
-   "date_published": "2026-12-29T00:00:00+08:00",
+   "id": "2026-12-28-china-third-party-payment-institutions",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-28-china-third-party-payment-institutions#ledger",
+   "external_url": "https://www.cnbcindonesia.com/tech/20261228080304-37-797578/china-bobol-50-sistem-pembayaran-ditembus-di-malam-natal",
+   "title": "[High] Chinese third-party payment institutions: Theft of funds",
+   "content_text": "CNBC Indonesia, citing a Caixin report, said more than 50 Chinese third-party payment institutions were targeted on the night of Dec 24, with one company losing several million yuan. Shenzhen's financial regulator later issued a risk warning. No institution or authority has confirmed the figure. Media report. Source: CNBC Indonesia https://www.cnbcindonesia.com/tech/20261228080304-37-797578/china-bobol-50-sistem-pembayaran-ditembus-di-malam-natal; 财新网 https://finance.caixin.com/2026-12-30/102520724.html. Checked 2026-12-31.",
+   "content_html": "<p>CNBC Indonesia, citing a Caixin report, said more than 50 Chinese third-party payment institutions were targeted on the night of Dec 24, with one company losing several million yuan. Shenzhen's financial regulator later issued a risk warning. No institution or authority has confirmed the figure.</p><p class=\"in-cite\"><span class=\"in-st\">Media report</span><span>Source: <span><a href=\"https://www.cnbcindonesia.com/tech/20261228080304-37-797578/china-bobol-50-sistem-pembayaran-ditembus-di-malam-natal\" target=\"_blank\" rel=\"noopener nofollow\">CNBC Indonesia</a></span>, <span><a href=\"https://finance.caixin.com/2026-12-30/102520724.html\" target=\"_blank\" rel=\"noopener nofollow\">财新网</a></span></span><span>Checked 2026-12-31</span></p>",
+   "date_published": "2026-12-28T00:00:00+08:00",
    "tags": [
     "Mainland China",
     "Finance",
@@ -314,27 +748,13 @@
    ]
   },
   {
-   "id": "2026-12-29-dunnes-stores",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-29-dunnes-stores#ledger",
-   "external_url": "https://www.rte.ie/news/2026/1229/1604258-dunnes-stores-data-breach/",
-   "title": "[Low] Dunnes Stores: Intrusion & data theft",
-   "content_text": "Dunnes Stores told customers that unauthorised activity on its Fashion and Home website checkout page on 21-22 December may have exposed card details, phone numbers and emails, RTÉ reported. Ireland's Data Protection Commission is assessing its breach notification; the number affected is unknown. Media report. Source: RTÉ https://www.rte.ie/news/2026/1229/1604258-dunnes-stores-data-breach/. Checked 2027-01-01.",
-   "content_html": "<p>Dunnes Stores told customers that unauthorised activity on its Fashion and Home website checkout page on 21-22 December may have exposed card details, phone numbers and emails, RTÉ reported. Ireland's Data Protection Commission is assessing its breach notification; the number affected is unknown.</p><p class=\"in-cite\"><span class=\"in-st\">Media report</span><span>Source: <span><a href=\"https://www.rte.ie/news/2026/1229/1604258-dunnes-stores-data-breach/\" target=\"_blank\" rel=\"noopener nofollow\">RTÉ</a></span> (single source)</span><span>Checked 2027-01-01</span></p>",
-   "date_published": "2026-12-29T00:00:00+08:00",
-   "tags": [
-    "Ireland",
-    "Retail & consumer",
-    "Intrusion & data theft"
-   ]
-  },
-  {
-   "id": "2026-12-29-google-gemini",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-29-google-gemini#ledger",
-   "external_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
-   "title": "[Low] Google: Intrusion & data theft",
-   "content_text": "Google says an intruder exploiting an employee credential flaw entered a standalone cloud testing environment on 24-25 December and stole code for two Gemini 4 models. It found no access to customer or training data. Confirmed by the organisation. Source: Alphabet (SEC EDGAR) https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm; BleepingComputer https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/. Checked 2027-01-01.",
-   "content_html": "<p>Google says an intruder exploiting an employee credential flaw entered a standalone cloud testing environment on 24-25 December and stole code for two Gemini 4 models. It found no access to customer or training data.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm\" target=\"_blank\" rel=\"noopener nofollow\">Alphabet (SEC EDGAR)</a></span>, <span><a href=\"https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/\" target=\"_blank\" rel=\"noopener nofollow\">BleepingComputer</a></span></span><span>Checked 2027-01-01</span></p>",
-   "date_published": "2026-12-29T00:00:00+08:00",
+   "id": "2026-12-28-brandt-information-services",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-28-brandt-information-services#ledger",
+   "external_url": "https://myfwc.com/news/all-news/security-incident-1226/",
+   "title": "[Medium] Brandt Information Services: Intrusion & data theft",
+   "content_text": "Brandt Information Services, which runs Go Outdoors licensing platforms for US state wildlife agencies, suffered a cyber intrusion; apps in several states went offline and some customer data was compromised, with scope unknown. Confirmed by the organisation. Source: Florida Fish and Wildlife Conservation Commission https://myfwc.com/news/all-news/security-incident-1226/; North Carolina Wildlife Resources Commission https://www.ncwildlife.gov/data-security-incident-updates; Georgia Department of Natural Resources https://georgiawildlife.com/vendorsecurityincident; DysruptionHub https://dysruptionhub.com/brandt-go-outdoors-harvest-reporting/. Checked 2026-12-31.",
+   "content_html": "<p>Brandt Information Services, which runs Go Outdoors licensing platforms for US state wildlife agencies, suffered a cyber intrusion; apps in several states went offline and some customer data was compromised, with scope unknown.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://myfwc.com/news/all-news/security-incident-1226/\" target=\"_blank\" rel=\"noopener nofollow\">Florida Fish and Wildlife Conservation Commission</a></span>, <span><a href=\"https://www.ncwildlife.gov/data-security-incident-updates\" target=\"_blank\" rel=\"noopener nofollow\">North Carolina Wildlife Resources Commission</a></span>, <span><a href=\"https://georgiawildlife.com/vendorsecurityincident\" target=\"_blank\" rel=\"noopener nofollow\">Georgia Department of Natural Resources</a></span>, <span><a href=\"https://dysruptionhub.com/brandt-go-outdoors-harvest-reporting/\" target=\"_blank\" rel=\"noopener nofollow\">DysruptionHub</a></span></span><span>Checked 2026-12-31</span></p>",
+   "date_published": "2026-12-28T00:00:00+08:00",
    "tags": [
     "United States",
     "Technology",
@@ -342,366 +762,142 @@
    ]
   },
   {
-   "id": "2026-12-29-info-edge",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-29-info-edge#ledger",
-   "external_url": "https://inc42.com/buzz/jeevansathi-hit-by-cyber-incident-amid-spate-of-attacks-on-indian-firms/",
-   "title": "[Low] Info Edge (India): Method not disclosed",
-   "content_text": "Indian internet company Info Edge disclosed unauthorised access to certain systems and information at its Jeevansathi matrimonial service and Zwayam subsidiary. Both remain operational and the extent is still being investigated. Confirmed by the organisation. Source: Inc42 https://inc42.com/buzz/jeevansathi-hit-by-cyber-incident-amid-spate-of-attacks-on-indian-firms/; TAX CONCEPT https://taxconcept.net/markets-news/market-news/info-edge-cybersecurity-incidents-jeevansathi-zwayam-naukri-unaffected-december-2026/. Checked 2027-01-01.",
-   "content_html": "<p>Indian internet company Info Edge disclosed unauthorised access to certain systems and information at its Jeevansathi matrimonial service and Zwayam subsidiary. Both remain operational and the extent is still being investigated.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://inc42.com/buzz/jeevansathi-hit-by-cyber-incident-amid-spate-of-attacks-on-indian-firms/\" target=\"_blank\" rel=\"noopener nofollow\">Inc42</a></span>, <span><a href=\"https://taxconcept.net/markets-news/market-news/info-edge-cybersecurity-incidents-jeevansathi-zwayam-naukri-unaffected-december-2026/\" target=\"_blank\" rel=\"noopener nofollow\">TAX CONCEPT</a></span></span><span>Checked 2027-01-01</span></p>",
-   "date_published": "2026-12-29T00:00:00+08:00",
+   "id": "2026-12-28-duncan-solutions",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-28-duncan-solutions#ledger",
+   "external_url": "https://www.phillyvoice.com/ppa-payment-cyberattack-offline-parking-violations-duncan-solutions/",
+   "title": "[Medium] Duncan Solutions: Method not disclosed",
+   "content_text": "According to KYW Newsradio, payment processor Duncan Solutions suspended processing after suspicious activity on another client's portal, cutting off the Philadelphia Parking Authority's online and phone payments from Dec. 28. Services are expected back Jan. 4. Media report. Source: PhillyVoice https://www.phillyvoice.com/ppa-payment-cyberattack-offline-parking-violations-duncan-solutions/; KYW Newsradio https://www.audacy.com/kywnewsradio/news/local/ppa-payment-system-cybersecurity; DysruptionHub https://dysruptionhub.com/philadelphia-parking-authority-payment-outage/. Checked 2026-12-31.",
+   "content_html": "<p>According to KYW Newsradio, payment processor Duncan Solutions suspended processing after suspicious activity on another client's portal, cutting off the Philadelphia Parking Authority's online and phone payments from Dec. 28. Services are expected back Jan. 4.</p><p class=\"in-cite\"><span class=\"in-st\">Media report</span><span>Source: <span><a href=\"https://www.phillyvoice.com/ppa-payment-cyberattack-offline-parking-violations-duncan-solutions/\" target=\"_blank\" rel=\"noopener nofollow\">PhillyVoice</a></span>, <span><a href=\"https://www.audacy.com/kywnewsradio/news/local/ppa-payment-system-cybersecurity\" target=\"_blank\" rel=\"noopener nofollow\">KYW Newsradio</a></span>, <span><a href=\"https://dysruptionhub.com/philadelphia-parking-authority-payment-outage/\" target=\"_blank\" rel=\"noopener nofollow\">DysruptionHub</a></span></span><span>Checked 2026-12-31</span></p>",
+   "date_published": "2026-12-28T00:00:00+08:00",
    "tags": [
-    "India",
-    "Technology",
+    "United States",
+    "Professional services",
     "Method not disclosed"
    ]
   },
   {
-   "id": "2026-12-29-keris-riss",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-29-keris-riss#ledger",
-   "external_url": "https://www.boannews.com/news/articleView.html?idxno=148324",
-   "title": "[Low] KERIS (RISS academic search service): Intrusion & data theft",
-   "content_text": "Malicious code was planted on RISS, the academic search service run by the Korea Education and Research Information Service. Members’ names, phone numbers, addresses, birth dates, social login details and whether they are registered as disabled leaked. No total was given. Confirmed by the organisation. Source: 보안뉴스 https://www.boannews.com/news/articleView.html?idxno=148324; 콕스뉴스 https://www.coxnews.co.kr/news/articleView.html?idxno=7551. Checked 2027-01-01.",
-   "content_html": "<p>Malicious code was planted on RISS, the academic search service run by the Korea Education and Research Information Service. Members’ names, phone numbers, addresses, birth dates, social login details and whether they are registered as disabled leaked. No total was given.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.boannews.com/news/articleView.html?idxno=148324\" target=\"_blank\" rel=\"noopener nofollow\">보안뉴스</a></span>, <span><a href=\"https://www.coxnews.co.kr/news/articleView.html?idxno=7551\" target=\"_blank\" rel=\"noopener nofollow\">콕스뉴스</a></span></span><span>Checked 2027-01-01</span></p>",
-   "date_published": "2026-12-29T00:00:00+08:00",
+   "id": "2026-12-28-leaked-cx",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-28-leaked-cx#ledger",
+   "external_url": "https://securityaffairs.com/206862/cyber-crime/leaked-cx-shuts-down-after-massive-data-breach-exposed-325000-accounts.html",
+   "title": "[Medium] Leaked.cx: Intrusion & data theft",
+   "content_text": "Leaked.cx, a forum and marketplace for unreleased music, shut down permanently after an attacker copied its entire database, exposing 325,270 email addresses, 268,529 password hashes, 1,184,875 private messages and a payment log. The owner confirmed the breach in a 28 December closure notice and admitted security updates had been neglected. Confirmed by the organisation. Source: Security Affairs https://securityaffairs.com/206862/cyber-crime/leaked-cx-shuts-down-after-massive-data-breach-exposed-325000-accounts.html; Ransomnews https://ransomnews.com/leaked-cx-database-dump-analysis-2026/. Checked 2026-12-31.",
+   "content_html": "<p>Leaked.cx, a forum and marketplace for unreleased music, shut down permanently after an attacker copied its entire database, exposing 325,270 email addresses, 268,529 password hashes, 1,184,875 private messages and a payment log. The owner confirmed the breach in a 28 December closure notice and admitted security updates had been neglected.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://securityaffairs.com/206862/cyber-crime/leaked-cx-shuts-down-after-massive-data-breach-exposed-325000-accounts.html\" target=\"_blank\" rel=\"noopener nofollow\">Security Affairs</a></span>, <span><a href=\"https://ransomnews.com/leaked-cx-database-dump-analysis-2026/\" target=\"_blank\" rel=\"noopener nofollow\">Ransomnews</a></span></span><span>Checked 2026-12-31</span></p>",
+   "date_published": "2026-12-28T00:00:00+08:00",
    "tags": [
-    "South Korea",
-    "Education & research",
+    "Multiple countries",
+    "Media & entertainment",
     "Intrusion & data theft"
    ]
   },
   {
-   "id": "2026-12-29-korean-medical-association",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-29-korean-medical-association#ledger",
-   "external_url": "https://www.boannews.com/news/articleView.html?idxno=148314",
-   "title": "[Low] Korean Medical Association: Intrusion & data theft",
-   "content_text": "The Korean Medical Association’s website was breached on 24 December. The attacker created an administrator account and downloaded member records, including doctors’ names, licence numbers, home addresses, workplaces, dues and disciplinary status. The association learned of it from its web contractor on 27 December. Confirmed by the organisation. Source: 보안뉴스 https://www.boannews.com/news/articleView.html?idxno=148314; 콕스뉴스 https://www.coxnews.co.kr/news/articleView.html?idxno=7551. Checked 2027-01-01.",
-   "content_html": "<p>The Korean Medical Association’s website was breached on 24 December. The attacker created an administrator account and downloaded member records, including doctors’ names, licence numbers, home addresses, workplaces, dues and disciplinary status. The association learned of it from its web contractor on 27 December.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.boannews.com/news/articleView.html?idxno=148314\" target=\"_blank\" rel=\"noopener nofollow\">보안뉴스</a></span>, <span><a href=\"https://www.coxnews.co.kr/news/articleView.html?idxno=7551\" target=\"_blank\" rel=\"noopener nofollow\">콕스뉴스</a></span></span><span>Checked 2027-01-01</span></p>",
-   "date_published": "2026-12-29T00:00:00+08:00",
+   "id": "2026-12-28-highmark",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-28-highmark#ledger",
+   "external_url": "https://dysruptionhub.com/highmark-provider-chat-analytics-outage/",
+   "title": "[Low] Highmark Inc.: Account takeover",
+   "content_text": "Highmark, a Pittsburgh health insurer, took some provider systems offline while investigating suspicious activity, and said a separate intrusion gave attackers unauthorized access to cloud-based employee software after a social engineering attack. It notified law enforcement; no personal data compromise has been confirmed. Confirmed by the organisation. Source: DysruptionHub https://dysruptionhub.com/highmark-provider-chat-analytics-outage/; Highmark Inc. https://www.highmark.com/newsroom/press-releases/highmark-inc--statement-on-cybersecurity-incident; Highmark https://providers.highmark.com/communications-hub/news-and-updates/some-functionality-in-highmarks-provider-portal-currently-unavai.html. Checked 2026-12-31.",
+   "content_html": "<p>Highmark, a Pittsburgh health insurer, took some provider systems offline while investigating suspicious activity, and said a separate intrusion gave attackers unauthorized access to cloud-based employee software after a social engineering attack. It notified law enforcement; no personal data compromise has been confirmed.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://dysruptionhub.com/highmark-provider-chat-analytics-outage/\" target=\"_blank\" rel=\"noopener nofollow\">DysruptionHub</a></span>, <span><a href=\"https://www.highmark.com/newsroom/press-releases/highmark-inc--statement-on-cybersecurity-incident\" target=\"_blank\" rel=\"noopener nofollow\">Highmark Inc.</a></span>, <span><a href=\"https://providers.highmark.com/communications-hub/news-and-updates/some-functionality-in-highmarks-provider-portal-currently-unavai.html\" target=\"_blank\" rel=\"noopener nofollow\">Highmark</a></span></span><span>Checked 2026-12-31</span></p>",
+   "date_published": "2026-12-28T00:00:00+08:00",
    "tags": [
-    "South Korea",
+    "United States",
     "Healthcare",
-    "Intrusion & data theft"
-   ]
-  },
-  {
-   "id": "2026-12-29-neowiz-pmang",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-29-neowiz-pmang#ledger",
-   "external_url": "https://www.boannews.com/news/articleView.html?idxno=148333",
-   "title": "[Low] Neowiz (Pmang game portal): Intrusion & data theft",
-   "content_text": "Korean games company Neowiz said someone misused a cloud access key to enter cloud storage for its Pmang portal and sent out some files. They held member numbers and identity verification codes, possibly including closed accounts, but not names or phone numbers. Confirmed by the organisation. Source: 보안뉴스 https://www.boannews.com/news/articleView.html?idxno=148333. Checked 2027-01-01.",
-   "content_html": "<p>Korean games company Neowiz said someone misused a cloud access key to enter cloud storage for its Pmang portal and sent out some files. They held member numbers and identity verification codes, possibly including closed accounts, but not names or phone numbers.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.boannews.com/news/articleView.html?idxno=148333\" target=\"_blank\" rel=\"noopener nofollow\">보안뉴스</a></span></span><span>Checked 2027-01-01</span></p>",
-   "date_published": "2026-12-29T00:00:00+08:00",
-   "tags": [
-    "South Korea",
-    "Media & entertainment",
-    "Intrusion & data theft"
-   ]
-  },
-  {
-   "id": "2026-12-29-skycity",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-29-skycity#ledger",
-   "external_url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
-   "title": "[Low] SkyCity: Supply chain",
-   "content_text": "RNZ reported that OmniHyper, the online gift voucher provider used by SkyCity, had a cyber breach that exposed some voucher codes and customer contact details. No card, bank or password information was accessed, and unredeemed vouchers remain valid. Media report. Source: RNZ https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks; Otago Daily Times https://www.odt.co.nz/business/tracking-the-hacks-the-latest-look-at-nzs-cyber-breaches-l05iov4s. Checked 2026-12-29.",
-   "content_html": "<p>RNZ reported that OmniHyper, the online gift voucher provider used by SkyCity, had a cyber breach that exposed some voucher codes and customer contact details. No card, bank or password information was accessed, and unredeemed vouchers remain valid.</p><p class=\"in-cite\"><span class=\"in-st\">Media report</span><span>Source: <span><a href=\"https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks\" target=\"_blank\" rel=\"noopener nofollow\">RNZ</a></span>, <span><a href=\"https://www.odt.co.nz/business/tracking-the-hacks-the-latest-look-at-nzs-cyber-breaches-l05iov4s\" target=\"_blank\" rel=\"noopener nofollow\">Otago Daily Times</a> (from RNZ)</span></span><span>Checked 2026-12-29</span></p>",
-   "date_published": "2026-12-29T00:00:00+08:00",
-   "tags": [
-    "New Zealand",
-    "Travel & hospitality",
-    "Supply chain"
-   ]
-  },
-  {
-   "id": "2026-12-29-treasure-factory-ec",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-29-treasure-factory-ec#ledger",
-   "external_url": "https://www.release.tdnet.info/inbs/140120261229504936.pdf",
-   "title": "[Low] Treasure Factory Co., Ltd.: Intrusion & data theft",
-   "content_text": "Treasure Factory said a third party exploited a vulnerability in its online shop servers on Dec 7 and tampered with checkout pages three times, potentially exposing data of 1,951 payments, 1,261 of them with card details; card payments are suspended from Dec 28. Confirmed by the organisation. Source: 東京証券取引所 適時開示（TDnet） https://www.release.tdnet.info/inbs/140120261229504936.pdf; TREFAC FASHION（株式会社トレジャー・ファクトリー） https://www.trefac.jp/. Checked 2027-01-01.",
-   "content_html": "<p>Treasure Factory said a third party exploited a vulnerability in its online shop servers on Dec 7 and tampered with checkout pages three times, potentially exposing data of 1,951 payments, 1,261 of them with card details; card payments are suspended from Dec 28.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.release.tdnet.info/inbs/140120261229504936.pdf\" target=\"_blank\" rel=\"noopener nofollow\">東京証券取引所 適時開示（TDnet）</a></span>, <span><a href=\"https://www.trefac.jp/\" target=\"_blank\" rel=\"noopener nofollow\">TREFAC FASHION（株式会社トレジャー・ファクトリー）</a></span></span><span>Checked 2027-01-01</span></p>",
-   "date_published": "2026-12-29T00:00:00+08:00",
-   "tags": [
-    "Japan",
-    "Retail & consumer",
-    "Intrusion & data theft"
-   ]
-  },
-  {
-   "id": "2026-12-28-aeon-net-supermarket",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-28-aeon-net-supermarket#ledger",
-   "external_url": "https://www.itmedia.co.jp/news/article/2612/28/2000004466/",
-   "title": "[High] AEON Retail (online supermarket): Method not disclosed",
-   "content_text": "AEON Retail's online supermarket has been halted since 26 December after unauthorised third-party access; ordering is unavailable in Kanto, Chubu, Kinki and Chugoku-Shikoku, no restart date is set, card data is not held and a personal data leak is under investigation. Confirmed by the organisation. Source: ITmedia NEWS https://www.itmedia.co.jp/news/article/2612/28/2000004466/; Security NEXT https://www.security-next.com/194806; イオンリテール https://www.aeonretail.jp/pdf/261228R_0.pdf; サイバーセキュリティ.com https://cybersecurity-jp.com/news/121746; イオンリテール https://shop.aeon.com/netsuper/. Checked 2027-01-01.",
-   "content_html": "<p>AEON Retail's online supermarket has been halted since 26 December after unauthorised third-party access; ordering is unavailable in Kanto, Chubu, Kinki and Chugoku-Shikoku, no restart date is set, card data is not held and a personal data leak is under investigation.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.itmedia.co.jp/news/article/2612/28/2000004466/\" target=\"_blank\" rel=\"noopener nofollow\">ITmedia NEWS</a></span>, <span><a href=\"https://www.security-next.com/194806\" target=\"_blank\" rel=\"noopener nofollow\">Security NEXT</a></span>, <span><a href=\"https://www.aeonretail.jp/pdf/261228R_0.pdf\" target=\"_blank\" rel=\"noopener nofollow\">イオンリテール</a></span>, <span><a href=\"https://cybersecurity-jp.com/news/121746\" target=\"_blank\" rel=\"noopener nofollow\">サイバーセキュリティ.com</a></span>, <span><a href=\"https://shop.aeon.com/netsuper/\" target=\"_blank\" rel=\"noopener nofollow\">イオンリテール</a></span></span><span>Checked 2027-01-01</span></p>",
-   "date_published": "2026-12-28T00:00:00+08:00",
-   "tags": [
-    "Japan",
-    "Retail & consumer",
-    "Method not disclosed"
-   ]
-  },
-  {
-   "id": "2026-12-28-ansible-galaxy",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-28-ansible-galaxy#ledger",
-   "external_url": "https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041",
-   "title": "[High] Red Hat Ansible Galaxy: Other",
-   "content_text": "Ansible Galaxy, Red Hat's public registry for automation code, went offline from 26 December, described as maintenance; a security incident was confirmed on 28 December. Researchers say a zero-day was used to breach production systems on 7 December. Whether any component was altered is not yet known. Confirmed by the organisation. Source: Ansible Community Forum https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041; Lava https://lava.security/blog/ansible-galaxy-compromise; Lava https://lava.security/blog/ansible-galaxy-zero-day-breach; SecurityWeek https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/. Checked 2027-01-01.",
-   "content_html": "<p>Ansible Galaxy, Red Hat's public registry for automation code, went offline from 26 December, described as maintenance; a security incident was confirmed on 28 December. Researchers say a zero-day was used to breach production systems on 7 December. Whether any component was altered is not yet known.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041\" target=\"_blank\" rel=\"noopener nofollow\">Ansible Community Forum</a></span>, <span><a href=\"https://lava.security/blog/ansible-galaxy-compromise\" target=\"_blank\" rel=\"noopener nofollow\">Lava</a></span>, <span><a href=\"https://lava.security/blog/ansible-galaxy-zero-day-breach\" target=\"_blank\" rel=\"noopener nofollow\">Lava</a></span>, <span><a href=\"https://www.securityweek.com/red-hat-investigating-ansible-galaxy-hack/\" target=\"_blank\" rel=\"noopener nofollow\">SecurityWeek</a></span></span><span>Checked 2027-01-01</span></p>",
-   "date_published": "2026-12-28T00:00:00+08:00",
-   "tags": [
-    "United States",
-    "Technology",
-    "Other"
-   ]
-  },
-  {
-   "id": "2026-12-28-bng-bank",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-28-bng-bank#ledger",
-   "external_url": "https://nltimes.nl/2026/12/29/possible-hacks-dutch-banks-bng-ayvens-nibc-also-experiences-login-issues",
-   "title": "[High] BNG Bank: Method not disclosed",
-   "content_text": "Dutch public-sector bank BNG reported a security incident and took systems offline on 28 December; they were still down a day later. Clients could not create or approve transactions and several municipalities could not pay benefits on time. Whether there was unauthorised access is still being investigated. Confirmed by the organisation. Source: NL Times https://nltimes.nl/2026/12/29/possible-hacks-dutch-banks-bng-ayvens-nibc-also-experiences-login-issues; Security.NL https://www.security.nl/posting/967747/Gemeenten+kunnen+door+security-incident+bij+BNG+geen+uitkeringen+uitbetalen; Omroep Archipel https://omroeparchipel.nl/nieuws/gemeente-goeree-overflakkee-kan-uitkeringen-niet-betalen-door-beveiligingsi/13542. Checked 2027-01-01.",
-   "content_html": "<p>Dutch public-sector bank BNG reported a security incident and took systems offline on 28 December; they were still down a day later. Clients could not create or approve transactions and several municipalities could not pay benefits on time. Whether there was unauthorised access is still being investigated.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://nltimes.nl/2026/12/29/possible-hacks-dutch-banks-bng-ayvens-nibc-also-experiences-login-issues\" target=\"_blank\" rel=\"noopener nofollow\">NL Times</a></span>, <span><a href=\"https://www.security.nl/posting/967747/Gemeenten+kunnen+door+security-incident+bij+BNG+geen+uitkeringen+uitbetalen\" target=\"_blank\" rel=\"noopener nofollow\">Security.NL</a></span>, <span><a href=\"https://omroeparchipel.nl/nieuws/gemeente-goeree-overflakkee-kan-uitkeringen-niet-betalen-door-beveiligingsi/13542\" target=\"_blank\" rel=\"noopener nofollow\">Omroep Archipel</a></span></span><span>Checked 2027-01-01</span></p>",
-   "date_published": "2026-12-28T00:00:00+08:00",
-   "tags": [
-    "Netherlands",
-    "Finance",
-    "Method not disclosed"
-   ]
-  },
-  {
-   "id": "2026-12-28-campus-france-alumni",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-28-campus-france-alumni#ledger",
-   "external_url": "https://www.iphonote.com/actu/392039/campus-france-alumni-fuite-donnees",
-   "title": "[High] Campus France: Supply chain",
-   "content_text": "Campus France said an attack through its technical provider stole data on France Alumni members, including names, birth details, contacts and password hashes. The platform was offline from 19 to 28 December. Confirmed by the organisation. Source: iPhonote https://www.iphonote.com/actu/392039/campus-france-alumni-fuite-donnees; Campus France https://www.campusfrance.org/fr/incident-de-securite-france-alumni-information-sur-vos-donnees-personnelles. Checked 2027-01-01.",
-   "content_html": "<p>Campus France said an attack through its technical provider stole data on France Alumni members, including names, birth details, contacts and password hashes. The platform was offline from 19 to 28 December.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.iphonote.com/actu/392039/campus-france-alumni-fuite-donnees\" target=\"_blank\" rel=\"noopener nofollow\">iPhonote</a></span>, <span><a href=\"https://www.campusfrance.org/fr/incident-de-securite-france-alumni-information-sur-vos-donnees-personnelles\" target=\"_blank\" rel=\"noopener nofollow\">Campus France</a></span></span><span>Checked 2027-01-01</span></p>",
-   "date_published": "2026-12-28T00:00:00+08:00",
-   "tags": [
-    "France",
-    "Education & research",
-    "Supply chain"
-   ]
-  },
-  {
-   "id": "2026-12-28-datasport",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-28-datasport#ledger",
-   "external_url": "https://datasport.com/de/cyberangriff",
-   "title": "[High] Datasport: Intrusion & data theft",
-   "content_text": "Swiss sports event service Datasport was attacked on 28 December and data copied, covering about 100,000 race registrations and athlete profiles of more than a million people. IBANs of some participants were exposed. Registration was back the next morning. Confirmed by the organisation. Source: Datasport https://datasport.com/de/cyberangriff; Watson https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-stadt-lausanne-betroffen. Checked 2027-01-01.",
-   "content_html": "<p>Swiss sports event service Datasport was attacked on 28 December and data copied, covering about 100,000 race registrations and athlete profiles of more than a million people. IBANs of some participants were exposed. Registration was back the next morning.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://datasport.com/de/cyberangriff\" target=\"_blank\" rel=\"noopener nofollow\">Datasport</a></span>, <span><a href=\"https://www.watson.ch/wirtschaft/schweiz/984206371-cyberangriffe-auf-die-schweiz-stadt-lausanne-betroffen\" target=\"_blank\" rel=\"noopener nofollow\">Watson</a></span></span><span>Checked 2027-01-01</span></p>",
-   "date_published": "2026-12-28T00:00:00+08:00",
-   "tags": [
-    "Switzerland",
-    "Media & entertainment",
-    "Intrusion & data theft"
-   ]
-  },
-  {
-   "id": "2026-12-28-dgfip-cadastre",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-28-dgfip-cadastre#ledger",
-   "external_url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-bercy-et-la-grande-loge-de-francevictimes-de-vols-de-donnees",
-   "title": "[High] French Public Finances Directorate (cadastre.gouv.fr): Intrusion & data theft",
-   "content_text": "France’s finance ministry said the cadastre lookup service was breached overnight on 23-24 December. User account data and information on parcels, buildings and owners were stolen; the site was closed and no victim count given. Confirmed by the organisation. Source: Le Monde Informatique https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-bercy-et-la-grande-loge-de-francevictimes-de-vols-de-donnees; Midi Libre https://www.midilibre.fr/2026/12/29/vol-de-donnees-au-fisc-le-site-du-cadastre-ferme-apres-une-cyberattaque-bercy-alerte-sur-de-possibles-tentatives-descroquerie-13723713.php. Checked 2027-01-01.",
-   "content_html": "<p>France’s finance ministry said the cadastre lookup service was breached overnight on 23-24 December. User account data and information on parcels, buildings and owners were stolen; the site was closed and no victim count given.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-bercy-et-la-grande-loge-de-francevictimes-de-vols-de-donnees\" target=\"_blank\" rel=\"noopener nofollow\">Le Monde Informatique</a></span>, <span><a href=\"https://www.midilibre.fr/2026/12/29/vol-de-donnees-au-fisc-le-site-du-cadastre-ferme-apres-une-cyberattaque-bercy-alerte-sur-de-possibles-tentatives-descroquerie-13723713.php\" target=\"_blank\" rel=\"noopener nofollow\">Midi Libre</a> (from AFP)</span></span><span>Checked 2027-01-01</span></p>",
-   "date_published": "2026-12-28T00:00:00+08:00",
-   "tags": [
-    "France",
-    "Government",
-    "Intrusion & data theft"
-   ]
-  },
-  {
-   "id": "2026-12-28-matrix-cloud",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-28-matrix-cloud#ledger",
-   "external_url": "https://www.fnnews.com/news/202612291727463593",
-   "title": "[High] Matrix Cloud (call-centre solution vendor): Supply chain",
-   "content_text": "A server breach at call-centre vendor Matrix Cloud exposed about 24,000 phone numbers and call dates belonging to 10 client companies, including food makers such as Dongwon F&B and Ottogi. Confirmed by the organisation. Source: 파이낸셜뉴스 https://www.fnnews.com/news/202612291727463593; 보안뉴스 https://www.boannews.com/news/articleView.html?idxno=148301; 전자신문 https://www.etnews.com/20261228000417; 전자신문 https://www.etnews.com/20261229000350. Checked 2027-01-01.",
-   "content_html": "<p>A server breach at call-centre vendor Matrix Cloud exposed about 24,000 phone numbers and call dates belonging to 10 client companies, including food makers such as Dongwon F&amp;B and Ottogi.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.fnnews.com/news/202612291727463593\" target=\"_blank\" rel=\"noopener nofollow\">파이낸셜뉴스</a></span>, <span><a href=\"https://www.boannews.com/news/articleView.html?idxno=148301\" target=\"_blank\" rel=\"noopener nofollow\">보안뉴스</a></span>, <span><a href=\"https://www.etnews.com/20261228000417\" target=\"_blank\" rel=\"noopener nofollow\">전자신문</a></span>, <span><a href=\"https://www.etnews.com/20261229000350\" target=\"_blank\" rel=\"noopener nofollow\">전자신문</a></span></span><span>Checked 2027-01-01</span></p>",
-   "date_published": "2026-12-28T00:00:00+08:00",
-   "tags": [
-    "South Korea",
-    "Technology",
-    "Supply chain"
-   ]
-  },
-  {
-   "id": "2026-12-28-synnex-australia",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-28-synnex-australia#ledger",
-   "external_url": "https://support.huntress.io/hc/en-us/articles/59012511408787-2026-December-Synnex-Vulnerability",
-   "title": "[High] Synnex Australia: Account takeover",
-   "content_text": "Synnex Australia confirmed an unauthorised sign-in was used to reach some customer Microsoft 365 tenants; Huntress counted at least 426 tenants. Synnex says it revoked the intruder's access and plans to restore its cloud portal on 31 December. Confirmed by the organisation. Source: Huntress https://support.huntress.io/hc/en-us/articles/59012511408787-2026-December-Synnex-Vulnerability; Synnex Australia https://www.synnex.com.au/en/Public/Menu/News/News--Events/synnex-cyber-security/. Checked 2026-12-31.",
-   "content_html": "<p>Synnex Australia confirmed an unauthorised sign-in was used to reach some customer Microsoft 365 tenants; Huntress counted at least 426 tenants. Synnex says it revoked the intruder's access and plans to restore its cloud portal on 31 December.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://support.huntress.io/hc/en-us/articles/59012511408787-2026-December-Synnex-Vulnerability\" target=\"_blank\" rel=\"noopener nofollow\">Huntress</a></span>, <span><a href=\"https://www.synnex.com.au/en/Public/Menu/News/News--Events/synnex-cyber-security/\" target=\"_blank\" rel=\"noopener nofollow\">Synnex Australia</a></span></span><span>Checked 2026-12-31</span></p>",
-   "date_published": "2026-12-28T00:00:00+08:00",
-   "tags": [
-    "Australia",
-    "Technology",
     "Account takeover"
    ]
   },
   {
-   "id": "2026-12-28-bgf-retail-cu-school",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-28-bgf-retail-cu-school#ledger",
-   "external_url": "https://www.boannews.com/news/articleView.html?idxno=148285",
-   "title": "[Medium] BGF Retail (CU convenience stores): Intrusion & data theft",
-   "content_text": "Intruders breached the server of CU's CU School store-management app, exposing data of 48,469 owners and staff; 1,690 records were unmasked and some included pay details. The operator halted the app on Dec 22 and it was still down on Dec 29. Confirmed by the organisation. Source: 보안뉴스 https://www.boannews.com/news/articleView.html?idxno=148285; 전자신문 https://www.etnews.com/20261228000203; 콕스뉴스 https://www.coxnews.co.kr/news/articleView.html?idxno=7596. Checked 2027-01-01.",
-   "content_html": "<p>Intruders breached the server of CU's CU School store-management app, exposing data of 48,469 owners and staff; 1,690 records were unmasked and some included pay details. The operator halted the app on Dec 22 and it was still down on Dec 29.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.boannews.com/news/articleView.html?idxno=148285\" target=\"_blank\" rel=\"noopener nofollow\">보안뉴스</a></span>, <span><a href=\"https://www.etnews.com/20261228000203\" target=\"_blank\" rel=\"noopener nofollow\">전자신문</a></span>, <span><a href=\"https://www.coxnews.co.kr/news/articleView.html?idxno=7596\" target=\"_blank\" rel=\"noopener nofollow\">콕스뉴스</a></span></span><span>Checked 2027-01-01</span></p>",
+   "id": "2026-12-28-samsung-electronics",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-28-samsung-electronics#ledger",
+   "external_url": "https://www.cnbcindonesia.com/tech/20261228154623-37-797791/samsung-diretas-ribuan-nomor-hp-dan-data-karyawan-dicuri-hacker",
+   "title": "[Low] Samsung Electronics: Intrusion & data theft",
+   "content_text": "Samsung Electronics' Device Solutions cloud system was breached, with more than 1,600 employee phone numbers and 145 staff names stolen, according to Reuters. South Korea's Personal Information Protection Commission has opened an investigation. Media report. Source: CNBC Indonesia https://www.cnbcindonesia.com/tech/20261228154623-37-797791/samsung-diretas-ribuan-nomor-hp-dan-data-karyawan-dicuri-hacker. Checked 2026-12-31.",
+   "content_html": "<p>Samsung Electronics' Device Solutions cloud system was breached, with more than 1,600 employee phone numbers and 145 staff names stolen, according to Reuters. South Korea's Personal Information Protection Commission has opened an investigation.</p><p class=\"in-cite\"><span class=\"in-st\">Media report</span><span>Source: <span><a href=\"https://www.cnbcindonesia.com/tech/20261228154623-37-797791/samsung-diretas-ribuan-nomor-hp-dan-data-karyawan-dicuri-hacker\" target=\"_blank\" rel=\"noopener nofollow\">CNBC Indonesia</a></span> (single source)</span><span>Checked 2026-12-31</span></p>",
    "date_published": "2026-12-28T00:00:00+08:00",
    "tags": [
     "South Korea",
-    "Retail & consumer",
-    "Intrusion & data theft"
-   ]
-  },
-  {
-   "id": "2026-12-28-faber-company",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-28-faber-company#ledger",
-   "external_url": "https://www.release.tdnet.info/inbs/140120261228504609.pdf",
-   "title": "[Medium] Faber Company, Inc.: Intrusion & data theft",
-   "content_text": "Faber Company, a Tokyo-listed marketing software firm, said overseas third-party unauthorised access to its Mieruca help centre exposed users' company names, email addresses and search histories. The help centre was suspended and the number of affected customers is still under investigation. Confirmed by the organisation. Source: 株式会社Faber Company https://www.release.tdnet.info/inbs/140120261228504609.pdf. Checked 2027-01-01.",
-   "content_html": "<p>Faber Company, a Tokyo-listed marketing software firm, said overseas third-party unauthorised access to its Mieruca help centre exposed users' company names, email addresses and search histories. The help centre was suspended and the number of affected customers is still under investigation.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.release.tdnet.info/inbs/140120261228504609.pdf\" target=\"_blank\" rel=\"noopener nofollow\">株式会社Faber Company</a></span></span><span>Checked 2027-01-01</span></p>",
-   "date_published": "2026-12-28T00:00:00+08:00",
-   "tags": [
-    "Japan",
     "Technology",
     "Intrusion & data theft"
    ]
   },
   {
-   "id": "2026-12-28-jetro",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-28-jetro#ledger",
-   "external_url": "https://www.jetro.go.jp/news/announcement/2026/91f00e0185a5b19a.html",
-   "title": "[Medium] JETRO (Japan External Trade Organization): Supply chain",
-   "content_text": "A contractor server for JETRO's survey of Japanese firms abroad was breached on 20-21 December, leaking contact details and site passwords of 29,122 people and answers from 6,358 companies. Confirmed by the organisation. Source: JETRO https://www.jetro.go.jp/news/announcement/2026/91f00e0185a5b19a.html. Checked 2027-01-01.",
-   "content_html": "<p>A contractor server for JETRO's survey of Japanese firms abroad was breached on 20-21 December, leaking contact details and site passwords of 29,122 people and answers from 6,358 companies.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.jetro.go.jp/news/announcement/2026/91f00e0185a5b19a.html\" target=\"_blank\" rel=\"noopener nofollow\">JETRO</a></span></span><span>Checked 2027-01-01</span></p>",
-   "date_published": "2026-12-28T00:00:00+08:00",
+   "id": "2026-12-27-sni-company",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-27-sni-company#ledger",
+   "external_url": "https://www.dailysecu.com/news/articleView.html?idxno=210625",
+   "title": "[Medium] S&I Company (B·good B2B platform): Intrusion & data theft",
+   "content_text": "S&I Company, operator of South Korea's B2B agri-fishery trading platform B·good, said an outsider repeatedly accessed its data storage between Nov 22 and Dec 24, stealing partner account numbers, contract details, business registration and bankbook copies. The platform was suspended; the number of affected partners was not disclosed. Confirmed by the organisation. Source: 데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210625. Checked 2026-12-31.",
+   "content_html": "<p>S&amp;I Company, operator of South Korea's B2B agri-fishery trading platform B·good, said an outsider repeatedly accessed its data storage between Nov 22 and Dec 24, stealing partner account numbers, contract details, business registration and bankbook copies. The platform was suspended; the number of affected partners was not disclosed.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210625\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span></span><span>Checked 2026-12-31</span></p>",
+   "date_published": "2026-12-27T00:00:00+08:00",
+   "tags": [
+    "South Korea",
+    "Food & agriculture",
+    "Intrusion & data theft"
+   ]
+  },
+  {
+   "id": "2026-12-24-tmaxtibero",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-24-tmaxtibero#ledger",
+   "external_url": "https://www.boannews.com/news/articleView.html?idxno=148378",
+   "title": "[Low] TmaxTibero: Intrusion & data theft",
+   "content_text": "South Korea's TmaxTibero said its internal GTIMS system was accessed via unauthorized database queries through a web search function, possibly exposing employee and partner account data. Affiliate TmaxSoft reported being affected by the same incident; the impact is still under investigation, Boannews reported. Media report. Source: 보안뉴스 (Boannews) https://www.boannews.com/news/articleView.html?idxno=148378. Checked 2026-12-31.",
+   "content_html": "<p>South Korea's TmaxTibero said its internal GTIMS system was accessed via unauthorized database queries through a web search function, possibly exposing employee and partner account data. Affiliate TmaxSoft reported being affected by the same incident; the impact is still under investigation, Boannews reported.</p><p class=\"in-cite\"><span class=\"in-st\">Media report</span><span>Source: <span><a href=\"https://www.boannews.com/news/articleView.html?idxno=148378\" target=\"_blank\" rel=\"noopener nofollow\">보안뉴스 (Boannews)</a></span> (single source)</span><span>Checked 2026-12-31</span></p>",
+   "date_published": "2026-12-24T00:00:00+08:00",
+   "tags": [
+    "South Korea",
+    "Technology",
+    "Intrusion & data theft"
+   ]
+  },
+  {
+   "id": "2026-12-23-harvard-university-research-computing",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-23-harvard-university-research-computing#ledger",
+   "external_url": "https://status.rc.fas.harvard.edu/history/1",
+   "title": "[High] Harvard University: Other",
+   "content_text": "After unauthorized password reset attempts and brute-force attacks locked users out of filesystems, Harvard took its research computing portal and about a dozen research websites offline on Dec. 23. Dataverse went offline Dec. 22 and returned read-only Dec. 29. Harvard said it found no signs of compromise. Confirmed by the organisation. Source: Harvard University Faculty of Arts and Sciences Research Computing https://status.rc.fas.harvard.edu/history/1; The Harvard Crimson https://www.thecrimson.com/article/2026/12/29/harvard-research-shutdown-cybersecurity/; The Boston Globe https://www.bostonglobe.com/2026/12/30/business/harvard-springer-cyberattack-research-data/. Checked 2027-01-01.",
+   "content_html": "<p>After unauthorized password reset attempts and brute-force attacks locked users out of filesystems, Harvard took its research computing portal and about a dozen research websites offline on Dec. 23. Dataverse went offline Dec. 22 and returned read-only Dec. 29. Harvard said it found no signs of compromise.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://status.rc.fas.harvard.edu/history/1\" target=\"_blank\" rel=\"noopener nofollow\">Harvard University Faculty of Arts and Sciences Research Computing</a></span>, <span><a href=\"https://www.thecrimson.com/article/2026/12/29/harvard-research-shutdown-cybersecurity/\" target=\"_blank\" rel=\"noopener nofollow\">The Harvard Crimson</a></span>, <span><a href=\"https://www.bostonglobe.com/2026/12/30/business/harvard-springer-cyberattack-research-data/\" target=\"_blank\" rel=\"noopener nofollow\">The Boston Globe</a></span></span><span>Checked 2027-01-01</span></p>",
+   "date_published": "2026-12-23T00:00:00+08:00",
+   "tags": [
+    "United States",
+    "Education & research",
+    "Other"
+   ]
+  },
+  {
+   "id": "2026-12-23-webzen-sun-classic",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-23-webzen-sun-classic#ledger",
+   "external_url": "https://sunclassic.webzen.com/en/news/notices/general/35884/please-change-your-password-to-protect-your-account",
+   "title": "[Low] Webzen (SUN Classic): Intrusion & data theft",
+   "content_text": "Webzen said its global game SUN Classic was breached through unauthorized external access, exposing some users' account IDs and email addresses. The company confirmed the leak on Dec 25 after flagging intrusion signs on Dec 23; no passwords or payment data were found exposed and the scope remains undisclosed. Confirmed by the organisation. Source: SUN Classic (Webzen) https://sunclassic.webzen.com/en/news/notices/general/35884/please-change-your-password-to-protect-your-account; SUN Classic (Webzen) https://sunclassic.webzen.com/en/news/notices/general/35889/notice-of-a-personal-data-breach; 데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210623. Checked 2027-01-01.",
+   "content_html": "<p>Webzen said its global game SUN Classic was breached through unauthorized external access, exposing some users' account IDs and email addresses. The company confirmed the leak on Dec 25 after flagging intrusion signs on Dec 23; no passwords or payment data were found exposed and the scope remains undisclosed.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://sunclassic.webzen.com/en/news/notices/general/35884/please-change-your-password-to-protect-your-account\" target=\"_blank\" rel=\"noopener nofollow\">SUN Classic (Webzen)</a></span>, <span><a href=\"https://sunclassic.webzen.com/en/news/notices/general/35889/notice-of-a-personal-data-breach\" target=\"_blank\" rel=\"noopener nofollow\">SUN Classic (Webzen)</a></span>, <span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210623\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span></span><span>Checked 2027-01-01</span></p>",
+   "date_published": "2026-12-23T00:00:00+08:00",
+   "tags": [
+    "South Korea",
+    "Technology",
+    "Intrusion & data theft"
+   ]
+  },
+  {
+   "id": "2026-12-22-jimoto-holdings",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-22-jimoto-holdings#ledger",
+   "external_url": "https://www.jimoto-hd.co.jp/release/pdf/2026122201.pdf",
+   "title": "[High] Jimoto Holdings: Supply chain",
+   "content_text": "Japan's Jimoto Holdings said unauthorized access was found in systems run by its website vendor and its banking-app vendor, prompting Sendai Bank and Kirayaka Bank to suspend their apps and replace their websites with temporary pages; no customer data was leaked, and services are expected back in mid-January. Confirmed by the organisation. Source: 株式会社じもとホールディングス https://www.jimoto-hd.co.jp/release/pdf/2026122201.pdf; iThome https://www.ithome.com.tw/news/181853. Checked 2027-01-01.",
+   "content_html": "<p>Japan's Jimoto Holdings said unauthorized access was found in systems run by its website vendor and its banking-app vendor, prompting Sendai Bank and Kirayaka Bank to suspend their apps and replace their websites with temporary pages; no customer data was leaked, and services are expected back in mid-January.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.jimoto-hd.co.jp/release/pdf/2026122201.pdf\" target=\"_blank\" rel=\"noopener nofollow\">株式会社じもとホールディングス</a></span>, <span><a href=\"https://www.ithome.com.tw/news/181853\" target=\"_blank\" rel=\"noopener nofollow\">iThome</a></span></span><span>Checked 2027-01-01</span></p>",
+   "date_published": "2026-12-22T00:00:00+08:00",
    "tags": [
     "Japan",
-    "Government",
+    "Finance",
     "Supply chain"
    ]
   },
   {
-   "id": "2026-12-28-myhome-ie",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-28-myhome-ie#ledger",
-   "external_url": "https://www.rte.ie/news/business/2026/1228/1604154-myhome-website/",
-   "title": "[Medium] MyHome.ie: Intrusion & data theft",
-   "content_text": "Irish property platform MyHome.ie took down its website after a cyber incident in which personal details — names and email addresses — provided by users making property enquiries were accessed without authorisation and used to send phishing emails. The company notified Ireland's Data Protection Commission; the number affected was not disclosed. Confirmed by the organisation. Source: RTÉ https://www.rte.ie/news/business/2026/1228/1604154-myhome-website/; MyHome.ie https://www.myhome.ie/. Checked 2027-01-01.",
-   "content_html": "<p>Irish property platform MyHome.ie took down its website after a cyber incident in which personal details — names and email addresses — provided by users making property enquiries were accessed without authorisation and used to send phishing emails. The company notified Ireland's Data Protection Commission; the number affected was not disclosed.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.rte.ie/news/business/2026/1228/1604154-myhome-website/\" target=\"_blank\" rel=\"noopener nofollow\">RTÉ</a></span>, <span><a href=\"https://www.myhome.ie/\" target=\"_blank\" rel=\"noopener nofollow\">MyHome.ie</a></span></span><span>Checked 2027-01-01</span></p>",
-   "date_published": "2026-12-28T00:00:00+08:00",
+   "id": "2026-12-21-xchanging-italy",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-21-xchanging-italy#ledger",
+   "external_url": "https://www.dailysecu.com/news/articleView.html?idxno=210621",
+   "title": "[High] Xchanging Italy: Intrusion & data theft",
+   "content_text": "According to DailySecu, Xchanging Italy, an IT outsourcer for Italian financial firms, was breached: files holding customer data were copied from 30 September to 2 October 2026, about 30 financial companies are affected, and ID document details may have leaked. Media report. Source: 데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210621. Checked 2026-12-31.",
+   "content_html": "<p>According to DailySecu, Xchanging Italy, an IT outsourcer for Italian financial firms, was breached: files holding customer data were copied from 30 September to 2 October 2026, about 30 financial companies are affected, and ID document details may have leaked.</p><p class=\"in-cite\"><span class=\"in-st\">Media report</span><span>Source: <span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210621\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span> (single source)</span><span>Checked 2026-12-31</span></p>",
+   "date_published": "2026-12-21T00:00:00+08:00",
    "tags": [
-    "Ireland",
+    "Italy",
     "Technology",
-    "Intrusion & data theft"
-   ]
-  },
-  {
-   "id": "2026-12-28-rhode-island-judiciary",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-28-rhode-island-judiciary#ledger",
-   "external_url": "https://turnto10.com/news/local/rhode-island-judiciary-reports-widespread-technology-outage-from-cyber-incident-weekend-clerks-office-december-28-2026",
-   "title": "[Medium] Rhode Island Judiciary: Method not disclosed",
-   "content_text": "A cyber incident hit the Rhode Island Judiciary on 27 December. On 28 December its website, email, electronic filing and public case portal were all unavailable, and court users were told to contact clerks' offices. State police are investigating. Confirmed by the organisation. Source: WJAR https://turnto10.com/news/local/rhode-island-judiciary-reports-widespread-technology-outage-from-cyber-incident-weekend-clerks-office-december-28-2026; DysruptionHub https://dysruptionhub.com/rhode-island-judiciary-cyber-incident/. Checked 2027-01-01.",
-   "content_html": "<p>A cyber incident hit the Rhode Island Judiciary on 27 December. On 28 December its website, email, electronic filing and public case portal were all unavailable, and court users were told to contact clerks' offices. State police are investigating.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://turnto10.com/news/local/rhode-island-judiciary-reports-widespread-technology-outage-from-cyber-incident-weekend-clerks-office-december-28-2026\" target=\"_blank\" rel=\"noopener nofollow\">WJAR</a></span>, <span><a href=\"https://dysruptionhub.com/rhode-island-judiciary-cyber-incident/\" target=\"_blank\" rel=\"noopener nofollow\">DysruptionHub</a></span></span><span>Checked 2027-01-01</span></p>",
-   "date_published": "2026-12-28T00:00:00+08:00",
-   "tags": [
-    "United States",
-    "Government",
-    "Method not disclosed"
-   ]
-  },
-  {
-   "id": "2026-12-28-spark-nz",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-28-spark-nz#ledger",
-   "external_url": "https://www.odt.co.nz/business/tracking-the-hacks-the-latest-look-at-nzs-cyber-breaches-l05iov4s",
-   "title": "[Medium] Spark New Zealand: Intrusion & data theft",
-   "content_text": "Spark took its Spark and Skinny websites offline on 26 December after suspicious activity. Details of about 85,000 customers, including names, emails, phone numbers and account numbers, were accessed, plus addresses for about 2,000. Confirmed by the organisation. Source: Otago Daily Times https://www.odt.co.nz/business/tracking-the-hacks-the-latest-look-at-nzs-cyber-breaches-l05iov4s; NZ Herald https://www.nzherald.co.nz/nz/spark-data-breach-exposes-personal-information-of-about-85000-customers/P6VN4HRXRNB35PA7BKPS5FECBU/. Checked 2027-01-01.",
-   "content_html": "<p>Spark took its Spark and Skinny websites offline on 26 December after suspicious activity. Details of about 85,000 customers, including names, emails, phone numbers and account numbers, were accessed, plus addresses for about 2,000.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.odt.co.nz/business/tracking-the-hacks-the-latest-look-at-nzs-cyber-breaches-l05iov4s\" target=\"_blank\" rel=\"noopener nofollow\">Otago Daily Times</a> (from RNZ)</span>, <span><a href=\"https://www.nzherald.co.nz/nz/spark-data-breach-exposes-personal-information-of-about-85000-customers/P6VN4HRXRNB35PA7BKPS5FECBU/\" target=\"_blank\" rel=\"noopener nofollow\">NZ Herald</a></span></span><span>Checked 2027-01-01</span></p>",
-   "date_published": "2026-12-28T00:00:00+08:00",
-   "tags": [
-    "New Zealand",
-    "Telecom",
-    "Intrusion & data theft"
-   ]
-  },
-  {
-   "id": "2026-12-28-tpex-3463",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-28-tpex-3463#ledger",
-   "external_url": "https://www.ithome.com.tw/news/181744",
-   "title": "[Medium] Fore Shot Industrial: Ransomware",
-   "content_text": "Attackers encrypted files on some servers of component maker Fore Shot Industrial and its subsidiary, disrupting non-core internal systems; production and shipments were unaffected. Confirmed by the organisation. Source: iThome https://www.ithome.com.tw/news/181744; 鉅亨網 https://news.cnyes.com/news/id/6706810. Checked 2027-01-01.",
-   "content_html": "<p>Attackers encrypted files on some servers of component maker Fore Shot Industrial and its subsidiary, disrupting non-core internal systems; production and shipments were unaffected.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.ithome.com.tw/news/181744\" target=\"_blank\" rel=\"noopener nofollow\">iThome</a></span>, <span><a href=\"https://news.cnyes.com/news/id/6706810\" target=\"_blank\" rel=\"noopener nofollow\">鉅亨網</a></span></span><span>Checked 2027-01-01</span></p>",
-   "date_published": "2026-12-28T00:00:00+08:00",
-   "tags": [
-    "Taiwan, China",
-    "Manufacturing",
-    "Ransomware"
-   ]
-  },
-  {
-   "id": "2026-12-28-booster-nz",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-28-booster-nz#ledger",
-   "external_url": "https://www.booster.co.nz/blog/our-data-security-incident-what-happened-and-what-you-can-do",
-   "title": "[Low] Booster: Intrusion & data theft",
-   "content_text": "KiwiSaver provider Booster identified a breach of its systems on 27 December. Historical information of some customers was accessed, which may include tax numbers and past balances. Login details and customer funds were not accessed. Confirmed by the organisation. Source: Booster https://www.booster.co.nz/blog/our-data-security-incident-what-happened-and-what-you-can-do; 1News https://www.1news.co.nz/2026/12/28/kiwisaver-provider-booster-hit-by-cyber-attack/. Checked 2027-01-01.",
-   "content_html": "<p>KiwiSaver provider Booster identified a breach of its systems on 27 December. Historical information of some customers was accessed, which may include tax numbers and past balances. Login details and customer funds were not accessed.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.booster.co.nz/blog/our-data-security-incident-what-happened-and-what-you-can-do\" target=\"_blank\" rel=\"noopener nofollow\">Booster</a></span>, <span><a href=\"https://www.1news.co.nz/2026/12/28/kiwisaver-provider-booster-hit-by-cyber-attack/\" target=\"_blank\" rel=\"noopener nofollow\">1News</a></span></span><span>Checked 2027-01-01</span></p>",
-   "date_published": "2026-12-28T00:00:00+08:00",
-   "tags": [
-    "New Zealand",
-    "Finance",
-    "Intrusion & data theft"
-   ]
-  },
-  {
-   "id": "2026-12-28-cass-touchpoint",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-28-cass-touchpoint#ledger",
-   "external_url": "https://www.sec.gov/Archives/edgar/data/708781/000070878126000040/cass-20261221.htm",
-   "title": "[Low] Cass Information Systems: Intrusion & data theft",
-   "content_text": "Cass says an unauthorised party accessed a platform used by customers of its TouchPoint church software, obtained data on some congregants and donors and initiated a few unauthorised payments, all since voided. Confirmed by the organisation. Source: Cass Information Systems (SEC EDGAR) https://www.sec.gov/Archives/edgar/data/708781/000070878126000040/cass-20261221.htm. Checked 2027-01-01.",
-   "content_html": "<p>Cass says an unauthorised party accessed a platform used by customers of its TouchPoint church software, obtained data on some congregants and donors and initiated a few unauthorised payments, all since voided.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.sec.gov/Archives/edgar/data/708781/000070878126000040/cass-20261221.htm\" target=\"_blank\" rel=\"noopener nofollow\">Cass Information Systems (SEC EDGAR)</a></span></span><span>Checked 2027-01-01</span></p>",
-   "date_published": "2026-12-28T00:00:00+08:00",
-   "tags": [
-    "United States",
-    "Technology",
-    "Intrusion & data theft"
-   ]
-  },
-  {
-   "id": "2026-12-28-citrix-cem",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-28-citrix-cem#ledger",
-   "external_url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
-   "title": "[Low] Citrix (Endpoint Management cloud): Intrusion & data theft",
-   "content_text": "An attacker accessed the production environment of Citrix Endpoint Management cloud on 24 December and copied customer data, including user contacts, device location history, credentials and keys. Citrix has not said how many customers were affected. Confirmed by the organisation. Source: BleepingComputer https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/; Citrix https://community.citrix.com/techzone-blogs/110_security-updates/notice-of-security-incident-citrix-endpoint-management-cloud-service-r1675/. Checked 2027-01-01.",
-   "content_html": "<p>An attacker accessed the production environment of Citrix Endpoint Management cloud on 24 December and copied customer data, including user contacts, device location history, credentials and keys. Citrix has not said how many customers were affected.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/\" target=\"_blank\" rel=\"noopener nofollow\">BleepingComputer</a></span>, <span><a href=\"https://community.citrix.com/techzone-blogs/110_security-updates/notice-of-security-incident-citrix-endpoint-management-cloud-service-r1675/\" target=\"_blank\" rel=\"noopener nofollow\">Citrix</a></span></span><span>Checked 2027-01-01</span></p>",
-   "date_published": "2026-12-28T00:00:00+08:00",
-   "tags": [
-    "United States",
-    "Technology",
-    "Intrusion & data theft"
-   ]
-  },
-  {
-   "id": "2026-12-28-eland-mall",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-28-eland-mall#ledger",
-   "external_url": "https://www.boannews.com/news/articleView.html?idxno=148286",
-   "title": "[Low] E-Land Mall (online store): Method not disclosed",
-   "content_text": "The customer service chatbot at E-Land Mall, the online store of South Korea’s E-Land group, was accessed without permission on 24 December, and some customers’ member numbers and IDs may have been viewed. The company has shut the chatbot down. The scope is not yet known. Confirmed by the organisation. Source: 보안뉴스 https://www.boannews.com/news/articleView.html?idxno=148286. Checked 2027-01-01.",
-   "content_html": "<p>The customer service chatbot at E-Land Mall, the online store of South Korea’s E-Land group, was accessed without permission on 24 December, and some customers’ member numbers and IDs may have been viewed. The company has shut the chatbot down. The scope is not yet known.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.boannews.com/news/articleView.html?idxno=148286\" target=\"_blank\" rel=\"noopener nofollow\">보안뉴스</a></span></span><span>Checked 2027-01-01</span></p>",
-   "date_published": "2026-12-28T00:00:00+08:00",
-   "tags": [
-    "South Korea",
-    "Retail & consumer",
-    "Method not disclosed"
-   ]
-  },
-  {
-   "id": "2026-12-28-gc-biopharma",
-   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-28-gc-biopharma#ledger",
-   "external_url": "https://www.dailysecu.com/news/articleView.html?idxno=210552",
-   "title": "[Low] GC Biopharma: Intrusion & data theft",
-   "content_text": "Korean drugmaker GC Biopharma confirmed a cyberattack in which some internal business documents leaked, and said it had found no sign so far that personal data or key manufacturing details were taken. Ransomware group INC Ransom claims to have 1.72TB of data, which has not been verified. Confirmed by the organisation. Source: 데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210552; 콕스뉴스 https://www.coxnews.co.kr/news/articleView.html?idxno=7551. Checked 2027-01-01.",
-   "content_html": "<p>Korean drugmaker GC Biopharma confirmed a cyberattack in which some internal business documents leaked, and said it had found no sign so far that personal data or key manufacturing details were taken. Ransomware group INC Ransom claims to have 1.72TB of data, which has not been verified.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210552\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span>, <span><a href=\"https://www.coxnews.co.kr/news/articleView.html?idxno=7551\" target=\"_blank\" rel=\"noopener nofollow\">콕스뉴스</a></span></span><span>Checked 2027-01-01</span></p>",
-   "date_published": "2026-12-28T00:00:00+08:00",
-   "tags": [
-    "South Korea",
-    "Healthcare",
     "Intrusion & data theft"
    ]
   },
@@ -717,6 +913,34 @@
     "United States",
     "Technology",
     "Other"
+   ]
+  },
+  {
+   "id": "2026-12-07-standard-chartered",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-07-standard-chartered#ledger",
+   "external_url": "https://www.sc.com/en/press-release/retail-online-mobile-banking-service-update/",
+   "title": "[Critical] Standard Chartered: Method not disclosed",
+   "content_text": "Standard Chartered said it detected unusual but limited activity on its retail internet and online banking services and temporarily suspended online and mobile banking in several markets in Asia and Africa. Media reported an attempted cyber attack; disruptions in some markets lasted over 24 hours. Services are being progressively restored. Confirmed by the organisation. Source: Standard Chartered https://www.sc.com/en/press-release/retail-online-mobile-banking-service-update/; CNBC Indonesia https://www.cnbcindonesia.com/tech/20261228182727-37-797878/bank-di-singapura-tak-bisa-diakses-kena-hack. Checked 2026-12-31.",
+   "content_html": "<p>Standard Chartered said it detected unusual but limited activity on its retail internet and online banking services and temporarily suspended online and mobile banking in several markets in Asia and Africa. Media reported an attempted cyber attack; disruptions in some markets lasted over 24 hours. Services are being progressively restored.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.sc.com/en/press-release/retail-online-mobile-banking-service-update/\" target=\"_blank\" rel=\"noopener nofollow\">Standard Chartered</a></span>, <span><a href=\"https://www.cnbcindonesia.com/tech/20261228182727-37-797878/bank-di-singapura-tak-bisa-diakses-kena-hack\" target=\"_blank\" rel=\"noopener nofollow\">CNBC Indonesia</a></span></span><span>Checked 2026-12-31</span></p>",
+   "date_published": "2026-12-07T00:00:00+08:00",
+   "tags": [
+    "United Kingdom",
+    "Finance",
+    "Method not disclosed"
+   ]
+  },
+  {
+   "id": "2026-12-04-vail-resorts",
+   "url": "https://www.chainreactors.cn/en/intel/?e=2026-12-04-vail-resorts#ledger",
+   "external_url": "https://www.security.nl/posting/968067/Datalek+skigigant+Vail+Resorts+raakt+gegevens+van+8%2C9+miljoen+klanten",
+   "title": "[High] Vail Resorts: Intrusion & data theft",
+   "content_text": "Vail Resorts confirmed an unauthorized intrusion; the Inception extortion group claims it stole 270GB of data and has published it. Reports say about 8.9 million customers' data was exposed. The company says critical systems and operations were unaffected. Confirmed by the organisation. Source: Security.NL https://www.security.nl/posting/968067/Datalek+skigigant+Vail+Resorts+raakt+gegevens+van+8%2C9+miljoen+klanten; VailDaily.com https://www.vaildaily.com/news/current-and-former-vail-resorts-employees-should-be-on-high-alert-following-data-breach/; Have I Been Pwned https://haveibeenpwned.com/Breach/Vail; DataBreach.com https://databreach.com/breach/vail-resorts-2026. Checked 2026-12-31.",
+   "content_html": "<p>Vail Resorts confirmed an unauthorized intrusion; the Inception extortion group claims it stole 270GB of data and has published it. Reports say about 8.9 million customers' data was exposed. The company says critical systems and operations were unaffected.</p><p class=\"in-cite\"><span class=\"in-st\">Confirmed by the organisation</span><span>Source: <span><a href=\"https://www.security.nl/posting/968067/Datalek+skigigant+Vail+Resorts+raakt+gegevens+van+8%2C9+miljoen+klanten\" target=\"_blank\" rel=\"noopener nofollow\">Security.NL</a></span>, <span><a href=\"https://www.vaildaily.com/news/current-and-former-vail-resorts-employees-should-be-on-high-alert-following-data-breach/\" target=\"_blank\" rel=\"noopener nofollow\">VailDaily.com</a></span>, <span><a href=\"https://haveibeenpwned.com/Breach/Vail\" target=\"_blank\" rel=\"noopener nofollow\">Have I Been Pwned</a></span>, <span><a href=\"https://databreach.com/breach/vail-resorts-2026\" target=\"_blank\" rel=\"noopener nofollow\">DataBreach.com</a></span></span><span>Checked 2026-12-31</span></p>",
+   "date_published": "2026-12-04T00:00:00+08:00",
+   "tags": [
+    "United States",
+    "Travel & hospitality",
+    "Intrusion & data theft"
    ]
   }
  ]
