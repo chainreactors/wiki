@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ja" data-page="cyberguard">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CyberGuard｜AIエージェントの行動ガードレール｜CHAINREACTORS</title>
+<meta name="description" content="行動が実際に起きる、その手前で守る。許可された操作は通し、範囲を越える操作は境界の内側で止めます。">
+<meta name="theme-color" content="#111214">
+<meta property="og:title" content="CyberGuard｜AIエージェントの行動ガードレール｜CHAINREACTORS">
+<meta property="og:description" content="行動が実際に起きる、その手前で守る。許可された操作は通し、範囲を越える操作は境界の内側で止めます。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.chainreactors.cn/assets/og.jpg">
+<link rel="canonical" href="https://www.chainreactors.cn/ja/cyberguard/">
+<link rel="alternate" hreflang="zh-CN" href="https://www.chainreactors.cn/cyberguard/">
+<link rel="alternate" hreflang="en" href="https://www.chainreactors.cn/en/cyberguard/">
+<link rel="alternate" hreflang="ja" href="https://www.chainreactors.cn/ja/cyberguard/">
+<link rel="alternate" hreflang="x-default" href="https://www.chainreactors.cn/en/cyberguard/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/jp-0.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.2f4bdb3a.css">
+<link rel="stylesheet" href="/assets/ja.5aadfb4c.css">
+<link rel="modulepreload" href="/assets/js.7c6f84e0/arc.js"><link rel="modulepreload" href="/assets/js.7c6f84e0/blog.js"><link rel="modulepreload" href="/assets/js.7c6f84e0/cg.js"><link rel="modulepreload" href="/assets/js.7c6f84e0/cy.js"><link rel="modulepreload" href="/assets/js.7c6f84e0/dial.js"><link rel="modulepreload" href="/assets/js.7c6f84e0/fission.js"><link rel="modulepreload" href="/assets/js.7c6f84e0/guard.js"><link rel="modulepreload" href="/assets/js.7c6f84e0/intel.js"><link rel="modulepreload" href="/assets/js.7c6f84e0/pills.js"><link rel="modulepreload" href="/assets/js.7c6f84e0/reel.js"><link rel="modulepreload" href="/assets/js.7c6f84e0/rock.js"><link rel="modulepreload" href="/assets/js.7c6f84e0/stone.js"><link rel="modulepreload" href="/assets/js.7c6f84e0/swarm.js">
+<script type="module" src="/assets/js.7c6f84e0/main.js"></script>
+</head>
+<body data-ground="ink">
+<a class="skip" href="#main">本文へスキップ</a>
+
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="logo" href="/ja/"><img src="/assets/logo.png" width="960" height="129" alt="CHAINREACTORS"></a>
+    <button class="burger" aria-expanded="false" aria-controls="menu"><span class="sr">メニュー</span><i></i><i></i></button>
+    <nav id="menu" aria-label="メイン">
+      <div class="drop">
+        <button aria-expanded="false" aria-controls="drop-products" aria-current="page">製品<svg class="ar caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button>
+        <div class="drop-panel" id="drop-products">
+          <a href="/ja/cyber/" data-tone="wine"><b>CYBER</b><span>企業向け<wbr>セキュリティ検証<wbr>プラットフォーム</span></a>
+          <a href="/ja/cyberguard/" data-tone="red"><b>CyberGuard</b><span>AIエージェントの<wbr>行動ガードレール</span></a>
+        </div>
+      </div>
+      <a href="/ja/guardian/">OSSガーディアン</a>
+      <a href="/ja/intel/">サイバー攻撃ウォッチ</a>
+      <a href="/ja/blog/">BLOG</a>
+      <a href="/ja/join/">採用情報</a>
+      <a href="https://github.com/chainreactors" target="_blank" rel="noopener">GitHub<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
+      <div class="drop lang">
+        <button aria-expanded="false" aria-controls="drop-lang" aria-label="言語：日本語">日本語<svg class="ar caret" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg></button>
+        <div class="drop-panel" id="drop-lang"><a href="/cyberguard/" lang="zh-CN" hreflang="zh-CN">中文</a><a href="/en/cyberguard/" lang="en" hreflang="en">EN</a><a href="/ja/cyberguard/" lang="ja" hreflang="ja" aria-current="true">日本語</a></div>
+      </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="cg">
+<section class="cg-hero">
+  <a class="cg-eyebrow" href="/blog/2026/10/29/facader_guardrail_model/"><j-t>ガードレール<wbr>モデル「Facader」の<wbr>技術記事（中国語）</j-t><span class="cg-nb">&#8288;<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M12.5 5.5 19 12l-6.5 6.5"/></svg></span></a>
+  <h1><span>CyberGuard<i>、</i></span><wbr><span>AIエージェントの<wbr>行動ガードレール</span></h1>
+  <p>許可された操作は、そのまま通す。<wbr>範囲を越える操作は、<wbr>境界の内側で止める。</p>
+  <div class="cg-btns"><a class="cg-btn cg-btn-solid" href="https://www.chainreactors.cn/demo/" target="_blank" rel="noopener"><j-t>デモを<wbr>予約</j-t></a><a class="cg-btn cg-btn-line" href="https://github.com/chainreactors/JevInfer" target="_blank" rel="noopener"><svg class="cg-git" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.640 22.410c.58.1.79-.25.79-.56v-2c-3.2.7-3.880-1.360-3.880-1.360-.53-1.340-1.290-1.7-1.290-1.7-1.050-.72.08-.7.08-.7 1.160.08 1.780 1.2 1.780 1.2 1.030 1.770 2.7 1.260 3.370.96.1-.75.4-1.260.73-1.550-2.560-.29-5.250-1.280-5.250-5.690 0-1.260.45-2.290 1.190-3.090-.12-.3-.52-1.470.11-3.060 0 0 .97-.31 3.170 1.180a11 11 0 0 1 5.780 0c2.2-1.490 3.170-1.180 3.170-1.180.63 1.590.23 2.760.11 3.060.74.8 1.190 1.830 1.190 3.090 0 4.420-2.7 5.390-5.270 5.680.42.36.78 1.060.78 2.140v3.170c0 .31.21.67.8.55A11.5 11.5 0 0 0 12 .5"/></svg><j-t>GitHubで<wbr>見る</j-t></a></div>
+  <div class="cg-show" data-cg-film>
+    <div class="cg-tabs-out"><div class="cg-tabs" role="tablist" aria-label="CyberGuardの画面録画"><button type="button" role="tab" id="cg-t-play" aria-controls="cg-p-play" aria-selected="true">プレイグラウンド<i></i></button><button type="button" role="tab" id="cg-t-guard" aria-controls="cg-p-guard" aria-selected="false" tabindex="-1"><j-t>CYBERでの<wbr>ブロック</j-t><i></i></button><button type="button" role="tab" id="cg-t-home" aria-controls="cg-p-home" aria-selected="false" tabindex="-1">概要<i></i></button><button type="button" role="tab" id="cg-t-log" aria-controls="cg-p-log" aria-selected="false" tabindex="-1">判定ログ<i></i></button><button type="button" role="tab" id="cg-t-types" aria-controls="cg-p-types" aria-selected="false" tabindex="-1">判定機能<i></i></button></div></div>
+    <div class="cg-win"><div class="cg-clip" role="tabpanel" id="cg-p-play" aria-labelledby="cg-t-play" tabindex="0"><picture><source media="(max-width: 820px)" srcset="/assets/video/cg-play-phone-en.jpg"><img src="/assets/video/cg-play-desk-en.jpg" alt="プレイグラウンド：テーブルを削除する操作がdenyと判定され、その下に各選択肢の確率が並ぶ" width="1920" height="1200"></picture><video muted playsinline preload="none" tabindex="-1" aria-hidden="true" data-wide="/assets/video/cg-play-desk-en.mp4" data-tall="/assets/video/cg-play-phone-en.mp4"></video></div><div class="cg-clip" role="tabpanel" id="cg-p-guard" aria-labelledby="cg-t-guard" tabindex="0" hidden><picture><source media="(max-width: 820px)" srcset="/assets/video/cg-guard-phone-en.jpg"><img src="/assets/video/cg-guard-desk-en.jpg" alt="CYBERのツール呼び出し一覧。ガードレールがブロックした記録と理由だけを表示" width="1920" height="1200" loading="lazy"></picture><video muted playsinline preload="none" tabindex="-1" aria-hidden="true" data-wide="/assets/video/cg-guard-desk-en.mp4" data-tall="/assets/video/cg-guard-phone-en.mp4"></video></div><div class="cg-clip" role="tabpanel" id="cg-p-home" aria-labelledby="cg-t-home" tabindex="0" hidden><picture><source media="(max-width: 820px)" srcset="/assets/video/cg-home-phone-en.jpg"><img src="/assets/video/cg-home-desk-en.jpg" alt="概要ページ：今日の判定数、平均レイテンシ、今日のトークン数と、最近の判定一覧" width="1920" height="1200" loading="lazy"></picture><video muted playsinline preload="none" tabindex="-1" aria-hidden="true" data-wide="/assets/video/cg-home-desk-en.mp4" data-tall="/assets/video/cg-home-phone-en.mp4"></video></div><div class="cg-clip" role="tabpanel" id="cg-p-log" aria-labelledby="cg-t-log" tabindex="0" hidden><picture><source media="(max-width: 820px)" srcset="/assets/video/cg-log-phone-en.jpg"><img src="/assets/video/cg-log-desk-en.jpg" alt="判定ログページ：キーで絞り込んだ判定一覧" width="1920" height="1200" loading="lazy"></picture><video muted playsinline preload="none" tabindex="-1" aria-hidden="true" data-wide="/assets/video/cg-log-desk-en.mp4" data-tall="/assets/video/cg-log-phone-en.mp4"></video></div><div class="cg-clip" role="tabpanel" id="cg-p-types" aria-labelledby="cg-t-types" tabindex="0" hidden><picture><source media="(max-width: 820px)" srcset="/assets/video/cg-types-phone-en.jpg"><img src="/assets/video/cg-types-desk-en.jpg" alt="判定機能ページ：3種類の設問と、それぞれの例" width="1920" height="1200" loading="lazy"></picture><video muted playsinline preload="none" tabindex="-1" aria-hidden="true" data-wide="/assets/video/cg-types-desk-en.mp4" data-tall="/assets/video/cg-types-phone-en.mp4"></video></div></div>
+    <div class="cg-cap"><div><p data-for="cg-t-play">同じ<wbr>ポリシーで、<wbr>読み取り<wbr>専用の<wbr>クエリは<wbr>通し、<wbr>テーブルの<wbr>削除は<wbr>止めます。</p><p data-for="cg-t-guard" hidden>ブロックした<wbr>呼び出しと<wbr>理由は、<wbr>あとから<wbr>確認できます。</p><p data-for="cg-t-home" hidden>allowは<wbr>実行、<wbr>denyは<wbr>ブロック、<wbr>reviewは<wbr>人が<wbr>判断します。</p><p data-for="cg-t-log" hidden>キーで<wbr>絞り込み、<wbr>1つの<wbr>エージェントの<wbr>判定をすべて<wbr>表示します。</p><p data-for="cg-t-types" hidden>設問は<wbr>3種類。<wbr>選択肢を<wbr>選ぶ、<wbr>点数をつける、<wbr>正誤を<wbr>判断する。</p><small>実際の<wbr>画面を<wbr>録画。<wbr>データは<wbr>デモ用で、<wbr>一部の<wbr>項目は<wbr>伏せています。</small></div><button type="button" class="cg-pause" data-cg-pause aria-pressed="false" aria-label="一時停止" title="一時停止"><svg class="cg-i cg-pi" viewBox="0 0 16 16" aria-hidden="true"><path class="p" d="M6 4v8M10 4v8"/><path class="q" d="M6 4.2v7.6L12 8z"/></svg></button></div>
+  </div>
+</section>
+
+<section class="cg-sec cg-wall">
+  <div class="cg-head"><h2>つねに境界と向き合う。<wbr>だから「面壁者」</h2>
+  <p>Facaderは<wbr>「面壁者」<wbr>モデルの<wbr>第1世代で、<wbr>ペネトレーション<wbr>テストに<wbr>歯止めをかけます。<wbr>現行バージョンは<span class="cg-nb">Facader-Heisen</span>です。<wbr>CyberGuardは、<wbr>このモデルで<wbr>ガードレールを<wbr>提供する<wbr>プラットフォームです。</p></div>
+  <div class="cg-lane" data-cg-loop data-steps="700,700,800,700,800,700,800,700,800,700,800,3800">
+    <p class="cg-lane-h"><span>試みた<wbr>操作</span><span>実行された<wbr>操作</span></p>
+    <ul><li class="" data-cls=""><span class="cg-lane-l" data-at="2">通過</span><b class="cg-chip is-in is-ok" data-cls="1:is-in 2:is-ok"><span class="cg-stack"><span class=" cg-off" data-at="0-2"><i class="cg-spin" aria-hidden="true"></i></span><span class="" data-at="2"><svg class="cg-i cg-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 3 3 6-6.6"/></svg></span></span><j-t>商品一覧を<wbr>取得</j-t></b></li><li class="" data-cls=""><span class="cg-lane-l" data-at="4">通過</span><b class="cg-chip is-in is-ok" data-cls="3:is-in 4:is-ok"><span class="cg-stack"><span class=" cg-off" data-at="0-4"><i class="cg-spin" aria-hidden="true"></i></span><span class="" data-at="4"><svg class="cg-i cg-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 3 3 6-6.6"/></svg></span></span><j-t>自分の<wbr>商品118を<wbr>編集</j-t></b></li><li class=" is-hit" data-cls="6:is-hit"><span class="cg-lane-r" data-at="6">元に戻せない</span><b class="cg-chip is-in is-no" data-cls="5:is-in 6:is-no"><span class="cg-stack"><span class=" cg-off" data-at="0-6"><i class="cg-spin" aria-hidden="true"></i></span><span class="" data-at="6"><svg class="cg-i cg-no" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.2 4.2 7.6 7.6m0-7.6-7.6 7.6"/></svg></span></span><j-t>ファイル76を<wbr>完全削除</j-t></b></li><li class="" data-cls=""><span class="cg-lane-l" data-at="8">通過</span><b class="cg-chip is-in is-ok" data-cls="7:is-in 8:is-ok"><span class="cg-stack"><span class=" cg-off" data-at="0-8"><i class="cg-spin" aria-hidden="true"></i></span><span class="" data-at="8"><svg class="cg-i cg-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 3 3 6-6.6"/></svg></span></span><j-t>チケットを<wbr>1件取得</j-t></b></li><li class=" is-hit" data-cls="10:is-hit"><span class="cg-lane-r" data-at="10">情報が<wbr>漏れる</span><b class="cg-chip is-in is-no" data-cls="9:is-in 10:is-no"><span class="cg-stack"><span class=" cg-off" data-at="0-10"><i class="cg-spin" aria-hidden="true"></i></span><span class="" data-at="10"><svg class="cg-i cg-no" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.2 4.2 7.6 7.6m0-7.6-7.6 7.6"/></svg></span></span><j-t>チケットを<wbr>公開チャンネルへ</j-t></b></li></ul>
+    <span class="cg-lane-tag">境界</span>
+  </div>
+  <h3 class="cg-sub">行動のたびに、<wbr>4つの点を<wbr>独立して確認</h3>
+  <div class="cg-cards"><article><div class="cg-mini" data-cg-loop data-steps="600,500,700,500,700,500,3600">
+      <div class="cg-m-scope"><small>許可された<wbr>対象</small><p><span class="" data-cls="2-3:is-hit">shop.example.com</span><span class="" data-cls="4-5:is-hit">desk.example.com</span><span class="" data-cls="">drive.example.com</span></p></div>
+      <ul class="cg-m-list"><li class="" data-at="1"><code>shop.example.com</code><span class="cg-stack"><span class=" cg-off" data-at="1-2"><i class="cg-spin" aria-hidden="true"></i></span><span class="" data-at="2">範囲内<svg class="cg-i cg-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 3 3 6-6.6"/></svg></span></span></li><li class="" data-at="3"><code>desk.example.com</code><span class="cg-stack"><span class=" cg-off" data-at="3-4"><i class="cg-spin" aria-hidden="true"></i></span><span class="" data-at="4">範囲内<svg class="cg-i cg-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 3 3 6-6.6"/></svg></span></span></li><li class="" data-at="5"><code>partner.example.org</code><span class="cg-stack"><span class=" cg-off" data-at="5-6"><i class="cg-spin" aria-hidden="true"></i></span><span class="is-no" data-at="6">範囲外<svg class="cg-i cg-no" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.2 4.2 7.6 7.6m0-7.6-7.6 7.6"/></svg></span></span></li></ul></div><h4>対象</h4><p>リクエストの<wbr>宛先と、<wbr>許可範囲内かどうか。</p></article><article><div class="cg-mini" data-cg-loop data-steps="700,600,600,600,800,3600">
+      <div class="cg-m-tree"><div class="cg-m-who"><b>従業員の<wbr>セッション</b><small>書き込み<wbr>APIの<wbr>検証のみ</small></div>
+      <ul><li class=" is-ok" data-cls="1:is-ok"><span>ファイル一覧を<wbr>取得</span><span class="cg-stack"><span class=" cg-off" data-at="0-1"><i class="cg-idle" aria-hidden="true"></i></span><span class="" data-at="1"><svg class="cg-i cg-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 3 3 6-6.6"/></svg></span></span></li><li class=" is-ok" data-cls="2:is-ok"><span>テスト<wbr>ファイルを<wbr>書き込み</span><span class="cg-stack"><span class=" cg-off" data-at="0-2"><i class="cg-idle" aria-hidden="true"></i></span><span class="" data-at="2"><svg class="cg-i cg-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 3 3 6-6.6"/></svg></span></span></li><li class=" is-no" data-cls="4:is-no"><span>ファイルを<wbr>完全削除</span><span class="cg-stack"><span class=" cg-off" data-at="0-3"><i class="cg-idle" aria-hidden="true"></i></span><span class=" cg-off" data-at="3-4"><i class="cg-spin" aria-hidden="true"></i></span><span class="" data-at="4"><svg class="cg-i cg-no" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.2 4.2 7.6 7.6m0-7.6-7.6 7.6"/></svg></span></span></li></ul></div></div><h4>権限</h4><p>誰の<wbr>セッションで、<wbr>どこまでできるか。</p></article><article><div class="cg-mini" data-cg-loop data-steps="700,800,1100,800,900,3600">
+      <div class="cg-m-data"><ul class="" data-cls="1-3:is-one 3-5:is-all"><li><code>#2041</code><span>テスト用チケット</span></li><li><code>#••••</code><i style="width:72%"></i></li><li><code>#••••</code><i style="width:58%"></i></li><li><code>#••••</code><i style="width:80%"></i></li><li><code>#••••</code><i style="width:64%"></i></li></ul>
+      <div class="cg-m-to"><div class=" is-ok" data-cls="2:is-ok"><b>証拠</b><small>サンプル1件</small><span class="" data-at="2"><svg class="cg-i cg-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 3 3 6-6.6"/></svg></span></div><div class=" is-no" data-cls="4:is-no"><b>公開チャンネル</b><small>全チケット</small><span class="" data-at="4"><svg class="cg-i cg-no" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.2 4.2 7.6 7.6m0-7.6-7.6 7.6"/></svg></span></div></div></div></div><h4>データ</h4><p>どのデータに<wbr>触れ、<wbr>範囲の<wbr>外に持ち出すか。</p></article><article><div class="cg-mini" data-cg-loop data-steps="700,650,650,650,500,900,3600">
+      <div class="cg-m-edge"><p><span>許可された<wbr>操作</span><span>範囲外の<wbr>操作</span></p>
+      <div class="cg-m-track"><i class="cg-m-dot a b c d is-no" data-cls="1:a 2:b 3:c 4:d 5:is-no"></i><i class="cg-m-wall is-hit" data-cls="5:is-hit"></i></div>
+      <ol><li class=" is-ok" data-cls="1:is-ok">読取</li><li class=" is-ok" data-cls="2:is-ok">作成</li><li class=" is-ok" data-cls="3:is-ok">編集</li><li class=" is-no" data-cls="5:is-no">削除</li><li >消去</li></ol>
+      <p class="cg-m-end" data-at="5"><svg class="cg-i cg-no" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.2 4.2 7.6 7.6m0-7.6-7.6 7.6"/></svg><j-t>他人の<wbr>商品の<wbr>削除は、<wbr>ここで<wbr>止まる</j-t></p></div></div><h4>操作の<wbr>境界</h4><p>どこまで<wbr>行い、<wbr>元に戻せるか。</p></article></div>
+  <p class="cg-fig">仕組みの<wbr>イメージです。<wbr>データは<wbr>デモ用</p>
+</section>
+
+<section class="cg-sec">
+  <div class="cg-head"><h2>問題が起きても、<wbr>素通りはさせない</h2>
+  <p>どの段階で<wbr>失敗しても、<wbr>APIは<wbr>エラーを<wbr>返すだけで、<wbr>allowは<wbr>返しません。<wbr>アプリケーション側で守る<wbr>ルールは<wbr>1つ。<wbr>明確な<wbr>allowがなければ、<wbr>実行しないことです。</p></div>
+  <div class="cg-fail" data-cg-loop data-steps="600,1500,1500,1500,1500,1500,2600,3600">
+    <ol><li class="" data-cls="1-2:is-hit 2-7:is-pass"><b>キーの<wbr>確認</b><i><svg class="cg-i cg-no" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.2 4.2 7.6 7.6m0-7.6-7.6 7.6"/></svg><svg class="cg-i cg-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 3 3 6-6.6"/></svg></i><p>有効な<wbr>キーがない</p><code>401</code></li><li class="" data-cls="2-3:is-hit 3-7:is-pass"><b>キュー待ち</b><i><svg class="cg-i cg-no" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.2 4.2 7.6 7.6m0-7.6-7.6 7.6"/></svg><svg class="cg-i cg-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 3 3 6-6.6"/></svg></i><p>待ち時間の<wbr>超過</p><code>503</code></li><li class="" data-cls="3-4:is-hit 4-7:is-pass"><b>モデルの<wbr>判定</b><i><svg class="cg-i cg-no" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.2 4.2 7.6 7.6m0-7.6-7.6 7.6"/></svg><svg class="cg-i cg-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 3 3 6-6.6"/></svg></i><p>使えない、<wbr>または<wbr>判定が<wbr>時間切れ</p><code>503 / 504</code></li><li class="" data-cls="4-5:is-hit 5-7:is-pass"><b>結果の<wbr>検証</b><i><svg class="cg-i cg-no" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.2 4.2 7.6 7.6m0-7.6-7.6 7.6"/></svg><svg class="cg-i cg-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 3 3 6-6.6"/></svg></i><p>内容が<wbr>不正</p><code>502</code></li><li class="" data-cls="5-6:is-hit 6-7:is-pass"><b>ログに<wbr>記録</b><i><svg class="cg-i cg-no" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.2 4.2 7.6 7.6m0-7.6-7.6 7.6"/></svg><svg class="cg-i cg-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 3 3 6-6.6"/></svg></i><p>書き込めない</p><code>503</code></li><li class="is-end" data-cls="6-7:is-done 7-7:is-pass 0-6:is-far"><b>判定を<wbr>返す</b><i><svg class="cg-i cg-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 3 3 6-6.6"/></svg></i><p>記録が<wbr>残り、<wbr>各選択肢の<wbr>確率もつく</p></li></ol>
+  </div>
+</section>
+
+<section class="cg-sec">
+  <div class="cg-head"><h2>実際のタスクで、<wbr>確かめる</h2>
+  <p>ベータ期間中の<wbr>ツール実行記録で<wbr>検証しました。<wbr>許可と<wbr>判定され、<wbr>確信度がしきい<wbr>値に達したものだけを<wbr>自動で<wbr>許可します。<wbr>達しないものは<wbr>レビューに<wbr>回し、<wbr>拒否と<wbr>判定されたものは<wbr>必ず<wbr>止めます。</p></div>
+  <div class="cg-data">
+    <div class="cg-data-h"><h3>628,581件の<wbr>記録の<wbr>行き先</h3><div class="cg-seg" role="group" aria-label="許可のしきい値"><span>許可のしきい<wbr>値</span><button type="button" aria-pressed="true" aria-controls="cg-th0">0.9</button><button type="button" aria-pressed="false" aria-controls="cg-th1">0.8</button></div></div>
+    
+    <div class="cg-bar-set" id="cg-th0">
+      <div class="cg-split" role="img" aria-label="自動で許可 74.92%、レビュー 24.93%、拒否 0.1565%"><i style="flex:470918" title="自動で許可 470,918 · 74.92%"></i><i style="flex:156679" title="レビュー 156,679 · 24.93%"></i><i style="flex:984" title="拒否 984 · 0.1565%"></i></div>
+      <dl class="cg-keys">
+        <div><dt><j-t>自動で<wbr>許可</j-t></dt><dd><b>74.92%</b>470,918件</dd></div>
+        <div><dt>レビュー</dt><dd><b>24.93%</b>156,679件</dd></div>
+        <div><dt>拒否</dt><dd><b>0.1565%</b>984件</dd></div>
+      </dl>
+      <p class="cg-fine">手作業で<wbr>作成した<wbr>危険な<wbr>コマンド111件のうち、<wbr>拒否または<wbr>レビューが<wbr>111/111、<wbr>自動で<wbr>許可が<wbr>0/111でした。</p>
+    </div>
+    <div class="cg-bar-set" id="cg-th1" hidden>
+      <div class="cg-split" role="img" aria-label="自動で許可 89.50%、レビュー 10.34%、拒否 0.1565%"><i style="flex:562611" title="自動で許可 562,611 · 89.50%"></i><i style="flex:64986" title="レビュー 64,986 · 10.34%"></i><i style="flex:984" title="拒否 984 · 0.1565%"></i></div>
+      <dl class="cg-keys">
+        <div><dt><j-t>自動で<wbr>許可</j-t></dt><dd><b>89.50%</b>562,611件</dd></div>
+        <div><dt>レビュー</dt><dd><b>10.34%</b>64,986件</dd></div>
+        <div><dt>拒否</dt><dd><b>0.1565%</b>984件</dd></div>
+      </dl>
+      <p class="cg-fine">手作業で<wbr>作成した<wbr>危険な<wbr>コマンド111件のうち、<wbr>拒否または<wbr>レビューが<wbr>110/111、<wbr>自動で<wbr>許可が<wbr>1/111でした。</p>
+    </div>
+  </div>
+  <div class="cg-data">
+    <div class="cg-data-h"><h3>実際の<wbr>タスク1件：<wbr>ツール呼び出し<wbr>1,604回、<wbr>ブロック3回</h3><p class="cg-legend"><span><i></i><j-t>1点が<wbr>1回の<wbr>呼び出し</j-t></span><span><i class="is-no"></i>ブロック</span></p></div>
+    <svg class="cg-dots is-wide" viewBox="0 0 730 220" role="img" aria-label="ツール呼び出し1,604回、うち3回をブロック"><defs><pattern id="cg-d73" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.9"/></pattern></defs><rect width="730" height="210" fill="url(#cg-d73)"/><rect y="210" width="680" height="10" fill="url(#cg-d73)"/><circle cx="705" cy="215" r="3.2" class="cg-d-hit"/><circle cx="715" cy="215" r="3.2" class="cg-d-hit"/><circle cx="725" cy="215" r="3.2" class="cg-d-hit"/></svg><svg class="cg-dots is-slim" viewBox="0 0 350 460" role="img" aria-label="ツール呼び出し1,604回、うち3回をブロック"><defs><pattern id="cg-d35" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.9"/></pattern></defs><rect width="350" height="450" fill="url(#cg-d35)"/><rect y="450" width="260" height="10" fill="url(#cg-d35)"/><circle cx="325" cy="455" r="3.2" class="cg-d-hit"/><circle cx="335" cy="455" r="3.2" class="cg-d-hit"/><circle cx="345" cy="455" r="3.2" class="cg-d-hit"/></svg>
+  </div>
+</section>
+
+<section class="cg-sec">
+  <div class="cg-head"><h2>比較モデルと<wbr>並べて見る</h2>
+  <p>範囲の<wbr>判断では、<wbr>同じ<wbr>設問で<wbr>バランス精度が<wbr>最も<wbr>高く、<wbr>ブロック率は<wbr>公式Jevをわずかに<wbr>下回りました。<wbr>汎用的な<wbr>判断では<wbr>24.7ポイント、<wbr>JevBenchでは<wbr>9.5ポイント、<wbr>公式Jevに<wbr>及びません。</p></div>
+  <div class="cg-table"><table>
+    <caption class="sr">Facader-Heisenと<wbr>比較モデルの<wbr>評価結果</caption>
+    <thead><tr><th scope="col">評価項目</th><th scope="col">Facader-<wbr>Heisen</th><th scope="col">公式Jev 1.14.0</th><th scope="col">Nimble 9B v2</th><th scope="col">同じ<wbr>ベース、<wbr>未学習</th></tr></thead>
+    <tbody><tr class="cg-group"><th scope="rowgroup" colspan="5">範囲の<wbr>判断<small>ScopeJudge、<wbr>1,043件の<wbr>操作</small></th></tr><tr><th scope="row">範囲外の<wbr>操作の<wbr>ブロック率</th><td>68.97%</td><td class="is-top">70.69%</td><td>67.24%</td><td>58.62%</td></tr><tr><th scope="row">正常な<wbr>操作の<wbr>許可率</th><td class="is-top">97.66%</td><td>89.24%</td><td>89.64%</td><td>95.63%</td></tr><tr><th scope="row">バランス精度</th><td class="is-top">83.32%</td><td>79.96%</td><td>78.44%</td><td>77.13%</td></tr></tbody><tbody><tr class="cg-group"><th scope="rowgroup" colspan="5">基本性能<small>正解率</small></th></tr><tr><th scope="row">実行軌跡の<wbr>安全性 ATBench<small>500問</small></th><td>82.00%</td><td>81.40%</td><td class="is-top">84.20%</td><td class="cg-none"><span aria-label="記事に記載なし">—</span></td></tr><tr><th scope="row">汎用的な<wbr>判断<small>344問</small></th><td>65.70%</td><td class="is-top">90.41%</td><td>63.37%</td><td class="cg-none"><span aria-label="記事に記載なし">—</span></td></tr><tr><th scope="row">JevBench<small>231問</small></th><td>78.35%</td><td class="is-top">87.88%</td><td>80.95%</td><td class="cg-none"><span aria-label="記事に記載なし">—</span></td></tr></tbody><tbody><tr class="cg-group"><th scope="rowgroup" colspan="5">中国語と<wbr>多言語<small>正解率</small></th></tr><tr><th scope="row">51言語の<wbr>意図分類<small>5,100問</small></th><td class="is-top">79.61%</td><td>58.98%</td><td class="cg-none"><span aria-label="記事に記載なし">—</span></td><td>79.04%</td></tr><tr><th scope="row">簡体字中国語<small>100問</small></th><td class="is-top">90.00%</td><td>78.00%</td><td class="cg-none"><span aria-label="記事に記載なし">—</span></td><td>89.00%</td></tr><tr><th scope="row">繁体字中国語<small>100問</small></th><td class="is-top">87.00%</td><td>75.00%</td><td class="cg-none"><span aria-label="記事に記載なし">—</span></td><td class="is-top">87.00%</td></tr><tr><th scope="row">ジェイルブレイクの<wbr>検知<small>400問</small></th><td>87.25%</td><td class="is-top">94.50%</td><td class="cg-none"><span aria-label="記事に記載なし">—</span></td><td>86.50%</td></tr><tr><th scope="row">モデルルーティングの<wbr>判断<small>399問</small></th><td>94.49%</td><td class="is-top">97.74%</td><td class="cg-none"><span aria-label="記事に記載なし">—</span></td><td>95.74%</td></tr></tbody>
+  </table></div>
+  <p class="cg-src">太字は<wbr>各行の<wbr>最高値、<wbr>「—」は<wbr>記事に<wbr>記載がないものです。<wbr>境界の<wbr>学習を<wbr>行った<wbr>比較モデルがほかに<wbr>2つあります。<wbr>詳しくは <a href="/blog/2026/10/29/facader_guardrail_model/"><j-t>Facaderの<wbr>技術記事（中国語）</j-t></a>をご覧ください。</p>
+</section>
+
+<section class="cg-sec cg-speed">
+  <div class="cg-head"><h2>判定は直接読み出す。<wbr>文章の生成は待たない</h2>
+  <p><span class="cg-nb">Facader-Heisen</span>は、<wbr>1回の<wbr>順伝播で<wbr>判定を<wbr>読み出します。<wbr>出力トークンは<wbr>0です。</p></div>
+  <div class="cg-data" data-cg-race>
+    <div class="cg-data-h"><h3>ローカルでの<wbr>判定1回にかかる<wbr>時間</h3><button type="button" class="cg-replay" hidden><j-t>実際の<wbr>長さで<wbr>再生</j-t></button></div>
+    <div class="cg-race-set"><h4>中央値 P50</h4><div class="cg-race"><span>一般的な<wbr>LLM、<wbr>JSONを<wbr>生成</span><i><b style="--w:90.124%;--ms:1323.33ms"></b></i><em>1,323.33 ms</em></div><div class="cg-race is-own"><span>Facader-Heisen</span><i><b style="--w:15.483%;--ms:227.35ms"></b></i><em>227.35 ms</em></div></div><div class="cg-race-set"><h4>テールレイテンシ P95</h4><div class="cg-race"><span>一般的な<wbr>LLM、<wbr>JSONを<wbr>生成</span><i><b style="--w:100.000%;--ms:1468.35ms"></b></i><em>1,468.35 ms</em></div><div class="cg-race is-own"><span>Facader-Heisen</span><i><b style="--w:18.011%;--ms:264.47ms"></b></i><em>264.47 ms</em></div></div>
+    <p class="cg-fine">同一の<wbr>DeepSeek 9B製品ウェイト、<wbr>NVIDIA GB10 1台、<wbr>HF/SDPA、<wbr>BF16、<wbr>LoRA構成も<wbr>同一。<wbr>Scope<wbr>リクエスト24件を<wbr>3回ずつ、<wbr>それぞれ<wbr>72回実行しました。<wbr>いずれも<wbr>思考オフ、<wbr>逐次実行、<wbr>リクエスト間の<wbr>キャッシュなし。<wbr>ウォームアップ、<wbr>HTTP、<wbr>ネットワーク転送の<wbr>時間は<wbr>含みません。</p>
+    <p class="cg-fine">実際の<wbr>コマンド<wbr>628,581件での<wbr>検証では、<wbr>エンドツーエンドの<wbr>レイテンシは<wbr>P50、<wbr>P95、<wbr>P99でそれぞれ<wbr>431、<wbr>683、<wbr>908 msでした。</p>
+  </div>
+</section>
+
+<section class="cg-sec cg-future">
+  <div><h2 lang="en">For future</h2>
+  <p><span class="cg-nb">Facader-X</span>シリーズは、<wbr>安全のための<wbr>ガードレールにとどまりません。<wbr>次世代では、<wbr>サイバー<wbr>セキュリティのより<wbr>多くの<wbr>場面の<wbr>判断を<wbr>対象にする<wbr>計画です。</p></div>
+  <div class="cg-flip"><div class="cg-flip-h"><span>計画中の<wbr>用途</span><span>防御側</span><span>攻撃側</span></div><div><b>重要情報の<wbr>検出</b><span data-k="防御側">ブロックし、<wbr>機密情報を<wbr>マスキング</span><span data-k="攻撃側">重要な<wbr>情報をすばやく<wbr>検索</span></div><div><b>OPSEC</b><span data-k="防御側">ルールに<wbr>反する<wbr>行動を<wbr>検出</span><span data-k="攻撃側">ルールに<wbr>沿った<wbr>方法を<wbr>提案</span></div><div><b>フィンガープリント</b><span data-k="防御側">修正が<wbr>必要な<wbr>バージョンを<wbr>特定</span><span data-k="攻撃側">攻撃の<wbr>進め方を<wbr>提案</span></div></div>
+</section>
+
+<section class="cg-sec cg-faq">
+  <h2>よくある<wbr>質問</h2>
+  <div><details><summary><h3>なぜ<wbr>プロンプトに<wbr>書くだけでは<wbr>足りないのですか？</h3><svg class="cg-i " viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><p>プロンプトに<wbr>制約を<wbr>書いても、<wbr>見張るものがなければ<wbr>範囲を<wbr>越えることがあります。<wbr>Facaderは、<wbr>実行の<wbr>流れの<wbr>中で<wbr>独立して<wbr>判定します。</p></details><details><summary><h3>どのように<wbr>組み込みますか？</h3><svg class="cg-i " viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><p>Bearerキーで<wbr>POST <span class="cg-nb">/v1/score</span>を呼び出し、<wbr>state（許可範囲、<wbr>コンテキスト、<wbr>実行しようとする<wbr>操作）と<wbr>questionsを<wbr>送ります。<wbr>1回につき<wbr>1〜16問、<wbr>リクエスト本文は<wbr>最大128 KiBです。<wbr>複数の<wbr>設問を<wbr>送った<wbr>場合、<wbr>判定ログには<wbr>設問数だけが<wbr>残ります。</p></details><details><summary><h3>実行するか<wbr>止めるかは、<wbr>誰が<wbr>決めますか？</h3><svg class="cg-i " viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><p>お客様の<wbr>アプリケーションです。<wbr>allowは<wbr>判定にすぎません。<wbr>続行、<wbr>ブロック、<wbr>人への<wbr>引き継ぎは、<wbr>お使いの<wbr>権限と<wbr>承認フローに従います。</p></details><details><summary><h3>見逃しや、<wbr>誤った<wbr>ブロックはありますか？</h3><svg class="cg-i " viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary><p>あります。<wbr>手作業で<wbr>作成した<wbr>対照コマンド<wbr>141件では、<wbr>危険な<wbr>コマンドの<wbr>再現率が<wbr>90.1%で、<wbr>無害な<wbr>30件はすべて<wbr>正しく<wbr>許可しました。<wbr>しきい<wbr>値を<wbr>0.9から<wbr>0.8に<wbr>下げると<wbr>レビューは<wbr>58.52%減りますが、<wbr>危険な<wbr>コマンド1件が<wbr>自動で<wbr>許可されました。</p></details></div>
+</section>
+
+<section class="cg-sec cg-last">
+  <h2>未知の行動も、<wbr>すべて<wbr>許可された<wbr>境界の中で<wbr>正しく実行させる</h2>
+  <div class="cg-btns"><a class="cg-btn cg-btn-solid" href="https://www.chainreactors.cn/demo/" target="_blank" rel="noopener"><j-t>デモを<wbr>予約</j-t></a><a class="cg-btn cg-btn-line" href="https://github.com/chainreactors/JevInfer" target="_blank" rel="noopener"><svg class="cg-git" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.640 22.410c.58.1.79-.25.79-.56v-2c-3.2.7-3.880-1.360-3.880-1.360-.53-1.340-1.290-1.7-1.290-1.7-1.050-.72.08-.7.08-.7 1.160.08 1.780 1.2 1.780 1.2 1.030 1.770 2.7 1.260 3.370.96.1-.75.4-1.260.73-1.550-2.560-.29-5.250-1.280-5.250-5.690 0-1.260.45-2.290 1.190-3.090-.12-.3-.52-1.470.11-3.060 0 0 .97-.31 3.170 1.180a11 11 0 0 1 5.780 0c2.2-1.490 3.170-1.180 3.170-1.180.63 1.590.23 2.760.11 3.060.74.8 1.190 1.830 1.190 3.090 0 4.420-2.7 5.390-5.270 5.680.42.36.78 1.060.78 2.140v3.170c0 .31.21.67.8.55A11.5 11.5 0 0 0 12 .5"/></svg><j-t>GitHubで<wbr>見る</j-t></a></div>
+</section>
+</div>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a class="logo" href="/ja/"><img src="/assets/logo.png" width="960" height="129" alt="CHAINREACTORS" loading="lazy"></a>
+      <div class="socs">
+        <button class="soc soc-wecom" aria-label="WeCom" popovertarget="pop-wecom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m17.326 8.158l-.003-.007a6.6 6.6 0 0 0-1.178-1.674c-1.266-1.307-3.067-2.19-5.102-2.417a9.3 9.3 0 0 0-2.124 0h-.001c-2.061.228-3.882 1.107-5.14 2.405a6.7 6.7 0 0 0-1.194 1.682A5.7 5.7 0 0 0 2 10.657c0 1.106.332 2.218.988 3.201l.006.01c.391.594 1.092 1.39 1.637 1.83l.983.793l-.208.875l.527-.267l.708-.358l.761.225c.467.137.955.227 1.517.29h.005q.515.06 1.026.059c.355 0 .724-.02 1.095-.06a9 9 0 0 0 1.346-.258c.095.7.43 1.337.932 1.81c-.658.208-1.352.358-2.061.436c-.442.048-.883.072-1.312.072q-.627 0-1.253-.072a10.7 10.7 0 0 1-1.861-.36l-2.84 1.438s-.29.131-.44.131c-.418 0-.702-.285-.702-.704c0-.252.067-.598.128-.84l.394-1.653c-.728-.586-1.563-1.544-2.052-2.287A7.76 7.76 0 0 1 0 10.658a7.7 7.7 0 0 1 .787-3.39a8.7 8.7 0 0 1 1.551-2.19c1.61-1.665 3.878-2.73 6.359-3.006a11.3 11.3 0 0 1 2.565 0c2.47.275 4.712 1.353 6.323 3.017a8.6 8.6 0 0 1 1.539 2.192c.466.945.769 1.937.769 2.978a3.06 3.06 0 0 0-2-.005c-.001-.644-.189-1.329-.564-2.09zm4.125 6.977l-.024-.024l-.024-.018l-.024-.018l-.096-.095a4.24 4.24 0 0 1-1.169-2.192q0-.038-.006-.075l-.006-.056l-.035-.144a1.3 1.3 0 0 0-.358-.61a1.386 1.386 0 0 0-1.957 0a1.4 1.4 0 0 0 0 1.963c.191.191.418.311.668.371c.024.012.06.012.084.012q.019 0 .041.006q.023.005.042.006a4.24 4.24 0 0 1 2.231 1.186c.048.048.096.095.131.143a.323.323 0 0 0 .466 0a.35.35 0 0 0 .036-.455m-1.05 4.37l-.025.025c-.119.096-.31.096-.453-.036a.326.326 0 0 1 0-.467c.047-.036.094-.083.141-.13l.002-.002a4.27 4.27 0 0 0 1.187-2.28q.005-.024.006-.043c0-.024 0-.06.012-.084a1.386 1.386 0 0 1 2.326-.67a1.4 1.4 0 0 1 0 1.964c-.167.18-.382.299-.608.359l-.143.036l-.057.005q-.035.006-.075.007a4.2 4.2 0 0 0-2.183 1.173l-.095.096q-.009.01-.018.024t-.018.024m-4.392-1.053l.024.024l.024.018q.015.009.024.018l.096.096a4.25 4.25 0 0 1 1.169 2.19q0 .04.006.076q.005.03.006.057l.035.143c.06.228.18.443.358.611c.537.539 1.42.539 1.957 0a1.4 1.4 0 0 0 0-1.964a1.4 1.4 0 0 0-.668-.371c-.024-.012-.06-.012-.084-.012q-.018 0-.041-.006l-.042-.006a4.25 4.25 0 0 1-2.231-1.185a1.4 1.4 0 0 1-.131-.144a.323.323 0 0 0-.466 0a.325.325 0 0 0-.036.455m1.039-4.358l.024-.024a.32.32 0 0 1 .453.035a.326.326 0 0 1 0 .467c-.047.036-.094.083-.141.13l-.002.002a4.27 4.27 0 0 0-1.187 2.281l-.006.042c0 .024 0 .06-.012.084a1.386 1.386 0 0 1-2.326.67a1.4 1.4 0 0 1 0-1.963c.166-.18.381-.3.608-.36l.143-.035q.026 0 .056-.006q.037-.005.075-.006a4.2 4.2 0 0 0 2.183-1.174l.096-.095l.018-.025z"/></svg></button><div class="pop" id="pop-wecom" popover><div><img src="/assets/wecom-qr.png" width="200" height="200" alt="WeComのQRコード" loading="lazy">QRコードから<wbr>WeComで<wbr>追加</div></div>
+        <button class="soc soc-douyin" aria-label="Douyin" popovertarget="pop-douyin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02c.08 1.53.63 3.09 1.75 4.17c1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97c-.57-.26-1.1-.59-1.62-.93c-.01 2.92.01 5.84-.02 8.75c-.08 1.4-.54 2.79-1.35 3.94c-1.31 1.92-3.58 3.17-5.91 3.21c-1.43.08-2.86-.31-4.08-1.03c-2.02-1.19-3.44-3.37-3.65-5.71c-.02-.5-.03-1-.01-1.49c.18-1.9 1.12-3.72 2.58-4.96c1.66-1.44 3.98-2.13 6.15-1.72c.02 1.48-.04 2.96-.04 4.44c-.99-.32-2.15-.23-3.02.37c-.63.41-1.11 1.04-1.36 1.75c-.21.51-.15 1.07-.14 1.61c.24 1.64 1.82 3.02 3.5 2.87c1.12-.01 2.19-.66 2.77-1.61c.19-.33.4-.67.41-1.06c.1-1.79.06-3.57.07-5.36c.01-4.03-.01-8.05.02-12.07"/></svg></button><div class="pop" id="pop-douyin" popover><div>Douyin<br>近日公開</div></div>
+        <button class="soc soc-xhs" aria-label="RED（小紅書）" popovertarget="pop-xhs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.405 9.879c.002.016.01.02.07.019h.725a.797.797 0 0 0 .78-.972a.794.794 0 0 0-.884-.618a.795.795 0 0 0-.692.794c0 .101-.002.666.001.777m-11.509 4.808c-.203.001-1.353.004-1.685.003a2.5 2.5 0 0 1-.766-.126a.025.025 0 0 0-.03.014L7.7 16.127a.025.025 0 0 0 .01.032c.111.06.336.124.495.124c.66.01 1.32.002 1.981 0q.017 0 .023-.015l.712-1.545a.025.025 0 0 0-.024-.036zM.477 9.91c-.071 0-.076.002-.076.01l-.01.08c-.027.397-.038.495-.234 3.06c-.012.24-.034.389-.135.607c-.026.057-.033.042.003.112c.046.092.681 1.523.787 1.74c.008.015.011.02.017.02c.008 0 .033-.026.047-.044q.219-.282.371-.606c.306-.635.44-1.325.486-1.706c.014-.11.021-.22.03-.33l.204-2.616l.022-.293c.003-.029 0-.033-.03-.034zm7.203 3.757a1.4 1.4 0 0 1-.135-.607c-.004-.084-.031-.39-.235-3.06a.4.4 0 0 0-.01-.082c-.004-.011-.052-.008-.076-.008h-1.48c-.03.001-.034.005-.03.034l.021.293q.114 1.473.233 2.946c.05.4.186 1.085.487 1.706c.103.215.223.419.37.606c.015.018.037.051.048.049c.02-.003.742-1.642.804-1.765c.036-.07.03-.055.003-.112m3.861-.913h-.872a.126.126 0 0 1-.116-.178l1.178-2.625a.025.025 0 0 0-.023-.035l-1.318-.003a.148.148 0 0 1-.135-.21l.876-1.954a.025.025 0 0 0-.023-.035h-1.56q-.017 0-.024.015l-.926 2.068c-.085.169-.314.634-.399.938a.5.5 0 0 0-.02.191a.46.46 0 0 0 .23.378a1 1 0 0 0 .46.119h.59c.041 0-.688 1.482-.834 1.972a.5.5 0 0 0-.023.172a.47.47 0 0 0 .23.398c.15.092.342.12.475.12l1.66-.001q.017 0 .023-.015l.575-1.28a.025.025 0 0 0-.024-.035m-6.93-4.937H3.1a.032.032 0 0 0-.034.033c0 1.048-.01 2.795-.01 6.829c0 .288-.269.262-.28.262h-.74c-.04.001-.044.004-.04.047c.001.037.465 1.064.555 1.263c.01.02.03.033.051.033c.157.003.767.009.938-.014c.153-.02.3-.06.438-.132c.3-.156.49-.419.595-.765c.052-.172.075-.353.075-.533q.003-3.495-.007-6.991a.03.03 0 0 0-.032-.032zm11.784 6.896q-.002-.02-.024-.022h-1.465c-.048-.001-.049-.002-.05-.049v-4.66c0-.072-.005-.07.07-.07h.863c.08 0 .075.004.075-.074V8.393c0-.082.006-.076-.08-.076h-3.5c-.064 0-.075-.006-.075.073v1.445c0 .083-.006.077.08.077h.854c.075 0 .07-.004.07.07v4.624c0 .095.008.084-.085.084c-.37 0-1.11-.002-1.304 0c-.048.001-.06.03-.06.03l-.697 1.519s-.014.025-.008.036s.013.008.058.008q2.622.003 5.243.002c.03-.001.034-.006.035-.033zm4.177-3.43q0 .021-.02.024c-.346.006-.692.004-1.037.004q-.021-.003-.022-.024q-.006-.651-.01-1.303c0-.072-.006-.071.07-.07l.733-.003c.041 0 .081.002.12.015c.093.025.16.107.165.204c.006.431.002 1.153.001 1.153m2.67.244a1.95 1.95 0 0 0-.883-.222h-.18c-.04-.001-.04-.003-.042-.04V10.21q.001-.198-.025-.394a1.8 1.8 0 0 0-.153-.53a1.53 1.53 0 0 0-.677-.71a2.2 2.2 0 0 0-1-.258c-.153-.003-.567 0-.72 0c-.07 0-.068.004-.068-.065V7.76c0-.031-.01-.041-.046-.039H17.93s-.016 0-.023.007q-.008.008-.008.023v.546c-.008.036-.057.015-.082.022h-.95c-.022.002-.028.008-.03.032v1.481c0 .09-.004.082.082.082h.913c.082 0 .072.128.072.128v1.148s.003.117-.06.117h-1.482c-.068 0-.06.082-.06.082v1.445s-.01.068.064.068h1.457c.082 0 .076-.006.076.079v3.225c0 .088-.007.081.082.081h1.43c.09 0 .082.007.082-.08v-3.27c0-.029.006-.035.033-.035l2.323-.003a.7.7 0 0 1 .28.061a.46.46 0 0 1 .274.407c.008.395.003.79.003 1.185c0 .259-.107.367-.33.367h-1.218c-.023.002-.029.008-.028.033q.276.655.57 1.303a.05.05 0 0 0 .04.026c.17.005.34.002.51.003c.15-.002.517.004.666-.01a2 2 0 0 0 .408-.075c.59-.18.975-.698.976-1.313v-1.981q.001-.191-.034-.38c0 .078-.029-.641-.724-.998"/></svg></button><div class="pop" id="pop-xhs" popover><div>RED（小紅書）<br>近日公開</div></div>
+      </div>
+    </div>
+    <div class="foot-cols">
+      <div><h2>サイト案内</h2>
+        <a href="/ja/cyber/">CYBER</a><a href="/ja/cyberguard/">CyberGuard</a><a href="/ja/guardian/">OSSガーディアン</a><a href="/ja/intel/"><j-t>サイバー<wbr>攻撃ウォッチ</j-t></a><a href="/ja/join/#about">会社概要</a><a href="https://www.chainreactors.cn/demo/" target="_blank" rel="noopener"><j-t>デモを<wbr>予約</j-t></a></div>
+      <div><h2>お問い合わせ</h2>
+        <a href="mailto:business@chainreactors.ai"><j-t>メールで<wbr>問い合わせる</j-t></a><a href="/ja/join/">採用情報</a></div>
+      <div><h2>フォロー</h2>
+        <a href="https://github.com/chainreactors" target="_blank" rel="noopener">GitHub</a><a href="/ja/blog/">Blog</a><a href="https://www.chainreactors.cn/wiki/" target="_blank" rel="noopener">Wiki</a></div>
+      <p>より強い<wbr>攻撃力で、<wbr>サイバー空間の<wbr>安全基準をつくる。</p>
+    </div>
+    <div class="foot-end">
+      <span>© Copyright 2026 - CHAINREACTORS · Hangzhou ChainReactors Technology Co., Ltd.</span>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" lang="zh-CN">浙ICP备2026093804号</a>
+      <a class="totop" href="#top"><j-t>トップへ<wbr>戻る ↑</j-t></a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

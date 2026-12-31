@@ -12,16 +12,18 @@ import { join } from './fission.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 // 导航
-const burger = $('.burger'), menu = $('#menu'), drop = $('.drop'), dropBtn = $('.drop > button');
+const burger = $('.burger'), menu = $('#menu'), closers = []; // closers：收起下拉的办法，产品和语言各一个
 const setMenu = v => { burger.setAttribute('aria-expanded', v); document.documentElement.classList.toggle('menu-open', v); };
-const setDrop = v => dropBtn.setAttribute('aria-expanded', v);
 burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
 const hover = matchMedia('(hover: hover) and (min-width: 960px)');
-drop.addEventListener('pointerenter', e => { if (hover.matches && e.pointerType === 'mouse') setDrop(true); });
-drop.addEventListener('pointerleave', e => { if (hover.matches && e.pointerType === 'mouse') setDrop(false); });
-dropBtn.addEventListener('click', e => { if (hover.matches && e.detail) return setDrop(true); setDrop(dropBtn.getAttribute('aria-expanded') !== 'true'); });
-drop.addEventListener('focusout', e => { if (!drop.contains(e.relatedTarget)) setDrop(false); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') { setDrop(false); if (burger.getAttribute('aria-expanded') === 'true') { setMenu(false); burger.focus(); } } });
+for (const drop of $$('.drop')) {
+  const btn = $('button', drop), setDrop = v => btn.setAttribute('aria-expanded', v); closers.push(() => setDrop(false));
+  drop.addEventListener('pointerenter', e => { if (hover.matches && e.pointerType === 'mouse') setDrop(true); });
+  drop.addEventListener('pointerleave', e => { if (hover.matches && e.pointerType === 'mouse') setDrop(false); });
+  btn.addEventListener('click', e => { if (hover.matches && e.detail) return setDrop(true); setDrop(btn.getAttribute('aria-expanded') !== 'true'); });
+  drop.addEventListener('focusout', e => { if (!drop.contains(e.relatedTarget)) setDrop(false); });
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closers.forEach(f => f()); if (burger.getAttribute('aria-expanded') === 'true') { setMenu(false); burger.focus(); } } });
 menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
 
 // 页脚图标的弹出框：开关是原生 popover，位置由 CSS 锚点定。这里补上鼠标悬停、小尖角，以及不支持锚点的浏览器的定位

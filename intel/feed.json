@@ -65,9 +65,9 @@
    "id": "2026-12-30-weiyu",
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-30-weiyu#ledger",
    "external_url": "https://www.ithome.com.tw/news/181830",
-   "title": "[一般] 緯育股份有限公司：入侵窃取数据",
-   "content_text": "和泰汽車公告，委外教育訓練平臺廠商緯育遭未授權存取並匯出資料，導致員工姓名、公務信箱及 14 筆手機號碼外洩，顧客資料未受影響。机构已确认。来源：iThome https://www.ithome.com.tw/news/181830；公開資訊觀測站 https://mopsov.twse.com.tw/mops/web/ajax_t05st01?firstin=true&step=2&off=1&TYPEK=all&co_id=2207&year=115&month=12&spoke_date=20261230&spoke_time=162142&seq_no=1&i=1。2026-12-31 核对。",
-   "content_html": "<p>和泰汽車公告，委外教育訓練平臺廠商緯育遭未授權存取並匯出資料，導致員工姓名、公務信箱及 14 筆手機號碼外洩，顧客資料未受影響。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.ithome.com.tw/news/181830\" target=\"_blank\" rel=\"noopener nofollow\">iThome</a></span>、<span><a href=\"https://mopsov.twse.com.tw/mops/web/ajax_t05st01?firstin=true&amp;step=2&amp;off=1&amp;TYPEK=all&amp;co_id=2207&amp;year=115&amp;month=12&amp;spoke_date=20261230&amp;spoke_time=162142&amp;seq_no=1&amp;i=1\" target=\"_blank\" rel=\"noopener nofollow\">公開資訊觀測站</a></span></span><span>2026-12-31 核对</span></p>",
+   "title": "[一般] 纬育股份有限公司：入侵窃取数据",
+   "content_text": "和泰汽车公告，外包的员工培训平台厂商纬育遭未授权访问并被导出数据，导致员工姓名、公务邮箱及 14 个手机号码外泄，客户数据未受影响。机构已确认。来源：iThome https://www.ithome.com.tw/news/181830；公開資訊觀測站 https://mopsov.twse.com.tw/mops/web/ajax_t05st01?firstin=true&step=2&off=1&TYPEK=all&co_id=2207&year=115&month=12&spoke_date=20261230&spoke_time=162142&seq_no=1&i=1。2026-12-31 核对。",
+   "content_html": "<p>和泰汽车公告，外包的员工培训平台厂商纬育遭未授权访问并被导出数据，导致员工姓名、公务邮箱及 14 个手机号码外泄，客户数据未受影响。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.ithome.com.tw/news/181830\" target=\"_blank\" rel=\"noopener nofollow\">iThome</a></span>、<span><a href=\"https://mopsov.twse.com.tw/mops/web/ajax_t05st01?firstin=true&amp;step=2&amp;off=1&amp;TYPEK=all&amp;co_id=2207&amp;year=115&amp;month=12&amp;spoke_date=20261230&amp;spoke_time=162142&amp;seq_no=1&amp;i=1\" target=\"_blank\" rel=\"noopener nofollow\">公開資訊觀測站</a></span></span><span>2026-12-31 核对</span></p>",
    "date_published": "2026-12-30T00:00:00+08:00",
    "tags": [
     "中国台湾",
@@ -703,6 +703,20 @@
     "新西兰",
     "媒体文娱",
     "供应链攻击"
+   ]
+  },
+  {
+   "id": "2026-12-21-apache-software-foundation",
+   "url": "https://www.chainreactors.cn/intel/?e=2026-12-21-apache-software-foundation#ledger",
+   "external_url": "https://infra.apache.org/blog/security-notice-2026.html",
+   "title": "[一般] Apache 软件基金会：其他方式",
+   "content_text": "Apache 软件基金会称攻击者经公开的 Syncope 演示环境入侵内部基础设施，访问部分内部系统、备份及凭证；已下线演示服务并更换凭证，称项目源码未受影响。机构已确认。来源：Apache Software Foundation https://infra.apache.org/blog/security-notice-2026.html；iThome https://www.ithome.com.tw/news/181828；데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210630。2026-12-31 核对。",
+   "content_html": "<p>Apache 软件基金会称攻击者经公开的 Syncope 演示环境入侵内部基础设施，访问部分内部系统、备份及凭证；已下线演示服务并更换凭证，称项目源码未受影响。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://infra.apache.org/blog/security-notice-2026.html\" target=\"_blank\" rel=\"noopener nofollow\">Apache Software Foundation</a></span>、<span><a href=\"https://www.ithome.com.tw/news/181828\" target=\"_blank\" rel=\"noopener nofollow\">iThome</a></span>、<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210630\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span></span><span>2026-12-31 核对</span></p>",
+   "date_published": "2026-12-21T00:00:00+08:00",
+   "tags": [
+    "美国",
+    "互联网与科技",
+    "其他方式"
    ]
   }
  ]

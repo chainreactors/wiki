@@ -31,7 +31,8 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["value", "currency"],
-      "properties": { "value": { "type": "number", "minimum": 1 }, "currency": { "type": "string", "pattern": "^[A-Z]{3}$" }, "usd": { "type": "number", "minimum": 1, "description": "按披露时汇率折算的约数，只用于定级" } }
+      "description": "损失金额，照原文的币种和金额写，不换算。赎金、罚款、追回的钱不算",
+      "properties": { "value": { "type": "number", "minimum": 1 }, "currency": { "type": "string", "pattern": "^[A-Z]{3}$" }, "usd": { "type": "number", "minimum": 1, "description": "折成美元的约数，用于定级和页面上的损失合计。按披露日的参考汇率折，已有的几笔见 README 的“损失合计”" } }
     },
     "dates": {
       "type": "object",
