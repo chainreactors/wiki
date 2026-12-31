@@ -10,6 +10,7 @@ export const big = (n, lang) => { const f = (v, u) => [v >= 100 ? Math.round(v).
 export const md = (d, zh) => zh ? `${+d.slice(5, 7)} 月 ${+d.slice(8)} 日` : new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
 export const ymd = (d, zh) => zh ? `${d.slice(0, 4)} 年 ${md(d, zh)}` : `${md(d, zh)} ${d.slice(0, 4)}`;
 export const span = (a, b, zh) => a === b ? md(a, zh) : a.slice(0, 7) === b.slice(0, 7) ? zh ? `${md(a, zh)}至 ${+b.slice(8)} 日` : `${+a.slice(8)}–${md(b, zh)}` : zh ? `${md(a, zh)}至 ${md(b, zh)}` : `${md(a, zh)} to ${md(b, zh)}`;
+const tight = s => s.replaceAll(' ', '\u00a0'); // 日期不从中间断开
 export const short = s => s.replace(/\s*[（(].*$/, '').trim() || s; // 名单和图上只写机构名，括号里的说明留给详情
 // 机构名的换行点：只在词的前面断，单字跟着相邻的词，“与、和、及”跟后面的词；短括号整块换行。样式里配 keep-all，别处不会断
 const cut = globalThis.Intl?.Segmenter && new Intl.Segmenter('zh', { granularity: 'word' }), han = /[\u3040-\u30ff\u4e00-\u9fff]/, mark = /[^\p{L}\p{N}]$/u, and = /^[与和及]$/;
@@ -22,20 +23,21 @@ const safe = url => /^https?:\/\//.test(url) ? esc(url) : '#';
 const link = (url, text) => `<a href="${safe(url)}" target="_blank" rel="noopener nofollow">${text}</a>`;
 const size = (e, w, exact) => { if (!e.a) return ''; const zh = w.lang === 'zh', [n, unit, how, maybe] = e.a, [v, u] = exact || n < 1e6 ? [num(n, w.lang), ''] : big(n, w.lang); return `${maybe ? zh ? '可能' : 'possibly ' : ''}${['', zh ? '约 ' : 'about ', zh ? '至少 ' : 'at least '][how] || (zh && maybe ? ' ' : '')}${zh ? `${v} ${u}` : `${v}${u} `}${w.unit[unit]}`; };
 
+const sources = (e, t) => e.src.map(([, pub, url, , , origin, , archive, dead]) => `<span>${link(dead && archive ? archive : url, esc(pub))}${origin && origin !== 'org' ? t(`（转自${esc(origin)}）`, ` (from ${esc(origin)})`) : ''}${dead ? archive ? t('（原链接失效，这是存档）', ' (original gone, archived copy)') : t('（链接已失效）', ' (link gone)') : ''}</span>`).join(t('、', ', '));
 // 确认状态、来源和核对日期：不用点开就能看到
 export function cite(e, w) {
   const zh = w.lang === 'zh', t = (a, b) => zh ? a : b;
-  const src = e.src.map(([, pub, url, , , origin, , archive, dead]) => `<span>${link(dead && archive ? archive : url, esc(pub))}${origin && origin !== 'org' ? t(`（转自${esc(origin)}）`, ` (from ${esc(origin)})`) : ''}${dead ? archive ? t('（原链接失效，这是存档）', ' (original gone, archived copy)') : t('（链接已失效）', ' (link gone)') : ''}</span>`).join(t('、', ', '));
+  const src = sources(e, t);
   return `<p class="in-cite">${e.r ? `<b>${t(`${e.r[0]} 撤回：${esc(e.r[1])}`, `Retracted ${e.r[0]}: ${esc(e.r[1])}`)}</b>` : ''}<span class="in-st">${w.status[e.st]}</span><span>${t('来源：', 'Source: ')}${src}${e.iv < 2 && e.st === 'media' ? t('（只有这一个来源）', ' (single source)') : ''}</span><span>${t(`${e.ck} 核对`, `Checked ${e.ck}`)}</span></p>`;
 }
 // 一起事件的简介，首屏和大事件图共用
 export function brief(e, w, h = 'h3', dated = false) {
   const zh = w.lang === 'zh', t = (a, b) => zh ? a : b, much = size(e, w) || (e.l ? t(`损失 ${esc(e.l)}`, `${esc(e.l)} lost`) : '');
-  return `<div><p class="in-meta"><span class="in-tag in-t-${e.s}">${w.severity[e.s]}</span><span>${[dated ? ymd(e.d[1], zh) : '', esc(w.country[e.c]), w.industry[e.i], w.type[e.t]].filter(Boolean).join(t('，', ', '))}</span></p><${h}>${title(e.n)}</${h}>${much ? `<p class="in-size">${much}</p>` : ''}</div>
+  return `<div><p class="in-meta"><span class="in-tag in-t-${e.s}">${w.severity[e.s]}</span><span>${[dated ? tight(ymd(e.d[1], zh)) : '', esc(w.country[e.c]), w.industry[e.i], w.type[e.t]].filter(Boolean).join(t('，<wbr>', ', '))}</span></p><${h}>${title(e.n)}</${h}>${much ? `<p class="in-size">${much}</p>` : ''}</div>
     <div><p class="in-sum">${esc(e.x)}</p>${cite(e, w)}<p class="in-go"><a href="?e=${esc(e.id)}#ledger" data-open="${esc(e.id)}">${t('看完整记录', 'Full entry')}</a><span>${t('摘要由 AI 起草', 'Summary drafted by AI')}</span></p></div>`;
 }
 // 地球上那张小卡片：名称、日期、等级和信源，不用再点一次
-export const card = (e, w) => { const zh = w.lang === 'zh'; return `<div class="in-shown"><p class="in-meta"><span class="in-tag in-t-${e.s}">${w.severity[e.s]}</span><span>${[(e.d[1].slice(0, 4) === w.last.slice(0, 4) ? md : ymd)(e.d[1], zh), esc(w.country[e.c]), w.type[e.t]].join(zh ? '，' : ', ')}</span></p><p class="in-title"><b>${title(e.n)}</b></p>${cite(e, w)}<p class="in-go"><a href="?e=${esc(e.id)}#ledger" data-open="${esc(e.id)}">${zh ? '看完整记录' : 'Full entry'}</a></p></div>`; };
+export const card = (e, w) => { const zh = w.lang === 'zh'; return `<div class="in-shown"><p class="in-meta"><span class="in-tag in-t-${e.s}">${w.severity[e.s]}</span><span>${[tight((e.d[1].slice(0, 4) === w.last.slice(0, 4) ? md : ymd)(e.d[1], zh)), esc(w.country[e.c]), w.type[e.t]].join(zh ? '，<wbr>' : ', ')}</span></p><p class="in-title"><b>${title(e.n)}</b></p>${cite(e, w)}<p class="in-go"><a href="?e=${esc(e.id)}#ledger" data-open="${esc(e.id)}">${zh ? '看完整记录' : 'Full entry'}</a></p></div>`; };
 // 名单的先后：先看等级；同级里看公布了多少人、账号或记录，只比量级（几亿、几千万、几百万……）。口径不同，同一量级分不出高下，字也一样大。
 // 只公布了机构数、设备数或金额的，跟人数没法比，排在同级后面；什么都没公布的再往后。都不替它估
 const COUNTED = ['people', 'accounts', 'records'];
@@ -49,8 +51,8 @@ export const stamps = (list, w) => {
   const put = (l, k) => { for (const [, g] of Map.groupBy(l, e => `${short(e.n)}|${ways[k](e.d[1])}`)) if (g.length > 1 && k < 2) put(g, k + 1); else for (const e of g) out.set(e.id, ways[k](e.d[1])); };
   put(list.filter(e => e.d[1] > near), 1); put(list.filter(e => e.d[1] <= near), 0); return out;
 };
-// 最重的一批直接写在页面里：没脚本、数据还没到的时候看这份。有脚本时由 cloud.js 接手
-export const listing = (list, when) => list.map(e => `<li class="in-t-${e.s}"><a href="?e=${esc(e.id)}#ledger"><b>${title(short(e.n))}</b> <i>${esc(e.m)} <time>${when.get(e.id)}</time></i></a></li>`).join('');
+// 最重的一批直接写在页面里：没脚本的时候看这份。有脚本时 cloud.js 先拿它排出头几屏，再等完整数据
+export const listing = (list, when, range, t) => list.map(e => { const [a, b] = range(e), k = (b - a) / 900; return `<li class="in-t-${e.s}" style="--s:clamp(${a}px,${(a - 375 * k).toFixed(1)}px + ${(k * 100).toFixed(2)}vw,${b}px)"><a href="?e=${esc(e.id)}#ledger"><b>${title(short(e.n))}</b> <i>${esc(e.m).replace(/(\d) (?=[\u4e00-\u9fff])/g, '$1\u00a0')} <time>${when.get(e.id)}</time></i></a><noscript><p>${t('来源：', 'Source: ')}${sources(e, t)}</p></noscript></li>`; }).join('');
 
 export function row(e, w, open = false, dated = false) {
   const zh = w.lang === 'zh', t = (a, b) => zh ? a : b, claimed = e.st === 'claimed', outside = t('（第三方统计）', ' (third-party count)'), much = size(e, w, true), sep = t('、', ', ');
@@ -75,7 +77,7 @@ export function row(e, w, open = false, dated = false) {
       ${e.ds ? `<div class="in-diff"><b>${t('来源说法不一致', 'Sources disagree')}</b>${e.ds.map(([k, sides]) => `<p>${about[k]}${t('：', ': ')}${sides.map(([x, r]) => `${esc(x)}${r.map(i => `<sup>${i + 1}</sup>`).join('')}`).join(t('；', '; '))}</p>`).join('')}</div>` : ''}
       <ol class="in-srcs">${e.src.map(([title, pub, url, date, kind, origin, seen, archive, dead]) => `<li>${link(url, esc(title))}<span>${[esc(pub), w.sourceKind[kind], origin ? origin === 'org' ? t('转载机构公告', 'reprint of the organisation’s notice') : t(`转自${esc(origin)}`, `from ${esc(origin)}`) : '', date ? t(`<time>${esc(date)}</time> 发布`, `published <time>${esc(date)}</time>`) : '', t(`<time>${seen}</time> 访问`, `accessed <time>${seen}</time>`), dead ? t(`${dead} 发现链接失效`, `link gone since ${dead}`) : ''].filter(Boolean).join(t('，', ', '))}${archive ? `${t('，', ', ')}${link(archive, t('存档', 'archived copy'))}` : ''}</span></li>`).join('')}</ol>
       ${e.h ? `<div class="in-hist"><b>${t('修改记录', 'Changes')}</b>${e.h.map(([d, c, why, url]) => `<p><time>${d}</time> ${esc(c)}${t('。原因：', '. Reason: ')}${esc(why)}${url ? ` ${link(url, t('依据', 'Source'))}` : ''}</p>`).join('')}</div>` : ''}</div>
-      <div><dl>${facts.filter(f => f[1]).map(([k, v, r]) => `<div><dt>${k}</dt><dd>${v}${r ? ref(r) : ''}</dd></div>`).join('')}${gaps.length ? `<div><dt>${t('未披露', 'Not disclosed')}</dt><dd class="in-gap">${gaps.join(sep)}</dd></div>` : ''}</dl><p class="in-id">${t(`${e.d[2]} 收录，${e.ck} 核对`, `Added ${e.d[2]}, checked ${e.ck}`)}<br>${t('编号', 'ID')} ${esc(e.id)}</p></div></div></details>${cite(e, w)}</article>`;
+      <div><dl>${facts.filter(f => f[1]).map(([k, v, r]) => `<div><dt>${k}</dt><dd>${v}${r ? ref(r) : ''}</dd></div>`).join('')}${gaps.length ? `<div><dt>${t('未披露', 'Not disclosed')}</dt><dd class="in-gap">${gaps.join(sep)}</dd></div>` : ''}</dl><p class="in-id">${t(`${e.d[2]} 收录，${e.ck} 核对，摘要由 AI 起草`, `Added ${e.d[2]}, checked ${e.ck}, summary drafted by AI`)}<br>${t('编号', 'ID')} ${esc(e.id)}</p></div></div></details>${cite(e, w)}</article>`;
 }
 // 台账：按日期排时，同一天的放在一个日期下面
 export function rows(all, w, { from = 0, to = all.length, open, byDay = true } = {}) {
@@ -93,7 +95,12 @@ export function intel() {
 
   // 台账数据，用到时才加载
   const list = $('.in-rows'), count = $('.in-count'); let data, loading;
-  const load = () => data ? Promise.resolve(data) : loading ??= fetch(list.dataset.src).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(j => { data = j.events.map(e => ({ ...e, k: [e.n, e.n2, e.x, w.country[e.c], w.industry[e.i], w.type[e.t], e.id, ...(e.v ?? []), ...(e.by ?? []), ...e.src.map(x => x[1])].join(' ').toLowerCase() })); return data; }).catch(() => { loading = null; count.textContent = t('数据没有加载成功，请刷新重试。', 'The data did not load. Please refresh.'); throw 0; });
+  // 完整数据一兆多：文件里一行一条，几毫秒解析一段，段和段之间让出来，正在播的画面不会顿
+  const breathe = () => new Promise(r => setTimeout(r)), parse = async text => { const rows = text.split('\n'), got = []; if (rows.length < 3) return JSON.parse(text).events; let from = performance.now(); for (const s of rows.slice(1, -1)) { got.push(JSON.parse(s.endsWith(',') ? s.slice(0, -1) : s)); if (performance.now() - from > 4) { await breathe(); from = performance.now(); } } return got; };
+  const load = () => data ? Promise.resolve(data) : loading ??= fetch(list.dataset.src).then(async r => { if (!r.ok) throw r.status; return data = await parse(await r.text()); }).catch(() => { loading = null; count.textContent = t('数据没有加载成功，请刷新重试。', 'The data did not load. Please refresh.'); throw 0; });
+  const haystack = e => e.k ??= [e.n, e.n2, e.x, w.country[e.c], w.industry[e.i], w.type[e.t], e.id, ...(e.v ?? []), ...(e.by ?? []), ...e.src.map(x => x[1])].join(' ').toLowerCase(); // 搜的时候才拼
+  // 标签、卡片和名单里会冒出首屏没有的字。字体一份一份到，每到一份浏览器都要重排，落在爆炸中间就是一顿，所以趁画面歇着的时候一次要齐
+  let asked; const glyphs = () => asked ??= load().then(all => { const has = new Set(Object.values(w.country).join('')); for (const e of all) { for (const c of e.n) has.add(c); for (const x of e.src) for (const c of x[1]) has.add(c); } return document.fonts.load('500 16px "Source Han SC"', [...has].join('')); }).catch(() => { asked = null; });
 
   // 提示框：第一行是数值。内容只用 textContent
   const tip = $('.in-tip'), hide = () => { tip.hidden = true; $$('.in-hot').forEach(x => x.classList.remove('in-hot')); };
@@ -102,6 +109,11 @@ export function intel() {
   document.addEventListener('pointermove', e => { const el = e.target.closest?.('[data-tip]'); if (el) hint(el, e.clientX, e.clientY); else if (!tip.hidden && !e.target.closest?.('.in-map')) hide(); });
   document.addEventListener('focusin', e => { const el = e.target.closest('[data-tip]'); if (el && el.matches(':focus-visible')) over(el); else hide(); });
   addEventListener('scroll', hide, { passive: true });
+
+  // 首屏以下的几大块，离得远就先不排版：不然首屏换一个数字、一份字体刚到，浏览器都要把整页八千多个元素重排一遍，机器忙的时候一顿就是两三百毫秒。高度照实占着，滚动条不变；快滚到了放出来，页内查找照常
+  const lower = $$('#ledger > .in-wrap > *, .in-end > .in-wrap'), eye = new IntersectionObserver(l => { for (const { target: x, isIntersecting: near, boundingClientRect: b } of l) { if (!near) x.style.containIntrinsicHeight = `${b.height}px`; x.style.contentVisibility = near ? '' : 'auto'; } }, { rootMargin: '800px 0px' });
+  let nap; const rouse = ms => { clearTimeout(nap); eye.disconnect(); lower.forEach(x => { x.style.contentVisibility = ''; }); nap = setTimeout(() => lower.forEach(x => eye.observe(x)), ms); }; rouse(0); // 要跳过去、窗口变宽变窄时先全放出来，按真实高度算，过一会儿再收
+  { let wide = innerWidth; addEventListener('resize', () => { if (innerWidth !== wide) { wide = innerWidth; rouse(300); } }); }
 
   // 首屏：点一天（或拖动、左右键），日期、数字和地球一起换
   const hero = $('.in-hero'), when = $('.in-when'), n = $('.in-n'), see = $('.in-see'), sky = $('.in-cloud'), back = $('.in-back'), holdB = $('.in-hold'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -128,57 +140,75 @@ export function intel() {
     bars.addEventListener('pointermove', e => { if (down && e.buttons) set(at(e)); else down = false; });
     bars.addEventListener('click', e => { set(at(e)); });
     bars.addEventListener('keydown', e => { const now = +bars.getAttribute('aria-valuenow') - 1, to = { ArrowRight: now + 1, ArrowUp: now + 1, ArrowLeft: now - 1, ArrowDown: now - 1, PageUp: now + 7, PageDown: now - 7, Home: 0, End: cols.length - 1 }[e.key]; if (to == null) return; e.preventDefault(); over(set(to)); });
-    bars.go = set; bars.addEventListener('pointerenter', () => load().catch(() => {}), { once: true }); bars.addEventListener('focus', () => load().catch(() => {}), { once: true });
+    bars.go = set; bars.addEventListener('pointerenter', glyphs, { once: true }); bars.addEventListener('focus', glyphs, { once: true });
   });
+  // 换标签时柱子从左往右长出来。原来一根柱子跑一个裁切动画，90 天那一页 90 根一起跑，一秒多里每一帧都要重画 90 块；改成整排只裁一次，形状逐帧算，样子不变
+  const swift = Array.from({ length: 101 }, (_, i) => { let lo = 0, hi = 1, u = .5; for (let k = 0; k < 24; k++) { u = (lo + hi) / 2; if (3 * (1 - u) ** 2 * u * .22 + 3 * (1 - u) * u * u * .36 + u ** 3 < i / 100) lo = u; else hi = u; } return 1 - (1 - u) ** 3; }); // cubic-bezier(.22, 1, .36, 1)，和样式里的 --go 一样
+  let growing = 0; const grow = bars => {
+    let row = $('.in-grow', bars); if (!row) { row = document.createElement('div'); row.className = 'in-grow'; row.style.cssText = 'display:flex;flex:1;min-width:0;height:100%'; const cols = $$('.in-col', bars); cols.forEach(c => { c.style.animation = 'none'; }); row.append(...cols); bars.append(row); }
+    if (still) return; const cols = [...row.children], n = cols.length, at = cols.map(c => c.style.getPropertyValue('--i') * 420), id = ++growing; let from = 0;
+    const step = now => {
+      from ||= now; const T = now - from; if (id !== growing || T > at.at(-1) + 800) { row.style.clipPath = ''; return; }
+      const x = i => `${(i / n * 100).toFixed(3)}%`; let shape = 'polygon(0 calc(100% + 4px)', last = ''; at.forEach((d, i) => { const e = swift[Math.round(clamp((T - d) / 8, 100))], y = `calc(${(100 - 100 * e).toFixed(2)}% - ${(24 * e).toFixed(2)}px)`; if (y === last) return; shape += `${last && `,${x(i)} ${last}`},${x(i)} ${y}`; last = y; });
+      row.style.clipPath = `${shape},100% ${last},100% calc(100% + 4px))`; requestAnimationFrame(step);
+    };
+    step(performance.now());
+  };
   // 标签切换：点击、左右键、Home / End
-  const tabs = $$('.in-tabs [role=tab]'), turn = (b, focus) => { tabs.forEach(x => { x.setAttribute('aria-selected', x === b); x.tabIndex = x === b ? 0 : -1; }); if (focus) b.focus(); $$('.in-field [role=tabpanel]').forEach(p => { p.hidden = p.id !== b.getAttribute('aria-controls'); }); $('.in-ctl').dataset.on = b.id; };
+  const tabs = $$('.in-tabs [role=tab]'), turn = (b, focus) => { tabs.forEach(x => { x.setAttribute('aria-selected', x === b); x.tabIndex = x === b ? 0 : -1; }); if (focus) b.focus(); $$('.in-field [role=tabpanel]').forEach(p => { const on = p.id === b.getAttribute('aria-controls'); if (on && p.hidden) grow($('.in-bars', p)); p.hidden = !on; }); $('.in-ctl').dataset.on = b.id; };
   tabs.forEach((b, i) => { b.addEventListener('click', () => turn(b)); b.addEventListener('keydown', e => { const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key]; if (to == null) return; e.preventDefault(); turn(tabs[(to + tabs.length) % tabs.length], true); }); });
 
-  // 名单：全部历史从重到轻，和选中哪一天无关。快滚到时才开始排，没加载成功就留着页面里最重的那一批
-  const grow = async () => {
-    const [m, all] = await Promise.all([import('./cloud.js'), load(), document.fonts.ready, ...[400, 500, 600].map(k => document.fonts.load(`${k} 20px Inter`))]), list = all.filter(e => e.st !== 'claimed' && !e.r).sort(heft), jumps = $$('[data-level]');
+  // 名单：全部历史从重到轻，和选中哪一天无关。先拿页面里写好的最重那批接手，不等数据；完整数据到了再往后接着排。没接手成，就留着页面里那份
+  const ready = $$('.in-flow li', sky).map(li => { const [b, i, y] = ['b', 'i', 'time'].map(q => $(q, li)); return { id: new URL($('a', li).href).searchParams.get('e'), s: li.className.slice(5), n: b.textContent, m: i.firstChild.data.trim().replaceAll('\u00a0', ' '), y: y.textContent, px: li.style.getPropertyValue('--s').match(/clamp\(([\d.]+)px.*,\s*([\d.]+)px\)/).slice(1).map(Number) }; });
+  let fed; const full = () => fed ??= load().then(async all => { await breathe(); const list = all.filter(e => e.st !== 'claimed' && !e.r).sort(heft); await breathe(); const years = stamps(list, w); await breathe(); cloud.feed(list, years, t(`以上 ${num(list.length, 'zh')} 起`, `All ${num(list.length, 'en')}`)); }).catch(e => { fed = null; cloud.fail(t(`先看到最重的 ${ready.length} 起，其余的没加载成功`, `The ${ready.length} worst. The rest did not load.`)); throw e; });
+  sky.classList.add('in-soon', 'in-far');
+  const up = Promise.all([import('./cloud.js'), ...[400, 500, 600].map(k => document.fonts.load(`${k} 20px Inter`).catch(() => {}))]).then(([m]) => {
     cloud = m.cloud(sky, {
-      list, when: stamps(list, w), still, names: w.severity, end: t(`${num(list.length, 'zh')} 起到这里，下面从头再来`, `That is all ${num(list.length, 'en')}. Starting over.`), head: (s, k) => `<em class="in-tag in-t-${s}">${w.severity[s]}</em>${attacks(num(k, w.lang), zh)}`, brief: e => brief(e, w, 'h3', true),
-      onlevel: s => jumps.forEach(b => { if (b.dataset.level === s) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); }),
+      list: ready, total: +sky.dataset.n, when: new Map(ready.map(e => [e.id, e.y])), still, names: w.severity, head: (s, k) => `<em class="in-tag in-t-${s}">${w.severity[s]}</em>${attacks(num(k, w.lang), zh)}`, brief: e => brief(e, w, 'h3', true), need: full,
     });
-    if (holdB.getAttribute('aria-pressed') === 'true') cloud.freeze(true); $('.in-move').hidden = false; $$('[data-move]').forEach(b => b.addEventListener('click', () => cloud.step(+b.dataset.move))); jumps.forEach(b => b.addEventListener('click', () => cloud.jump(b.dataset.level)));
-  };
-  sky.classList.add('in-soon');
-  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); grow().catch(e => { sky.classList.remove('in-soon'); if (e) console.error(e); }); } }, { rootMargin: '900px' }).observe(sky);
+    if (holdB.getAttribute('aria-pressed') === 'true') cloud.freeze(true);
+  });
+  up.catch(e => { console.error(e); sky.classList.remove('in-soon', 'in-far'); });
+  // 先让首屏：地球亮了、人开始往下滚了，或者等了 5 秒，才去取完整数据、下载名单用的那几块字体，免得和首屏抢
+  let settled; const calm = new Promise(r => { settled = r; addEventListener('scroll', r, { once: true, passive: true }); setTimeout(r, 5000); });
+  new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); calm.then(() => { sky.classList.remove('in-far'); return up; }).then(full).catch(() => {}); } }, { rootMargin: '900px' }).observe(sky);
 
   // 停住画面：地球和名单一起停
-  const holds = $$('.in-hold'), freeze = v => { holds.forEach(b => { b.setAttribute('aria-pressed', v); }); earth?.freeze(v); cloud?.freeze(v); };
-  if (!still) holds.forEach(b => { b.hidden = false; b.addEventListener('click', () => freeze(b.getAttribute('aria-pressed') !== 'true')); });
+  if (!still) { holdB.hidden = false; holdB.addEventListener('click', () => { const v = holdB.getAttribute('aria-pressed') !== 'true'; holdB.setAttribute('aria-pressed', v); earth?.freeze(v); cloud?.freeze(v); }); }
 
   // 地球：爆点、国家标签和卡片。脚本和落点数据只在这一页加载
   const planet = $('.in-planet'), cardEl = $('.in-card'), tags = $('.in-at'), dayNo = d => Date.parse(d) / 864e5, slim = matchMedia('(max-width: 860px)'); // 和 globe.js 里 camera() 换机位的宽度一致
   const sphere = async () => {
-    const [m, j] = await Promise.all([import('./globe.js'), fetch(planet.dataset.src).then(r => { if (!r.ok) throw r.status; return r.json(); })]), svg = $('.in-dots', planet), cv = $('canvas', planet), seek = +new URLSearchParams(location.hash.slice(1)).get('t') || 0; // 调试用：地址后加 #t=8 直接跳到第 8 秒
+    $('canvas', planet).getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' }); // 赶在首屏上色之前先要画布：这时两三毫秒就给，等浏览器忙着画首屏再要，得排队等几十毫秒。globe.js 里再要一次，拿到的是同一个，参数以这里的为准
+    const [m, j] = await Promise.all([import('./globe.js'), fetch(planet.dataset.src).then(r => { if (!r.ok) throw r.status; return r.json(); })]), svg = $('.in-dots', planet), cv = $('canvas', planet), seek = +new URLSearchParams(location.hash.slice(1)).get('t') || 0; await breathe(); // 建地球、排标签各占一段，不连成一个长任务。t 是调试用：地址后加 #t=8 直接跳到第 8 秒
     const all = j.events.map(([id, n, c, s, day, lat, lon], i) => ({ id, n, c, s, day, lat, lon, i })), byId = new Map(all.map(e => [e.id, e])); let a = dayNo(w.last), b = a, pins = [], tour = null, picked = null, set = [], cries = [];
     const clampN = (x, lo, hi) => Math.max(lo, Math.min(hi, x)), west = lon => (190 - lon + 360) % 360; // 从日界线往西数，和天亮的顺序一样
-    const g = m.globe(cv, { events: all, day: b, still, onframe: () => { pin(); }, onready: () => { planet.classList.add('in-live'); }, onfail: () => { planet.classList.remove('in-live'); planet.classList.add('in-flat'); } });
+    const g = m.globe(cv, { events: all, day: b, still, onframe: () => { pin(); }, onready: () => { planet.classList.add('in-live'); settled(); setTimeout(() => { if (planet.classList.contains('in-live')) svg.style.display = 'none'; }, 700); }, onfail: () => { svg.style.display = ''; planet.classList.remove('in-live'); planet.classList.add('in-flat'); } });
+    tags.style.contain = 'strict'; // 标签换来换去，只在自己这一层里排版。静态的坑淡出以后也不再参与排版，地球出错时再放回来
     const flat = () => { svg.innerHTML = m.dots(all, a, b); }; if (!g) planet.classList.add('in-flat');
     const today = () => all.filter(e => e.day >= a && e.day <= b), look = (e, k = 1.7) => { if (!g) return; g.look(e.lat * .62 - (slim.matches ? 12 : 0), e.lon + (slim.matches ? 0 : 10), k); // 窄屏时卡片盖着球的下半边，把要看的点抬到上半边
       if (still) g.snap(); };
 
     // 引爆的先后：自东向西，相邻两起至少隔 0.36 秒，按周看炸满 40 起时隔 0.5 秒，免得挤在一起闪。一次最多炸 40 起，再多的直接是余烬
-    const plan = () => {
+    // 镜头跟着走的时候也限速：转快了，受光面上陆地和海面一明一暗地划过去，也算闪光。跨得远的两起之间多等一会儿，让镜头赶到
+    const PAN = 22, plan = () => {
       const list = today(), top = [...list].sort((x, y) => x.s - y.s || x.i - y.i).slice(0, 40); if (still) return top.map((e, k) => [e.i, -[1.25, .7 + k % 5 * .5, .8 + k % 7 * .35, 1 + k % 4 * .3][e.s], k < 4]);
-      const gap = top.length > 37 ? .5 : clampN(11 / Math.max(1, top.length), .36, .6); let at = .5; return top.sort((x, y) => west(x.lon) - west(y.lon)).map(e => { at += e.s ? 0 : .7; const o = [e.i, at, e.s < 3]; at += gap + [1.1, .12, 0, 0][e.s]; return o; });
+      const gap = top.length > 37 ? .5 : clampN(11 / Math.max(1, top.length), .36, .6); let at = .5; return top.sort((x, y) => west(x.lon) - west(y.lon)).map((e, k, l) => { if (k) at += Math.max(0, (west(e.lon) - west(l[k - 1].lon)) / PAN - .9); at += e.s ? 0 : .7; const o = [e.i, at, e.s < 3]; at += gap + [1.1, .12, 0, 0][e.s]; return o; });
     };
     
     // 国家标签：点一下转过去，卡片改成只翻这个国家的
     const label = () => {
       pins = [...Map.groupBy(today(), e => e.c)].sort((x, y) => y[1].length - x[1].length).map(([c, l]) => { const el = document.createElement('button'); el.type = 'button'; el.append(w.country[c], Object.assign(document.createElement('b'), { textContent: l.length })); el.setAttribute('aria-label', `${w.country[c]}${t('，', ', ')}${attacks(l.length, zh)}`); const v = [0, 1, 2].map(k => l.reduce((n, e) => n + m.dir(e.lat, e.lon)[k], 0)), far = Math.hypot(...v), at = v.map(x => x / far), [lat, lon] = l.length > 1 ? j.at[c] : [l[0].lat, l[0].lon], go = () => { stop(); look({ lat, lon }); }; el.addEventListener('focus', () => { if (el.matches(':focus-visible')) go(); }); el.addEventListener('click', () => { go(); const s = l.toSorted((x, y) => x.s - y.s); flip(s[0], s, w.country[c]); }); return { c, el, l, p: at, w: 0 }; });
-      tags.replaceChildren(...pins.map(p => p.el)); for (const p of pins) { p.w = p.el.offsetWidth; p.on = null; }
+      cries = []; tags.replaceChildren(...pins.map(p => p.el));
     };
+    const measure = l => { const wide = l.map(p => p.el.offsetWidth); l.forEach((p, i) => { p.w = wide[i]; p.on = null; }); }; // 都放进去了再一起量，只排版一次
     // 炸开时旁边冒出来的机构名，每一轮重新排
     const shout = () => {
       for (const c of cries) c.el.remove(); cries = (still || !g ? [] : tour?.list ?? []).filter(([i]) => all[i].s < 2).map(([i, at]) => { const el = document.createElement('span'); el.className = 'in-cry'; el.setAttribute('aria-hidden', 'true'); el.textContent = all[i].n; return { el, e: all[i], at: tour.t0 + at }; });
-      tags.append(...cries.map(c => c.el)); for (const c of cries) { c.w = c.el.offsetWidth; c.on = null; }
+      tags.append(...cries.map(c => c.el));
     };
     // 标签不压文字和卡片：它们的位置变了才重新量
-    let boxes = []; const fence = () => { const o = planet.getBoundingClientRect(); boxes = ['.in-mast', '.in-when', '.in-big', '.in-lead', '.in-stats', '.in-where', '.in-card', '.in-ctl'].map(q => $(q, hero).getBoundingClientRect()).filter(r => r.width).map(r => ({ l: r.left - o.left - 10, r: r.right - o.left + 10, t: r.top - o.top - 6, b: r.bottom - o.top + 6 })); pin(); }; { const ro = new ResizeObserver(fence); ro.observe(cardEl); ro.observe($('.in-front')); }
+    let boxes = []; const fence = () => { const o = planet.getBoundingClientRect(); boxes = ['.in-mast', '.in-when', '.in-big', '.in-see', '.in-stats', '.in-card', '.in-ctl'].map(q => $(q, hero).getBoundingClientRect()).filter(r => r.width).map(r => ({ l: r.left - o.left - 10, r: r.right - o.left + 10, t: r.top - o.top - 6, b: r.bottom - o.top + 6 })); pin(); }; { const ro = new ResizeObserver(fence); ro.observe(cardEl); ro.observe($('.in-front')); }
     const pin = () => {
       if (!g || !pins.length && !cries.length) return; const { W, H } = g.view, put = [], most = slim.matches ? 5 : 11, floor = slim.matches ? H - 60 : H - 150;
       const free = b => b.l > 6 && b.r < W - 6 && b.t > 8 && b.b < floor && !boxes.some(o => b.l < o.r && b.r > o.l && b.t < o.b && b.b > o.t) && !put.some(o => b.l < o.r + 6 && b.r > o.l - 6 && b.t < o.b && b.b > o.t);
@@ -190,7 +220,8 @@ export function intel() {
     // 卡片：先写手头有的，信源跟着台账数据一起到
     const paintCard = async e => {
       picked = e; cardEl.hidden = false; const at = set.list.indexOf(e), more = set.list.length > 1 ? `<div class="in-turn"><button type="button" data-turn="-1" aria-label="${t('上一起', 'Previous')}">${ARROW}</button><span>${set.name ? `${esc(set.name)} ` : ''}${at + 1} / ${set.list.length}</span><button type="button" data-turn="1" aria-label="${t('下一起', 'Next')}">${ARROW}</button></div>` : '';
-      g?.mark(e.i); const full = data?.find(x => x.id === e.id); if (!full && cardEl.dataset.id !== e.id) { const [title] = $$('.in-title b', cardEl); if (title) title.textContent = e.n; $('.in-shown', cardEl)?.classList.add('in-wait'); }
+      g?.mark(e.i); const full = (data ?? j.day ?? []).find(x => x.id === e.id); // 昨天的几起随落点一起来，不用等完整数据
+      if (!full && cardEl.dataset.id !== e.id) { const [title] = $$('.in-title b', cardEl); if (title) title.textContent = e.n; $('.in-shown', cardEl)?.classList.add('in-wait'); }
       const had = document.activeElement?.closest?.('.in-turn') ? document.activeElement.dataset.turn : 0;
       try { const x = full ?? (await load()).find(x => x.id === e.id); if (picked !== e) return; cardEl.innerHTML = card(x, w) + more; } catch { if (picked === e) cardEl.innerHTML = `<p class="in-title"><b>${esc(e.n)}</b></p><p class="in-go"><a href="?e=${esc(e.id)}#ledger">${t('看完整记录', 'Full entry')}</a></p>${more}`; }
       cardEl.dataset.id = e.id; if (had) $(`[data-turn="${had}"]`, cardEl)?.focus({ preventScroll: true });
@@ -201,19 +232,19 @@ export function intel() {
 
     // 一轮：当天的从东往西炸完，镜头跟着走，停在最重的那一起；过几秒球慢慢转，再歇一会儿来下一轮。人碰过地球以后，镜头和卡片听人的，只接着炸。时间都按画面里的钟走，停住、切走、滚出画面时一起停
     const LINGER = 5, REST = 20; let settle = 0, calm = Infinity, next = Infinity, mine = false;
-    const blast = () => {
+    const blast = first => {
       const p = plan(); g.show(b, p, b - a + 1); if (!p.length || still) { tour = null; calm = next = Infinity; return; }
       calm = g.T + p.at(-1)[1] + 2.6 + LINGER; next = calm + REST; if (mine) { calm = Infinity; return; }
-      tour = { list: p, t0: g.T, end: calm - LINGER, home: worst()[0] }; g.spin(0); g.mark(-1); shout();
+      tour = { list: p, t0: g.T, end: calm - LINGER, home: worst()[0] }; g.spin(0); g.mark(-1); if (!first) { shout(); measure(cries); }
     };
     const begin = () => {
       const l = worst(); mine = false; cardEl.hidden = !l.length; if (!l.length) picked = null; if (!g) { flat(); label(); if (l.length) flip(l[0], l); return; }
-      blast(); label(); shout(); if (l.length) { flip(l[0], l); g.mark(-1); if (still) look(l[0]); } pin();
+      blast(true); label(); shout(); if (l.length) { flip(l[0], l); g.mark(-1); if (still) look(l[0]); } measure([...pins, ...cries]); pin();
     };
     if (g) g.step = T => {
       if (grab) { next = Math.max(next, T + REST); return; } if (T > next) return blast();
       if (!tour) { if (T > calm) { calm = Infinity; g.free(); g.spin(2.5); } return; }
-      if (T > tour.end) { const h = tour.home; tour = null; look(h, 1.2); g.mark(h.i); return; } const e = tour.list.filter(([, at]) => tour.t0 + at < T + .9).at(-1); const x = all[(e ?? tour.list[0])[0]]; g.look((slim.matches ? -9 : 8) + x.lat * .3, x.lon + (slim.matches ? 0 : 8), 1.15);
+      if (T > tour.end) { const h = tour.home; tour = null; glyphs(); look(h, 1.2); g.mark(h.i); return; } const e = tour.list.filter(([, at]) => tour.t0 + at < T + .9).at(-1); const x = all[(e ?? tour.list[0])[0]]; g.look((slim.matches ? -9 : 8) + x.lat * .3, x.lon + (slim.matches ? 0 : 8), 1.15, 1, PAN);
     };
 
     // 拖动、点选、悬停
@@ -235,9 +266,9 @@ export function intel() {
       day(x, y) { a = dayNo(x); b = dayNo(y); clearTimeout(settle); g?.show(b, [], b - a + 1); tour = null; calm = next = Infinity; cardEl.hidden = false; settle = setTimeout(begin, 260); }, // 拖着走的时候先换余烬，停下来再引爆
       freeze(v) { g?.freeze(v); },
     };
-    if (g) { g.look(...m.REST); if (!still) g.snap(); } begin(); if (seek && g) { g.jump(seek); g.freeze(true); planet.classList.add('in-live'); pin(); } if (g) { g.run(); if (still) pin(); }
+    await breathe(); if (g) { g.look(...m.REST); if (!still) g.snap(); } begin(); if (seek && g) { g.jump(seek); g.freeze(true); planet.classList.add('in-live'); pin(); } if (g) { g.run(); if (still) pin(); }
   };
-  sphere().catch(e => { console.error(e); planet.classList.add('in-flat'); });
+  sphere().catch(e => { console.error(e); planet.classList.add('in-flat'); }).then(() => { if (planet.classList.contains('in-flat')) settled(); });
 
   // 历年大事件：点最近的一个方格，或用方向键按时间走。下面按国家或行业筛的时候，同类的亮着，别的暗下去，翻也只在亮着的里面翻
   const map = $('.in-map'), dots = $$('.in-dot', map).sort((a, b) => a.dataset.k - b.dataset.k), read = $('.in-read'), step = $('.in-step'), alike = $('.in-same'); let at = dots.findIndex(d => d.classList.contains('in-on')), pool = dots.map((_, i) => i), lit = '|';
@@ -263,7 +294,7 @@ export function intel() {
   const put = (k, v) => { const x = form.elements[k]; if (k === 'd' && PAIR.test(v)) { $('[data-extra]', x)?.remove(); const o = new Option(span(...v.split('~'), zh), v); o.dataset.extra = ''; x.append(o); } x.value = v; if (x.tagName === 'SELECT' && x.selectedIndex < 0) x.value = ''; };
   const draw = keep => {
     const f = state(), q = (f.q ?? '').toLowerCase().split(/\s+/).filter(Boolean), [a, b] = !f.d ? ['', '9999'] : PAIR.test(f.d) ? f.d.split('~') : [since(f.d), w.last];
-    let got = data.filter(e => (!f.c || e.c === f.c) && (!f.i || e.i === f.i) && (!f.s || e.s === f.s) && (!f.t || e.t === f.t) && e.d[1] >= a && e.d[1] <= b && q.every(x => e.k.includes(x)));
+    let got = data.filter(e => (!f.c || e.c === f.c) && (!f.i || e.i === f.i) && (!f.s || e.s === f.s) && (!f.t || e.t === f.t) && e.d[1] >= a && e.d[1] <= b && q.every(x => haystack(e).includes(x)));
     if (f.o === 'a') got = got.toSorted((x, y) => (y.a?.[1] === 'people' ? y.a[0] : 0) - (x.a?.[1] === 'people' ? x.a[0] : 0));
     if (target) { const i = got.findIndex(e => e.id === target); if (i >= 0) page = Math.floor(i / SIZE); }
     const pages = Math.max(1, Math.ceil(got.length / SIZE)); page = Math.min(page, pages - 1);
@@ -278,11 +309,11 @@ export function intel() {
   };
   const update = async keep => { try { await load(); draw(keep); } catch {} };
   const wipe = () => { for (const x of form.elements) if (x.name) x.value = ''; }; // 不用 form.reset()：它会触发清除按钮的处理，把刚打开的那条又关上
-  const filter = (f, to = win) => { wipe(); for (const [k, v] of Object.entries(f)) put(k, v); target = ''; page = 0; update(); to.scrollIntoView(); };
+  const filter = async (f, to = win) => { rouse(3000); wipe(); for (const [k, v] of Object.entries(f)) put(k, v); target = ''; page = 0; to.scrollIntoView(); await update(); requestAnimationFrame(() => to.scrollIntoView()); }; // 先动身，再等上面的大事件图变完高矮，对准一次
   const loaded = async () => { if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', () => setTimeout(r), { once: true })); await document.fonts.ready; }; // 从链接进来时，等浏览器自己跳完 #ledger、字体也到了再定位
   // 定位以后再盯一会儿：Safari 有时这时候才去跳 #ledger，会把位置抢走。人一动手就不管了
-  const land = (el, block) => { const from = performance.now(), hands = ['wheel', 'touchstart', 'pointerdown', 'keydown'], quit = () => { cancelAnimationFrame(id); hands.forEach(k => removeEventListener(k, quit, true)); html.style.scrollBehavior = ''; }; let id; hands.forEach(k => addEventListener(k, quit, { capture: true, passive: true })); const go = () => { if (el.isConnected) el.scrollIntoView({ block, behavior: 'instant' }); if (el.isConnected && performance.now() - from < 1500) id = requestAnimationFrame(go); else quit(); }; go(); };
-  const open = async (id, first) => { wipe(); target = id; page = 0; await update(); if (first) await loaded(); const el = document.getElementById(`e-${id}`); if (el) { const block = el.offsetHeight > innerHeight * .8 ? 'start' : 'center'; if (first) land(el, block); else el.scrollIntoView({ block }); $('summary', el).focus({ preventScroll: true }); } else html.style.scrollBehavior = ''; };
+  const land = (el, block) => { rouse(3000); const from = performance.now(), hands = ['wheel', 'touchstart', 'pointerdown', 'keydown'], quit = () => { cancelAnimationFrame(id); hands.forEach(k => removeEventListener(k, quit, true)); html.style.scrollBehavior = ''; }; let id; hands.forEach(k => addEventListener(k, quit, { capture: true, passive: true })); const go = () => { if (el.isConnected) el.scrollIntoView({ block, behavior: 'instant' }); if (el.isConnected && performance.now() - from < 1500) id = requestAnimationFrame(go); else quit(); }; go(); };
+  const open = async (id, first) => { rouse(3000); wipe(); target = id; page = 0; await update(); if (first) await loaded(); const el = document.getElementById(`e-${id}`); if (el) { const block = el.offsetHeight > innerHeight * .8 ? 'start' : 'center'; if (first) land(el, block); else el.scrollIntoView({ block }); $('summary', el).focus({ preventScroll: true }); } else html.style.scrollBehavior = ''; };
   form.hidden = false; $('[type=reset]', form).hidden = true;
   alike.addEventListener('click', e => { if (e.target.closest('[data-down]')) win.scrollIntoView(); else if (e.target.closest('[data-all]')) { wipe(); target = ''; page = 0; update(); map.focus({ preventScroll: true }); } });
   let wait; form.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(() => { target = ''; page = 0; update(); }, 120); });

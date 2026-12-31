@@ -1,9 +1,9 @@
-// CYBER 页的动态：首屏动画的标签和时钟（画面由 src/cyber/stage.mjs 画）、四个模块的圆环和短片，还有下面功能卡里的小界面。小界面的画面只由时钟决定：每个元素在 HTML 里写明自己何时出现（见 src/cyber/ui.mjs），
+// CYBER 页的动态：首屏动画的标签和时钟（画面由 src/cyber/stage.mjs 画）、四个模块的圆环和录像，还有下面功能卡里的小界面。小界面的画面只由时钟决定：每个元素在 HTML 里写明自己何时出现（见 src/cyber/ui.mjs），
 // 这里按当前毫秒数把整个场景摆到位。所以暂停、切后台都不会乱。
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const all = (r, s) => [...r.querySelectorAll(s)];
 let held = false; const wake = new Set();
-// 暂停是整页一起停：首屏动画、短片、小界面共用一个开关，页面上的几个按钮跟着变
+// 暂停是整页一起停：首屏动画、录像、小界面共用一个开关，页面上的几个按钮跟着变
 const word = (b, off) => { b.querySelector('span').textContent = off ? b.dataset.off : b.dataset.on; b.classList.toggle('is-held', off); };
 const pause = x => { held = x; if (!still.matches) all(document, '.cy-hold').forEach(b => word(b, held)); wake.forEach(f => f()); };
 
@@ -108,19 +108,67 @@ function show(root) {
   jump(performance.getEntriesByType('navigation')[0]?.type !== 'navigate');
 }
 
-// 循环里的短片：进画面才下载和播放，播起来之前露着封面图。要求减少动态时不自动播，按钮由用户自己点
+// 循环里的录像：进画面才下载和播放，播起来之前露着封面图。要求减少动态时不自动播，按钮由用户自己点。
+// 手动翻页（点画面、点按钮、左右滑、方向键）：先把眼前的画面拍进画布盖在上面，新一页解出来了才掀开，所以没下载完也不会白屏或闪黑。暂停时停在那一页演完的样子，再播就从那一页开头走
 function clip(fig) {
-  const v = fig.querySelector('video'), btn = fig.querySelector('.cy-hold'), tall = matchMedia('(max-width: 820px)'); let seen = false, asked = false;
+  const q = s => fig.querySelector(s), shot = q('.cy-shot'), v = q('video'), img = q('img'), btn = q('.cy-hold'), next = q('.cy-next'), say = q('[aria-live]'), bars = all(fig, '.cy-pages i');
+  const nums = s => s.split(' ').map(Number), at = nums(v.dataset.at), rest = nums(v.dataset.rest), cover = nums(v.dataset.cover), n = at.length, tall = matchMedia('(max-width: 820px)');
+  const old = document.createElement('canvas'), edge = document.createElement('i'); old.hidden = true; edge.className = 'cy-edge'; shot.append(old, edge);
+  let seen = false, asked = false, page = -1, to = 0, turn = 0, parked = false, raf = 0, slow = 0, moves = []; // turn：正在翻，1 往后、-1 往前；parked：暂停时翻过来停着的
+  const live = () => (still.matches ? asked : !held);
+
+  const label = () => next.setAttribute('aria-label', next.dataset.say.replace('#', (page + 1) % n + 1));
+  const mark = (k, p = 1) => { // 现在第几页、这一页走了多少。按钮正聚焦时不跟着自动播放改名字，免得读屏软件一直念
+    if (k !== page) { page = k; bars.forEach((b, i) => b.classList.toggle('now', i === k)); if (document.activeElement !== next) label(); }
+    bars[k].style.setProperty('--p', p.toFixed(3));
+  };
+  const front = () => { parked = false; v.classList.remove('on'); mark(cover[+tall.matches]); }; // 露出封面图
+  const load = () => { const src = tall.matches ? v.dataset.tall : v.dataset.wide; if (v.getAttribute('src') !== src) { if (!turn) front(); v.preload = 'auto'; v.src = src; } };
+  const aim = () => { if (v.readyState) v.currentTime = to; };
   const run = () => {
-    if (!seen || document.hidden || (still.matches ? !asked : held)) return v.pause();
-    const src = tall.matches ? v.dataset.tall : v.dataset.wide; if (v.getAttribute('src') !== src) { v.classList.remove('on'); v.src = src; }
+    if (!seen || document.hidden || !live()) return v.pause();
+    load(); if (parked) { parked = false; to = at[page]; aim(); }
     v.play().catch(e => { if (e.name === 'NotAllowedError') still.matches ? 0 : pause(true); }); // 手机省电模式不许自动播放，留给用户自己点
   };
-  const reset = () => { asked = false; btn.hidden = false; word(btn, still.matches || held); if (still.matches) v.classList.remove('on'); run(); };
+  const tick = () => {
+    raf = 0; if (v.paused) return;
+    if (!turn) { const t = v.currentTime, end = v.duration || at[n - 1] + 2, k = at.findLastIndex(a => t >= a - .2); t > end - .2 ? mark(0, 0) : mark(k, Math.min(1, Math.max(0, (t - at[k]) / ((at[k + 1] ?? end) - at[k])))); } // 首尾也是淡入淡出，最后 0.2 秒已经是第一页
+    raf = requestAnimationFrame(tick);
+  };
+
+  const freeze = () => {
+    moves.forEach(m => m.cancel()); const src = v.classList.contains('on') ? v : img, b = shot.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    if (src === img && !img.naturalWidth) return; old.width = b.width * d; old.height = b.height * d; old.getContext('2d').drawImage(src, 0, 0, old.width, old.height); old.hidden = false;
+  };
+  const jump = (k, dir) => {
+    if (!turn) freeze(); turn = dir; k = (k + n) % n; parked = !live(); to = (parked ? rest : at)[k];
+    v.style.transition = 'none'; load(); mark(k, +parked); label(); say.textContent = say.dataset.say.replace('#', k + 1) + bars[k].dataset.name;
+    clearTimeout(slow); slow = setTimeout(() => fig.classList.add('wait'), 160); aim(); run();
+  };
+  const settle = () => { turn = 0; clearTimeout(slow); fig.classList.remove('wait'); };
+  const open = () => {
+    if (!turn || v.seeking) return; const on = turn > 0, o = { duration: 460, easing: 'cubic-bezier(.3, 0, .1, 1)' }; settle(); v.classList.add('on'); if (old.hidden) return; if (still.matches) { old.hidden = true; return; }
+    const m = moves = [old.animate({ clipPath: ['inset(0)', on ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)'] }, { ...o, fill: 'forwards' }), edge.animate({ transform: on ? ['translateX(100%)', 'translateX(0)'] : ['translateX(0)', 'translateX(100%)'], opacity: [1, 1, 0] }, o), v.animate({ transform: [`translateX(${on ? 3 : -3}%)`, 'none'] }, o)];
+    const end = () => { if (m === moves && !turn) old.hidden = true; }; m[0].finished.then(end, () => {}); setTimeout(end, 700); // 页面被挡住时动画会停，到点也要收走
+  };
+  v.addEventListener('loadedmetadata', () => { if (turn) aim(); });
+  v.addEventListener('seeked', () => { if (!turn) return; let done = false; const f = () => { if (!done) { done = true; open(); } }; v.requestVideoFrameCallback?.(f); setTimeout(f, 90); }); // 跳到了还要等这一帧真的画出来
+  v.addEventListener('playing', () => { v.classList.add('on'); raf ||= requestAnimationFrame(tick); });
+  v.addEventListener('error', () => { settle(); old.hidden = true; v.removeAttribute('src'); front(); }); // 没下载成：回到封面图，下次点再试
+
+  let x = null, y = 0, slid = false;
+  shot.addEventListener('pointerdown', e => { slid = false; x = e.pointerType === 'mouse' ? null : e.clientX; y = e.clientY; });
+  shot.addEventListener('pointerup', e => { if (x == null) return; const dx = e.clientX - x, dir = dx < 0 ? 1 : -1; x = null; if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(e.clientY - y) * 1.5) { slid = true; jump(page + dir, dir); } });
+  shot.addEventListener('click', () => { if (!slid) jump(page + 1, 1); slid = false; });
+  next.addEventListener('click', () => jump(page + 1, 1)); next.addEventListener('focus', label);
+  fig.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d && !e.altKey && !e.ctrlKey && !e.metaKey) { e.preventDefault(); jump(page + d, d); } });
+
+  const reset = () => { asked = false; btn.hidden = false; word(btn, still.matches || held); if (still.matches || page < 0) front(); run(); };
   btn.addEventListener('click', () => { if (!still.matches) return pause(!held); asked = !asked; word(btn, !asked); run(); });
-  v.addEventListener('playing', () => v.classList.add('on'));
-  still.addEventListener('change', reset); tall.addEventListener('change', run); document.addEventListener('visibilitychange', run); wake.add(run);
-  new IntersectionObserver(es => { seen = es.at(-1).isIntersecting; run(); }, { threshold: .35 }).observe(fig); reset();
+  tall.addEventListener('change', () => { settle(); old.hidden = true; if (v.hasAttribute('src')) { v.removeAttribute('src'); v.load(); } front(); run(); }); // 换了版式就换一个文件，从封面重新来
+  still.addEventListener('change', reset); document.addEventListener('visibilitychange', run); wake.add(run);
+  new IntersectionObserver(es => { seen = es.at(-1).isIntersecting; run(); }, { threshold: .35 }).observe(fig);
+  next.hidden = bars[0].parentElement.hidden = false; shot.classList.add('can'); reset();
 }
 
 // 四个模块的圆环：滚到哪一站，光就走到哪一段。减少动态时整圈亮着
