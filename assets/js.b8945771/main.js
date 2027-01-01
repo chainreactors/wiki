@@ -7,7 +7,7 @@ import { cy } from './cy.js';
 import { cg } from './cg.js';
 import { intel } from './intel.js';
 import { stone } from './stone.js';
-import { join } from './fission.js';
+import { join } from './meteor.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 

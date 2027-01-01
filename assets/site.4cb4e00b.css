@@ -583,7 +583,7 @@ html:has(.reel[open]) { overflow: hidden; }
 .bl-stage { position: sticky; z-index: 0; top: calc(var(--nav) + 77px); height: 0; pointer-events: none; }
 .bl-stage figure { position: absolute; right: 0; top: 0; width: min(58vw, 980px); height: calc(100svh - var(--nav) - 77px); display: grid; align-content: center; }
 .bl-stage img { grid-area: 1 / 1; width: 100%; translate: 7% 0; height: auto; opacity: 0; transition: opacity .7s ease; mask: linear-gradient(90deg, #0000 4%, #000 44%, #000 82%, #0000), linear-gradient(#0000, #000 16%, #000 84%, #0000); mask-composite: intersect; }
-.bl-stage img.on { opacity: 1; } .bl-stage figcaption { grid-area: 2 / 1; justify-self: end; max-width: 26em; min-height: 3.4em; margin-top: -2.2em; padding-right: max(var(--pad), calc((100vw - 1560px) / 2 + var(--pad))); font-size: 14px; line-height: 1.7; text-align: right; text-wrap: balance; color: #c3b3a5; opacity: 0; transition: opacity .5s; } .is-lit .bl-stage figcaption { opacity: 1; }
+.bl-stage img.on { opacity: 1; } .bl-stage figcaption { grid-area: 2 / 1; justify-self: end; max-width: 26em; min-height: 3.4em; margin-top: -2.2em; padding-right: max(var(--pad), calc((100vw - 1560px) / 2 + var(--pad))); font-size: 14px; line-height: 1.7; text-align: right; text-wrap: balance; color: #c3b3a5; opacity: 0; transition: opacity .5s; } .is-lit .bl-stage figcaption { opacity: 1; } .bl-stage figcaption:empty { visibility: hidden; }
 .bl-index { position: relative; z-index: 1; min-height: 64svh; padding-bottom: var(--gap); }
 .bl-lang { padding-top: 28px; margin-bottom: -20px; font-size: 15px; color: #b5a69a; }
 .bl-year { display: grid; grid-template-columns: clamp(150px, 17.4vw, 280px) minmax(0, 1fr); padding-top: clamp(52px, 6.4vw, 104px); } .bl-year[hidden] { display: none; }
@@ -670,8 +670,8 @@ html:has(.reel[open]) { overflow: hidden; }
 .jr-again[data-on] { opacity: 1; visibility: visible; } .jr-again:hover { color: #fff; }
 /* 没有脚本或没有 WebGL 时用一张静止画面 */
 .jr-hero.no-gl > canvas, .jr-hero.no-gl .jr-again { display: none; }
-.jr-hero.no-gl { background: url(/assets/covers/join.webp) right center / cover no-repeat; }
-.jr-still { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: right center; } .jr-still.is-soft { opacity: 0; transition: opacity .9s; } .jr-still.is-soft.on { opacity: 1; }
+.jr-hero.no-gl { background: url(/assets/covers/join.webp) 62% 50% / cover no-repeat; } @media (max-aspect-ratio: 1/1) { .jr-hero.no-gl { background-image: url(/assets/covers/join-tall.webp); background-position: 50% 100%; } }
+.jr-still { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; } @media (max-aspect-ratio: 1/1) { .jr-still { object-position: 50% 100%; } } .jr-still.is-soft { opacity: 0; transition: opacity .9s; } .jr-still.is-soft.on { opacity: 1; }
 
 .jr-about { padding-block: var(--gap); } .jr-about .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
 .jr-about h2 { grid-column: 1 / 6; } .jr-about-txt { grid-column: 6 / 13; padding-top: clamp(0px, 9vw, 150px); display: grid; gap: 28px; }
@@ -707,7 +707,6 @@ html:has(.reel[open]) { overflow: hidden; }
 .jr-mail { display: block; margin: clamp(56px, 7.5vw, 120px) 0 clamp(24px, 2.6vw, 40px); font-size: calc((min(100vw, 1560px) - 2 * var(--pad)) / 9.5); font-weight: 500; line-height: 1.1; letter-spacing: -.055em; white-space: nowrap; transition: color .3s; }
 
 @media (max-width: 959px) {
-  .jr-hero.no-gl { background-size: auto 62%; background-position: 78% 100%; } .jr-still { top: auto; height: 62%; object-position: 78% 100%; }
   .jr-about h2, .jr-about-txt, .jr-sign, .jr-creed ul, .jr-same h2, .jr-same p, .jr-talk > div, .jr-talk dl { grid-column: 1 / -1; }
   .jr-about-txt { padding-top: 32px; gap: 20px; } .jr-hero h1 { font-size: clamp(34px, 11vw, 76px); } :lang(en) .jr-hero h1 { font-size: clamp(30px, 9vw, 72px); } .jr-creed .jr-sign { font-size: clamp(120px, 34vw, 300px); margin-bottom: 20px; } :lang(en) .jr-creed .jr-sign { font-size: clamp(92px, 26vw, 220px); }
   .jr-cols { display: none; } .jr-role { row-gap: 18px; } .jr-role h4, .jr-role dl > div:nth-child(n), .jr-role a { grid-column: 1 / -1; grid-row: auto; } .jr-role h4 small { display: inline; margin-left: 10px; } .jr-role dt, .jr-role dd + dt.jr-plus { display: block; margin: 0; font-size: 15px; color: var(--sub); } .jr-role dd + dt.jr-plus { margin-top: 18px; } .jr-role a { justify-self: start; margin: 0; } .jr-role dl > div:nth-child(2) { margin: 0; }
