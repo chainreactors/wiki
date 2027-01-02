@@ -1,4 +1,5 @@
 // 首屏的地球和时间轴、大事件图、台账筛选。上半部分构建时也会用到，顶层不能碰 DOM
+import { months, FIRST } from './months.js';
 const ARROW = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M12.5 5.5 19 12l-6.5 6.5"/></svg>';
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const LV = ['critical', 'high', 'medium', 'low'];
@@ -70,7 +71,9 @@ export const dates = (list, w) => {
   return new Map(list.map(e => { const d = e.d[1], y = d.slice(0, 4); return [e.id, month(e) >= from ? [(y === now ? md : ymd)(d, w.lang), ''] : [year(y), w.lang === 'en' ? en(d, { day: 'numeric', month: 'short' }) : md(d, w.lang)]]; }));
 };
 // 最近几天的直接写在页面里：没脚本的时候看这份。有脚本时 cloud.js 先拿它排出头几屏，再等完整数据
-export const listing = (list, when, range, t, lang) => [...Map.groupBy(list, e => when.get(e.id)[0])].map(([head, l]) => `<h3>${head}</h3><ol>${l.map(e => { const [a, b] = range(e), k = (b - a) / 900, tail = when.get(e.id)[1]; return `<li class="in-t-${e.s}" style="--s:clamp(${a}px,${(a - 375 * k).toFixed(1)}px + ${(k * 100).toFixed(2)}vw,${b}px)"><a href="?e=${esc(e.id)}#ledger"><b${en(e)}>${title(short(e.n), lang)}</b> <i${en(e)}>${esc(e.m).replace(/(\d) (?=[\u4e00-\u9fff])/g, '$1\u00a0')}${tail && ` <time>${tail}</time>`}</i></a><noscript><p>${t('来源：', 'Source: ', '出典：')}${sources(e, t)}</p></noscript></li>`; }).join('')}</ol>`).join('');
+// 一个数：限定词和单位小，数本身大。金额和数量两种颜色，没坐实的暗一档。m 是 [限定词, 数, 单位, 标记]，见 tools/intel/harm.mjs 的 figures
+export const digits = ([a, b, c, k], more = '') => `<i class="in-num${k & 1 ? ' in-cash' : ''}${k & 2 ? ' in-dim' : ''}"${more}>${a && `<small>${esc(a)}</small>`}${esc(b)}${c && `<small>${esc(c)}</small>`}</i>`;
+export const listing = (list, when, range, t, lang) => [...Map.groupBy(list, e => when.get(e.id)[0])].map(([head, l]) => `<h3>${head}</h3><ol>${l.map(e => { const [a, b] = range(e), k = (b - a) / 900, tail = when.get(e.id)[1]; return `<li class="in-t-${e.s}${e.st === 'media' ? ' in-press' : ''}"${e.m.length ? ` data-m="${esc(JSON.stringify(e.m))}"` : ''} style="--s:clamp(${a}px,${(a - 375 * k).toFixed(1)}px + ${(k * 100).toFixed(2)}vw,${b}px)"><a href="?e=${esc(e.id)}#ledger"><b${en(e)}>${title(short(e.n), lang)}</b>${tail && ` <time>${tail}</time>`}${e.m.map(m => ` ${digits(m, en(e))}`).join('')}</a><noscript><p>${t('来源：', 'Source: ', '出典：')}${sources(e, t)}</p></noscript></li>`; }).join('')}</ol>`).join('');
 
 // 报错的信：标题和正文先填好，留两栏给对方写。没弹出邮件软件的，点完旁边会冒出复制的办法
 export const report = (e, w) => { const t = say(w.lang), name = short(e.n), entry = `${w.home}?e=${e.id}#ledger`; return { subject: t(`这条有误：${name}（${e.id}）`, `Error in an entry: ${name} (${e.id})`, `記録の誤り：${name}（${e.id}）`), body: t(`编号：${e.id}\n机构：${e.n}\n记录：${entry}\n\n哪里不对：\n\n\n能证明的链接：\n`, `ID: ${e.id}\nOrganisation: ${e.n}\nEntry: ${entry}\n\nWhat is wrong:\n\n\nLink that proves it:\n`, `ID：${e.id}\n組織名：${e.n}\n記録：${entry}\n\n誤っている点：\n\n\n根拠になるリンク：\n`) }; };
@@ -196,11 +199,11 @@ export function intel() {
   tabs.forEach((b, i) => { b.addEventListener('click', () => turn(b)); b.addEventListener('keydown', e => { const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key]; if (to == null) return; e.preventDefault(); turn(tabs[(to + tabs.length) % tabs.length], true); }); });
 
   // 名单：全部历史从新到旧，和选中哪一天无关。先拿页面里写好的最近几天接手，快走到底了再一段一段往后要。没接手成，就留着页面里那份
-  const ready = $$('.in-flow li', sky).map(li => { const [b, i] = ['b', 'i'].map(q => $(q, li)); return { id: new URL($('a', li).href).searchParams.get('e'), s: li.className.slice(5), n: b.textContent, ...(b.lang ? { en: 1 } : {}), m: [...i.childNodes].filter(x => x.nodeName !== 'TIME').map(x => x.textContent).join('').trim().replaceAll('\u00a0', ' '), h: li.parentNode.previousElementSibling.textContent, y: $('time', li)?.textContent ?? '', px: li.style.getPropertyValue('--s').match(/clamp\(([\d.]+)px.*,\s*([\d.]+)px\)/).slice(1).map(Number) }; });
+  const ready = $$('.in-flow li', sky).map(li => { const b = $('b', li); return { id: new URL($('a', li).href).searchParams.get('e'), s: li.className.match(/in-t-(\w+)/)[1], n: b.textContent, ...(b.lang ? { en: 1 } : {}), ...(li.classList.contains('in-press') ? { press: 1 } : {}), m: JSON.parse(li.dataset.m ?? '[]'), h: li.parentNode.previousElementSibling.textContent, y: $('time', li)?.textContent ?? '', px: li.style.getPropertyValue('--s').match(/clamp\(([\d.]+)px.*,\s*([\d.]+)px\)/).slice(1).map(Number) }; });
   sky.classList.add('in-soon', 'in-far');
   const up = Promise.all([import('./cloud.js'), phrase, ...[400, 500, 600].map(k => document.fonts.load(`${k} 20px Inter`).catch(() => {}))]).then(([m]) => {
     cloud = m.cloud(sky, {
-      list: ready, total: +sky.dataset.n, still, names: w.severity, cut, lost: br(LOST), again: AGAIN, end: t(`以上 ${num(+sky.dataset.n, 'zh')} 起`, `All ${num(+sky.dataset.n, 'en')}`, `以上、${num(+sky.dataset.n, 'ja')}件`), tail: t('后面的没加载出来', 'The rest did not load', '続きを読み込めませんでした'),
+      list: ready, total: +sky.dataset.n, still, names: w.severity, press: w.status.media, cut, lost: br(LOST), again: AGAIN, end: t(`以上 ${num(+sky.dataset.n, 'zh')} 起`, `All ${num(+sky.dataset.n, 'en')}`, `以上、${num(+sky.dataset.n, 'ja')}件`), tail: t('后面的没加载出来', 'The rest did not load', '続きを読み込めませんでした'),
       brief: e => br(brief(e, w, 'h3', true)), more: async (after, n) => (await store()).cloud(after, n), detail: record,
     });
     if (holdB.getAttribute('aria-pressed') === 'true') cloud.freeze(true);
@@ -333,19 +336,26 @@ export function intel() {
 
   // 历年大事件：点最近的一个方格，或用方向键按时间走。下面按国家或行业筛的时候，同类的亮着，别的暗下去，翻也只在亮着的里面翻
   const map = $('.in-map'), dots = $$('.in-dot', map).sort((a, b) => a.dataset.k - b.dataset.k), read = $('.in-read'), step = $('.in-step'), alike = $('.in-same'); let at = dots.findIndex(d => d.classList.contains('in-on')), pool = dots.map((_, i) => i), lit = '|';
+  const zoomer = $('.in-zoom'), yr = $('b', zoomer), ym = (d, en) => say(lang)(`${d.slice(0, 4)} 年 ${+d.slice(5, 7)} 月`, new Date(d).toLocaleDateString('en-GB', { ...en, month: 'short', timeZone: 'UTC' }), `${d.slice(0, 4)}年${+d.slice(5, 7)}月`);
+  const axis = months({ map, dots, lang, still, soft: s => br(title(s, lang)), stampYear: d => ym(d, { year: 'numeric' }), stampDay: d => lang === 'en' ? ym(d, { day: 'numeric' }) : md(d, lang) });
+  phrase?.then(() => axis.reword(), () => {});
   const mark = () => { const k = pool.indexOf(at) + 1; $('span', step).textContent = `${k} / ${pool.length}`; map.setAttribute('aria-valuemax', pool.length); map.setAttribute('aria-valuenow', k); }, walk = k => go(pool[clamp(k, pool.length - 1)]), here = () => pool.indexOf(at);
   const tales = new Map($$('.in-all article').map(x => [$('[data-open]', x).dataset.open, x])); // 每起的简介，下面“按年份列出”里都写着，不用另外要
-  const go = i => { if (i === at) return mark(); dots[at].classList.remove('in-on'); at = i; const d = dots[i]; d.classList.add('in-on'); mark(); map.setAttribute('aria-valuetext', d.dataset.name.replaceAll('\n', t('，', ', ', '、'))); const e = tales.get(d.dataset.id); if (e) read.innerHTML = e.innerHTML.replace(/<(\/?)h5/g, '<$1h4'); };
+  const go = i => { if (i === at) { axis.pick(i); sign(); return mark(); } dots[at].classList.remove('in-on'); at = i; const d = dots[i]; d.classList.add('in-on'); mark(); map.setAttribute('aria-valuetext', d.dataset.name.replaceAll('\n', t('，', ', ', '、'))); const e = tales.get(d.dataset.id); if (e) read.innerHTML = e.innerHTML.replace(/<(\/?)h6/g, '<$1h4'); axis.pick(i); sign(); };
+  // 年和月。换到哪年，就看那年亮着的里面最大的一起；那年没有就不换，图空着
+  const loft = k => parseFloat(dots[k].style.getPropertyValue('--y')) || 9, peak = l => l.toSorted((x, y) => loft(x) - loft(y) || y - x)[0];
+  const sign = () => { const on = axis.monthly; zoomer.classList.toggle('in-open', on); yr.textContent = on ? axis.year : ''; $$('[data-by]', zoomer).forEach(b => b.setAttribute('aria-pressed', !!b.dataset.by === on)); const [a, b] = $$('[data-yr]', zoomer); a.disabled = axis.year <= FIRST; b.disabled = axis.year >= axis.last; };
+  const toYear = (y, open) => { if (open) axis.zoom(true, y); else axis.turn(y); hide(); if (axis.of(at) !== axis.year) { const l = pool.filter(i => axis.of(i) === axis.year); if (l.length) go(peak(l)); } sign(); };
+  zoomer.hidden = false; sign(); zoomer.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.yr) toYear(axis.year + +b.dataset.yr); else if (!!b.dataset.by !== axis.monthly) { axis.zoom(!axis.monthly); hide(); sign(); } });
   const light = ({ c = '', i = '' }) => {
     const got = c || i ? dots.flatMap((d, k) => (!c || d.dataset.c === c) && (!i || d.dataset.i === i) ? [k] : []) : [], n = got.length; if (lit === `${c}|${i}`) return n; lit = `${c}|${i}`; pool = n ? got : dots.map((_, k) => k);
     const on = new Set(got.map(k => dots[k].dataset.id)); map.classList.toggle('in-some', n > 0); dots.forEach(d => d.classList.toggle('in-lit', on.has(d.dataset.id))); $$('.in-names span', map).forEach(x => x.classList.toggle('in-lit', on.has(x.dataset.of)));
-    const up = k => parseFloat(dots[k].style.getPropertyValue('--y')) || 9; if (pool.includes(at)) mark(); else go(got.toSorted((x, y) => up(x) - up(y) || y - x)[0]); alike.hidden = !n; if (n) $('span', alike).textContent = `${[c && w.country[c], i && w.industry[i]].filter(Boolean).join(t('，', ', ', '、'))}${t(`，${n} 起亮着`, `: ${n} lit`, `：${n}件を点灯中`)}`; return n;
+    if (pool.includes(at)) mark(); else go(peak(got)); alike.hidden = !n; if (n) $('span', alike).textContent = `${[c && w.country[c], i && w.industry[i]].filter(Boolean).join(t('，', ', ', '、'))}${t(`，${n} 起亮着`, `: ${n} lit`, `：${n}件を点灯中`)}`; return n;
   };
-  const near = (e, max) => { let best = -1, far = max; pool.forEach(i => { const d = dots[i], b = d.getBoundingClientRect(), k = Math.hypot(b.left + b.width / 2 - e.clientX, b.top + b.height / 2 - e.clientY); if (k < far) { far = k; best = i; } }); return best; };
-  const peek = d => { d.dataset.tip = d.dataset.name; over(d); delete d.dataset.tip; };
-  map.addEventListener('pointermove', e => { const i = e.pointerType === 'mouse' ? near(e, 28) : -1; if (i < 0) hide(); else peek(dots[i]); }); map.addEventListener('pointerleave', hide);
-  map.addEventListener('click', e => { const i = near(e, 60); if (i >= 0) go(i); });
-  map.addEventListener('keydown', e => { const k = here(), to = { ArrowRight: k + 1, ArrowUp: k + 1, ArrowLeft: k - 1, ArrowDown: k - 1, Home: 0, End: pool.length - 1 }[e.key]; if (to != null) { e.preventDefault(); walk(to); peek(dots[at]); } else if (e.key === 'Enter') $('[data-open]', read).click(); });
+  const near = (e, max) => axis.near(e.clientX, e.clientY, max, pool), peek = d => { d.dataset.tip = d.dataset.name; over(d); delete d.dataset.tip; };
+  map.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return hide(); const y = axis.axis(e.clientX, e.clientY), i = y ? -1 : near(e, 28); axis.glow(y); axis.point(i); if (i < 0) hide(); else peek(dots[i]); }); map.addEventListener('pointerleave', () => { axis.glow(0); axis.point(-1); hide(); }); addEventListener('scroll', () => axis.point(-1), { passive: true });
+  map.addEventListener('click', e => { const y = axis.axis(e.clientX, e.clientY); if (y) { axis.glow(0); axis.point(-1); return toYear(y, true); } const i = near(e, 60); if (i >= 0) go(i); });
+  map.addEventListener('keydown', e => { const k = here(), to = { ArrowRight: k + 1, ArrowUp: k + 1, ArrowLeft: k - 1, ArrowDown: k - 1, Home: 0, End: pool.length - 1 }[e.key], y = axis.monthly && { PageUp: -1, PageDown: 1 }[e.key]; if (to != null) { e.preventDefault(); walk(to); if (still || !axis.monthly) peek(dots[at]); else hide(); } else if (y) { e.preventDefault(); toYear(axis.year + y); } else if (e.key === 'Escape' && axis.monthly) { axis.zoom(false); hide(); sign(); } else if (e.key === 'Enter') $('[data-open]', read).click(); });
   step.hidden = false; step.addEventListener('click', e => { const b = e.target.closest('[data-step]'); if (b) walk(here() + +b.dataset.step); });
 
   // 台账

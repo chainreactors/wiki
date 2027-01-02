@@ -9,7 +9,7 @@ export default function file(src, w) {
   const breathe = () => new Promise(r => setTimeout(r)), parse = async text => { const rows = text.split('\n'), got = []; if (rows.length < 3) return JSON.parse(text).events; let from = performance.now(); for (const s of rows.slice(1, -1)) { got.push(JSON.parse(s.endsWith(',') ? s.slice(0, -1) : s)); if (performance.now() - from > 4) { await breathe(); from = performance.now(); } } return got; };
   const load = () => data ? Promise.resolve(data) : loading ??= fetch(src).then(async r => { if (!r.ok) throw r.status; return data = await parse(await r.text()); }).catch(e => { loading = null; throw e; });
   const hay = new WeakMap(), haystack = e => { let s = hay.get(e); if (!s) hay.set(e, s = [e.n, e.n2, e.x, w.country[e.c], w.industry[e.i], w.type[e.t], e.id, ...(e.v ?? []), ...(e.by ?? []), ...e.src.map(x => x[1])].join(' ').toLowerCase()); return s; }; // 搜的时候才拼
-  let wall; const lined = async () => { if (wall) return wall; const all = await load(), l = all.filter(e => e.st !== 'claimed' && !e.r).sort(fresh); await breathe(); const when = dates(l, w); return wall = l.map(e => ({ id: e.id, s: e.s, n: short(e.n), m: e.m, h: when.get(e.id)[0], y: when.get(e.id)[1], px: range(e), ...(e.en ? { en: 1 } : {}) })); };
+  let wall; const lined = async () => { if (wall) return wall; const all = await load(), l = all.filter(e => e.st !== 'claimed' && !e.r).sort(fresh); await breathe(); const when = dates(l, w); return wall = l.map(e => ({ id: e.id, s: e.s, n: short(e.n), m: e.m, h: when.get(e.id)[0], y: when.get(e.id)[1], px: range(e), ...(e.en ? { en: 1 } : {}), ...(e.st === 'media' ? { press: 1 } : {}) })); };
   return {
     pause: 120,
     warm: () => load().catch(() => {}), // 人像是要用了，先下着

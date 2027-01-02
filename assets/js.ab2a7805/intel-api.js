@@ -33,7 +33,7 @@ export default function api(base, w) {
     // 名单：after 是手头最后一条。num 是要多少条，不写由接口定
     async cloud(after, num) {
       const j = await ask('cloud', { after, ...(num ? { n: num } : {}) }); need(j && int(j.left) && Array.isArray(j.items) && (j.items.length || !j.left));
-      return { done: !j.left, list: j.items.map(([id, s, n, m, head, tail, lo, hi, en]) => { need([id, n, m, head, tail].every(str) && !/[<>&]/.test(head + tail) && int(s) && s >= 0 && s < 4 && lo > 0 && hi > 0); return { id, s: ['critical', 'high', 'medium', 'low'][s], n, m, h: head, y: tail, px: [lo, hi], ...(en ? { en: 1 } : {}) }; }) };
+      return { done: !j.left, list: j.items.map(([id, s, n, m, head, tail, lo, hi, mark = 0]) => { need([id, n, head, tail].every(str) && !/[<>&]/.test(head + tail) && int(mark) && Array.isArray(m) && m.every(x => Array.isArray(x) && x.slice(0, 3).every(str) && int(x[3])) && int(s) && s >= 0 && s < 4 && lo > 0 && hi > 0); return { id, s: ['critical', 'high', 'medium', 'low'][s], n, m, h: head, y: tail, px: [lo, hi], ...(mark & 1 ? { en: 1 } : {}), ...(mark & 2 ? { press: 1 } : {}) }; }) };
     },
   };
 }
