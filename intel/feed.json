@@ -6,12 +6,96 @@
  "language": "zh-CN",
  "items": [
   {
+   "id": "2027-01-01-southern-farm-bureau-life",
+   "url": "https://www.chainreactors.cn/intel/?e=2027-01-01-southern-farm-bureau-life#ledger",
+   "external_url": "https://sfblife.com/",
+   "title": "[重大] Southern Farm Bureau Life Insurance：方式未披露",
+   "content_text": "南方农场局人寿保险 12 月中旬发现可疑活动后停用保单持有人和代理人系统，12 月 28 日起分批恢复，公司称暂未发现客户个人信息泄露。机构已确认。来源：Southern Farm Bureau Life Insurance Company https://sfblife.com/；DysruptionHub https://dysruptionhub.com/southern-farm-bureau-life-cyber-incident/。2027-01-02 核对。",
+   "content_html": "<p>南方农场局人寿保险 12 月中旬发现可疑活动后停用保单持有人和代理人系统，12 月 28 日起分批恢复，公司称暂未发现客户个人信息泄露。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://sfblife.com/\" target=\"_blank\" rel=\"noopener nofollow\">Southern Farm Bureau Life Insurance Company</a></span>、<span><a href=\"https://dysruptionhub.com/southern-farm-bureau-life-cyber-incident/\" target=\"_blank\" rel=\"noopener nofollow\">DysruptionHub</a></span></span><span>2027-01-02 核对</span></p>",
+   "date_published": "2027-01-01T00:00:00+08:00",
+   "tags": [
+    "美国",
+    "金融",
+    "方式未披露"
+   ]
+  },
+  {
+   "id": "2027-01-01-chemist-warehouse",
+   "url": "https://www.chainreactors.cn/intel/?e=2027-01-01-chemist-warehouse#ledger",
+   "external_url": "https://www.itnews.com.au/news/chemist-warehouse-finds-breach-of-declined-payments-dataset-631300",
+   "title": "[较大] Chemist Warehouse：入侵窃取数据",
+   "content_text": "澳大利亚药妆连锁 Chemist Warehouse 确认约 4300 名澳新客户个人信息及部分银行卡数据在遭拒付交易记录中泄露，入侵于 12 月 29 日止住，官网停用。机构已确认。来源：iTnews https://www.itnews.com.au/news/chemist-warehouse-finds-breach-of-declined-payments-dataset-631300；1News https://www.1news.co.nz/2027/01/01/chemist-warehouse-website-offline-after-records-accessed/；news.com.au https://www.news.com.au/technology/online/hacking/until-further-notice-chemist-warehouse-pulls-website-offline-amid-cyber-security-concerns/news-story/a7ab04f3045503ec9686860afddc17aa；Otago Daily Times https://www.odt.co.nz/news/national/personal-details-accessed-in-chemist-warehouse-hack-fr6rq7wy。2027-01-02 核对。",
+   "content_html": "<p>澳大利亚药妆连锁 Chemist Warehouse 确认约 4300 名澳新客户个人信息及部分银行卡数据在遭拒付交易记录中泄露，入侵于 12 月 29 日止住，官网停用。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.itnews.com.au/news/chemist-warehouse-finds-breach-of-declined-payments-dataset-631300\" target=\"_blank\" rel=\"noopener nofollow\">iTnews</a></span>、<span><a href=\"https://www.1news.co.nz/2027/01/01/chemist-warehouse-website-offline-after-records-accessed/\" target=\"_blank\" rel=\"noopener nofollow\">1News</a></span>、<span><a href=\"https://www.news.com.au/technology/online/hacking/until-further-notice-chemist-warehouse-pulls-website-offline-amid-cyber-security-concerns/news-story/a7ab04f3045503ec9686860afddc17aa\" target=\"_blank\" rel=\"noopener nofollow\">news.com.au</a></span>、<span><a href=\"https://www.odt.co.nz/news/national/personal-details-accessed-in-chemist-warehouse-hack-fr6rq7wy\" target=\"_blank\" rel=\"noopener nofollow\">Otago Daily Times</a>（转自The New Zealand Herald）</span></span><span>2027-01-02 核对</span></p>",
+   "date_published": "2027-01-01T00:00:00+08:00",
+   "tags": [
+    "澳大利亚",
+    "零售与消费",
+    "入侵窃取数据"
+   ]
+  },
+  {
+   "id": "2027-01-01-seven-elec",
+   "url": "https://www.chainreactors.cn/intel/?e=2027-01-01-seven-elec#ledger",
+   "external_url": "https://www.dailysecu.com/news/articleView.html?idxno=210665",
+   "title": "[较大] Seven Elec（세븐일렉）：入侵窃取数据",
+   "content_text": "据데일리시큐报道，韩国 Seven Elec 健康管理服务 Health&You 遭入侵，健康测量记录、AI 教练对话及已注销会员信息外泄，人数规模未公布媒体报道。来源：데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210665。2027-01-02 核对。",
+   "content_html": "<p>据데일리시큐报道，韩国 Seven Elec 健康管理服务 Health&amp;You 遭入侵，健康测量记录、AI 教练对话及已注销会员信息外泄，人数规模未公布</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210665\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span>（只有这一个来源）</span><span>2027-01-02 核对</span></p>",
+   "date_published": "2027-01-01T00:00:00+08:00",
+   "tags": [
+    "韩国",
+    "医疗健康",
+    "入侵窃取数据"
+   ]
+  },
+  {
+   "id": "2027-01-01-xchanging-italy",
+   "url": "https://www.chainreactors.cn/intel/?e=2027-01-01-xchanging-italy#ledger",
+   "external_url": "https://www.boannews.com/news/articleView.html?idxno=148373",
+   "title": "[较大] Xchanging Italy（DXC Technology 旗下）：入侵窃取数据",
+   "content_text": "据报，Saxo SIM 称其供应商 Xchanging Italy 发生个人信息泄露，部分客户住址与社保号外泄，意大利隐私监管机构正在调查。媒体报道。来源：Boannews https://www.boannews.com/news/articleView.html?idxno=148373。2027-01-02 核对。",
+   "content_html": "<p>据报，Saxo SIM 称其供应商 Xchanging Italy 发生个人信息泄露，部分客户住址与社保号外泄，意大利隐私监管机构正在调查。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://www.boannews.com/news/articleView.html?idxno=148373\" target=\"_blank\" rel=\"noopener nofollow\">Boannews</a></span>（只有这一个来源）</span><span>2027-01-02 核对</span></p>",
+   "date_published": "2027-01-01T00:00:00+08:00",
+   "tags": [
+    "意大利",
+    "互联网与科技",
+    "入侵窃取数据"
+   ]
+  },
+  {
+   "id": "2027-01-01-mycar",
+   "url": "https://www.chainreactors.cn/intel/?e=2027-01-01-mycar#ledger",
+   "external_url": "https://www.itnews.com.au/news/chemist-warehouse-finds-breach-of-declined-payments-dataset-631300",
+   "title": "[一般] myCar Tyre & Auto：入侵窃取数据",
+   "content_text": "据 iTnews 报道，澳大利亚汽车服务连锁 myCar 的网站和预约平台遭未授权访问，部分客户姓名、联系方式及部分支付卡信息可能泄露，调查仍在进行。媒体报道。来源：iTnews https://www.itnews.com.au/news/chemist-warehouse-finds-breach-of-declined-payments-dataset-631300。2027-01-02 核对。",
+   "content_html": "<p>据 iTnews 报道，澳大利亚汽车服务连锁 myCar 的网站和预约平台遭未授权访问，部分客户姓名、联系方式及部分支付卡信息可能泄露，调查仍在进行。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://www.itnews.com.au/news/chemist-warehouse-finds-breach-of-declined-payments-dataset-631300\" target=\"_blank\" rel=\"noopener nofollow\">iTnews</a></span>（只有这一个来源）</span><span>2027-01-02 核对</span></p>",
+   "date_published": "2027-01-01T00:00:00+08:00",
+   "tags": [
+    "澳大利亚",
+    "零售与消费",
+    "入侵窃取数据"
+   ]
+  },
+  {
+   "id": "2027-01-01-plaud",
+   "url": "https://www.chainreactors.cn/intel/?e=2027-01-01-plaud#ledger",
+   "external_url": "https://www.clubic.com/actualite-646411-plaud-le-roi-de-la-prise-de-notes-assiste-par-ia-s-est-pirater-de-nombreuses-donnees.html",
+   "title": "[一般] Plaud：入侵窃取数据",
+   "content_text": "据 Clubic 报道，AI 录音设备厂商 Plaud 称 12 月 15 日发现其 AWS 云存储局部遭未授权访问，部分用户个人数据受影响，人数未披露，公司称已处置并提供补偿媒体报道。来源：Clubic https://www.clubic.com/actualite-646411-plaud-le-roi-de-la-prise-de-notes-assiste-par-ia-s-est-pirater-de-nombreuses-donnees.html。2027-01-02 核对。",
+   "content_html": "<p>据 Clubic 报道，AI 录音设备厂商 Plaud 称 12 月 15 日发现其 AWS 云存储局部遭未授权访问，部分用户个人数据受影响，人数未披露，公司称已处置并提供补偿</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://www.clubic.com/actualite-646411-plaud-le-roi-de-la-prise-de-notes-assiste-par-ia-s-est-pirater-de-nombreuses-donnees.html\" target=\"_blank\" rel=\"noopener nofollow\">Clubic</a></span>（只有这一个来源）</span><span>2027-01-02 核对</span></p>",
+   "date_published": "2027-01-01T00:00:00+08:00",
+   "tags": [
+    "美国",
+    "互联网与科技",
+    "入侵窃取数据"
+   ]
+  },
+  {
    "id": "2026-12-31-france-titres",
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-31-france-titres#ledger",
    "external_url": "https://www.clubic.com/actualite-646339-cyberattaques-impots-cadastre-permis-de-conduire-services-publics-fermes.html",
    "title": "[重大] France Titres：方式未披露",
-   "content_text": "据 Clubic、BFMTV 报道，内政部称证件机构 France Titres 遭入侵，全部线上服务停用，车辆登记暂停至 1 月 3 日，个人数据可能泄露。媒体报道。来源：Clubic https://www.clubic.com/actualite-646339-cyberattaques-impots-cadastre-permis-de-conduire-services-publics-fermes.html；BFMTV https://www.bfmtv.com/tech/cybersecurite/nous-avons-eu-une-intrusion-dans-le-systeme-de-france-titres-le-site-de-traitement-des-permis-de-conduire-suspendu-preventivement-apres-une-suspicion-de-cyberattaque_AD-202612310225.html。2027-01-01 核对。",
-   "content_html": "<p>据 Clubic、BFMTV 报道，内政部称证件机构 France Titres 遭入侵，全部线上服务停用，车辆登记暂停至 1 月 3 日，个人数据可能泄露。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://www.clubic.com/actualite-646339-cyberattaques-impots-cadastre-permis-de-conduire-services-publics-fermes.html\" target=\"_blank\" rel=\"noopener nofollow\">Clubic</a></span>、<span><a href=\"https://www.bfmtv.com/tech/cybersecurite/nous-avons-eu-une-intrusion-dans-le-systeme-de-france-titres-le-site-de-traitement-des-permis-de-conduire-suspendu-preventivement-apres-une-suspicion-de-cyberattaque_AD-202612310225.html\" target=\"_blank\" rel=\"noopener nofollow\">BFMTV</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "据法国媒体报道，法国证件机构遭入侵，个人数据可能外泄，内政部公开网站停用三天；黑客 OxRuby 声称窃取 1.204 亿条记录，官方称受害人数待查。媒体报道。来源：Clubic https://www.clubic.com/actualite-646339-cyberattaques-impots-cadastre-permis-de-conduire-services-publics-fermes.html；BFMTV https://www.bfmtv.com/tech/cybersecurite/nous-avons-eu-une-intrusion-dans-le-systeme-de-france-titres-le-site-de-traitement-des-permis-de-conduire-suspendu-preventivement-apres-une-suspicion-de-cyberattaque_AD-202612310225.html；franceinfo https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-ministere-de-l-interieur-confirme-que-des-donnees-a-caractere-personnel-ont-pu-etre-derobees-apres-la-cyberattaque-de-france-titres_8351525.html；Clubic https://www.clubic.com/actualite-646414-france-titres-ants-piratage-permis-carte-grise-passeport-sites-fermes-trois-jours.html。2027-01-02 核对。",
+   "content_html": "<p>据法国媒体报道，法国证件机构遭入侵，个人数据可能外泄，内政部公开网站停用三天；黑客 OxRuby 声称窃取 1.204 亿条记录，官方称受害人数待查。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://www.clubic.com/actualite-646339-cyberattaques-impots-cadastre-permis-de-conduire-services-publics-fermes.html\" target=\"_blank\" rel=\"noopener nofollow\">Clubic</a></span>、<span><a href=\"https://www.bfmtv.com/tech/cybersecurite/nous-avons-eu-une-intrusion-dans-le-systeme-de-france-titres-le-site-de-traitement-des-permis-de-conduire-suspendu-preventivement-apres-une-suspicion-de-cyberattaque_AD-202612310225.html\" target=\"_blank\" rel=\"noopener nofollow\">BFMTV</a></span>、<span><a href=\"https://www.franceinfo.fr/internet/securite-sur-internet/cyberattaques/le-ministere-de-l-interieur-confirme-que-des-donnees-a-caractere-personnel-ont-pu-etre-derobees-apres-la-cyberattaque-de-france-titres_8351525.html\" target=\"_blank\" rel=\"noopener nofollow\">franceinfo</a></span>、<span><a href=\"https://www.clubic.com/actualite-646414-france-titres-ants-piratage-permis-carte-grise-passeport-sites-fermes-trois-jours.html\" target=\"_blank\" rel=\"noopener nofollow\">Clubic</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-31T00:00:00+08:00",
    "tags": [
     "法国",
@@ -24,8 +108,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-31-auckland-airport-collection-point#ledger",
    "external_url": "https://www.1news.co.nz/2026/12/31/auckland-airports-the-collection-point-hit-by-customer-data-breach/",
    "title": "[较大] 奥克兰机场：入侵窃取数据",
-   "content_text": "奥克兰机场证实，其购物平台 The Collection Point 遭未授权账号入侵，9400 名顾客的姓名、护照或驾照号等资料可能泄露，已通知受影响者。机构已确认。来源：1News https://www.1news.co.nz/2026/12/31/auckland-airports-the-collection-point-hit-by-customer-data-breach/。2027-01-01 核对。",
-   "content_html": "<p>奥克兰机场证实，其购物平台 The Collection Point 遭未授权账号入侵，9400 名顾客的姓名、护照或驾照号等资料可能泄露，已通知受影响者。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.1news.co.nz/2026/12/31/auckland-airports-the-collection-point-hit-by-customer-data-breach/\" target=\"_blank\" rel=\"noopener nofollow\">1News</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "奥克兰机场证实，其购物平台 The Collection Point 遭未授权账号入侵，9400 名顾客的姓名、护照或驾照号等资料可能泄露，已通知受影响者。机构已确认。来源：1News https://www.1news.co.nz/2026/12/31/auckland-airports-the-collection-point-hit-by-customer-data-breach/。2027-01-02 核对。",
+   "content_html": "<p>奥克兰机场证实，其购物平台 The Collection Point 遭未授权账号入侵，9400 名顾客的姓名、护照或驾照号等资料可能泄露，已通知受影响者。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.1news.co.nz/2026/12/31/auckland-airports-the-collection-point-hit-by-customer-data-breach/\" target=\"_blank\" rel=\"noopener nofollow\">1News</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-31T00:00:00+08:00",
    "tags": [
     "新西兰",
@@ -38,8 +122,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-31-cheoeum-soft#ledger",
    "external_url": "https://www.ff14.co.kr/news/notice/view/3189?page=1",
    "title": "[较大] 처음소프트：入侵窃取数据",
-   "content_text": "韩国最终幻想 14 运营商亚拓士称，受托代发邮件的처음소프트系统遭外部非法访问，玩家邮箱与账号名可能泄露，人数未公布，邮件服务一度暂停，仍在调查。机构已确认。来源：파이널판타지14 https://www.ff14.co.kr/news/notice/view/3189?page=1；콕스뉴스 https://www.coxnews.co.kr/news/articleView.html?idxno=7692。2027-01-01 核对。",
-   "content_html": "<p>韩国最终幻想 14 运营商亚拓士称，受托代发邮件的처음소프트系统遭外部非法访问，玩家邮箱与账号名可能泄露，人数未公布，邮件服务一度暂停，仍在调查。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.ff14.co.kr/news/notice/view/3189?page=1\" target=\"_blank\" rel=\"noopener nofollow\">파이널판타지14</a></span>、<span><a href=\"https://www.coxnews.co.kr/news/articleView.html?idxno=7692\" target=\"_blank\" rel=\"noopener nofollow\">콕스뉴스</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "韩国最终幻想 14 运营商亚拓士称，受托代发邮件的처음소프트系统遭外部非法访问，玩家邮箱与账号名可能泄露，人数未公布，邮件服务一度暂停，仍在调查。机构已确认。来源：파이널판타지14 https://www.ff14.co.kr/news/notice/view/3189?page=1；콕스뉴스 https://www.coxnews.co.kr/news/articleView.html?idxno=7692。2027-01-02 核对。",
+   "content_html": "<p>韩国最终幻想 14 运营商亚拓士称，受托代发邮件的처음소프트系统遭外部非法访问，玩家邮箱与账号名可能泄露，人数未公布，邮件服务一度暂停，仍在调查。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.ff14.co.kr/news/notice/view/3189?page=1\" target=\"_blank\" rel=\"noopener nofollow\">파이널판타지14</a></span>、<span><a href=\"https://www.coxnews.co.kr/news/articleView.html?idxno=7692\" target=\"_blank\" rel=\"noopener nofollow\">콕스뉴스</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-31T00:00:00+08:00",
    "tags": [
     "韩国",
@@ -52,8 +136,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-31-france-titres-driving-licence#ledger",
    "external_url": "https://www.security.nl/posting/968148/Franse+minister+meldt+hack+van+rijbewijzensysteem%3A+%27Geen+gegevens+gestolen%27",
    "title": "[较大] 法国证件局（France Titres）：方式未披露",
-   "content_text": "据媒体报道，法国证件局驾照办理系统遭入侵，内政部长称已下线核查、未发现数据被窃，恢复时间未定。媒体报道。来源：Security.NL https://www.security.nl/posting/968148/Franse+minister+meldt+hack+van+rijbewijzensysteem%3A+%27Geen+gegevens+gestolen%27；BFMTV https://www.bfmtv.com/politique/video-cyberattaque-contre-france-titres-immediatement-nous-avons-suspendu-ce-service-le-temps-de-proceder-aux-verifications-necessaires-annonce-laurent-nunez-ministre-de-l-interieur_VN-202612310197.html。2027-01-01 核对。",
-   "content_html": "<p>据媒体报道，法国证件局驾照办理系统遭入侵，内政部长称已下线核查、未发现数据被窃，恢复时间未定。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://www.security.nl/posting/968148/Franse+minister+meldt+hack+van+rijbewijzensysteem%3A+%27Geen+gegevens+gestolen%27\" target=\"_blank\" rel=\"noopener nofollow\">Security.NL</a></span>、<span><a href=\"https://www.bfmtv.com/politique/video-cyberattaque-contre-france-titres-immediatement-nous-avons-suspendu-ce-service-le-temps-de-proceder-aux-verifications-necessaires-annonce-laurent-nunez-ministre-de-l-interieur_VN-202612310197.html\" target=\"_blank\" rel=\"noopener nofollow\">BFMTV</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "据媒体报道，法国证件局驾照办理系统遭入侵，内政部长称已下线核查、未发现数据被窃，恢复时间未定。媒体报道。来源：Security.NL https://www.security.nl/posting/968148/Franse+minister+meldt+hack+van+rijbewijzensysteem%3A+%27Geen+gegevens+gestolen%27；BFMTV https://www.bfmtv.com/politique/video-cyberattaque-contre-france-titres-immediatement-nous-avons-suspendu-ce-service-le-temps-de-proceder-aux-verifications-necessaires-annonce-laurent-nunez-ministre-de-l-interieur_VN-202612310197.html。2027-01-02 核对。",
+   "content_html": "<p>据媒体报道，法国证件局驾照办理系统遭入侵，内政部长称已下线核查、未发现数据被窃，恢复时间未定。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://www.security.nl/posting/968148/Franse+minister+meldt+hack+van+rijbewijzensysteem%3A+%27Geen+gegevens+gestolen%27\" target=\"_blank\" rel=\"noopener nofollow\">Security.NL</a></span>、<span><a href=\"https://www.bfmtv.com/politique/video-cyberattaque-contre-france-titres-immediatement-nous-avons-suspendu-ce-service-le-temps-de-proceder-aux-verifications-necessaires-annonce-laurent-nunez-ministre-de-l-interieur_VN-202612310197.html\" target=\"_blank\" rel=\"noopener nofollow\">BFMTV</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-31T00:00:00+08:00",
    "tags": [
     "法国",
@@ -66,8 +150,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-31-goudwisselkantoor#ledger",
    "external_url": "https://www.security.nl/posting/968134/Datalek+Goudwisselkantoor+raakt+gegevens+van+tienduizenden+klanten",
    "title": "[较大] Goudwisselkantoor：入侵窃取数据",
-   "content_text": "荷兰黄金外币兑换连锁 Goudwisselkantoor 称遭 IT 安全事件，数万荷兰、比利时、德国客户的姓名、地址和订单数据泄露，服务曾短暂中断。机构已确认。来源：Security.NL https://www.security.nl/posting/968134/Datalek+Goudwisselkantoor+raakt+gegevens+van+tienduizenden+klanten。2027-01-01 核对。",
-   "content_html": "<p>荷兰黄金外币兑换连锁 Goudwisselkantoor 称遭 IT 安全事件，数万荷兰、比利时、德国客户的姓名、地址和订单数据泄露，服务曾短暂中断。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.security.nl/posting/968134/Datalek+Goudwisselkantoor+raakt+gegevens+van+tienduizenden+klanten\" target=\"_blank\" rel=\"noopener nofollow\">Security.NL</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "荷兰黄金外币兑换连锁 Goudwisselkantoor 称遭 IT 安全事件，数万荷兰、比利时、德国客户的姓名、地址和订单数据泄露，服务曾短暂中断。机构已确认。来源：Security.NL https://www.security.nl/posting/968134/Datalek+Goudwisselkantoor+raakt+gegevens+van+tienduizenden+klanten。2027-01-02 核对。",
+   "content_html": "<p>荷兰黄金外币兑换连锁 Goudwisselkantoor 称遭 IT 安全事件，数万荷兰、比利时、德国客户的姓名、地址和订单数据泄露，服务曾短暂中断。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.security.nl/posting/968134/Datalek+Goudwisselkantoor+raakt+gegevens+van+tienduizenden+klanten\" target=\"_blank\" rel=\"noopener nofollow\">Security.NL</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-31T00:00:00+08:00",
    "tags": [
     "荷兰",
@@ -80,8 +164,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-31-hkpf-recruit#ledger",
    "external_url": "https://www.info.gov.hk/gia/general/202612/31/P2026123100709.htm",
    "title": "[较大] 香港警务处：账号冒用",
-   "content_text": "香港警方发现「香港警察招募 App」约 540 个账户遭未经授权登入，已即时暂停该 App 运作，网络安全及科技罪案调查科正调查。监管或官方通报。来源：香港特區政府新聞公報 https://www.info.gov.hk/gia/general/202612/31/P2026123100709.htm；香港電台 https://news.rthk.hk/rthk/ch/component/k2/1883587-20261231.htm。2027-01-01 核对。",
-   "content_html": "<p>香港警方发现「香港警察招募 App」约 540 个账户遭未经授权登入，已即时暂停该 App 运作，网络安全及科技罪案调查科正调查。</p><p class=\"in-cite\"><span class=\"in-st\">监管或官方通报</span><span>来源：<span><a href=\"https://www.info.gov.hk/gia/general/202612/31/P2026123100709.htm\" target=\"_blank\" rel=\"noopener nofollow\">香港特區政府新聞公報</a></span>、<span><a href=\"https://news.rthk.hk/rthk/ch/component/k2/1883587-20261231.htm\" target=\"_blank\" rel=\"noopener nofollow\">香港電台</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "香港警方发现「香港警察招募 App」约 540 个账户遭未经授权登入，已即时暂停该 App 运作，网络安全及科技罪案调查科正调查。监管或官方通报。来源：香港特區政府新聞公報 https://www.info.gov.hk/gia/general/202612/31/P2026123100709.htm；香港電台 https://news.rthk.hk/rthk/ch/component/k2/1883587-20261231.htm。2027-01-02 核对。",
+   "content_html": "<p>香港警方发现「香港警察招募 App」约 540 个账户遭未经授权登入，已即时暂停该 App 运作，网络安全及科技罪案调查科正调查。</p><p class=\"in-cite\"><span class=\"in-st\">监管或官方通报</span><span>来源：<span><a href=\"https://www.info.gov.hk/gia/general/202612/31/P2026123100709.htm\" target=\"_blank\" rel=\"noopener nofollow\">香港特區政府新聞公報</a></span>、<span><a href=\"https://news.rthk.hk/rthk/ch/component/k2/1883587-20261231.htm\" target=\"_blank\" rel=\"noopener nofollow\">香港電台</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-31T00:00:00+08:00",
    "tags": [
     "中国香港",
@@ -94,8 +178,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-31-hy-korea-yakult#ledger",
    "external_url": "https://www.coxnews.co.kr/news/articleView.html?idxno=7690",
    "title": "[较大] hy（原韩国养乐多）：入侵窃取数据",
-   "content_text": "hy（原韩国养乐多）称电子签名系统遭外部非法访问，约 2.4 万名员工及配送经理个人信息泄露，公司已封锁访问路径并通报 KISA。机构已确认。来源：콕스뉴스 https://www.coxnews.co.kr/news/articleView.html?idxno=7690；연합뉴스 https://www.yna.co.kr/view/AKR20261231146551030。2027-01-01 核对。",
-   "content_html": "<p>hy（原韩国养乐多）称电子签名系统遭外部非法访问，约 2.4 万名员工及配送经理个人信息泄露，公司已封锁访问路径并通报 KISA。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.coxnews.co.kr/news/articleView.html?idxno=7690\" target=\"_blank\" rel=\"noopener nofollow\">콕스뉴스</a></span>、<span><a href=\"https://www.yna.co.kr/view/AKR20261231146551030\" target=\"_blank\" rel=\"noopener nofollow\">연합뉴스</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "hy（原韩国养乐多）称电子签名系统遭外部非法访问，约 2.4 万名员工及配送经理个人信息泄露，公司已封锁访问路径并通报 KISA。机构已确认。来源：콕스뉴스 https://www.coxnews.co.kr/news/articleView.html?idxno=7690；연합뉴스 https://www.yna.co.kr/view/AKR20261231146551030。2027-01-02 核对。",
+   "content_html": "<p>hy（原韩国养乐多）称电子签名系统遭外部非法访问，约 2.4 万名员工及配送经理个人信息泄露，公司已封锁访问路径并通报 KISA。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.coxnews.co.kr/news/articleView.html?idxno=7690\" target=\"_blank\" rel=\"noopener nofollow\">콕스뉴스</a></span>、<span><a href=\"https://www.yna.co.kr/view/AKR20261231146551030\" target=\"_blank\" rel=\"noopener nofollow\">연합뉴스</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-31T00:00:00+08:00",
    "tags": [
     "韩国",
@@ -108,12 +192,26 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-31-kfc-korea#ledger",
    "external_url": "https://www.yna.co.kr/view/AKR20261231146500030",
    "title": "[较大] KFC 韩国：入侵窃取数据",
-   "content_text": "KFC 韩国 12 月 26 至 28 日遭外部人员用账号侵入内部协同办公系统，在职及离职员工薪资、银行账号、部分住民登录号码外泄，人数未公布，公司已向 KISA 申报。机构已确认。来源：연합뉴스 https://www.yna.co.kr/view/AKR20261231146500030；보안뉴스 https://www.boannews.com/news/articleView.html?idxno=148383；데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210636；콕스뉴스 https://www.coxnews.co.kr/news/articleView.html?idxno=7691。2027-01-01 核对。",
-   "content_html": "<p>KFC 韩国 12 月 26 至 28 日遭外部人员用账号侵入内部协同办公系统，在职及离职员工薪资、银行账号、部分住民登录号码外泄，人数未公布，公司已向 KISA 申报。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.yna.co.kr/view/AKR20261231146500030\" target=\"_blank\" rel=\"noopener nofollow\">연합뉴스</a></span>、<span><a href=\"https://www.boannews.com/news/articleView.html?idxno=148383\" target=\"_blank\" rel=\"noopener nofollow\">보안뉴스</a></span>、<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210636\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span>、<span><a href=\"https://www.coxnews.co.kr/news/articleView.html?idxno=7691\" target=\"_blank\" rel=\"noopener nofollow\">콕스뉴스</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "KFC 韩国 12 月 26 至 28 日遭外部人员用账号侵入内部协同办公系统，在职及离职员工薪资、银行账号、部分住民登录号码外泄，人数未公布，公司已向 KISA 申报。机构已确认。来源：연합뉴스 https://www.yna.co.kr/view/AKR20261231146500030；보안뉴스 https://www.boannews.com/news/articleView.html?idxno=148383；데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210636；콕스뉴스 https://www.coxnews.co.kr/news/articleView.html?idxno=7691。2027-01-02 核对。",
+   "content_html": "<p>KFC 韩国 12 月 26 至 28 日遭外部人员用账号侵入内部协同办公系统，在职及离职员工薪资、银行账号、部分住民登录号码外泄，人数未公布，公司已向 KISA 申报。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.yna.co.kr/view/AKR20261231146500030\" target=\"_blank\" rel=\"noopener nofollow\">연합뉴스</a></span>、<span><a href=\"https://www.boannews.com/news/articleView.html?idxno=148383\" target=\"_blank\" rel=\"noopener nofollow\">보안뉴스</a></span>、<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210636\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span>、<span><a href=\"https://www.coxnews.co.kr/news/articleView.html?idxno=7691\" target=\"_blank\" rel=\"noopener nofollow\">콕스뉴스</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-31T00:00:00+08:00",
    "tags": [
     "韩国",
     "食品与农业",
+    "入侵窃取数据"
+   ]
+  },
+  {
+   "id": "2026-12-31-nurim-center",
+   "url": "https://www.chainreactors.cn/intel/?e=2026-12-31-nurim-center#ledger",
+   "external_url": "https://www.boannews.com/news/articleView.html?idxno=148388",
+   "title": "[较大] 京畿道残疾人福利综合支援中心（努林中心）：入侵窃取数据",
+   "content_text": "京畿道残疾人机会收入服务三度遭外部人员异常访问，1 万 5888 名会员的残疾类型、账户和健康等资料外泄，运营方努林中心 12 月 31 日通知会员。机构已确认。来源：보안뉴스 https://www.boannews.com/news/articleView.html?idxno=148388；누림경기도장애인복지종합지원센터 https://www.ggnurim.or.kr/。2027-01-02 核对。",
+   "content_html": "<p>京畿道残疾人机会收入服务三度遭外部人员异常访问，1 万 5888 名会员的残疾类型、账户和健康等资料外泄，运营方努林中心 12 月 31 日通知会员。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.boannews.com/news/articleView.html?idxno=148388\" target=\"_blank\" rel=\"noopener nofollow\">보안뉴스</a></span>、<span><a href=\"https://www.ggnurim.or.kr/\" target=\"_blank\" rel=\"noopener nofollow\">누림경기도장애인복지종합지원센터</a></span></span><span>2027-01-02 核对</span></p>",
+   "date_published": "2026-12-31T00:00:00+08:00",
+   "tags": [
+    "韩国",
+    "政府与公共机构",
     "入侵窃取数据"
    ]
   },
@@ -132,12 +230,26 @@
    ]
   },
   {
+   "id": "2026-12-31-virginia-state-government",
+   "url": "https://www.chainreactors.cn/intel/?e=2026-12-31-virginia-state-government#ledger",
+   "external_url": "https://www.governor.virginia.gov/media/governorvirginiagov/governor-of-virginia/pdf/eo/eo-27-declaration-of-a-state-of-emergency-due-to-escalating-cyber-threats.pdf",
+   "title": "[较大] 弗吉尼亚州政府：方式未披露",
+   "content_text": "弗吉尼亚州多个政府机构 12 月 24 至 25 日遭网络攻击，社会服务部福利申领系统 CommonHelp 等受影响，州长 12 月 31 日宣布紧急状态并动员国民警卫队，影响仍在核实。监管或官方通报。来源：Office of the Governor of Virginia https://www.governor.virginia.gov/media/governorvirginiagov/governor-of-virginia/pdf/eo/eo-27-declaration-of-a-state-of-emergency-due-to-escalating-cyber-threats.pdf；Virginia Department of Social Services https://www.dss.virginia.gov/；데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210661；콕스뉴스 https://www.coxnews.co.kr/news/articleView.html?idxno=7701。2027-01-02 核对。",
+   "content_html": "<p>弗吉尼亚州多个政府机构 12 月 24 至 25 日遭网络攻击，社会服务部福利申领系统 CommonHelp 等受影响，州长 12 月 31 日宣布紧急状态并动员国民警卫队，影响仍在核实。</p><p class=\"in-cite\"><span class=\"in-st\">监管或官方通报</span><span>来源：<span><a href=\"https://www.governor.virginia.gov/media/governorvirginiagov/governor-of-virginia/pdf/eo/eo-27-declaration-of-a-state-of-emergency-due-to-escalating-cyber-threats.pdf\" target=\"_blank\" rel=\"noopener nofollow\">Office of the Governor of Virginia</a></span>、<span><a href=\"https://www.dss.virginia.gov/\" target=\"_blank\" rel=\"noopener nofollow\">Virginia Department of Social Services</a></span>、<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210661\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span>、<span><a href=\"https://www.coxnews.co.kr/news/articleView.html?idxno=7701\" target=\"_blank\" rel=\"noopener nofollow\">콕스뉴스</a></span></span><span>2027-01-02 核对</span></p>",
+   "date_published": "2026-12-31T00:00:00+08:00",
+   "tags": [
+    "美国",
+    "政府与公共机构",
+    "方式未披露"
+   ]
+  },
+  {
    "id": "2026-12-31-bdan",
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-31-bdan#ledger",
    "external_url": "https://www.dailysecu.com/news/articleView.html?idxno=210653",
    "title": "[一般] Bdan（비단）：入侵窃取数据",
-   "content_text": "据韩国媒体报道，数字商品交易平台 Bdan 称疑似遭外部非法入侵，客户账号及资产信息可能泄露，规模仍在调查。媒体报道。来源：데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210653。2027-01-01 核对。",
-   "content_html": "<p>据韩国媒体报道，数字商品交易平台 Bdan 称疑似遭外部非法入侵，客户账号及资产信息可能泄露，规模仍在调查。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210653\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span>（只有这一个来源）</span><span>2027-01-01 核对</span></p>",
+   "content_text": "据韩国媒体报道，数字商品交易平台 Bdan 称疑似遭外部非法入侵，客户账号及资产信息可能泄露，规模仍在调查。媒体报道。来源：데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210653。2027-01-02 核对。",
+   "content_html": "<p>据韩国媒体报道，数字商品交易平台 Bdan 称疑似遭外部非法入侵，客户账号及资产信息可能泄露，规模仍在调查。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210653\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span>（只有这一个来源）</span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-31T00:00:00+08:00",
    "tags": [
     "韩国",
@@ -150,8 +262,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-31-datadog#ledger",
    "external_url": "https://www.etnews.com/20270101000035",
    "title": "[一般] Datadog：入侵窃取数据",
-   "content_text": "Datadog 证实员工凭证泄露致黑客访问其合作伙伴网络部分账户，少数合作伙伴的 API 密钥、组织设置及用户名、邮箱被获取；公司称已处置。机构已确认。来源：전자신문 https://www.etnews.com/20270101000035；SiliconANGLE https://siliconangle.com/2026/12/31/datadog-confirms-leaked-employee-credentials-gave-hackers-access-to-partner-accounts/。2027-01-01 核对。",
-   "content_html": "<p>Datadog 证实员工凭证泄露致黑客访问其合作伙伴网络部分账户，少数合作伙伴的 API 密钥、组织设置及用户名、邮箱被获取；公司称已处置。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.etnews.com/20270101000035\" target=\"_blank\" rel=\"noopener nofollow\">전자신문</a></span>、<span><a href=\"https://siliconangle.com/2026/12/31/datadog-confirms-leaked-employee-credentials-gave-hackers-access-to-partner-accounts/\" target=\"_blank\" rel=\"noopener nofollow\">SiliconANGLE</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "Datadog 证实员工凭证泄露致黑客访问其合作伙伴网络部分账户，少数合作伙伴的 API 密钥、组织设置及用户名、邮箱被获取；公司称已处置。机构已确认。来源：전자신문 https://www.etnews.com/20270101000035；SiliconANGLE https://siliconangle.com/2026/12/31/datadog-confirms-leaked-employee-credentials-gave-hackers-access-to-partner-accounts/。2027-01-02 核对。",
+   "content_html": "<p>Datadog 证实员工凭证泄露致黑客访问其合作伙伴网络部分账户，少数合作伙伴的 API 密钥、组织设置及用户名、邮箱被获取；公司称已处置。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.etnews.com/20270101000035\" target=\"_blank\" rel=\"noopener nofollow\">전자신문</a></span>、<span><a href=\"https://siliconangle.com/2026/12/31/datadog-confirms-leaked-employee-credentials-gave-hackers-access-to-partner-accounts/\" target=\"_blank\" rel=\"noopener nofollow\">SiliconANGLE</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-31T00:00:00+08:00",
    "tags": [
     "美国",
@@ -160,12 +272,26 @@
    ]
   },
   {
+   "id": "2026-12-31-foxit",
+   "url": "https://www.chainreactors.cn/intel/?e=2026-12-31-foxit#ledger",
+   "external_url": "https://www.foxit.com/support/security-advisories/",
+   "title": "[一般] Foxit：供应链攻击",
+   "content_text": "Foxit 称管理控制台遭利用跨租户授权漏洞入侵，部分客户 SAML 凭证和目录同步密钥泄露，其 Entra 应用出现未授权登录；已发紧急补丁，影响范围未公布。机构已确认。来源：Foxit Software https://www.foxit.com/support/security-advisories/；데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210658。2027-01-02 核对。",
+   "content_html": "<p>Foxit 称管理控制台遭利用跨租户授权漏洞入侵，部分客户 SAML 凭证和目录同步密钥泄露，其 Entra 应用出现未授权登录；已发紧急补丁，影响范围未公布。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.foxit.com/support/security-advisories/\" target=\"_blank\" rel=\"noopener nofollow\">Foxit Software</a></span>、<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210658\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span></span><span>2027-01-02 核对</span></p>",
+   "date_published": "2026-12-31T00:00:00+08:00",
+   "tags": [
+    "美国",
+    "互联网与科技",
+    "供应链攻击"
+   ]
+  },
+  {
    "id": "2026-12-31-peter-alexander",
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-31-peter-alexander#ledger",
    "external_url": "https://www.news.com.au/finance/business/retail/peter-alexander-data-breach-exposes-customer-names-and-email-addresses-in-australia-and-new-zealand/news-story/97ae3d4b723664c0334bf66ac9a63863",
    "title": "[一般] Peter Alexander：入侵窃取数据",
-   "content_text": "睡眠服饰品牌 Peter Alexander 称遭黑客入侵，澳新客户姓名和邮箱地址泄露，密码和支付信息未受影响，门店和网店照常营业机构已确认。来源：news.com.au https://www.news.com.au/finance/business/retail/peter-alexander-data-breach-exposes-customer-names-and-email-addresses-in-australia-and-new-zealand/news-story/97ae3d4b723664c0334bf66ac9a63863。2027-01-01 核对。",
-   "content_html": "<p>睡眠服饰品牌 Peter Alexander 称遭黑客入侵，澳新客户姓名和邮箱地址泄露，密码和支付信息未受影响，门店和网店照常营业</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.news.com.au/finance/business/retail/peter-alexander-data-breach-exposes-customer-names-and-email-addresses-in-australia-and-new-zealand/news-story/97ae3d4b723664c0334bf66ac9a63863\" target=\"_blank\" rel=\"noopener nofollow\">news.com.au</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "睡眠服饰品牌 Peter Alexander 称遭黑客入侵，澳新客户姓名和邮箱地址泄露，密码和支付信息未受影响，门店和网店照常营业机构已确认。来源：news.com.au https://www.news.com.au/finance/business/retail/peter-alexander-data-breach-exposes-customer-names-and-email-addresses-in-australia-and-new-zealand/news-story/97ae3d4b723664c0334bf66ac9a63863。2027-01-02 核对。",
+   "content_html": "<p>睡眠服饰品牌 Peter Alexander 称遭黑客入侵，澳新客户姓名和邮箱地址泄露，密码和支付信息未受影响，门店和网店照常营业</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.news.com.au/finance/business/retail/peter-alexander-data-breach-exposes-customer-names-and-email-addresses-in-australia-and-new-zealand/news-story/97ae3d4b723664c0334bf66ac9a63863\" target=\"_blank\" rel=\"noopener nofollow\">news.com.au</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-31T00:00:00+08:00",
    "tags": [
     "澳大利亚",
@@ -178,8 +304,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-31-sbc-technology#ledger",
    "external_url": "https://www.dailysecu.com/news/articleView.html?idxno=210646",
    "title": "[一般] SBC Technology：入侵窃取数据",
-   "content_text": "首尔大学称邮件系统维护承包商 SBC Technology 遭入侵，导致全校谷歌邮件用户的姓名、邮箱、所属及身份信息泄露，人数尚未公布机构已确认。来源：데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210646；보안뉴스 https://www.boannews.com/news/articleView.html?idxno=148385；전자신문 https://www.etnews.com/20270101000088；Yonhap News Agency https://en.yna.co.kr/view/AEN20270101002500320。2027-01-01 核对。",
-   "content_html": "<p>首尔大学称邮件系统维护承包商 SBC Technology 遭入侵，导致全校谷歌邮件用户的姓名、邮箱、所属及身份信息泄露，人数尚未公布</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210646\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span>、<span><a href=\"https://www.boannews.com/news/articleView.html?idxno=148385\" target=\"_blank\" rel=\"noopener nofollow\">보안뉴스</a></span>、<span><a href=\"https://www.etnews.com/20270101000088\" target=\"_blank\" rel=\"noopener nofollow\">전자신문</a></span>、<span><a href=\"https://en.yna.co.kr/view/AEN20270101002500320\" target=\"_blank\" rel=\"noopener nofollow\">Yonhap News Agency</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "首尔大学称邮件系统维护承包商 SBC Technology 遭入侵，导致全校谷歌邮件用户的姓名、邮箱、所属及身份信息泄露，人数尚未公布机构已确认。来源：데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210646；보안뉴스 https://www.boannews.com/news/articleView.html?idxno=148385；전자신문 https://www.etnews.com/20270101000088；Yonhap News Agency https://en.yna.co.kr/view/AEN20270101002500320。2027-01-02 核对。",
+   "content_html": "<p>首尔大学称邮件系统维护承包商 SBC Technology 遭入侵，导致全校谷歌邮件用户的姓名、邮箱、所属及身份信息泄露，人数尚未公布</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210646\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span>、<span><a href=\"https://www.boannews.com/news/articleView.html?idxno=148385\" target=\"_blank\" rel=\"noopener nofollow\">보안뉴스</a></span>、<span><a href=\"https://www.etnews.com/20270101000088\" target=\"_blank\" rel=\"noopener nofollow\">전자신문</a></span>、<span><a href=\"https://en.yna.co.kr/view/AEN20270101002500320\" target=\"_blank\" rel=\"noopener nofollow\">Yonhap News Agency</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-31T00:00:00+08:00",
    "tags": [
     "韩国",
@@ -192,8 +318,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-31-singapore-healthcare-sector#ledger",
    "external_url": "https://www.cnbcindonesia.com/tech/20261231135108-37-798820/singapura-sedang-diserang-menteri-buka-bukaan-kondisi-terkini",
    "title": "[一般] 新加坡医疗系统：方式未披露",
-   "content_text": "据 CNBC Indonesia 报道，新加坡卫生部长称该国正遭黑客攻击，医疗系统是主要目标，多家机构收到勒索要求，个人数据可能外泄，核心系统未受影响媒体报道。来源：CNBC Indonesia https://www.cnbcindonesia.com/tech/20261231135108-37-798820/singapura-sedang-diserang-menteri-buka-bukaan-kondisi-terkini。2027-01-01 核对。",
-   "content_html": "<p>据 CNBC Indonesia 报道，新加坡卫生部长称该国正遭黑客攻击，医疗系统是主要目标，多家机构收到勒索要求，个人数据可能外泄，核心系统未受影响</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://www.cnbcindonesia.com/tech/20261231135108-37-798820/singapura-sedang-diserang-menteri-buka-bukaan-kondisi-terkini\" target=\"_blank\" rel=\"noopener nofollow\">CNBC Indonesia</a></span>（只有这一个来源）</span><span>2027-01-01 核对</span></p>",
+   "content_text": "据 CNBC Indonesia 报道，新加坡卫生部长称该国正遭黑客攻击，医疗系统是主要目标，多家机构收到勒索要求，个人数据可能外泄，核心系统未受影响媒体报道。来源：CNBC Indonesia https://www.cnbcindonesia.com/tech/20261231135108-37-798820/singapura-sedang-diserang-menteri-buka-bukaan-kondisi-terkini。2027-01-02 核对。",
+   "content_html": "<p>据 CNBC Indonesia 报道，新加坡卫生部长称该国正遭黑客攻击，医疗系统是主要目标，多家机构收到勒索要求，个人数据可能外泄，核心系统未受影响</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://www.cnbcindonesia.com/tech/20261231135108-37-798820/singapura-sedang-diserang-menteri-buka-bukaan-kondisi-terkini\" target=\"_blank\" rel=\"noopener nofollow\">CNBC Indonesia</a></span>（只有这一个来源）</span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-31T00:00:00+08:00",
    "tags": [
     "新加坡",
@@ -206,8 +332,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-31-smiggle#ledger",
    "external_url": "https://thenightly.com.au/business/smiggle-hack-beloved-australian-stationary-brand-attacked-in-data-breach-c-23356439",
    "title": "[一般] Smiggle：入侵窃取数据",
-   "content_text": "据 The Nightly 报道，澳大利亚文具品牌 Smiggle 向顾客发邮件称，有第三方未经授权访问其系统并获取个人信息，影响范围尚未披露。媒体报道。来源：The Nightly https://thenightly.com.au/business/smiggle-hack-beloved-australian-stationary-brand-attacked-in-data-breach-c-23356439。2027-01-01 核对。",
-   "content_html": "<p>据 The Nightly 报道，澳大利亚文具品牌 Smiggle 向顾客发邮件称，有第三方未经授权访问其系统并获取个人信息，影响范围尚未披露。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://thenightly.com.au/business/smiggle-hack-beloved-australian-stationary-brand-attacked-in-data-breach-c-23356439\" target=\"_blank\" rel=\"noopener nofollow\">The Nightly</a></span>（只有这一个来源）</span><span>2027-01-01 核对</span></p>",
+   "content_text": "据 The Nightly 报道，澳大利亚文具品牌 Smiggle 向顾客发邮件称，有第三方未经授权访问其系统并获取个人信息，影响范围尚未披露。媒体报道。来源：The Nightly https://thenightly.com.au/business/smiggle-hack-beloved-australian-stationary-brand-attacked-in-data-breach-c-23356439。2027-01-02 核对。",
+   "content_html": "<p>据 The Nightly 报道，澳大利亚文具品牌 Smiggle 向顾客发邮件称，有第三方未经授权访问其系统并获取个人信息，影响范围尚未披露。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://thenightly.com.au/business/smiggle-hack-beloved-australian-stationary-brand-attacked-in-data-breach-c-23356439\" target=\"_blank\" rel=\"noopener nofollow\">The Nightly</a></span>（只有这一个来源）</span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-31T00:00:00+08:00",
    "tags": [
     "澳大利亚",
@@ -220,8 +346,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-31-volvo-car-korea#ledger",
    "external_url": "https://www.dailysecu.com/news/articleView.html?idxno=210647",
    "title": "[一般] 沃尔沃汽车韩国：入侵窃取数据",
-   "content_text": "沃尔沃汽车韩国向客户通报，其与官方经销商共用的经销商管理系统遭外部非授权访问，姓名、电话、邮箱、出生日期等或泄露，真实泄露情况及人数仍在调查。机构已确认。来源：데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210647；보안뉴스 https://www.boannews.com/news/articleView.html?idxno=148384。2027-01-01 核对。",
-   "content_html": "<p>沃尔沃汽车韩国向客户通报，其与官方经销商共用的经销商管理系统遭外部非授权访问，姓名、电话、邮箱、出生日期等或泄露，真实泄露情况及人数仍在调查。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210647\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span>、<span><a href=\"https://www.boannews.com/news/articleView.html?idxno=148384\" target=\"_blank\" rel=\"noopener nofollow\">보안뉴스</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "沃尔沃汽车韩国向客户通报，其与官方经销商共用的经销商管理系统遭外部非授权访问，姓名、电话、邮箱、出生日期等或泄露，真实泄露情况及人数仍在调查。机构已确认。来源：데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210647；보안뉴스 https://www.boannews.com/news/articleView.html?idxno=148384。2027-01-02 核对。",
+   "content_html": "<p>沃尔沃汽车韩国向客户通报，其与官方经销商共用的经销商管理系统遭外部非授权访问，姓名、电话、邮箱、出生日期等或泄露，真实泄露情况及人数仍在调查。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210647\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span>、<span><a href=\"https://www.boannews.com/news/articleView.html?idxno=148384\" target=\"_blank\" rel=\"noopener nofollow\">보안뉴스</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-31T00:00:00+08:00",
    "tags": [
     "韩国",
@@ -234,8 +360,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-31-wang-wang-union-insurance#ledger",
    "external_url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?firstin=true&TYPEK=all&year=115&month=12&co_id=2816&spoke_date=20261231&spoke_time=152816&seq_no=1&step=2&off=1",
    "title": "[一般] 旺旺友联产物保险：方式未披露",
-   "content_text": "台湾上市公司旺旺友联产物保险（旺旺保）公告发现部分资讯系统遭异常存取与网络攻击，称已阻断攻击并通报主管机关，对财务业务无重大影响。机构已确认。来源：公開資訊觀測站（MOPS） https://mopsov.twse.com.tw/mops/web/ajax_t05st01?firstin=true&TYPEK=all&year=115&month=12&co_id=2816&spoke_date=20261231&spoke_time=152816&seq_no=1&step=2&off=1。2027-01-01 核对。",
-   "content_html": "<p>台湾上市公司旺旺友联产物保险（旺旺保）公告发现部分资讯系统遭异常存取与网络攻击，称已阻断攻击并通报主管机关，对财务业务无重大影响。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://mopsov.twse.com.tw/mops/web/ajax_t05st01?firstin=true&amp;TYPEK=all&amp;year=115&amp;month=12&amp;co_id=2816&amp;spoke_date=20261231&amp;spoke_time=152816&amp;seq_no=1&amp;step=2&amp;off=1\" target=\"_blank\" rel=\"noopener nofollow\">公開資訊觀測站（MOPS）</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "台湾上市公司旺旺友联产物保险（旺旺保）公告发现部分资讯系统遭异常存取与网络攻击，称已阻断攻击并通报主管机关，对财务业务无重大影响。机构已确认。来源：公開資訊觀測站（MOPS） https://mopsov.twse.com.tw/mops/web/ajax_t05st01?firstin=true&TYPEK=all&year=115&month=12&co_id=2816&spoke_date=20261231&spoke_time=152816&seq_no=1&step=2&off=1。2027-01-02 核对。",
+   "content_html": "<p>台湾上市公司旺旺友联产物保险（旺旺保）公告发现部分资讯系统遭异常存取与网络攻击，称已阻断攻击并通报主管机关，对财务业务无重大影响。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://mopsov.twse.com.tw/mops/web/ajax_t05st01?firstin=true&amp;TYPEK=all&amp;year=115&amp;month=12&amp;co_id=2816&amp;spoke_date=20261231&amp;spoke_time=152816&amp;seq_no=1&amp;step=2&amp;off=1\" target=\"_blank\" rel=\"noopener nofollow\">公開資訊觀測站（MOPS）</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-31T00:00:00+08:00",
    "tags": [
     "中国台湾",
@@ -248,8 +374,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-30-tokium#ledger",
    "external_url": "https://www.release.tdnet.info/inbs/140120261229504883.pdf",
    "title": "[特别重大] TOKIUM：入侵窃取数据",
-   "content_text": "TOKIUM 公告称，发票上传站点遭第三方非法访问，约 47 万条开票企业名称等信息外泄，12 月 20 日全面暂停服务后当日恢复。机构已确认。来源：TDnet（東京証券取引所 適時開示） https://www.release.tdnet.info/inbs/140120261229504883.pdf；TOKIUM https://corp.tokium.jp/news/91-ei6pzav/。2027-01-01 核对。",
-   "content_html": "<p>TOKIUM 公告称，发票上传站点遭第三方非法访问，约 47 万条开票企业名称等信息外泄，12 月 20 日全面暂停服务后当日恢复。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.release.tdnet.info/inbs/140120261229504883.pdf\" target=\"_blank\" rel=\"noopener nofollow\">TDnet（東京証券取引所 適時開示）</a></span>、<span><a href=\"https://corp.tokium.jp/news/91-ei6pzav/\" target=\"_blank\" rel=\"noopener nofollow\">TOKIUM</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "TOKIUM 公告称，发票上传站点遭第三方非法访问，约 47 万条开票企业名称等信息外泄，12 月 20 日全面暂停服务后当日恢复。机构已确认。来源：TDnet（東京証券取引所 適時開示） https://www.release.tdnet.info/inbs/140120261229504883.pdf；TOKIUM https://corp.tokium.jp/news/91-ei6pzav/。2027-01-02 核对。",
+   "content_html": "<p>TOKIUM 公告称，发票上传站点遭第三方非法访问，约 47 万条开票企业名称等信息外泄，12 月 20 日全面暂停服务后当日恢复。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.release.tdnet.info/inbs/140120261229504883.pdf\" target=\"_blank\" rel=\"noopener nofollow\">TDnet（東京証券取引所 適時開示）</a></span>、<span><a href=\"https://corp.tokium.jp/news/91-ei6pzav/\" target=\"_blank\" rel=\"noopener nofollow\">TOKIUM</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-30T00:00:00+08:00",
    "tags": [
     "日本",
@@ -262,8 +388,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-30-hanseatic-bank#ledger",
    "external_url": "https://infosecu.technews.tw/2026/12/30/german-financial-institutions-hacked-christmas-ecb-cybersecurity-reports-double/",
    "title": "[重大] 汉萨银行：供应链攻击",
-   "content_text": "汉萨银行确认发生 IT 安全事件，据科技新报报道网银、手机应用及线上申办自 12 月 21 日起暂停，至 12 月 30 日未恢复，少量客户数据受影响。机构已确认。来源：TechNews 科技新報 https://infosecu.technews.tw/2026/12/30/german-financial-institutions-hacked-christmas-ecb-cybersecurity-reports-double/；Hanseatic Bank https://www.hanseaticbank.de/informationen。2027-01-01 核对。",
-   "content_html": "<p>汉萨银行确认发生 IT 安全事件，据科技新报报道网银、手机应用及线上申办自 12 月 21 日起暂停，至 12 月 30 日未恢复，少量客户数据受影响。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://infosecu.technews.tw/2026/12/30/german-financial-institutions-hacked-christmas-ecb-cybersecurity-reports-double/\" target=\"_blank\" rel=\"noopener nofollow\">TechNews 科技新報</a></span>、<span><a href=\"https://www.hanseaticbank.de/informationen\" target=\"_blank\" rel=\"noopener nofollow\">Hanseatic Bank</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "汉萨银行确认发生 IT 安全事件，据科技新报报道网银、手机应用及线上申办自 12 月 21 日起暂停，至 12 月 30 日未恢复，少量客户数据受影响。机构已确认。来源：TechNews 科技新報 https://infosecu.technews.tw/2026/12/30/german-financial-institutions-hacked-christmas-ecb-cybersecurity-reports-double/；Hanseatic Bank https://www.hanseaticbank.de/informationen。2027-01-02 核对。",
+   "content_html": "<p>汉萨银行确认发生 IT 安全事件，据科技新报报道网银、手机应用及线上申办自 12 月 21 日起暂停，至 12 月 30 日未恢复，少量客户数据受影响。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://infosecu.technews.tw/2026/12/30/german-financial-institutions-hacked-christmas-ecb-cybersecurity-reports-double/\" target=\"_blank\" rel=\"noopener nofollow\">TechNews 科技新報</a></span>、<span><a href=\"https://www.hanseaticbank.de/informationen\" target=\"_blank\" rel=\"noopener nofollow\">Hanseatic Bank</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-30T00:00:00+08:00",
    "tags": [
     "德国",
@@ -272,12 +398,40 @@
    ]
   },
   {
+   "id": "2026-12-30-third-judicial-circuit-michigan",
+   "url": "https://www.chainreactors.cn/intel/?e=2026-12-30-third-judicial-circuit-michigan#ledger",
+   "external_url": "https://www.thirdcircuitcourtmi.gov/",
+   "title": "[重大] 密歇根州第三巡回法院：方式未披露",
+   "content_text": "密歇根州第三巡回法院（韦恩县）遭网络攻击，官网、电话与全院邮件中断，1 月 4 日非必要业务闭庭，1 月 4 日至 15 日陪审团审判延期，系统恢复时间未定。机构已确认。来源：Third Judicial Circuit of Michigan https://www.thirdcircuitcourtmi.gov/；CBS Detroit https://www.cbsnews.com/detroit/news/wayne-county-3rd-circuit-court-targeted-cyberattack/；FOX 2 Detroit https://www.fox2detroit.com/news/third-judicial-circuit-court-michigan-targeted-cyberattack；DysruptionHub https://dysruptionhub.com/michigan-third-judicial-circuit-cyberattack/。2027-01-02 核对。",
+   "content_html": "<p>密歇根州第三巡回法院（韦恩县）遭网络攻击，官网、电话与全院邮件中断，1 月 4 日非必要业务闭庭，1 月 4 日至 15 日陪审团审判延期，系统恢复时间未定。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.thirdcircuitcourtmi.gov/\" target=\"_blank\" rel=\"noopener nofollow\">Third Judicial Circuit of Michigan</a></span>、<span><a href=\"https://www.cbsnews.com/detroit/news/wayne-county-3rd-circuit-court-targeted-cyberattack/\" target=\"_blank\" rel=\"noopener nofollow\">CBS Detroit</a></span>、<span><a href=\"https://www.fox2detroit.com/news/third-judicial-circuit-court-michigan-targeted-cyberattack\" target=\"_blank\" rel=\"noopener nofollow\">FOX 2 Detroit</a></span>、<span><a href=\"https://dysruptionhub.com/michigan-third-judicial-circuit-cyberattack/\" target=\"_blank\" rel=\"noopener nofollow\">DysruptionHub</a></span></span><span>2027-01-02 核对</span></p>",
+   "date_published": "2026-12-30T00:00:00+08:00",
+   "tags": [
+    "美国",
+    "政府与公共机构",
+    "方式未披露"
+   ]
+  },
+  {
+   "id": "2026-12-30-37signals",
+   "url": "https://www.chainreactors.cn/intel/?e=2026-12-30-37signals#ledger",
+   "external_url": "https://37signals.com/notice/2026-12-30",
+   "title": "[较大] 37signals：入侵窃取数据",
+   "content_text": "37signals 误将内部密钥公开逾一年，12 月 30 日遭外部人士读取 Basecamp、HEY 等约 7.6 万个账号资料；公司当日停用密钥并通知监管机构。机构已确认。来源：37signals https://37signals.com/notice/2026-12-30；iThome https://www.ithome.com.tw/news/181863。2027-01-02 核对。",
+   "content_html": "<p>37signals 误将内部密钥公开逾一年，12 月 30 日遭外部人士读取 Basecamp、HEY 等约 7.6 万个账号资料；公司当日停用密钥并通知监管机构。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://37signals.com/notice/2026-12-30\" target=\"_blank\" rel=\"noopener nofollow\">37signals</a></span>、<span><a href=\"https://www.ithome.com.tw/news/181863\" target=\"_blank\" rel=\"noopener nofollow\">iThome</a></span></span><span>2027-01-02 核对</span></p>",
+   "date_published": "2026-12-30T00:00:00+08:00",
+   "tags": [
+    "美国",
+    "互联网与科技",
+    "入侵窃取数据"
+   ]
+  },
+  {
    "id": "2026-12-30-assemblee-nationale",
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-30-assemblee-nationale#ledger",
    "external_url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaque-l-assemblee-nationale-et-le-portail-des-legislatives-victimes-d-un-defacage",
    "title": "[较大] 法国国民议会：其他方式",
-   "content_text": "法国国民议会 12 月 31 日确认，官网与立法选举门户遭篡改，攻击中确有数据被读取但多为已公开信息，访客个人数据可能泄露，两站仍在维护，议会已报案。机构已确认。来源：Le Monde Informatique https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaque-l-assemblee-nationale-et-le-portail-des-legislatives-victimes-d-un-defacage；Numerama https://www.numerama.com/cyberguerre/2410099-page-noire-et-cheveux-roses-un-hacker-a-defigure-les-sites-de-lassemblee-nationale-et-des-elections-legislatives-et-revendique-aussi-le-vol-du-cadastre.html；ZATAZ.COM https://www.zataz.com/cyberattaque-le-site-de-lassemblee-nationale-defigure/；heise online https://www.heise.de/news/Website-der-franzoesischen-Nationalversammlung-gekapert-11573453.html。2027-01-01 核对。",
-   "content_html": "<p>法国国民议会 12 月 31 日确认，官网与立法选举门户遭篡改，攻击中确有数据被读取但多为已公开信息，访客个人数据可能泄露，两站仍在维护，议会已报案。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaque-l-assemblee-nationale-et-le-portail-des-legislatives-victimes-d-un-defacage\" target=\"_blank\" rel=\"noopener nofollow\">Le Monde Informatique</a></span>、<span><a href=\"https://www.numerama.com/cyberguerre/2410099-page-noire-et-cheveux-roses-un-hacker-a-defigure-les-sites-de-lassemblee-nationale-et-des-elections-legislatives-et-revendique-aussi-le-vol-du-cadastre.html\" target=\"_blank\" rel=\"noopener nofollow\">Numerama</a></span>、<span><a href=\"https://www.zataz.com/cyberattaque-le-site-de-lassemblee-nationale-defigure/\" target=\"_blank\" rel=\"noopener nofollow\">ZATAZ.COM</a></span>、<span><a href=\"https://www.heise.de/news/Website-der-franzoesischen-Nationalversammlung-gekapert-11573453.html\" target=\"_blank\" rel=\"noopener nofollow\">heise online</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "法国国民议会 12 月 31 日确认，官网与立法选举门户遭篡改，攻击中确有数据被读取但多为已公开信息，访客个人数据可能泄露，两站仍在维护，议会已报案。机构已确认。来源：Le Monde Informatique https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaque-l-assemblee-nationale-et-le-portail-des-legislatives-victimes-d-un-defacage；Numerama https://www.numerama.com/cyberguerre/2410099-page-noire-et-cheveux-roses-un-hacker-a-defigure-les-sites-de-lassemblee-nationale-et-des-elections-legislatives-et-revendique-aussi-le-vol-du-cadastre.html；ZATAZ.COM https://www.zataz.com/cyberattaque-le-site-de-lassemblee-nationale-defigure/；heise online https://www.heise.de/news/Website-der-franzoesischen-Nationalversammlung-gekapert-11573453.html。2027-01-02 核对。",
+   "content_html": "<p>法国国民议会 12 月 31 日确认，官网与立法选举门户遭篡改，攻击中确有数据被读取但多为已公开信息，访客个人数据可能泄露，两站仍在维护，议会已报案。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaque-l-assemblee-nationale-et-le-portail-des-legislatives-victimes-d-un-defacage\" target=\"_blank\" rel=\"noopener nofollow\">Le Monde Informatique</a></span>、<span><a href=\"https://www.numerama.com/cyberguerre/2410099-page-noire-et-cheveux-roses-un-hacker-a-defigure-les-sites-de-lassemblee-nationale-et-des-elections-legislatives-et-revendique-aussi-le-vol-du-cadastre.html\" target=\"_blank\" rel=\"noopener nofollow\">Numerama</a></span>、<span><a href=\"https://www.zataz.com/cyberattaque-le-site-de-lassemblee-nationale-defigure/\" target=\"_blank\" rel=\"noopener nofollow\">ZATAZ.COM</a></span>、<span><a href=\"https://www.heise.de/news/Website-der-franzoesischen-Nationalversammlung-gekapert-11573453.html\" target=\"_blank\" rel=\"noopener nofollow\">heise online</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-30T00:00:00+08:00",
    "tags": [
     "法国",
@@ -290,8 +444,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-30-astro-technologies-indonesia#ledger",
    "external_url": "https://www.cnbcindonesia.com/tech/20261231084601-37-798624/astro-dibobol-nama-dan-alamat-pengguna-hingga-saldo-bocor",
    "title": "[较大] PT Astro Technologies Indonesia：入侵窃取数据",
-   "content_text": "印尼即时零售平台 Astro 确认内部系统遭未授权访问，客户姓名、电话、邮箱及部分订单、身份证号和银行账户信息泄露，已向通信与数字部报告，受影响人数未披露。机构已确认。来源：CNBC Indonesia https://www.cnbcindonesia.com/tech/20261231084601-37-798624/astro-dibobol-nama-dan-alamat-pengguna-hingga-saldo-bocor；Katadata https://katadata.co.id/digital/teknologi/6b359fd00f3cf/layanan-belanja-astro-dibobol-hacker-data-pribadi-pelanggan-bocor；CNBC Indonesia https://www.cnbcindonesia.com/tech/20261231090317-37-798653/astro-diretas-hacker-pengguna-diminta-segera-lakukan-ini。2027-01-01 核对。",
-   "content_html": "<p>印尼即时零售平台 Astro 确认内部系统遭未授权访问，客户姓名、电话、邮箱及部分订单、身份证号和银行账户信息泄露，已向通信与数字部报告，受影响人数未披露。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.cnbcindonesia.com/tech/20261231084601-37-798624/astro-dibobol-nama-dan-alamat-pengguna-hingga-saldo-bocor\" target=\"_blank\" rel=\"noopener nofollow\">CNBC Indonesia</a></span>、<span><a href=\"https://katadata.co.id/digital/teknologi/6b359fd00f3cf/layanan-belanja-astro-dibobol-hacker-data-pribadi-pelanggan-bocor\" target=\"_blank\" rel=\"noopener nofollow\">Katadata</a></span>、<span><a href=\"https://www.cnbcindonesia.com/tech/20261231090317-37-798653/astro-diretas-hacker-pengguna-diminta-segera-lakukan-ini\" target=\"_blank\" rel=\"noopener nofollow\">CNBC Indonesia</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "印尼即时零售平台 Astro 确认内部系统遭未授权访问，客户姓名、电话、邮箱及部分订单、身份证号和银行账户信息泄露，已向通信与数字部报告，受影响人数未披露。机构已确认。来源：CNBC Indonesia https://www.cnbcindonesia.com/tech/20261231084601-37-798624/astro-dibobol-nama-dan-alamat-pengguna-hingga-saldo-bocor；Katadata https://katadata.co.id/digital/teknologi/6b359fd00f3cf/layanan-belanja-astro-dibobol-hacker-data-pribadi-pelanggan-bocor；CNBC Indonesia https://www.cnbcindonesia.com/tech/20261231090317-37-798653/astro-diretas-hacker-pengguna-diminta-segera-lakukan-ini。2027-01-02 核对。",
+   "content_html": "<p>印尼即时零售平台 Astro 确认内部系统遭未授权访问，客户姓名、电话、邮箱及部分订单、身份证号和银行账户信息泄露，已向通信与数字部报告，受影响人数未披露。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.cnbcindonesia.com/tech/20261231084601-37-798624/astro-dibobol-nama-dan-alamat-pengguna-hingga-saldo-bocor\" target=\"_blank\" rel=\"noopener nofollow\">CNBC Indonesia</a></span>、<span><a href=\"https://katadata.co.id/digital/teknologi/6b359fd00f3cf/layanan-belanja-astro-dibobol-hacker-data-pribadi-pelanggan-bocor\" target=\"_blank\" rel=\"noopener nofollow\">Katadata</a></span>、<span><a href=\"https://www.cnbcindonesia.com/tech/20261231090317-37-798653/astro-diretas-hacker-pengguna-diminta-segera-lakukan-ini\" target=\"_blank\" rel=\"noopener nofollow\">CNBC Indonesia</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-30T00:00:00+08:00",
    "tags": [
     "印度尼西亚",
@@ -304,8 +458,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-30-kamakura-shinsho#ledger",
    "external_url": "https://www.release.tdnet.info/inbs/140120261230505050.pdf",
    "title": "[较大] 镰仓新书：入侵窃取数据",
-   "content_text": "镰仓新书披露，子公司贝尔少额短期保险的网上投保等网站遭非法访问，约 9.6 万人（含重复）个人信息或已泄露，4 个网站停用。机构已确认。来源：TDnet（適時開示） https://www.release.tdnet.info/inbs/140120261230505050.pdf；ベル少額短期保険株式会社 https://www.bell-shotan.co.jp/wp/wp-content/uploads/2026/12/pressrelease_20261230.pdf。2027-01-01 核对。",
-   "content_html": "<p>镰仓新书披露，子公司贝尔少额短期保险的网上投保等网站遭非法访问，约 9.6 万人（含重复）个人信息或已泄露，4 个网站停用。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.release.tdnet.info/inbs/140120261230505050.pdf\" target=\"_blank\" rel=\"noopener nofollow\">TDnet（適時開示）</a></span>、<span><a href=\"https://www.bell-shotan.co.jp/wp/wp-content/uploads/2026/12/pressrelease_20261230.pdf\" target=\"_blank\" rel=\"noopener nofollow\">ベル少額短期保険株式会社</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "镰仓新书披露，子公司贝尔少额短期保险的网上投保等网站遭非法访问，约 9.6 万人（含重复）个人信息或已泄露，4 个网站停用。机构已确认。来源：TDnet（適時開示） https://www.release.tdnet.info/inbs/140120261230505050.pdf；ベル少額短期保険株式会社 https://www.bell-shotan.co.jp/wp/wp-content/uploads/2026/12/pressrelease_20261230.pdf。2027-01-02 核对。",
+   "content_html": "<p>镰仓新书披露，子公司贝尔少额短期保险的网上投保等网站遭非法访问，约 9.6 万人（含重复）个人信息或已泄露，4 个网站停用。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.release.tdnet.info/inbs/140120261230505050.pdf\" target=\"_blank\" rel=\"noopener nofollow\">TDnet（適時開示）</a></span>、<span><a href=\"https://www.bell-shotan.co.jp/wp/wp-content/uploads/2026/12/pressrelease_20261230.pdf\" target=\"_blank\" rel=\"noopener nofollow\">ベル少額短期保険株式会社</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-30T00:00:00+08:00",
    "tags": [
     "日本",
@@ -318,8 +472,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-30-mazda#ledger",
    "external_url": "https://newsroom.mazda.com/ja/publicity/release/2026/202612/261230a.pdf",
    "title": "[较大] 马自达：入侵窃取数据",
-   "content_text": "马自达称，外部第三方 12 月 24 日至 25 日入侵其认证系统服务器，最多 10,831 条集团及合作方员工账号信息可能泄露，部分业务系统停用。机构已确认。来源：マツダ株式会社 https://newsroom.mazda.com/ja/publicity/release/2026/202612/261230a.pdf；TDnet（東京証券取引所） https://www.release.tdnet.info/inbs/140120261230505055.pdf。2027-01-01 核对。",
-   "content_html": "<p>马自达称，外部第三方 12 月 24 日至 25 日入侵其认证系统服务器，最多 10,831 条集团及合作方员工账号信息可能泄露，部分业务系统停用。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://newsroom.mazda.com/ja/publicity/release/2026/202612/261230a.pdf\" target=\"_blank\" rel=\"noopener nofollow\">マツダ株式会社</a></span>、<span><a href=\"https://www.release.tdnet.info/inbs/140120261230505055.pdf\" target=\"_blank\" rel=\"noopener nofollow\">TDnet（東京証券取引所）</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "马自达称，外部第三方 12 月 24 日至 25 日入侵其认证系统服务器，最多 10,831 条集团及合作方员工账号信息可能泄露，部分业务系统停用。机构已确认。来源：マツダ株式会社 https://newsroom.mazda.com/ja/publicity/release/2026/202612/261230a.pdf；TDnet（東京証券取引所） https://www.release.tdnet.info/inbs/140120261230505055.pdf。2027-01-02 核对。",
+   "content_html": "<p>马自达称，外部第三方 12 月 24 日至 25 日入侵其认证系统服务器，最多 10,831 条集团及合作方员工账号信息可能泄露，部分业务系统停用。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://newsroom.mazda.com/ja/publicity/release/2026/202612/261230a.pdf\" target=\"_blank\" rel=\"noopener nofollow\">マツダ株式会社</a></span>、<span><a href=\"https://www.release.tdnet.info/inbs/140120261230505055.pdf\" target=\"_blank\" rel=\"noopener nofollow\">TDnet（東京証券取引所）</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-30T00:00:00+08:00",
    "tags": [
     "日本",
@@ -332,8 +486,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-30-neoness#ledger",
    "external_url": "https://www.clubic.com/actualite-646219-cyberattaque-neoness-gravement-compromise-avec-la-fuite-d-informations-bancaires-et-de-pieces-d-identite.html",
    "title": "[较大] Neoness：入侵窃取数据",
-   "content_text": "法国健身连锁 Neoness 确认遭网络攻击，客户姓名、出生日期、证件号码及银行 IBAN 等数据被窃，受影响人数尚未公布。机构已确认。来源：Clubic https://www.clubic.com/actualite-646219-cyberattaque-neoness-gravement-compromise-avec-la-fuite-d-informations-bancaires-et-de-pieces-d-identite.html；FrenchBreaches https://frenchbreaches.com/alertes/neoness-cyberattaque-fuite-donnees-bancaires-my9zz3rfl5vxw3gqytp。2027-01-01 核对。",
-   "content_html": "<p>法国健身连锁 Neoness 确认遭网络攻击，客户姓名、出生日期、证件号码及银行 IBAN 等数据被窃，受影响人数尚未公布。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.clubic.com/actualite-646219-cyberattaque-neoness-gravement-compromise-avec-la-fuite-d-informations-bancaires-et-de-pieces-d-identite.html\" target=\"_blank\" rel=\"noopener nofollow\">Clubic</a></span>、<span><a href=\"https://frenchbreaches.com/alertes/neoness-cyberattaque-fuite-donnees-bancaires-my9zz3rfl5vxw3gqytp\" target=\"_blank\" rel=\"noopener nofollow\">FrenchBreaches</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "法国健身连锁 Neoness 确认遭网络攻击，客户姓名、出生日期、证件号码及银行 IBAN 等数据被窃，受影响人数尚未公布。机构已确认。来源：Clubic https://www.clubic.com/actualite-646219-cyberattaque-neoness-gravement-compromise-avec-la-fuite-d-informations-bancaires-et-de-pieces-d-identite.html；FrenchBreaches https://frenchbreaches.com/alertes/neoness-cyberattaque-fuite-donnees-bancaires-my9zz3rfl5vxw3gqytp。2027-01-02 核对。",
+   "content_html": "<p>法国健身连锁 Neoness 确认遭网络攻击，客户姓名、出生日期、证件号码及银行 IBAN 等数据被窃，受影响人数尚未公布。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.clubic.com/actualite-646219-cyberattaque-neoness-gravement-compromise-avec-la-fuite-d-informations-bancaires-et-de-pieces-d-identite.html\" target=\"_blank\" rel=\"noopener nofollow\">Clubic</a></span>、<span><a href=\"https://frenchbreaches.com/alertes/neoness-cyberattaque-fuite-donnees-bancaires-my9zz3rfl5vxw3gqytp\" target=\"_blank\" rel=\"noopener nofollow\">FrenchBreaches</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-30T00:00:00+08:00",
    "tags": [
     "法国",
@@ -346,8 +500,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-30-rfef#ledger",
    "external_url": "https://www.yna.co.kr/view/AKR20261231072900007",
    "title": "[较大] 西班牙皇家足球协会：方式未披露",
-   "content_text": "西班牙皇家足球协会发表声明称，管理球员执照与入会业务的平台 Fenix 遭到网络攻击，相关业务出现延误，已向西班牙数据保护机构报备，系统正逐步恢复。机构已确认。来源：연합뉴스 https://www.yna.co.kr/view/AKR20261231072900007；20minutos https://www.20minutos.es/。2027-01-01 核对。",
-   "content_html": "<p>西班牙皇家足球协会发表声明称，管理球员执照与入会业务的平台 Fenix 遭到网络攻击，相关业务出现延误，已向西班牙数据保护机构报备，系统正逐步恢复。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.yna.co.kr/view/AKR20261231072900007\" target=\"_blank\" rel=\"noopener nofollow\">연합뉴스</a></span>、<span><a href=\"https://www.20minutos.es/\" target=\"_blank\" rel=\"noopener nofollow\">20minutos</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "西班牙皇家足球协会发表声明称，管理球员执照与入会业务的平台 Fenix 遭到网络攻击，相关业务出现延误，已向西班牙数据保护机构报备，系统正逐步恢复。机构已确认。来源：연합뉴스 https://www.yna.co.kr/view/AKR20261231072900007；20minutos https://www.20minutos.es/。2027-01-02 核对。",
+   "content_html": "<p>西班牙皇家足球协会发表声明称，管理球员执照与入会业务的平台 Fenix 遭到网络攻击，相关业务出现延误，已向西班牙数据保护机构报备，系统正逐步恢复。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.yna.co.kr/view/AKR20261231072900007\" target=\"_blank\" rel=\"noopener nofollow\">연합뉴스</a></span>、<span><a href=\"https://www.20minutos.es/\" target=\"_blank\" rel=\"noopener nofollow\">20minutos</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-30T00:00:00+08:00",
    "tags": [
     "西班牙",
@@ -360,8 +514,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-30-rs-group#ledger",
    "external_url": "https://www.investegate.co.uk/announcement/rns/rs-group--rs1/statement-regarding-cyber-security-incident/9947372",
    "title": "[较大] RS 集团：方式未披露",
-   "content_text": "RS Group 披露网络安全事件，欧洲、中东、非洲及亚太区数字商务网站下线后恢复，部分服务将分阶段恢复；公司称一次性收入影响不超过 1 亿英镑。机构已确认。来源：Investegate https://www.investegate.co.uk/announcement/rns/rs-group--rs1/statement-regarding-cyber-security-incident/9947372；City AM https://www.cityam.com/ftse-250-distributor-braces-for-up-to-100m-hit-from-cybersecurity-incident/。2027-01-01 核对。",
-   "content_html": "<p>RS Group 披露网络安全事件，欧洲、中东、非洲及亚太区数字商务网站下线后恢复，部分服务将分阶段恢复；公司称一次性收入影响不超过 1 亿英镑。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.investegate.co.uk/announcement/rns/rs-group--rs1/statement-regarding-cyber-security-incident/9947372\" target=\"_blank\" rel=\"noopener nofollow\">Investegate</a></span>、<span><a href=\"https://www.cityam.com/ftse-250-distributor-braces-for-up-to-100m-hit-from-cybersecurity-incident/\" target=\"_blank\" rel=\"noopener nofollow\">City AM</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "RS Group 披露网络安全事件，欧洲、中东、非洲及亚太区数字商务网站下线后恢复，部分服务将分阶段恢复；公司称一次性收入影响不超过 1 亿英镑。机构已确认。来源：Investegate https://www.investegate.co.uk/announcement/rns/rs-group--rs1/statement-regarding-cyber-security-incident/9947372；City AM https://www.cityam.com/ftse-250-distributor-braces-for-up-to-100m-hit-from-cybersecurity-incident/。2027-01-02 核对。",
+   "content_html": "<p>RS Group 披露网络安全事件，欧洲、中东、非洲及亚太区数字商务网站下线后恢复，部分服务将分阶段恢复；公司称一次性收入影响不超过 1 亿英镑。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.investegate.co.uk/announcement/rns/rs-group--rs1/statement-regarding-cyber-security-incident/9947372\" target=\"_blank\" rel=\"noopener nofollow\">Investegate</a></span>、<span><a href=\"https://www.cityam.com/ftse-250-distributor-braces-for-up-to-100m-hit-from-cybersecurity-incident/\" target=\"_blank\" rel=\"noopener nofollow\">City AM</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-30T00:00:00+08:00",
    "tags": [
     "英国",
@@ -370,12 +524,26 @@
    ]
   },
   {
+   "id": "2026-12-30-singapore-police-force",
+   "url": "https://www.chainreactors.cn/intel/?e=2026-12-30-singapore-police-force#ledger",
+   "external_url": "https://www.ithome.com.tw/news/181864",
+   "title": "[较大] 新加坡警察部队：入侵窃取数据",
+   "content_text": "新加坡警方公布，EDDIES 和 SONAR 两项电子服务因系统厂商配置错误遭未授权存取，逾 200 人的姓名、身份证号、驾照等资料外泄；漏洞已修复，服务正常。机构已确认。来源：iThome https://www.ithome.com.tw/news/181864。2027-01-02 核对。",
+   "content_html": "<p>新加坡警方公布，EDDIES 和 SONAR 两项电子服务因系统厂商配置错误遭未授权存取，逾 200 人的姓名、身份证号、驾照等资料外泄；漏洞已修复，服务正常。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.ithome.com.tw/news/181864\" target=\"_blank\" rel=\"noopener nofollow\">iThome</a></span></span><span>2027-01-02 核对</span></p>",
+   "date_published": "2026-12-30T00:00:00+08:00",
+   "tags": [
+    "新加坡",
+    "政府与公共机构",
+    "入侵窃取数据"
+   ]
+  },
+  {
    "id": "2026-12-30-anthropic",
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-30-anthropic#ledger",
    "external_url": "https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/",
    "title": "[一般] Anthropic：入侵窃取数据",
-   "content_text": "据路透社报道，Anthropic 在谷歌 Gemini 模型代码遭窃前后挫败了类似入侵企图，未发现源码、模型权重及客户资料外泄。媒体报道。来源：SiliconANGLE https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/；iThome https://www.ithome.com.tw/news/181836；Security Affairs https://securityaffairs.com/206971/ai/ai-giants-under-attack-google-suffers-data-theft-anthropic-stops-intrusion.html。2027-01-01 核对。",
-   "content_html": "<p>据路透社报道，Anthropic 在谷歌 Gemini 模型代码遭窃前后挫败了类似入侵企图，未发现源码、模型权重及客户资料外泄。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/\" target=\"_blank\" rel=\"noopener nofollow\">SiliconANGLE</a></span>、<span><a href=\"https://www.ithome.com.tw/news/181836\" target=\"_blank\" rel=\"noopener nofollow\">iThome</a></span>、<span><a href=\"https://securityaffairs.com/206971/ai/ai-giants-under-attack-google-suffers-data-theft-anthropic-stops-intrusion.html\" target=\"_blank\" rel=\"noopener nofollow\">Security Affairs</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "路透社报道后，Anthropic CEO 阿莫代伊 12 月 30 日在 X 上承认公司本周遭入侵企图并已阻止；路透社引述消息称源码、模型权重及客户员工数据未受影响。机构已确认。来源：SiliconANGLE https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/；iThome https://www.ithome.com.tw/news/181836；Security Affairs https://securityaffairs.com/206971/ai/ai-giants-under-attack-google-suffers-data-theft-anthropic-stops-intrusion.html；데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210643。2027-01-02 核对。",
+   "content_html": "<p>路透社报道后，Anthropic CEO 阿莫代伊 12 月 30 日在 X 上承认公司本周遭入侵企图并已阻止；路透社引述消息称源码、模型权重及客户员工数据未受影响。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/\" target=\"_blank\" rel=\"noopener nofollow\">SiliconANGLE</a></span>、<span><a href=\"https://www.ithome.com.tw/news/181836\" target=\"_blank\" rel=\"noopener nofollow\">iThome</a></span>、<span><a href=\"https://securityaffairs.com/206971/ai/ai-giants-under-attack-google-suffers-data-theft-anthropic-stops-intrusion.html\" target=\"_blank\" rel=\"noopener nofollow\">Security Affairs</a></span>、<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210643\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-30T00:00:00+08:00",
    "tags": [
     "美国",
@@ -388,8 +556,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-30-efteling#ledger",
    "external_url": "https://www.efteling.com/nl/pers/belangrijke-informatie-over-een-data-incident/",
    "title": "[一般] Efteling：入侵窃取数据",
-   "content_text": "荷兰游乐公园 Efteling 称 12 月 21 日发现系统遭入侵，购买门票游客的姓名、地址、电话和邮箱被窃，人数未披露，已通报荷兰数据保护局。机构已确认。来源：Efteling https://www.efteling.com/nl/pers/belangrijke-informatie-over-een-data-incident/；Security.NL https://www.security.nl/posting/968010/Efteling+getroffen+door+datalek%2C+persoonsgegevens+bezoekers+gestolen。2027-01-01 核对。",
-   "content_html": "<p>荷兰游乐公园 Efteling 称 12 月 21 日发现系统遭入侵，购买门票游客的姓名、地址、电话和邮箱被窃，人数未披露，已通报荷兰数据保护局。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.efteling.com/nl/pers/belangrijke-informatie-over-een-data-incident/\" target=\"_blank\" rel=\"noopener nofollow\">Efteling</a></span>、<span><a href=\"https://www.security.nl/posting/968010/Efteling+getroffen+door+datalek%2C+persoonsgegevens+bezoekers+gestolen\" target=\"_blank\" rel=\"noopener nofollow\">Security.NL</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "荷兰游乐公园 Efteling 称 12 月 21 日发现系统遭入侵，购买门票游客的姓名、地址、电话和邮箱被窃，人数未披露，已通报荷兰数据保护局。机构已确认。来源：Efteling https://www.efteling.com/nl/pers/belangrijke-informatie-over-een-data-incident/；Security.NL https://www.security.nl/posting/968010/Efteling+getroffen+door+datalek%2C+persoonsgegevens+bezoekers+gestolen。2027-01-02 核对。",
+   "content_html": "<p>荷兰游乐公园 Efteling 称 12 月 21 日发现系统遭入侵，购买门票游客的姓名、地址、电话和邮箱被窃，人数未披露，已通报荷兰数据保护局。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.efteling.com/nl/pers/belangrijke-informatie-over-een-data-incident/\" target=\"_blank\" rel=\"noopener nofollow\">Efteling</a></span>、<span><a href=\"https://www.security.nl/posting/968010/Efteling+getroffen+door+datalek%2C+persoonsgegevens+bezoekers+gestolen\" target=\"_blank\" rel=\"noopener nofollow\">Security.NL</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-30T00:00:00+08:00",
    "tags": [
     "荷兰",
@@ -402,8 +570,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-30-gematik#ledger",
    "external_url": "https://www.gematik.de/newsroom/news-detail/informationen-zu-einem-gematik-internen-sicherheitsvorfall",
    "title": "[一般] 德国国家数字医疗局（gematik）：入侵窃取数据",
-   "content_text": "德国国家数字医疗机构 gematik 于 12 月 24 日发现内部 IT 遭未授权访问，员工和合作伙伴的姓名与邮箱被查看，机构称远程信息处理基础设施未受影响。机构已确认。来源：gematik https://www.gematik.de/newsroom/news-detail/informationen-zu-einem-gematik-internen-sicherheitsvorfall。2027-01-01 核对。",
-   "content_html": "<p>德国国家数字医疗机构 gematik 于 12 月 24 日发现内部 IT 遭未授权访问，员工和合作伙伴的姓名与邮箱被查看，机构称远程信息处理基础设施未受影响。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.gematik.de/newsroom/news-detail/informationen-zu-einem-gematik-internen-sicherheitsvorfall\" target=\"_blank\" rel=\"noopener nofollow\">gematik</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "德国国家数字医疗机构 gematik 于 12 月 24 日发现内部 IT 遭未授权访问，员工和合作伙伴的姓名与邮箱被查看，机构称远程信息处理基础设施未受影响。机构已确认。来源：gematik https://www.gematik.de/newsroom/news-detail/informationen-zu-einem-gematik-internen-sicherheitsvorfall。2027-01-02 核对。",
+   "content_html": "<p>德国国家数字医疗机构 gematik 于 12 月 24 日发现内部 IT 遭未授权访问，员工和合作伙伴的姓名与邮箱被查看，机构称远程信息处理基础设施未受影响。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.gematik.de/newsroom/news-detail/informationen-zu-einem-gematik-internen-sicherheitsvorfall\" target=\"_blank\" rel=\"noopener nofollow\">gematik</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-30T00:00:00+08:00",
    "tags": [
     "德国",
@@ -416,8 +584,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-30-jio-payments-bank#ledger",
    "external_url": "https://inc42.com/buzz/now-jio-payments-bank-hit-by-alleged-%e2%82%b93-6-cr-cyber-fraud-report/",
    "title": "[一般] Jio Payments Bank：资金盗窃",
-   "content_text": "Jio Payments Bank 第三方供应商系统遭入侵，据报约 3630 万卢比经未授权交易被转走；母公司 12 月 30 日向交易所确认事件，称已上报监管机构。机构已确认。来源：Inc42 https://inc42.com/buzz/now-jio-payments-bank-hit-by-alleged-%e2%82%b93-6-cr-cyber-fraud-report/；The Hindu BusinessLine https://www.thehindubusinessline.com/money-and-banking/jio-financial-services-reports-cyber-incident-at-payments-bank-unit/article71871702.ece。2027-01-01 核对。",
-   "content_html": "<p>Jio Payments Bank 第三方供应商系统遭入侵，据报约 3630 万卢比经未授权交易被转走；母公司 12 月 30 日向交易所确认事件，称已上报监管机构。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://inc42.com/buzz/now-jio-payments-bank-hit-by-alleged-%e2%82%b93-6-cr-cyber-fraud-report/\" target=\"_blank\" rel=\"noopener nofollow\">Inc42</a></span>、<span><a href=\"https://www.thehindubusinessline.com/money-and-banking/jio-financial-services-reports-cyber-incident-at-payments-bank-unit/article71871702.ece\" target=\"_blank\" rel=\"noopener nofollow\">The Hindu BusinessLine</a>（转自路透社）</span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "Jio Payments Bank 第三方供应商系统遭入侵，据报约 3630 万卢比经未授权交易被转走；母公司 12 月 30 日向交易所确认事件，称已上报监管机构。机构已确认。来源：Inc42 https://inc42.com/buzz/now-jio-payments-bank-hit-by-alleged-%e2%82%b93-6-cr-cyber-fraud-report/；The Hindu BusinessLine https://www.thehindubusinessline.com/money-and-banking/jio-financial-services-reports-cyber-incident-at-payments-bank-unit/article71871702.ece。2027-01-02 核对。",
+   "content_html": "<p>Jio Payments Bank 第三方供应商系统遭入侵，据报约 3630 万卢比经未授权交易被转走；母公司 12 月 30 日向交易所确认事件，称已上报监管机构。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://inc42.com/buzz/now-jio-payments-bank-hit-by-alleged-%e2%82%b93-6-cr-cyber-fraud-report/\" target=\"_blank\" rel=\"noopener nofollow\">Inc42</a></span>、<span><a href=\"https://www.thehindubusinessline.com/money-and-banking/jio-financial-services-reports-cyber-incident-at-payments-bank-unit/article71871702.ece\" target=\"_blank\" rel=\"noopener nofollow\">The Hindu BusinessLine</a>（转自路透社）</span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-30T00:00:00+08:00",
    "tags": [
     "印度",
@@ -426,12 +594,26 @@
    ]
   },
   {
+   "id": "2026-12-30-landis-hotels-resorts",
+   "url": "https://www.chainreactors.cn/intel/?e=2026-12-30-landis-hotels-resorts#ledger",
+   "external_url": "https://mopsov.twse.com.tw/mops/web/ajax_t05st01?firstin=true&step=2&off=1&TYPEK=all&co_id=5703&year=115&month=12&spoke_date=20261230&spoke_time=214811&seq_no=4&i=1",
+   "title": "[一般] 亚都丽致大饭店：方式未披露",
+   "content_text": "亚都丽致代子公司丽致管理顾问公告，其外包厂商提供的会员管理系统发生信息安全事件，疑似会员个人资料外泄；12 月 30 日接获厂商通报，公司称财务业务暂无重大影响。机构已确认。来源：公開資訊觀測站 https://mopsov.twse.com.tw/mops/web/ajax_t05st01?firstin=true&step=2&off=1&TYPEK=all&co_id=5703&year=115&month=12&spoke_date=20261230&spoke_time=214811&seq_no=4&i=1；iThome https://www.ithome.com.tw/news/181852。2027-01-02 核对。",
+   "content_html": "<p>亚都丽致代子公司丽致管理顾问公告，其外包厂商提供的会员管理系统发生信息安全事件，疑似会员个人资料外泄；12 月 30 日接获厂商通报，公司称财务业务暂无重大影响。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://mopsov.twse.com.tw/mops/web/ajax_t05st01?firstin=true&amp;step=2&amp;off=1&amp;TYPEK=all&amp;co_id=5703&amp;year=115&amp;month=12&amp;spoke_date=20261230&amp;spoke_time=214811&amp;seq_no=4&amp;i=1\" target=\"_blank\" rel=\"noopener nofollow\">公開資訊觀測站</a></span>、<span><a href=\"https://www.ithome.com.tw/news/181852\" target=\"_blank\" rel=\"noopener nofollow\">iThome</a></span></span><span>2027-01-02 核对</span></p>",
+   "date_published": "2026-12-30T00:00:00+08:00",
+   "tags": [
+    "中国台湾",
+    "旅游酒店",
+    "方式未披露"
+   ]
+  },
+  {
    "id": "2026-12-30-letuin-edu",
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-30-letuin-edu#ledger",
    "external_url": "https://www.dailysecu.com/news/articleView.html?idxno=210611",
    "title": "[一般] 렛유인에듀（Letuin Edu）：入侵窃取数据",
-   "content_text": "韩国理工科就业教育平台 Letuin（렛유인）遭外部入侵，会员姓名、账号、手机号名单外泄，公司 12 月 30 日公告致歉并向 KISA 申报，泄露规模未公布。机构已确认。来源：데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210611；렛유인 https://www.letuin.com/support/Notice/list。2027-01-01 核对。",
-   "content_html": "<p>韩国理工科就业教育平台 Letuin（렛유인）遭外部入侵，会员姓名、账号、手机号名单外泄，公司 12 月 30 日公告致歉并向 KISA 申报，泄露规模未公布。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210611\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span>、<span><a href=\"https://www.letuin.com/support/Notice/list\" target=\"_blank\" rel=\"noopener nofollow\">렛유인</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "韩国理工科就业教育平台 Letuin（렛유인）遭外部入侵，会员姓名、账号、手机号名单外泄，公司 12 月 30 日公告致歉并向 KISA 申报，泄露规模未公布。机构已确认。来源：데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210611；렛유인 https://www.letuin.com/support/Notice/list。2027-01-02 核对。",
+   "content_html": "<p>韩国理工科就业教育平台 Letuin（렛유인）遭外部入侵，会员姓名、账号、手机号名单外泄，公司 12 月 30 日公告致歉并向 KISA 申报，泄露规模未公布。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210611\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span>、<span><a href=\"https://www.letuin.com/support/Notice/list\" target=\"_blank\" rel=\"noopener nofollow\">렛유인</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-30T00:00:00+08:00",
    "tags": [
     "韩国",
@@ -444,8 +626,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-30-letyuin#ledger",
    "external_url": "https://www.coxnews.co.kr/news/articleView.html?idxno=7649",
    "title": "[一般] 렛유인：入侵窃取数据",
-   "content_text": "韩国理工科就业教育平台 LetYuin 遭外部入侵，会员姓名、ID、手机号泄露，公司 30 日公告致歉并称受害人数未公布，已向 KISA 等报告。机构已确认。来源：콕스뉴스 https://www.coxnews.co.kr/news/articleView.html?idxno=7649；렛유인 https://www.letuin.com/support/Notice/list。2027-01-01 核对。",
-   "content_html": "<p>韩国理工科就业教育平台 LetYuin 遭外部入侵，会员姓名、ID、手机号泄露，公司 30 日公告致歉并称受害人数未公布，已向 KISA 等报告。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.coxnews.co.kr/news/articleView.html?idxno=7649\" target=\"_blank\" rel=\"noopener nofollow\">콕스뉴스</a></span>、<span><a href=\"https://www.letuin.com/support/Notice/list\" target=\"_blank\" rel=\"noopener nofollow\">렛유인</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "韩国理工科就业教育平台 LetYuin 遭外部入侵，会员姓名、ID、手机号泄露，公司 30 日公告致歉并称受害人数未公布，已向 KISA 等报告。机构已确认。来源：콕스뉴스 https://www.coxnews.co.kr/news/articleView.html?idxno=7649；렛유인 https://www.letuin.com/support/Notice/list。2027-01-02 核对。",
+   "content_html": "<p>韩国理工科就业教育平台 LetYuin 遭外部入侵，会员姓名、ID、手机号泄露，公司 30 日公告致歉并称受害人数未公布，已向 KISA 等报告。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.coxnews.co.kr/news/articleView.html?idxno=7649\" target=\"_blank\" rel=\"noopener nofollow\">콕스뉴스</a></span>、<span><a href=\"https://www.letuin.com/support/Notice/list\" target=\"_blank\" rel=\"noopener nofollow\">렛유인</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-30T00:00:00+08:00",
    "tags": [
     "韩国",
@@ -458,8 +640,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-30-malaysia-travel-agents#ledger",
    "external_url": "https://theedgemalaysia.com/node/831497",
    "title": "[一般] 马来西亚旅行社及票务代理：方式未披露",
-   "content_text": "据媒体报道，马来西亚旅游及旅行社协会称，自 12 月 24 日起多家旅行社与票务代理的票务系统被侵，机票遭擅自开出，损失或达数百万林吉特，影响仍在调查。媒体报道。来源：The Edge Malaysia https://theedgemalaysia.com/node/831497；SoyaCincau https://soyacincau.com/2026/12/31/matta-warns-of-cyberattack-on-malaysian-travel-agents-losses-may-hit-millions/；Lowyat.NET https://www.lowyat.net/2026/412392/matta-monitor-cyberattack-travel-agentt/。2027-01-01 核对。",
-   "content_html": "<p>据媒体报道，马来西亚旅游及旅行社协会称，自 12 月 24 日起多家旅行社与票务代理的票务系统被侵，机票遭擅自开出，损失或达数百万林吉特，影响仍在调查。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://theedgemalaysia.com/node/831497\" target=\"_blank\" rel=\"noopener nofollow\">The Edge Malaysia</a></span>、<span><a href=\"https://soyacincau.com/2026/12/31/matta-warns-of-cyberattack-on-malaysian-travel-agents-losses-may-hit-millions/\" target=\"_blank\" rel=\"noopener nofollow\">SoyaCincau</a></span>、<span><a href=\"https://www.lowyat.net/2026/412392/matta-monitor-cyberattack-travel-agentt/\" target=\"_blank\" rel=\"noopener nofollow\">Lowyat.NET</a>（转自Bernama）</span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "据媒体报道，马来西亚旅游及旅行社协会称，自 12 月 24 日起多家旅行社与票务代理的票务系统被侵，机票遭擅自开出，损失或达数百万林吉特，影响仍在调查。媒体报道。来源：The Edge Malaysia https://theedgemalaysia.com/node/831497；SoyaCincau https://soyacincau.com/2026/12/31/matta-warns-of-cyberattack-on-malaysian-travel-agents-losses-may-hit-millions/；Lowyat.NET https://www.lowyat.net/2026/412392/matta-monitor-cyberattack-travel-agentt/。2027-01-02 核对。",
+   "content_html": "<p>据媒体报道，马来西亚旅游及旅行社协会称，自 12 月 24 日起多家旅行社与票务代理的票务系统被侵，机票遭擅自开出，损失或达数百万林吉特，影响仍在调查。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://theedgemalaysia.com/node/831497\" target=\"_blank\" rel=\"noopener nofollow\">The Edge Malaysia</a></span>、<span><a href=\"https://soyacincau.com/2026/12/31/matta-warns-of-cyberattack-on-malaysian-travel-agents-losses-may-hit-millions/\" target=\"_blank\" rel=\"noopener nofollow\">SoyaCincau</a></span>、<span><a href=\"https://www.lowyat.net/2026/412392/matta-monitor-cyberattack-travel-agentt/\" target=\"_blank\" rel=\"noopener nofollow\">Lowyat.NET</a>（转自Bernama）</span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-30T00:00:00+08:00",
    "tags": [
     "马来西亚",
@@ -472,8 +654,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-30-monoprix#ledger",
    "external_url": "https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-canal-et-monoprix-rejoignent-la-liste-des-entreprises-victimes-de-fuites-de-donnees",
    "title": "[一般] Monoprix：入侵窃取数据",
-   "content_text": "据媒体报道，法国零售商 Monoprix 通知客户遭网络攻击，姓名、地址、邮箱、电话、出生日期及会员信息可能泄露，称已控制事态并通报法国数据保护机构。媒体报道。来源：Le Monde Informatique https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-canal-et-monoprix-rejoignent-la-liste-des-entreprises-victimes-de-fuites-de-donnees。2027-01-01 核对。",
-   "content_html": "<p>据媒体报道，法国零售商 Monoprix 通知客户遭网络攻击，姓名、地址、邮箱、电话、出生日期及会员信息可能泄露，称已控制事态并通报法国数据保护机构。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-canal-et-monoprix-rejoignent-la-liste-des-entreprises-victimes-de-fuites-de-donnees\" target=\"_blank\" rel=\"noopener nofollow\">Le Monde Informatique</a></span>（只有这一个来源）</span><span>2027-01-01 核对</span></p>",
+   "content_text": "据媒体报道，法国零售商 Monoprix 通知客户遭网络攻击，姓名、地址、邮箱、电话、出生日期及会员信息可能泄露，称已控制事态并通报法国数据保护机构。媒体报道。来源：Le Monde Informatique https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-canal-et-monoprix-rejoignent-la-liste-des-entreprises-victimes-de-fuites-de-donnees。2027-01-02 核对。",
+   "content_html": "<p>据媒体报道，法国零售商 Monoprix 通知客户遭网络攻击，姓名、地址、邮箱、电话、出生日期及会员信息可能泄露，称已控制事态并通报法国数据保护机构。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://www.lemondeinformatique.fr/cybersecurite-conformite/cyberattaques-canal-et-monoprix-rejoignent-la-liste-des-entreprises-victimes-de-fuites-de-donnees\" target=\"_blank\" rel=\"noopener nofollow\">Le Monde Informatique</a></span>（只有这一个来源）</span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-30T00:00:00+08:00",
    "tags": [
     "法国",
@@ -486,8 +668,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-30-seah-group#ledger",
    "external_url": "https://www.dailysecu.com/news/articleView.html?idxno=210633",
    "title": "[一般] SeAH 集团：入侵窃取数据",
-   "content_text": "据데일리시큐报道，SeAH 集团安全门户遭外部入侵，旗下公司员工与退休人员的姓名、邮箱等外泄，规模尚未公布。媒体报道。来源：데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210633。2027-01-01 核对。",
-   "content_html": "<p>据데일리시큐报道，SeAH 集团安全门户遭外部入侵，旗下公司员工与退休人员的姓名、邮箱等外泄，规模尚未公布。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210633\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span>（只有这一个来源）</span><span>2027-01-01 核对</span></p>",
+   "content_text": "据데일리시큐报道，SeAH 集团安全门户遭外部入侵，旗下公司员工与退休人员的姓名、邮箱等外泄，规模尚未公布。媒体报道。来源：데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210633。2027-01-02 核对。",
+   "content_html": "<p>据데일리시큐报道，SeAH 集团安全门户遭外部入侵，旗下公司员工与退休人员的姓名、邮箱等外泄，规模尚未公布。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210633\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span>（只有这一个来源）</span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-30T00:00:00+08:00",
    "tags": [
     "韩国",
@@ -500,8 +682,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-30-ubeeo#ledger",
    "external_url": "https://nieuws.ns.nl/ns-informeert-over-datalek-leverancier/",
    "title": "[一般] Ubeeo：入侵窃取数据",
-   "content_text": "12 月 24 日，荷兰招聘软件商 Ubeeo 系统遭入侵，数万名求职者个人数据被窃；据 NL Times 报道，多家水务局和医疗机构也称受影响，原因和范围仍在调查。机构已确认。来源：NS https://nieuws.ns.nl/ns-informeert-over-datalek-leverancier/；Ubeeo https://ubeeo.nl/ubeeo-getroffen-door-een-cyberincident/；Security.NL https://www.security.nl/posting/968129/NS+waarschuwt+tienduizenden+sollicitanten+voor+datalek；NL Times https://nltimes.nl/2026/12/31/job-applicants-personal-details-exposed-hack-affecting-dutch-organizations。2027-01-01 核对。",
-   "content_html": "<p>12 月 24 日，荷兰招聘软件商 Ubeeo 系统遭入侵，数万名求职者个人数据被窃；据 NL Times 报道，多家水务局和医疗机构也称受影响，原因和范围仍在调查。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://nieuws.ns.nl/ns-informeert-over-datalek-leverancier/\" target=\"_blank\" rel=\"noopener nofollow\">NS</a></span>、<span><a href=\"https://ubeeo.nl/ubeeo-getroffen-door-een-cyberincident/\" target=\"_blank\" rel=\"noopener nofollow\">Ubeeo</a></span>、<span><a href=\"https://www.security.nl/posting/968129/NS+waarschuwt+tienduizenden+sollicitanten+voor+datalek\" target=\"_blank\" rel=\"noopener nofollow\">Security.NL</a></span>、<span><a href=\"https://nltimes.nl/2026/12/31/job-applicants-personal-details-exposed-hack-affecting-dutch-organizations\" target=\"_blank\" rel=\"noopener nofollow\">NL Times</a>（转自ANP）</span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "荷兰招聘软件商 Ubeeo 12 月 24 日遭入侵，客户数据被窃；荷兰警方和铁路公司 NS 受影响，据报多家水务局、医疗机构也被波及，警方暂停受理求职申请。机构已确认。来源：NS https://nieuws.ns.nl/ns-informeert-over-datalek-leverancier/；Ubeeo https://ubeeo.nl/ubeeo-getroffen-door-een-cyberincident/；Politie https://www.politie.nl/nieuws/2026/december/31/00-cyberincident-bij-politieleverancier.html；NL Times https://nltimes.nl/2026/12/31/job-applicants-personal-details-exposed-hack-affecting-dutch-organizations；Security.NL https://www.security.nl/posting/968129/NS+waarschuwt+tienduizenden+sollicitanten+voor+datalek。2027-01-02 核对。",
+   "content_html": "<p>荷兰招聘软件商 Ubeeo 12 月 24 日遭入侵，客户数据被窃；荷兰警方和铁路公司 NS 受影响，据报多家水务局、医疗机构也被波及，警方暂停受理求职申请。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://nieuws.ns.nl/ns-informeert-over-datalek-leverancier/\" target=\"_blank\" rel=\"noopener nofollow\">NS</a></span>、<span><a href=\"https://ubeeo.nl/ubeeo-getroffen-door-een-cyberincident/\" target=\"_blank\" rel=\"noopener nofollow\">Ubeeo</a></span>、<span><a href=\"https://www.politie.nl/nieuws/2026/december/31/00-cyberincident-bij-politieleverancier.html\" target=\"_blank\" rel=\"noopener nofollow\">Politie</a></span>、<span><a href=\"https://nltimes.nl/2026/12/31/job-applicants-personal-details-exposed-hack-affecting-dutch-organizations\" target=\"_blank\" rel=\"noopener nofollow\">NL Times</a>（转自ANP）</span>、<span><a href=\"https://www.security.nl/posting/968129/NS+waarschuwt+tienduizenden+sollicitanten+voor+datalek\" target=\"_blank\" rel=\"noopener nofollow\">Security.NL</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-30T00:00:00+08:00",
    "tags": [
     "荷兰",
@@ -514,8 +696,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-30-weiyu#ledger",
    "external_url": "https://www.ithome.com.tw/news/181830",
    "title": "[一般] 纬育股份有限公司：入侵窃取数据",
-   "content_text": "和泰汽车公告，外包的员工培训平台厂商纬育遭未授权访问并被导出数据，导致员工姓名、公务邮箱及 14 个手机号码外泄，客户数据未受影响。机构已确认。来源：iThome https://www.ithome.com.tw/news/181830；公開資訊觀測站 https://mopsov.twse.com.tw/mops/web/ajax_t05st01?firstin=true&step=2&off=1&TYPEK=all&co_id=2207&year=115&month=12&spoke_date=20261230&spoke_time=162142&seq_no=1&i=1。2027-01-01 核对。",
-   "content_html": "<p>和泰汽车公告，外包的员工培训平台厂商纬育遭未授权访问并被导出数据，导致员工姓名、公务邮箱及 14 个手机号码外泄，客户数据未受影响。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.ithome.com.tw/news/181830\" target=\"_blank\" rel=\"noopener nofollow\">iThome</a></span>、<span><a href=\"https://mopsov.twse.com.tw/mops/web/ajax_t05st01?firstin=true&amp;step=2&amp;off=1&amp;TYPEK=all&amp;co_id=2207&amp;year=115&amp;month=12&amp;spoke_date=20261230&amp;spoke_time=162142&amp;seq_no=1&amp;i=1\" target=\"_blank\" rel=\"noopener nofollow\">公開資訊觀測站</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "和泰汽车公告，外包的员工培训平台厂商纬育遭未授权访问并被导出数据，导致员工姓名、公务邮箱及 14 个手机号码外泄，客户数据未受影响。机构已确认。来源：iThome https://www.ithome.com.tw/news/181830；公開資訊觀測站 https://mopsov.twse.com.tw/mops/web/ajax_t05st01?firstin=true&step=2&off=1&TYPEK=all&co_id=2207&year=115&month=12&spoke_date=20261230&spoke_time=162142&seq_no=1&i=1。2027-01-02 核对。",
+   "content_html": "<p>和泰汽车公告，外包的员工培训平台厂商纬育遭未授权访问并被导出数据，导致员工姓名、公务邮箱及 14 个手机号码外泄，客户数据未受影响。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.ithome.com.tw/news/181830\" target=\"_blank\" rel=\"noopener nofollow\">iThome</a></span>、<span><a href=\"https://mopsov.twse.com.tw/mops/web/ajax_t05st01?firstin=true&amp;step=2&amp;off=1&amp;TYPEK=all&amp;co_id=2207&amp;year=115&amp;month=12&amp;spoke_date=20261230&amp;spoke_time=162142&amp;seq_no=1&amp;i=1\" target=\"_blank\" rel=\"noopener nofollow\">公開資訊觀測站</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-30T00:00:00+08:00",
    "tags": [
     "中国台湾",
@@ -528,8 +710,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-30-zoho#ledger",
    "external_url": "https://www.zoho.com/blog/general/security-notice.html",
    "title": "[一般] Zoho：入侵窃取数据",
-   "content_text": "Zoho 称两名美国员工遭社交工程骗取登录凭证，攻击者复制客户联络、发票与合约等资料，客户应用数据、密码及银行账号未受影响，受影响客户数未公布。机构已确认。来源：Zoho https://www.zoho.com/blog/general/security-notice.html；iThome https://www.ithome.com.tw/news/181829；Inc42 https://inc42.com/buzz/zoho-customer-records-copied-after-hackers-breach-employee-accounts/；The Hindu BusinessLine https://www.thehindubusinessline.com/info-tech/zoho-discloses-security-incident-involving-customer-information/article71875176.ece。2027-01-01 核对。",
-   "content_html": "<p>Zoho 称两名美国员工遭社交工程骗取登录凭证，攻击者复制客户联络、发票与合约等资料，客户应用数据、密码及银行账号未受影响，受影响客户数未公布。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.zoho.com/blog/general/security-notice.html\" target=\"_blank\" rel=\"noopener nofollow\">Zoho</a></span>、<span><a href=\"https://www.ithome.com.tw/news/181829\" target=\"_blank\" rel=\"noopener nofollow\">iThome</a></span>、<span><a href=\"https://inc42.com/buzz/zoho-customer-records-copied-after-hackers-breach-employee-accounts/\" target=\"_blank\" rel=\"noopener nofollow\">Inc42</a></span>、<span><a href=\"https://www.thehindubusinessline.com/info-tech/zoho-discloses-security-incident-involving-customer-information/article71875176.ece\" target=\"_blank\" rel=\"noopener nofollow\">The Hindu BusinessLine</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "Zoho 称两名美国员工遭社交工程骗取登录凭证，攻击者复制客户联络、发票与合约等资料，客户应用数据、密码及银行账号未受影响，受影响客户数未公布。机构已确认。来源：Zoho https://www.zoho.com/blog/general/security-notice.html；iThome https://www.ithome.com.tw/news/181829；Inc42 https://inc42.com/buzz/zoho-customer-records-copied-after-hackers-breach-employee-accounts/；The Hindu BusinessLine https://www.thehindubusinessline.com/info-tech/zoho-discloses-security-incident-involving-customer-information/article71875176.ece。2027-01-02 核对。",
+   "content_html": "<p>Zoho 称两名美国员工遭社交工程骗取登录凭证，攻击者复制客户联络、发票与合约等资料，客户应用数据、密码及银行账号未受影响，受影响客户数未公布。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.zoho.com/blog/general/security-notice.html\" target=\"_blank\" rel=\"noopener nofollow\">Zoho</a></span>、<span><a href=\"https://www.ithome.com.tw/news/181829\" target=\"_blank\" rel=\"noopener nofollow\">iThome</a></span>、<span><a href=\"https://inc42.com/buzz/zoho-customer-records-copied-after-hackers-breach-employee-accounts/\" target=\"_blank\" rel=\"noopener nofollow\">Inc42</a></span>、<span><a href=\"https://www.thehindubusinessline.com/info-tech/zoho-discloses-security-incident-involving-customer-information/article71875176.ece\" target=\"_blank\" rel=\"noopener nofollow\">The Hindu BusinessLine</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-30T00:00:00+08:00",
    "tags": [
     "印度",
@@ -538,86 +720,16 @@
    ]
   },
   {
-   "id": "2026-12-29-dukcapil-kemendagri",
-   "url": "https://www.chainreactors.cn/intel/?e=2026-12-29-dukcapil-kemendagri#ledger",
-   "external_url": "https://www.cnbcindonesia.com/tech/20261229150247-37-798135/sistem-dukcapil-pulih-usai-diserang-ransomware-data-penduduk-aman",
-   "title": "[特别重大] 印度尼西亚内政部人口与民事登记总局：勒索攻击",
-   "content_text": "印尼内政部人口与民事登记总局旧服务器 12 月 24 日遭“Sorry”勒索软件攻击，13 个县市登记部门受影响，全国户籍服务中断，30 日全部恢复，当局称暂无数据外泄。机构已确认。来源：CNBC Indonesia https://www.cnbcindonesia.com/tech/20261229150247-37-798135/sistem-dukcapil-pulih-usai-diserang-ransomware-data-penduduk-aman；Katadata https://katadata.co.id/digital/teknologi/6b32fc5cad3c2/ada-serangan-ransomware-ditjen-dukcapil-sebut-data-kependudukan-aman；Katadata https://katadata.co.id/digital/teknologi/6b32f2b4466ef/ransomware-ganggu-layanan-dukcapil-dpr-desak-komdigi-dan-bssn-segera-atasi；Katadata https://katadata.co.id/digital/teknologi/6b35b14b80b20/sempat-lumpuh-akibat-ransomware-layanan-dukcapil-di-514-daerah-kini-pulih-100。2027-01-01 核对。",
-   "content_html": "<p>印尼内政部人口与民事登记总局旧服务器 12 月 24 日遭“Sorry”勒索软件攻击，13 个县市登记部门受影响，全国户籍服务中断，30 日全部恢复，当局称暂无数据外泄。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.cnbcindonesia.com/tech/20261229150247-37-798135/sistem-dukcapil-pulih-usai-diserang-ransomware-data-penduduk-aman\" target=\"_blank\" rel=\"noopener nofollow\">CNBC Indonesia</a></span>、<span><a href=\"https://katadata.co.id/digital/teknologi/6b32fc5cad3c2/ada-serangan-ransomware-ditjen-dukcapil-sebut-data-kependudukan-aman\" target=\"_blank\" rel=\"noopener nofollow\">Katadata</a></span>、<span><a href=\"https://katadata.co.id/digital/teknologi/6b32f2b4466ef/ransomware-ganggu-layanan-dukcapil-dpr-desak-komdigi-dan-bssn-segera-atasi\" target=\"_blank\" rel=\"noopener nofollow\">Katadata</a></span>、<span><a href=\"https://katadata.co.id/digital/teknologi/6b35b14b80b20/sempat-lumpuh-akibat-ransomware-layanan-dukcapil-di-514-daerah-kini-pulih-100\" target=\"_blank\" rel=\"noopener nofollow\">Katadata</a></span></span><span>2027-01-01 核对</span></p>",
+   "id": "2026-12-29-cse",
+   "url": "https://www.chainreactors.cn/intel/?e=2026-12-29-cse#ledger",
+   "external_url": "https://quotidiano.net/economia/attacco-hacker-al-consorzio-cse-bloccati-5-milioni-di-clienti-online-nibim10g",
+   "title": "[特别重大] CSE：方式未披露",
+   "content_text": "意大利银行 IT 服务商 CSE 遭网络攻击，约 500 万客户的网银及手机银行中断，223 家合作银行受影响，服务预计停至 1 月 4 日；CSE 称未失窃资金或客户数据。机构已确认。来源：Quotidiano Nazionale https://quotidiano.net/economia/attacco-hacker-al-consorzio-cse-bloccati-5-milioni-di-clienti-online-nibim10g；Security Affairs https://securityaffairs.com/206979/cyber-crime/cyberattacks-disrupt-services-of-european-banks.html；Clubic https://www.clubic.com/actualite-646429-banques-italiennes-comptes-en-ligne-coupes-precaution-cyberattaque.html。2027-01-02 核对。",
+   "content_html": "<p>意大利银行 IT 服务商 CSE 遭网络攻击，约 500 万客户的网银及手机银行中断，223 家合作银行受影响，服务预计停至 1 月 4 日；CSE 称未失窃资金或客户数据。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://quotidiano.net/economia/attacco-hacker-al-consorzio-cse-bloccati-5-milioni-di-clienti-online-nibim10g\" target=\"_blank\" rel=\"noopener nofollow\">Quotidiano Nazionale</a></span>、<span><a href=\"https://securityaffairs.com/206979/cyber-crime/cyberattacks-disrupt-services-of-european-banks.html\" target=\"_blank\" rel=\"noopener nofollow\">Security Affairs</a></span>、<span><a href=\"https://www.clubic.com/actualite-646429-banques-italiennes-comptes-en-ligne-coupes-precaution-cyberattaque.html\" target=\"_blank\" rel=\"noopener nofollow\">Clubic</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-29T00:00:00+08:00",
    "tags": [
-    "印度尼西亚",
-    "政府与公共机构",
-    "勒索攻击"
-   ]
-  },
-  {
-   "id": "2026-12-29-ihh-healthcare-singapore",
-   "url": "https://www.chainreactors.cn/intel/?e=2026-12-29-ihh-healthcare-singapore#ledger",
-   "external_url": "https://www.stomp.sg/trending-now/gleneagles-mount-elizabeth-and-parkway-east-hospital-websites-down-after-cyberbreach-discovered",
-   "title": "[重大] IHH 医疗集团（新加坡）：方式未披露",
-   "content_text": "IHH 在安全检查中发现旗下部分网站遭未授权访问，涉及部分联系与反馈表单信息；旗下医院网站自 12 月 25 日起预防性停用网上预约等服务，临床运作正常。机构已确认。来源：Stomp https://www.stomp.sg/trending-now/gleneagles-mount-elizabeth-and-parkway-east-hospital-websites-down-after-cyberbreach-discovered；MS News https://mustsharenews.com/hospitals-cyber-breach/。2027-01-01 核对。",
-   "content_html": "<p>IHH 在安全检查中发现旗下部分网站遭未授权访问，涉及部分联系与反馈表单信息；旗下医院网站自 12 月 25 日起预防性停用网上预约等服务，临床运作正常。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.stomp.sg/trending-now/gleneagles-mount-elizabeth-and-parkway-east-hospital-websites-down-after-cyberbreach-discovered\" target=\"_blank\" rel=\"noopener nofollow\">Stomp</a>（转自海峡时报）</span>、<span><a href=\"https://mustsharenews.com/hospitals-cyber-breach/\" target=\"_blank\" rel=\"noopener nofollow\">MS News</a></span></span><span>2027-01-01 核对</span></p>",
-   "date_published": "2026-12-29T00:00:00+08:00",
-   "tags": [
-    "新加坡",
-    "医疗健康",
-    "方式未披露"
-   ]
-  },
-  {
-   "id": "2026-12-29-mydata",
-   "url": "https://www.chainreactors.cn/intel/?e=2026-12-29-mydata#ledger",
-   "external_url": "https://moda.gov.tw/press/press-releases/21940",
-   "title": "[重大] MyData 平台（台湾地区数位发展部）：入侵窃取数据",
-   "content_text": "黑客绕过 MyData 平台的身份验证程序，经接口取得户籍和身份证资料，约 45.9 万户可能受影响。台湾地区数位发展部 12 月 16 日发现，29 日公布，称不含金融和手机号码等资料。机构已确认。来源：台湾地区数位发展部 https://moda.gov.tw/press/press-releases/21940；資安人 https://www.informationsecurity.com.tw/article/article_detail.aspx?aid=13677；中央社 https://www.cna.com.tw/news/afe/202612290251.aspx。2027-01-01 核对。",
-   "content_html": "<p>黑客绕过 MyData 平台的身份验证程序，经接口取得户籍和身份证资料，约 45.9 万户可能受影响。台湾地区数位发展部 12 月 16 日发现，29 日公布，称不含金融和手机号码等资料。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://moda.gov.tw/press/press-releases/21940\" target=\"_blank\" rel=\"noopener nofollow\">台湾地区数位发展部</a></span>、<span><a href=\"https://www.informationsecurity.com.tw/article/article_detail.aspx?aid=13677\" target=\"_blank\" rel=\"noopener nofollow\">資安人</a></span>、<span><a href=\"https://www.cna.com.tw/news/afe/202612290251.aspx\" target=\"_blank\" rel=\"noopener nofollow\">中央社</a></span></span><span>2027-01-01 核对</span></p>",
-   "date_published": "2026-12-29T00:00:00+08:00",
-   "tags": [
-    "中国台湾",
-    "政府与公共机构",
-    "入侵窃取数据"
-   ]
-  },
-  {
-   "id": "2026-12-29-ohiohealth",
-   "url": "https://www.chainreactors.cn/intel/?e=2026-12-29-ohiohealth#ledger",
-   "external_url": "https://www.hipaajournal.com/ohiohealth-data-breach/",
-   "title": "[重大] OhioHealth（俄亥俄州医疗系统）：入侵窃取数据",
-   "content_text": "俄亥俄州医疗系统 OhioHealth 称 7 月 20 日至 24 日有人入侵并复制了文件，可能涉及姓名、生日、社保号和病历号。约 300 万人受影响，通知信正在陆续寄出，预计 1 月中旬寄完。机构已确认。来源：The HIPAA Journal https://www.hipaajournal.com/ohiohealth-data-breach/；OhioHealth https://www.ohiohealth.com/security-incident-notice。2027-01-01 核对。",
-   "content_html": "<p>俄亥俄州医疗系统 OhioHealth 称 7 月 20 日至 24 日有人入侵并复制了文件，可能涉及姓名、生日、社保号和病历号。约 300 万人受影响，通知信正在陆续寄出，预计 1 月中旬寄完。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.hipaajournal.com/ohiohealth-data-breach/\" target=\"_blank\" rel=\"noopener nofollow\">The HIPAA Journal</a></span>、<span><a href=\"https://www.ohiohealth.com/security-incident-notice\" target=\"_blank\" rel=\"noopener nofollow\">OhioHealth</a></span></span><span>2027-01-01 核对</span></p>",
-   "date_published": "2026-12-29T00:00:00+08:00",
-   "tags": [
-    "美国",
-    "医疗健康",
-    "入侵窃取数据"
-   ]
-  },
-  {
-   "id": "2026-12-29-shogakukan",
-   "url": "https://www.chainreactors.cn/intel/?e=2026-12-29-shogakukan#ledger",
-   "external_url": "https://news.web.nhk/newsweb/na/nd-20261229de99318",
-   "title": "[重大] 小学馆（出版社）：账号冒用",
-   "content_text": "小学馆称，第三方用窃取的管理员凭证入侵“小学馆 ID”等系统，约 228 万人姓名、邮箱等可能外泄；该 ID 服务 12 月 25 日起停用，29 日已恢复。机构已确认。来源：NHK https://news.web.nhk/newsweb/na/nd-20261229de99318；サイバーセキュリティ.com https://cybersecurity-jp.com/news/118236；小学館 https://www.shogakukan.co.jp/storage/files/article/2026/security_incident_261225.pdf；小学館eコミックストア https://e-comi.shogakukan.co.jp/announcements/service-failure-20261225。2027-01-01 核对。",
-   "content_html": "<p>小学馆称，第三方用窃取的管理员凭证入侵“小学馆 ID”等系统，约 228 万人姓名、邮箱等可能外泄；该 ID 服务 12 月 25 日起停用，29 日已恢复。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://news.web.nhk/newsweb/na/nd-20261229de99318\" target=\"_blank\" rel=\"noopener nofollow\">NHK</a></span>、<span><a href=\"https://cybersecurity-jp.com/news/118236\" target=\"_blank\" rel=\"noopener nofollow\">サイバーセキュリティ.com</a></span>、<span><a href=\"https://www.shogakukan.co.jp/storage/files/article/2026/security_incident_261225.pdf\" target=\"_blank\" rel=\"noopener nofollow\">小学館</a></span>、<span><a href=\"https://e-comi.shogakukan.co.jp/announcements/service-failure-20261225\" target=\"_blank\" rel=\"noopener nofollow\">小学館eコミックストア</a></span></span><span>2027-01-01 核对</span></p>",
-   "date_published": "2026-12-29T00:00:00+08:00",
-   "tags": [
-    "日本",
-    "媒体文娱",
-    "账号冒用"
-   ]
-  },
-  {
-   "id": "2026-12-29-singapore-pools",
-   "url": "https://www.chainreactors.cn/intel/?e=2026-12-29-singapore-pools#ledger",
-   "external_url": "https://www.singaporepools.com.sg/en/pr/Pages/Cybersecurity2026.aspx",
-   "title": "[重大] 新加坡博彩公司：方式未披露",
-   "content_text": "用于核验客户身份的系统遭未授权访问，约 49.4 万人的姓名、证件号码、住址、出生日期和国籍被访问，另涉约 500 份证明文件。该系统已停用，投注业务未受影响。机构已确认。来源：Singapore Pools https://www.singaporepools.com.sg/en/pr/Pages/Cybersecurity2026.aspx。2026-12-29 核对。",
-   "content_html": "<p>用于核验客户身份的系统遭未授权访问，约 49.4 万人的姓名、证件号码、住址、出生日期和国籍被访问，另涉约 500 份证明文件。该系统已停用，投注业务未受影响。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.singaporepools.com.sg/en/pr/Pages/Cybersecurity2026.aspx\" target=\"_blank\" rel=\"noopener nofollow\">Singapore Pools</a></span></span><span>2026-12-29 核对</span></p>",
-   "date_published": "2026-12-29T00:00:00+08:00",
-   "tags": [
-    "新加坡",
-    "媒体文娱",
+    "意大利",
+    "互联网与科技",
     "方式未披露"
    ]
   },
@@ -626,8 +738,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-29-united-systems-software#ledger",
    "external_url": "https://dysruptionhub.com/united-systems-kentucky-utility-payments/",
    "title": "[重大] United Systems & Software：方式未披露",
-   "content_text": "美国软件商 United Systems & Software 确认遭网络攻击，肯塔基州四家水务机构线上缴费自 12 月 23 日起中断，多数服务已恢复。机构已确认。来源：DysruptionHub https://dysruptionhub.com/united-systems-kentucky-utility-payments/；WPKY https://www.wpkyonline.com/2026/12/29/water-utilities-across-western-kentucky-reporting-payment-disruptions/news-edge/。2027-01-01 核对。",
-   "content_html": "<p>美国软件商 United Systems &amp; Software 确认遭网络攻击，肯塔基州四家水务机构线上缴费自 12 月 23 日起中断，多数服务已恢复。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://dysruptionhub.com/united-systems-kentucky-utility-payments/\" target=\"_blank\" rel=\"noopener nofollow\">DysruptionHub</a></span>、<span><a href=\"https://www.wpkyonline.com/2026/12/29/water-utilities-across-western-kentucky-reporting-payment-disruptions/news-edge/\" target=\"_blank\" rel=\"noopener nofollow\">WPKY</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "美国软件商 United Systems & Software 确认遭网络攻击，肯塔基州四家水务机构线上缴费自 12 月 23 日起中断，多数服务已恢复。机构已确认。来源：DysruptionHub https://dysruptionhub.com/united-systems-kentucky-utility-payments/；WPKY https://www.wpkyonline.com/2026/12/29/water-utilities-across-western-kentucky-reporting-payment-disruptions/news-edge/。2027-01-02 核对。",
+   "content_html": "<p>美国软件商 United Systems &amp; Software 确认遭网络攻击，肯塔基州四家水务机构线上缴费自 12 月 23 日起中断，多数服务已恢复。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://dysruptionhub.com/united-systems-kentucky-utility-payments/\" target=\"_blank\" rel=\"noopener nofollow\">DysruptionHub</a></span>、<span><a href=\"https://www.wpkyonline.com/2026/12/29/water-utilities-across-western-kentucky-reporting-payment-disruptions/news-edge/\" target=\"_blank\" rel=\"noopener nofollow\">WPKY</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-29T00:00:00+08:00",
    "tags": [
     "美国",
@@ -640,8 +752,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-30-nibc-ayvens-bng#ledger",
    "external_url": "https://www.cnbcindonesia.com/tech/20261230111803-37-798369/tiga-bank-bobol-serempak-buka-rekening-disetop-layanan-online-tutup",
    "title": "[重大] NIBC 银行：账号冒用",
-   "content_text": "荷兰 NIBC、Ayvens、BNG 银行遭网络攻击，NIBC 储蓄平台 30 日关闭后 31 日仍无法登录；NCSC 称此类攻击多为探测性。监管或官方通报。来源：CNBC Indonesia https://www.cnbcindonesia.com/tech/20261230111803-37-798369/tiga-bank-bobol-serempak-buka-rekening-disetop-layanan-online-tutup；Security.NL https://www.security.nl/posting/967844/NCSC%3A+onduidelijk+of+incidenten+bij+banken+met+elkaar+verband+houden；Security.NL https://www.security.nl/posting/967948/NIBC+schakelt+inloggen+op+spaarrekening+wegens+%27cyberactiviteit%27+opnieuw+uit；Security.NL https://www.security.nl/posting/968141/NIBC+laat+klanten+ook+vandaag+niet+inloggen+op+spaarrekening；Nationaal Cyber Security Centrum (NCSC) https://www.ncsc.nl/nieuws/cyberdreiging-voor-nederlandse-financiele-sector。2027-01-01 核对。",
-   "content_html": "<p>荷兰 NIBC、Ayvens、BNG 银行遭网络攻击，NIBC 储蓄平台 30 日关闭后 31 日仍无法登录；NCSC 称此类攻击多为探测性。</p><p class=\"in-cite\"><span class=\"in-st\">监管或官方通报</span><span>来源：<span><a href=\"https://www.cnbcindonesia.com/tech/20261230111803-37-798369/tiga-bank-bobol-serempak-buka-rekening-disetop-layanan-online-tutup\" target=\"_blank\" rel=\"noopener nofollow\">CNBC Indonesia</a></span>、<span><a href=\"https://www.security.nl/posting/967844/NCSC%3A+onduidelijk+of+incidenten+bij+banken+met+elkaar+verband+houden\" target=\"_blank\" rel=\"noopener nofollow\">Security.NL</a></span>、<span><a href=\"https://www.security.nl/posting/967948/NIBC+schakelt+inloggen+op+spaarrekening+wegens+%27cyberactiviteit%27+opnieuw+uit\" target=\"_blank\" rel=\"noopener nofollow\">Security.NL</a></span>、<span><a href=\"https://www.security.nl/posting/968141/NIBC+laat+klanten+ook+vandaag+niet+inloggen+op+spaarrekening\" target=\"_blank\" rel=\"noopener nofollow\">Security.NL</a></span>、<span><a href=\"https://www.ncsc.nl/nieuws/cyberdreiging-voor-nederlandse-financiele-sector\" target=\"_blank\" rel=\"noopener nofollow\">Nationaal Cyber Security Centrum (NCSC)</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "荷兰 NIBC 银行 1 月 1 日以持续网络活动为由将官网下线，储蓄账户登录此前已停用；Ayvens 银行登录已恢复，BNG 服务尚未恢复。监管或官方通报。来源：CNBC Indonesia https://www.cnbcindonesia.com/tech/20261230111803-37-798369/tiga-bank-bobol-serempak-buka-rekening-disetop-layanan-online-tutup；Security.NL https://www.security.nl/posting/967844/NCSC%3A+onduidelijk+of+incidenten+bij+banken+met+elkaar+verband+houden；Security.NL https://www.security.nl/posting/967948/NIBC+schakelt+inloggen+op+spaarrekening+wegens+%27cyberactiviteit%27+opnieuw+uit；Security.NL https://www.security.nl/posting/968141/NIBC+laat+klanten+ook+vandaag+niet+inloggen+op+spaarrekening；Nationaal Cyber Security Centrum (NCSC) https://www.ncsc.nl/nieuws/cyberdreiging-voor-nederlandse-financiele-sector；Security.NL https://www.security.nl/posting/968299/NIBC+haalt+website+offline+wegens+%27aanhoudende+cyberactiviteiten%27。2027-01-02 核对。",
+   "content_html": "<p>荷兰 NIBC 银行 1 月 1 日以持续网络活动为由将官网下线，储蓄账户登录此前已停用；Ayvens 银行登录已恢复，BNG 服务尚未恢复。</p><p class=\"in-cite\"><span class=\"in-st\">监管或官方通报</span><span>来源：<span><a href=\"https://www.cnbcindonesia.com/tech/20261230111803-37-798369/tiga-bank-bobol-serempak-buka-rekening-disetop-layanan-online-tutup\" target=\"_blank\" rel=\"noopener nofollow\">CNBC Indonesia</a></span>、<span><a href=\"https://www.security.nl/posting/967844/NCSC%3A+onduidelijk+of+incidenten+bij+banken+met+elkaar+verband+houden\" target=\"_blank\" rel=\"noopener nofollow\">Security.NL</a></span>、<span><a href=\"https://www.security.nl/posting/967948/NIBC+schakelt+inloggen+op+spaarrekening+wegens+%27cyberactiviteit%27+opnieuw+uit\" target=\"_blank\" rel=\"noopener nofollow\">Security.NL</a></span>、<span><a href=\"https://www.security.nl/posting/968141/NIBC+laat+klanten+ook+vandaag+niet+inloggen+op+spaarrekening\" target=\"_blank\" rel=\"noopener nofollow\">Security.NL</a></span>、<span><a href=\"https://www.ncsc.nl/nieuws/cyberdreiging-voor-nederlandse-financiele-sector\" target=\"_blank\" rel=\"noopener nofollow\">Nationaal Cyber Security Centrum (NCSC)</a></span>、<span><a href=\"https://www.security.nl/posting/968299/NIBC+haalt+website+offline+wegens+%27aanhoudende+cyberactiviteiten%27\" target=\"_blank\" rel=\"noopener nofollow\">Security.NL</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-29T00:00:00+08:00",
    "tags": [
     "荷兰",
@@ -654,8 +766,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-29-aicrun#ledger",
    "external_url": "https://www.dailysecu.com/news/articleView.html?idxno=210635",
    "title": "[较大] AICLRUN：入侵窃取数据",
-   "content_text": "谷歌云韩国官方总代理 AICLRUN 遭外部入侵，合作伙伴门户被非授权访问，合作方负责人姓名、邮箱、电话泄露；门户全部访问已暂停，正在调查。机构已确认。来源：데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210635。2027-01-01 核对。",
-   "content_html": "<p>谷歌云韩国官方总代理 AICLRUN 遭外部入侵，合作伙伴门户被非授权访问，合作方负责人姓名、邮箱、电话泄露；门户全部访问已暂停，正在调查。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210635\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "谷歌云韩国官方总代理 AICLRUN 遭外部入侵，合作伙伴门户被非授权访问，合作方负责人姓名、邮箱、电话泄露；门户全部访问已暂停，正在调查。机构已确认。来源：데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210635。2027-01-02 核对。",
+   "content_html": "<p>谷歌云韩国官方总代理 AICLRUN 遭外部入侵，合作伙伴门户被非授权访问，合作方负责人姓名、邮箱、电话泄露；门户全部访问已暂停，正在调查。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210635\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-29T00:00:00+08:00",
    "tags": [
     "韩国",
@@ -664,40 +776,12 @@
    ]
   },
   {
-   "id": "2026-12-29-glowpick-scraping",
-   "url": "https://www.chainreactors.cn/intel/?e=2026-12-29-glowpick-scraping#ledger",
-   "external_url": "https://www.dailysecu.com/news/articleView.html?idxno=210590",
-   "title": "[较大] Glowpick（美妆点评平台）：入侵窃取数据",
-   "content_text": "美妆点评平台 Glowpick 确认，有人自 2021 年起分三次用程序批量抓取用户资料，83858 人的姓名、手机号、住址等外泄，另有 50203 人可能受影响。这与 11 月的后台入侵是两起事件。机构已确认。来源：데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210590。2027-01-01 核对。",
-   "content_html": "<p>美妆点评平台 Glowpick 确认，有人自 2021 年起分三次用程序批量抓取用户资料，83858 人的姓名、手机号、住址等外泄，另有 50203 人可能受影响。这与 11 月的后台入侵是两起事件。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210590\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span></span><span>2027-01-01 核对</span></p>",
-   "date_published": "2026-12-29T00:00:00+08:00",
-   "tags": [
-    "韩国",
-    "媒体文娱",
-    "入侵窃取数据"
-   ]
-  },
-  {
-   "id": "2026-12-29-heb-construction",
-   "url": "https://www.chainreactors.cn/intel/?e=2026-12-29-heb-construction#ledger",
-   "external_url": "https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks",
-   "title": "[较大] 新西兰建筑公司 HEB Construction：入侵窃取数据",
-   "content_text": "据新西兰广播电台报道，新西兰建筑公司 HEB Construction 用于员工管理的外部系统被入侵，前员工的联系方式、银行账户和亲属信息外泄；公司其他系统未受影响。媒体报道。来源：RNZ https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks；Otago Daily Times https://www.odt.co.nz/business/tracking-the-hacks-the-latest-look-at-nzs-cyber-breaches-l05iov4s。2026-12-29 核对。",
-   "content_html": "<p>据新西兰广播电台报道，新西兰建筑公司 HEB Construction 用于员工管理的外部系统被入侵，前员工的联系方式、银行账户和亲属信息外泄；公司其他系统未受影响。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://www.rnz.co.nz/news/business/3233072/new-zealand-cybersecurity-breaches-tracking-the-hacks\" target=\"_blank\" rel=\"noopener nofollow\">RNZ</a></span>、<span><a href=\"https://www.odt.co.nz/business/tracking-the-hacks-the-latest-look-at-nzs-cyber-breaches-l05iov4s\" target=\"_blank\" rel=\"noopener nofollow\">Otago Daily Times</a>（转自新西兰广播电台）</span></span><span>2026-12-29 核对</span></p>",
-   "date_published": "2026-12-29T00:00:00+08:00",
-   "tags": [
-    "新西兰",
-    "建筑地产",
-    "入侵窃取数据"
-   ]
-  },
-  {
    "id": "2026-12-29-kg-steel",
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-29-kg-steel#ledger",
    "external_url": "https://www.dailysecu.com/news/articleView.html?idxno=210598",
    "title": "[较大] KG 钢铁：入侵窃取数据",
-   "content_text": "韩国 KG 钢铁 12 月 24 日确认，外部非法访问致 Biz Plaza、电子采购、安全保健三套系统内客户与协力社个人信息泄露，含居民登录号、账号，规模仍在确认。机构已确认。来源：데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210598；보안뉴스 https://www.boannews.com/news/articleView.html?idxno=148377。2027-01-01 核对。",
-   "content_html": "<p>韩国 KG 钢铁 12 月 24 日确认，外部非法访问致 Biz Plaza、电子采购、安全保健三套系统内客户与协力社个人信息泄露，含居民登录号、账号，规模仍在确认。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210598\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span>、<span><a href=\"https://www.boannews.com/news/articleView.html?idxno=148377\" target=\"_blank\" rel=\"noopener nofollow\">보안뉴스</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "韩国 KG 钢铁 12 月 24 日确认，外部非法访问致 Biz Plaza、电子采购、安全保健三套系统内客户与协力社个人信息泄露，含居民登录号、账号，规模仍在确认。机构已确认。来源：데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210598；보안뉴스 https://www.boannews.com/news/articleView.html?idxno=148377。2027-01-02 核对。",
+   "content_html": "<p>韩国 KG 钢铁 12 月 24 日确认，外部非法访问致 Biz Plaza、电子采购、安全保健三套系统内客户与协力社个人信息泄露，含居民登录号、账号，规模仍在确认。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210598\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span>、<span><a href=\"https://www.boannews.com/news/articleView.html?idxno=148377\" target=\"_blank\" rel=\"noopener nofollow\">보안뉴스</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-29T00:00:00+08:00",
    "tags": [
     "韩国",
@@ -710,8 +794,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-29-pksha-technology#ledger",
    "external_url": "https://cybersecurity-jp.com/news/121807",
    "title": "[较大] PKSHA Technology：入侵窃取数据",
-   "content_text": "据日经等报道，PKSHA Technology 的 PKSHA FAQ 系统被第三方非法登录，客户 Sofmap 的 11 万 798 条顾客信息泄露，Sofmap 于 12 月 29 日公布。媒体报道。来源：サイバーセキュリティ.com https://cybersecurity-jp.com/news/121807；日本経済新聞 https://www.nikkei.com/article/DGXZQOUC2926S0Z21C26A2000000/；NHK https://news.web.nhk/newsweb/na/nd-20261229de99282。2027-01-01 核对。",
-   "content_html": "<p>据日经等报道，PKSHA Technology 的 PKSHA FAQ 系统被第三方非法登录，客户 Sofmap 的 11 万 798 条顾客信息泄露，Sofmap 于 12 月 29 日公布。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://cybersecurity-jp.com/news/121807\" target=\"_blank\" rel=\"noopener nofollow\">サイバーセキュリティ.com</a></span>、<span><a href=\"https://www.nikkei.com/article/DGXZQOUC2926S0Z21C26A2000000/\" target=\"_blank\" rel=\"noopener nofollow\">日本経済新聞</a></span>、<span><a href=\"https://news.web.nhk/newsweb/na/nd-20261229de99282\" target=\"_blank\" rel=\"noopener nofollow\">NHK</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "据日经等报道，PKSHA Technology 的 PKSHA FAQ 系统被第三方非法登录，客户 Sofmap 的 11 万 798 条顾客信息泄露，Sofmap 于 12 月 29 日公布。媒体报道。来源：サイバーセキュリティ.com https://cybersecurity-jp.com/news/121807；日本経済新聞 https://www.nikkei.com/article/DGXZQOUC2926S0Z21C26A2000000/；NHK https://news.web.nhk/newsweb/na/nd-20261229de99282。2027-01-02 核对。",
+   "content_html": "<p>据日经等报道，PKSHA Technology 的 PKSHA FAQ 系统被第三方非法登录，客户 Sofmap 的 11 万 798 条顾客信息泄露，Sofmap 于 12 月 29 日公布。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://cybersecurity-jp.com/news/121807\" target=\"_blank\" rel=\"noopener nofollow\">サイバーセキュリティ.com</a></span>、<span><a href=\"https://www.nikkei.com/article/DGXZQOUC2926S0Z21C26A2000000/\" target=\"_blank\" rel=\"noopener nofollow\">日本経済新聞</a></span>、<span><a href=\"https://news.web.nhk/newsweb/na/nd-20261229de99282\" target=\"_blank\" rel=\"noopener nofollow\">NHK</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-29T00:00:00+08:00",
    "tags": [
     "日本",
@@ -724,8 +808,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-29-retailtech#ledger",
    "external_url": "https://www.dailysecu.com/news/articleView.html?idxno=210599",
    "title": "[较大] RetailTech（리테일테크）：勒索攻击",
-   "content_text": "据韩国媒体报道，流通物流 IT 方案商 RetailTech 遭勒索软件攻击，两个业务系统数据库被加密并停运，姓名、手机号等个人信息或泄露，规模未明。媒体报道。来源：데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210599。2027-01-01 核对。",
-   "content_html": "<p>据韩国媒体报道，流通物流 IT 方案商 RetailTech 遭勒索软件攻击，两个业务系统数据库被加密并停运，姓名、手机号等个人信息或泄露，规模未明。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210599\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span>（只有这一个来源）</span><span>2027-01-01 核对</span></p>",
+   "content_text": "据韩国媒体报道，流通物流 IT 方案商 RetailTech 遭勒索软件攻击，两个业务系统数据库被加密并停运，姓名、手机号等个人信息或泄露，规模未明。媒体报道。来源：데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210599。2027-01-02 核对。",
+   "content_html": "<p>据韩国媒体报道，流通物流 IT 方案商 RetailTech 遭勒索软件攻击，两个业务系统数据库被加密并停运，姓名、手机号等个人信息或泄露，规模未明。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210599\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span>（只有这一个来源）</span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-29T00:00:00+08:00",
    "tags": [
     "韩国",
@@ -738,8 +822,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-29-sharp-cocoro-store#ledger",
    "external_url": "https://corporate.jp.sharp/info/notices/261229-a.html",
    "title": "[较大] 夏普：入侵窃取数据",
-   "content_text": "夏普官方网店 COCORO STORE 的报名及问卷表单遭非法访问，19 万 8466 名顾客的姓名、住址等泄露；网站自 12 月 27 日起停运，重启时间未定。机构已确认。来源：シャープ https://corporate.jp.sharp/info/notices/261229-a.html；Infoseekニュース https://news.infoseek.co.jp/article/kyodo_1510545752419598837/；サイバーセキュリティ.com https://cybersecurity-jp.com/news/121809。2027-01-01 核对。",
-   "content_html": "<p>夏普官方网店 COCORO STORE 的报名及问卷表单遭非法访问，19 万 8466 名顾客的姓名、住址等泄露；网站自 12 月 27 日起停运，重启时间未定。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://corporate.jp.sharp/info/notices/261229-a.html\" target=\"_blank\" rel=\"noopener nofollow\">シャープ</a></span>、<span><a href=\"https://news.infoseek.co.jp/article/kyodo_1510545752419598837/\" target=\"_blank\" rel=\"noopener nofollow\">Infoseekニュース</a>（转自共同社）</span>、<span><a href=\"https://cybersecurity-jp.com/news/121809\" target=\"_blank\" rel=\"noopener nofollow\">サイバーセキュリティ.com</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "夏普官方网店 COCORO STORE 的报名及问卷表单遭非法访问，19 万 8466 名顾客的姓名、住址等泄露；网站自 12 月 27 日起停运，重启时间未定。机构已确认。来源：シャープ https://corporate.jp.sharp/info/notices/261229-a.html；Infoseekニュース https://news.infoseek.co.jp/article/kyodo_1510545752419598837/；サイバーセキュリティ.com https://cybersecurity-jp.com/news/121809。2027-01-02 核对。",
+   "content_html": "<p>夏普官方网店 COCORO STORE 的报名及问卷表单遭非法访问，19 万 8466 名顾客的姓名、住址等泄露；网站自 12 月 27 日起停运，重启时间未定。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://corporate.jp.sharp/info/notices/261229-a.html\" target=\"_blank\" rel=\"noopener nofollow\">シャープ</a></span>、<span><a href=\"https://news.infoseek.co.jp/article/kyodo_1510545752419598837/\" target=\"_blank\" rel=\"noopener nofollow\">Infoseekニュース</a>（转自共同社）</span>、<span><a href=\"https://cybersecurity-jp.com/news/121809\" target=\"_blank\" rel=\"noopener nofollow\">サイバーセキュリティ.com</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-29T00:00:00+08:00",
    "tags": [
     "日本",
@@ -752,8 +836,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-29-golf-market#ledger",
    "external_url": "https://www.dailysecu.com/news/articleView.html?idxno=210603",
    "title": "[一般] 골마켓：入侵窃取数据",
-   "content_text": "韩国高尔夫用品交易与球场预订平台 Golf Market 遭外部入侵，会员邮箱、手机号、账号及加密密码外泄，人数未公开，公司已向监管机构报告。机构已确认。来源：데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210603；콕스뉴스 https://www.coxnews.co.kr/news/articleView.html?idxno=7630。2027-01-01 核对。",
-   "content_html": "<p>韩国高尔夫用品交易与球场预订平台 Golf Market 遭外部入侵，会员邮箱、手机号、账号及加密密码外泄，人数未公开，公司已向监管机构报告。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210603\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span>、<span><a href=\"https://www.coxnews.co.kr/news/articleView.html?idxno=7630\" target=\"_blank\" rel=\"noopener nofollow\">콕스뉴스</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "韩国高尔夫用品交易与球场预订平台 Golf Market 遭外部入侵，会员邮箱、手机号、账号及加密密码外泄，人数未公开，公司已向监管机构报告。机构已确认。来源：데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210603；콕스뉴스 https://www.coxnews.co.kr/news/articleView.html?idxno=7630。2027-01-02 核对。",
+   "content_html": "<p>韩国高尔夫用品交易与球场预订平台 Golf Market 遭外部入侵，会员邮箱、手机号、账号及加密密码外泄，人数未公开，公司已向监管机构报告。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210603\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span>、<span><a href=\"https://www.coxnews.co.kr/news/articleView.html?idxno=7630\" target=\"_blank\" rel=\"noopener nofollow\">콕스뉴스</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-29T00:00:00+08:00",
    "tags": [
     "韩国",
@@ -766,8 +850,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-28-caselle#ledger",
    "external_url": "https://dysruptionhub.com/caselle-cyberattack-utility-payments/",
    "title": "[重大] Caselle：入侵窃取数据",
-   "content_text": "据媒体报道，美国市政软件商 Caselle 12 月 25 日发现未授权活动后关停服务，至少 18 个州市政与公用事业机构网上缴费中断，部分客户数据可能被访问。机构已确认。来源：DysruptionHub https://dysruptionhub.com/caselle-cyberattack-utility-payments/；City of Norwalk https://www.norwalk.iowa.gov/city_of_norwalk_emergency_response_hub/index.php；City of Clive https://www.cityofclive.com/news_detail_T14_R535.php；Village of Durand, Illinois https://villageofdurand.com/community-utility-payment-portal-down/。2027-01-01 核对。",
-   "content_html": "<p>据媒体报道，美国市政软件商 Caselle 12 月 25 日发现未授权活动后关停服务，至少 18 个州市政与公用事业机构网上缴费中断，部分客户数据可能被访问。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://dysruptionhub.com/caselle-cyberattack-utility-payments/\" target=\"_blank\" rel=\"noopener nofollow\">DysruptionHub</a></span>、<span><a href=\"https://www.norwalk.iowa.gov/city_of_norwalk_emergency_response_hub/index.php\" target=\"_blank\" rel=\"noopener nofollow\">City of Norwalk</a></span>、<span><a href=\"https://www.cityofclive.com/news_detail_T14_R535.php\" target=\"_blank\" rel=\"noopener nofollow\">City of Clive</a></span>、<span><a href=\"https://villageofdurand.com/community-utility-payment-portal-down/\" target=\"_blank\" rel=\"noopener nofollow\">Village of Durand, Illinois</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "据媒体报道，美国市政软件商 Caselle 12 月 25 日发现未授权活动后关停服务，至少 18 个州市政与公用事业机构网上缴费中断，部分客户数据可能被访问。机构已确认。来源：DysruptionHub https://dysruptionhub.com/caselle-cyberattack-utility-payments/；City of Norwalk https://www.norwalk.iowa.gov/city_of_norwalk_emergency_response_hub/index.php；City of Clive https://www.cityofclive.com/news_detail_T14_R535.php；Village of Durand, Illinois https://villageofdurand.com/community-utility-payment-portal-down/。2027-01-02 核对。",
+   "content_html": "<p>据媒体报道，美国市政软件商 Caselle 12 月 25 日发现未授权活动后关停服务，至少 18 个州市政与公用事业机构网上缴费中断，部分客户数据可能被访问。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://dysruptionhub.com/caselle-cyberattack-utility-payments/\" target=\"_blank\" rel=\"noopener nofollow\">DysruptionHub</a></span>、<span><a href=\"https://www.norwalk.iowa.gov/city_of_norwalk_emergency_response_hub/index.php\" target=\"_blank\" rel=\"noopener nofollow\">City of Norwalk</a></span>、<span><a href=\"https://www.cityofclive.com/news_detail_T14_R535.php\" target=\"_blank\" rel=\"noopener nofollow\">City of Clive</a></span>、<span><a href=\"https://villageofdurand.com/community-utility-payment-portal-down/\" target=\"_blank\" rel=\"noopener nofollow\">Village of Durand, Illinois</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-28T00:00:00+08:00",
    "tags": [
     "美国",
@@ -780,8 +864,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-28-china-third-party-payment-institutions#ledger",
    "external_url": "https://www.cnbcindonesia.com/tech/20261228080304-37-797578/china-bobol-50-sistem-pembayaran-ditembus-di-malam-natal",
    "title": "[重大] 中国第三方支付机构：资金盗窃",
-   "content_text": "据 CNBC 印尼引述财新报道，12 月 24 日晚中国逾 50 家第三方支付机构遭入侵，有企业被窃数百万人民币资金；深圳金融局随后发文预警，尚无机构或官方确认该数字。媒体报道。来源：CNBC Indonesia https://www.cnbcindonesia.com/tech/20261228080304-37-797578/china-bobol-50-sistem-pembayaran-ditembus-di-malam-natal；财新网 https://finance.caixin.com/2026-12-30/102520724.html。2027-01-01 核对。",
-   "content_html": "<p>据 CNBC 印尼引述财新报道，12 月 24 日晚中国逾 50 家第三方支付机构遭入侵，有企业被窃数百万人民币资金；深圳金融局随后发文预警，尚无机构或官方确认该数字。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://www.cnbcindonesia.com/tech/20261228080304-37-797578/china-bobol-50-sistem-pembayaran-ditembus-di-malam-natal\" target=\"_blank\" rel=\"noopener nofollow\">CNBC Indonesia</a></span>、<span><a href=\"https://finance.caixin.com/2026-12-30/102520724.html\" target=\"_blank\" rel=\"noopener nofollow\">财新网</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "据 CNBC 印尼引述财新报道，12 月 24 日晚中国逾 50 家第三方支付机构遭入侵，有企业被窃数百万人民币资金；深圳金融局随后发文预警，尚无机构或官方确认该数字。媒体报道。来源：CNBC Indonesia https://www.cnbcindonesia.com/tech/20261228080304-37-797578/china-bobol-50-sistem-pembayaran-ditembus-di-malam-natal；财新网 https://finance.caixin.com/2026-12-30/102520724.html。2027-01-02 核对。",
+   "content_html": "<p>据 CNBC 印尼引述财新报道，12 月 24 日晚中国逾 50 家第三方支付机构遭入侵，有企业被窃数百万人民币资金；深圳金融局随后发文预警，尚无机构或官方确认该数字。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://www.cnbcindonesia.com/tech/20261228080304-37-797578/china-bobol-50-sistem-pembayaran-ditembus-di-malam-natal\" target=\"_blank\" rel=\"noopener nofollow\">CNBC Indonesia</a></span>、<span><a href=\"https://finance.caixin.com/2026-12-30/102520724.html\" target=\"_blank\" rel=\"noopener nofollow\">财新网</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-28T00:00:00+08:00",
    "tags": [
     "中国大陆",
@@ -794,8 +878,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-28-brandt-information-services#ledger",
    "external_url": "https://myfwc.com/news/all-news/security-incident-1226/",
    "title": "[较大] Brandt Information Services：入侵窃取数据",
-   "content_text": "美国供应商 Brandt Information Services 遭入侵，多州野生动物机构的 Go Outdoors 应用一度下线，部分客户信息被泄露，数量未公布。机构已确认。来源：Florida Fish and Wildlife Conservation Commission https://myfwc.com/news/all-news/security-incident-1226/；North Carolina Wildlife Resources Commission https://www.ncwildlife.gov/data-security-incident-updates；Georgia Department of Natural Resources https://georgiawildlife.com/vendorsecurityincident；DysruptionHub https://dysruptionhub.com/brandt-go-outdoors-harvest-reporting/。2027-01-01 核对。",
-   "content_html": "<p>美国供应商 Brandt Information Services 遭入侵，多州野生动物机构的 Go Outdoors 应用一度下线，部分客户信息被泄露，数量未公布。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://myfwc.com/news/all-news/security-incident-1226/\" target=\"_blank\" rel=\"noopener nofollow\">Florida Fish and Wildlife Conservation Commission</a></span>、<span><a href=\"https://www.ncwildlife.gov/data-security-incident-updates\" target=\"_blank\" rel=\"noopener nofollow\">North Carolina Wildlife Resources Commission</a></span>、<span><a href=\"https://georgiawildlife.com/vendorsecurityincident\" target=\"_blank\" rel=\"noopener nofollow\">Georgia Department of Natural Resources</a></span>、<span><a href=\"https://dysruptionhub.com/brandt-go-outdoors-harvest-reporting/\" target=\"_blank\" rel=\"noopener nofollow\">DysruptionHub</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "美国供应商 Brandt Information Services 遭入侵，多州野生动物机构的 Go Outdoors 应用一度下线，部分客户信息被泄露，数量未公布。机构已确认。来源：Florida Fish and Wildlife Conservation Commission https://myfwc.com/news/all-news/security-incident-1226/；North Carolina Wildlife Resources Commission https://www.ncwildlife.gov/data-security-incident-updates；Georgia Department of Natural Resources https://georgiawildlife.com/vendorsecurityincident；DysruptionHub https://dysruptionhub.com/brandt-go-outdoors-harvest-reporting/。2027-01-02 核对。",
+   "content_html": "<p>美国供应商 Brandt Information Services 遭入侵，多州野生动物机构的 Go Outdoors 应用一度下线，部分客户信息被泄露，数量未公布。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://myfwc.com/news/all-news/security-incident-1226/\" target=\"_blank\" rel=\"noopener nofollow\">Florida Fish and Wildlife Conservation Commission</a></span>、<span><a href=\"https://www.ncwildlife.gov/data-security-incident-updates\" target=\"_blank\" rel=\"noopener nofollow\">North Carolina Wildlife Resources Commission</a></span>、<span><a href=\"https://georgiawildlife.com/vendorsecurityincident\" target=\"_blank\" rel=\"noopener nofollow\">Georgia Department of Natural Resources</a></span>、<span><a href=\"https://dysruptionhub.com/brandt-go-outdoors-harvest-reporting/\" target=\"_blank\" rel=\"noopener nofollow\">DysruptionHub</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-28T00:00:00+08:00",
    "tags": [
     "美国",
@@ -808,8 +892,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-28-duncan-solutions#ledger",
    "external_url": "https://www.phillyvoice.com/ppa-payment-cyberattack-offline-parking-violations-duncan-solutions/",
    "title": "[较大] Duncan Solutions：方式未披露",
-   "content_text": "据 KYW 报道，Duncan Solutions 因另一客户门户可疑活动暂停处理，费城停车管理局线上电话缴费自 12 月 28 日中断，预计 1 月 4 日恢复。媒体报道。来源：PhillyVoice https://www.phillyvoice.com/ppa-payment-cyberattack-offline-parking-violations-duncan-solutions/；KYW Newsradio https://www.audacy.com/kywnewsradio/news/local/ppa-payment-system-cybersecurity；DysruptionHub https://dysruptionhub.com/philadelphia-parking-authority-payment-outage/。2027-01-01 核对。",
-   "content_html": "<p>据 KYW 报道，Duncan Solutions 因另一客户门户可疑活动暂停处理，费城停车管理局线上电话缴费自 12 月 28 日中断，预计 1 月 4 日恢复。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://www.phillyvoice.com/ppa-payment-cyberattack-offline-parking-violations-duncan-solutions/\" target=\"_blank\" rel=\"noopener nofollow\">PhillyVoice</a></span>、<span><a href=\"https://www.audacy.com/kywnewsradio/news/local/ppa-payment-system-cybersecurity\" target=\"_blank\" rel=\"noopener nofollow\">KYW Newsradio</a></span>、<span><a href=\"https://dysruptionhub.com/philadelphia-parking-authority-payment-outage/\" target=\"_blank\" rel=\"noopener nofollow\">DysruptionHub</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "据 KYW 报道，Duncan Solutions 因另一客户门户可疑活动暂停处理，费城停车管理局线上电话缴费自 12 月 28 日中断，预计 1 月 4 日恢复。媒体报道。来源：PhillyVoice https://www.phillyvoice.com/ppa-payment-cyberattack-offline-parking-violations-duncan-solutions/；KYW Newsradio https://www.audacy.com/kywnewsradio/news/local/ppa-payment-system-cybersecurity；DysruptionHub https://dysruptionhub.com/philadelphia-parking-authority-payment-outage/。2027-01-02 核对。",
+   "content_html": "<p>据 KYW 报道，Duncan Solutions 因另一客户门户可疑活动暂停处理，费城停车管理局线上电话缴费自 12 月 28 日中断，预计 1 月 4 日恢复。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://www.phillyvoice.com/ppa-payment-cyberattack-offline-parking-violations-duncan-solutions/\" target=\"_blank\" rel=\"noopener nofollow\">PhillyVoice</a></span>、<span><a href=\"https://www.audacy.com/kywnewsradio/news/local/ppa-payment-system-cybersecurity\" target=\"_blank\" rel=\"noopener nofollow\">KYW Newsradio</a></span>、<span><a href=\"https://dysruptionhub.com/philadelphia-parking-authority-payment-outage/\" target=\"_blank\" rel=\"noopener nofollow\">DysruptionHub</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-28T00:00:00+08:00",
    "tags": [
     "美国",
@@ -822,8 +906,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-28-leaked-cx#ledger",
    "external_url": "https://securityaffairs.com/206862/cyber-crime/leaked-cx-shuts-down-after-massive-data-breach-exposed-325000-accounts.html",
    "title": "[较大] Leaked.cx：入侵窃取数据",
-   "content_text": "音乐泄露论坛与交易市场 Leaked.cx 遭入侵，整个数据库被复制，约 32.5 万个账号的邮箱、密码哈希、私信和支付记录外泄，站主 12 月 28 日宣布永久关闭。机构已确认。来源：Security Affairs https://securityaffairs.com/206862/cyber-crime/leaked-cx-shuts-down-after-massive-data-breach-exposed-325000-accounts.html；Ransomnews https://ransomnews.com/leaked-cx-database-dump-analysis-2026/。2027-01-01 核对。",
-   "content_html": "<p>音乐泄露论坛与交易市场 Leaked.cx 遭入侵，整个数据库被复制，约 32.5 万个账号的邮箱、密码哈希、私信和支付记录外泄，站主 12 月 28 日宣布永久关闭。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://securityaffairs.com/206862/cyber-crime/leaked-cx-shuts-down-after-massive-data-breach-exposed-325000-accounts.html\" target=\"_blank\" rel=\"noopener nofollow\">Security Affairs</a></span>、<span><a href=\"https://ransomnews.com/leaked-cx-database-dump-analysis-2026/\" target=\"_blank\" rel=\"noopener nofollow\">Ransomnews</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "音乐泄露论坛与交易市场 Leaked.cx 遭入侵，整个数据库被复制，约 32.5 万个账号的邮箱、密码哈希、私信和支付记录外泄，站主 12 月 28 日宣布永久关闭。机构已确认。来源：Security Affairs https://securityaffairs.com/206862/cyber-crime/leaked-cx-shuts-down-after-massive-data-breach-exposed-325000-accounts.html；Ransomnews https://ransomnews.com/leaked-cx-database-dump-analysis-2026/。2027-01-02 核对。",
+   "content_html": "<p>音乐泄露论坛与交易市场 Leaked.cx 遭入侵，整个数据库被复制，约 32.5 万个账号的邮箱、密码哈希、私信和支付记录外泄，站主 12 月 28 日宣布永久关闭。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://securityaffairs.com/206862/cyber-crime/leaked-cx-shuts-down-after-massive-data-breach-exposed-325000-accounts.html\" target=\"_blank\" rel=\"noopener nofollow\">Security Affairs</a></span>、<span><a href=\"https://ransomnews.com/leaked-cx-database-dump-analysis-2026/\" target=\"_blank\" rel=\"noopener nofollow\">Ransomnews</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-28T00:00:00+08:00",
    "tags": [
     "跨国",
@@ -836,8 +920,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-28-highmark#ledger",
    "external_url": "https://dysruptionhub.com/highmark-provider-chat-analytics-outage/",
    "title": "[一般] Highmark：账号冒用",
-   "content_text": "健康保险公司 Highmark 因调查可疑活动暂停部分供应商系统，另称员工云软件遭社会工程攻击致未授权访问，已报警机构已确认。来源：DysruptionHub https://dysruptionhub.com/highmark-provider-chat-analytics-outage/；Highmark Inc. https://www.highmark.com/newsroom/press-releases/highmark-inc--statement-on-cybersecurity-incident；Highmark https://providers.highmark.com/communications-hub/news-and-updates/some-functionality-in-highmarks-provider-portal-currently-unavai.html。2027-01-01 核对。",
-   "content_html": "<p>健康保险公司 Highmark 因调查可疑活动暂停部分供应商系统，另称员工云软件遭社会工程攻击致未授权访问，已报警</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://dysruptionhub.com/highmark-provider-chat-analytics-outage/\" target=\"_blank\" rel=\"noopener nofollow\">DysruptionHub</a></span>、<span><a href=\"https://www.highmark.com/newsroom/press-releases/highmark-inc--statement-on-cybersecurity-incident\" target=\"_blank\" rel=\"noopener nofollow\">Highmark Inc.</a></span>、<span><a href=\"https://providers.highmark.com/communications-hub/news-and-updates/some-functionality-in-highmarks-provider-portal-currently-unavai.html\" target=\"_blank\" rel=\"noopener nofollow\">Highmark</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "健康保险公司 Highmark 因调查可疑活动暂停部分供应商系统，另称员工云软件遭社会工程攻击致未授权访问，已报警机构已确认。来源：DysruptionHub https://dysruptionhub.com/highmark-provider-chat-analytics-outage/；Highmark Inc. https://www.highmark.com/newsroom/press-releases/highmark-inc--statement-on-cybersecurity-incident；Highmark https://providers.highmark.com/communications-hub/news-and-updates/some-functionality-in-highmarks-provider-portal-currently-unavai.html。2027-01-02 核对。",
+   "content_html": "<p>健康保险公司 Highmark 因调查可疑活动暂停部分供应商系统，另称员工云软件遭社会工程攻击致未授权访问，已报警</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://dysruptionhub.com/highmark-provider-chat-analytics-outage/\" target=\"_blank\" rel=\"noopener nofollow\">DysruptionHub</a></span>、<span><a href=\"https://www.highmark.com/newsroom/press-releases/highmark-inc--statement-on-cybersecurity-incident\" target=\"_blank\" rel=\"noopener nofollow\">Highmark Inc.</a></span>、<span><a href=\"https://providers.highmark.com/communications-hub/news-and-updates/some-functionality-in-highmarks-provider-portal-currently-unavai.html\" target=\"_blank\" rel=\"noopener nofollow\">Highmark</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-28T00:00:00+08:00",
    "tags": [
     "美国",
@@ -850,8 +934,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-28-samsung-electronics#ledger",
    "external_url": "https://www.cnbcindonesia.com/tech/20261228154623-37-797791/samsung-diretas-ribuan-nomor-hp-dan-data-karyawan-dicuri-hacker",
    "title": "[一般] 三星电子：入侵窃取数据",
-   "content_text": "据路透社报道，三星电子 Device Solutions 云系统被入侵，逾 1600 个员工手机号及 145 个姓名被盗，韩国个人信息保护委员会已立案调查。媒体报道。来源：CNBC Indonesia https://www.cnbcindonesia.com/tech/20261228154623-37-797791/samsung-diretas-ribuan-nomor-hp-dan-data-karyawan-dicuri-hacker。2027-01-01 核对。",
-   "content_html": "<p>据路透社报道，三星电子 Device Solutions 云系统被入侵，逾 1600 个员工手机号及 145 个姓名被盗，韩国个人信息保护委员会已立案调查。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://www.cnbcindonesia.com/tech/20261228154623-37-797791/samsung-diretas-ribuan-nomor-hp-dan-data-karyawan-dicuri-hacker\" target=\"_blank\" rel=\"noopener nofollow\">CNBC Indonesia</a></span>（只有这一个来源）</span><span>2027-01-01 核对</span></p>",
+   "content_text": "据路透社报道，三星电子 Device Solutions 云系统被入侵，逾 1600 个员工手机号及 145 个姓名被盗，韩国个人信息保护委员会已立案调查。媒体报道。来源：CNBC Indonesia https://www.cnbcindonesia.com/tech/20261228154623-37-797791/samsung-diretas-ribuan-nomor-hp-dan-data-karyawan-dicuri-hacker。2027-01-02 核对。",
+   "content_html": "<p>据路透社报道，三星电子 Device Solutions 云系统被入侵，逾 1600 个员工手机号及 145 个姓名被盗，韩国个人信息保护委员会已立案调查。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://www.cnbcindonesia.com/tech/20261228154623-37-797791/samsung-diretas-ribuan-nomor-hp-dan-data-karyawan-dicuri-hacker\" target=\"_blank\" rel=\"noopener nofollow\">CNBC Indonesia</a></span>（只有这一个来源）</span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-28T00:00:00+08:00",
    "tags": [
     "韩国",
@@ -864,8 +948,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-27-sni-company#ledger",
    "external_url": "https://www.dailysecu.com/news/articleView.html?idxno=210625",
    "title": "[较大] S&I Company（에스앤이컴퍼니）：入侵窃取数据",
-   "content_text": "韩国农水产交易平台 B·good 运营商 S&I Company 遭外部入侵，交易方账号、合同与存折复印件等外泄，平台已停服，规模未公布。机构已确认。来源：데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210625。2027-01-01 核对。",
-   "content_html": "<p>韩国农水产交易平台 B·good 运营商 S&amp;I Company 遭外部入侵，交易方账号、合同与存折复印件等外泄，平台已停服，规模未公布。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210625\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "韩国农水产交易平台 B·good 运营商 S&I Company 遭外部入侵，交易方账号、合同与存折复印件等外泄，平台已停服，规模未公布。机构已确认。来源：데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210625。2027-01-02 核对。",
+   "content_html": "<p>韩国农水产交易平台 B·good 运营商 S&amp;I Company 遭外部入侵，交易方账号、合同与存折复印件等外泄，平台已停服，规模未公布。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210625\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-27T00:00:00+08:00",
    "tags": [
     "韩国",
@@ -874,12 +958,26 @@
    ]
   },
   {
+   "id": "2026-12-25-japan-digital-agency",
+   "url": "https://www.chainreactors.cn/intel/?e=2026-12-25-japan-digital-agency#ledger",
+   "external_url": "https://www.digital.go.jp/press/20261225_01",
+   "title": "[特别重大] 日本数字厅：入侵窃取数据",
+   "content_text": "日本数字厅公布，MyNaPortal 电子申请与法人设立服务 12 月 19 日遭未授权访问，约 30 万人姓名、住址等可能外泄，含 9 千个个人编号，服务已暂停。机构已确认。来源：デジタル庁 https://www.digital.go.jp/press/20261225_01；iThome https://www.ithome.com.tw/news/181833。2027-01-02 核对。",
+   "content_html": "<p>日本数字厅公布，MyNaPortal 电子申请与法人设立服务 12 月 19 日遭未授权访问，约 30 万人姓名、住址等可能外泄，含 9 千个个人编号，服务已暂停。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.digital.go.jp/press/20261225_01\" target=\"_blank\" rel=\"noopener nofollow\">デジタル庁</a></span>、<span><a href=\"https://www.ithome.com.tw/news/181833\" target=\"_blank\" rel=\"noopener nofollow\">iThome</a></span></span><span>2027-01-02 核对</span></p>",
+   "date_published": "2026-12-25T00:00:00+08:00",
+   "tags": [
+    "日本",
+    "政府与公共机构",
+    "入侵窃取数据"
+   ]
+  },
+  {
    "id": "2026-12-24-tmaxtibero",
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-24-tmaxtibero#ledger",
    "external_url": "https://www.boannews.com/news/articleView.html?idxno=148378",
    "title": "[一般] TmaxTibero：入侵窃取数据",
-   "content_text": "据 Boannews 报道，TmaxTibero 内部系统 GTIMS 遭非授权数据库查询，员工及合作方账号信息可能泄露；TmaxSoft 称同受波及，影响仍在调查。媒体报道。来源：보안뉴스 (Boannews) https://www.boannews.com/news/articleView.html?idxno=148378。2027-01-01 核对。",
-   "content_html": "<p>据 Boannews 报道，TmaxTibero 内部系统 GTIMS 遭非授权数据库查询，员工及合作方账号信息可能泄露；TmaxSoft 称同受波及，影响仍在调查。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://www.boannews.com/news/articleView.html?idxno=148378\" target=\"_blank\" rel=\"noopener nofollow\">보안뉴스 (Boannews)</a></span>（只有这一个来源）</span><span>2027-01-01 核对</span></p>",
+   "content_text": "据 Boannews 报道，TmaxTibero 内部系统 GTIMS 遭非授权数据库查询，员工及合作方账号信息可能泄露；TmaxSoft 称同受波及，影响仍在调查。媒体报道。来源：보안뉴스 (Boannews) https://www.boannews.com/news/articleView.html?idxno=148378。2027-01-02 核对。",
+   "content_html": "<p>据 Boannews 报道，TmaxTibero 内部系统 GTIMS 遭非授权数据库查询，员工及合作方账号信息可能泄露；TmaxSoft 称同受波及，影响仍在调查。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://www.boannews.com/news/articleView.html?idxno=148378\" target=\"_blank\" rel=\"noopener nofollow\">보안뉴스 (Boannews)</a></span>（只有这一个来源）</span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-24T00:00:00+08:00",
    "tags": [
     "韩国",
@@ -892,8 +990,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-23-harvard-university-research-computing#ledger",
    "external_url": "https://status.rc.fas.harvard.edu/history/1",
    "title": "[重大] 哈佛大学：其他方式",
-   "content_text": "哈佛因账号遭密码重置及暴力猜解攻击，12 月 23 日起停用研究计算门户等约 12 个网站，Dataverse 数据仓库下线，服务中断至 1 月。机构已确认。来源：Harvard University Faculty of Arts and Sciences Research Computing https://status.rc.fas.harvard.edu/history/1；The Harvard Crimson https://www.thecrimson.com/article/2026/12/29/harvard-research-shutdown-cybersecurity/；The Boston Globe https://www.bostonglobe.com/2026/12/30/business/harvard-springer-cyberattack-research-data/。2027-01-01 核对。",
-   "content_html": "<p>哈佛因账号遭密码重置及暴力猜解攻击，12 月 23 日起停用研究计算门户等约 12 个网站，Dataverse 数据仓库下线，服务中断至 1 月。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://status.rc.fas.harvard.edu/history/1\" target=\"_blank\" rel=\"noopener nofollow\">Harvard University Faculty of Arts and Sciences Research Computing</a></span>、<span><a href=\"https://www.thecrimson.com/article/2026/12/29/harvard-research-shutdown-cybersecurity/\" target=\"_blank\" rel=\"noopener nofollow\">The Harvard Crimson</a></span>、<span><a href=\"https://www.bostonglobe.com/2026/12/30/business/harvard-springer-cyberattack-research-data/\" target=\"_blank\" rel=\"noopener nofollow\">The Boston Globe</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "哈佛因账号遭密码重置及暴力猜解攻击，12 月 23 日起停用研究计算门户等约 12 个网站，Dataverse 数据仓库下线，服务中断至 1 月。机构已确认。来源：Harvard University Faculty of Arts and Sciences Research Computing https://status.rc.fas.harvard.edu/history/1；The Harvard Crimson https://www.thecrimson.com/article/2026/12/29/harvard-research-shutdown-cybersecurity/；The Boston Globe https://www.bostonglobe.com/2026/12/30/business/harvard-springer-cyberattack-research-data/。2027-01-02 核对。",
+   "content_html": "<p>哈佛因账号遭密码重置及暴力猜解攻击，12 月 23 日起停用研究计算门户等约 12 个网站，Dataverse 数据仓库下线，服务中断至 1 月。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://status.rc.fas.harvard.edu/history/1\" target=\"_blank\" rel=\"noopener nofollow\">Harvard University Faculty of Arts and Sciences Research Computing</a></span>、<span><a href=\"https://www.thecrimson.com/article/2026/12/29/harvard-research-shutdown-cybersecurity/\" target=\"_blank\" rel=\"noopener nofollow\">The Harvard Crimson</a></span>、<span><a href=\"https://www.bostonglobe.com/2026/12/30/business/harvard-springer-cyberattack-research-data/\" target=\"_blank\" rel=\"noopener nofollow\">The Boston Globe</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-23T00:00:00+08:00",
    "tags": [
     "美国",
@@ -906,8 +1004,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-23-webzen-sun-classic#ledger",
    "external_url": "https://sunclassic.webzen.com/en/news/notices/general/35884/please-change-your-password-to-protect-your-account",
    "title": "[一般] 网禅：入侵窃取数据",
-   "content_text": "网禅称《SUN Classic》遭外部入侵，部分用户账号 ID 和邮箱泄露，规模未公布；未发现密码和支付信息外泄，调查仍在进行。机构已确认。来源：SUN Classic (Webzen) https://sunclassic.webzen.com/en/news/notices/general/35884/please-change-your-password-to-protect-your-account；SUN Classic (Webzen) https://sunclassic.webzen.com/en/news/notices/general/35889/notice-of-a-personal-data-breach；데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210623。2027-01-01 核对。",
-   "content_html": "<p>网禅称《SUN Classic》遭外部入侵，部分用户账号 ID 和邮箱泄露，规模未公布；未发现密码和支付信息外泄，调查仍在进行。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://sunclassic.webzen.com/en/news/notices/general/35884/please-change-your-password-to-protect-your-account\" target=\"_blank\" rel=\"noopener nofollow\">SUN Classic (Webzen)</a></span>、<span><a href=\"https://sunclassic.webzen.com/en/news/notices/general/35889/notice-of-a-personal-data-breach\" target=\"_blank\" rel=\"noopener nofollow\">SUN Classic (Webzen)</a></span>、<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210623\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "网禅称《SUN Classic》遭外部入侵，部分用户账号 ID 和邮箱泄露，规模未公布；未发现密码和支付信息外泄，调查仍在进行。机构已确认。来源：SUN Classic (Webzen) https://sunclassic.webzen.com/en/news/notices/general/35884/please-change-your-password-to-protect-your-account；SUN Classic (Webzen) https://sunclassic.webzen.com/en/news/notices/general/35889/notice-of-a-personal-data-breach；데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210623。2027-01-02 核对。",
+   "content_html": "<p>网禅称《SUN Classic》遭外部入侵，部分用户账号 ID 和邮箱泄露，规模未公布；未发现密码和支付信息外泄，调查仍在进行。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://sunclassic.webzen.com/en/news/notices/general/35884/please-change-your-password-to-protect-your-account\" target=\"_blank\" rel=\"noopener nofollow\">SUN Classic (Webzen)</a></span>、<span><a href=\"https://sunclassic.webzen.com/en/news/notices/general/35889/notice-of-a-personal-data-breach\" target=\"_blank\" rel=\"noopener nofollow\">SUN Classic (Webzen)</a></span>、<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210623\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-23T00:00:00+08:00",
    "tags": [
     "韩国",
@@ -920,8 +1018,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-22-jimoto-holdings#ledger",
    "external_url": "https://www.jimoto-hd.co.jp/release/pdf/2026122201.pdf",
    "title": "[重大] Jimoto 控股：供应链攻击",
-   "content_text": "日本じもと控股披露，其官网与手机银行外包商遭未授权访问，仙台银行、Kirayaka 银行相关服务停用，称无客户信息泄露机构已确认。来源：株式会社じもとホールディングス https://www.jimoto-hd.co.jp/release/pdf/2026122201.pdf；iThome https://www.ithome.com.tw/news/181853。2027-01-01 核对。",
-   "content_html": "<p>日本じもと控股披露，其官网与手机银行外包商遭未授权访问，仙台银行、Kirayaka 银行相关服务停用，称无客户信息泄露</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.jimoto-hd.co.jp/release/pdf/2026122201.pdf\" target=\"_blank\" rel=\"noopener nofollow\">株式会社じもとホールディングス</a></span>、<span><a href=\"https://www.ithome.com.tw/news/181853\" target=\"_blank\" rel=\"noopener nofollow\">iThome</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "日本じもと控股披露，其官网与手机银行外包商遭未授权访问，仙台银行、Kirayaka 银行相关服务停用，称无客户信息泄露机构已确认。来源：株式会社じもとホールディングス https://www.jimoto-hd.co.jp/release/pdf/2026122201.pdf；iThome https://www.ithome.com.tw/news/181853。2027-01-02 核对。",
+   "content_html": "<p>日本じもと控股披露，其官网与手机银行外包商遭未授权访问，仙台银行、Kirayaka 银行相关服务停用，称无客户信息泄露</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.jimoto-hd.co.jp/release/pdf/2026122201.pdf\" target=\"_blank\" rel=\"noopener nofollow\">株式会社じもとホールディングス</a></span>、<span><a href=\"https://www.ithome.com.tw/news/181853\" target=\"_blank\" rel=\"noopener nofollow\">iThome</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-22T00:00:00+08:00",
    "tags": [
     "日本",
@@ -934,8 +1032,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-21-talentx#ledger",
    "external_url": "https://talentx.co.jp/news/info/n261221",
    "title": "[重大] TalentX：入侵窃取数据",
-   "content_text": "招聘 SaaS 商 TalentX 的系统遭入侵，三井住友海上等客户候选者信息外泄，合计最多 2 万 2888 件，平台服务一度全停。机构已确认。来源：TalentX https://talentx.co.jp/news/info/n261221；TalentX https://talentx.co.jp/news/info/n261222；三井住友海上火災保険 https://www.ms-ins.com/news/fy2026/pdf/1229_1.pdf；サイバーセキュリティ.com https://cybersecurity-jp.com/news/121808。2027-01-01 核对。",
-   "content_html": "<p>招聘 SaaS 商 TalentX 的系统遭入侵，三井住友海上等客户候选者信息外泄，合计最多 2 万 2888 件，平台服务一度全停。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://talentx.co.jp/news/info/n261221\" target=\"_blank\" rel=\"noopener nofollow\">TalentX</a></span>、<span><a href=\"https://talentx.co.jp/news/info/n261222\" target=\"_blank\" rel=\"noopener nofollow\">TalentX</a></span>、<span><a href=\"https://www.ms-ins.com/news/fy2026/pdf/1229_1.pdf\" target=\"_blank\" rel=\"noopener nofollow\">三井住友海上火災保険</a></span>、<span><a href=\"https://cybersecurity-jp.com/news/121808\" target=\"_blank\" rel=\"noopener nofollow\">サイバーセキュリティ.com</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "招聘 SaaS 商 TalentX 的系统遭入侵，三井住友海上等客户候选者信息外泄，合计最多 2 万 2888 件，平台服务一度全停。机构已确认。来源：TalentX https://talentx.co.jp/news/info/n261221；TalentX https://talentx.co.jp/news/info/n261222；三井住友海上火災保険 https://www.ms-ins.com/news/fy2026/pdf/1229_1.pdf；サイバーセキュリティ.com https://cybersecurity-jp.com/news/121808。2027-01-02 核对。",
+   "content_html": "<p>招聘 SaaS 商 TalentX 的系统遭入侵，三井住友海上等客户候选者信息外泄，合计最多 2 万 2888 件，平台服务一度全停。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://talentx.co.jp/news/info/n261221\" target=\"_blank\" rel=\"noopener nofollow\">TalentX</a></span>、<span><a href=\"https://talentx.co.jp/news/info/n261222\" target=\"_blank\" rel=\"noopener nofollow\">TalentX</a></span>、<span><a href=\"https://www.ms-ins.com/news/fy2026/pdf/1229_1.pdf\" target=\"_blank\" rel=\"noopener nofollow\">三井住友海上火災保険</a></span>、<span><a href=\"https://cybersecurity-jp.com/news/121808\" target=\"_blank\" rel=\"noopener nofollow\">サイバーセキュリティ.com</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-21T00:00:00+08:00",
    "tags": [
     "日本",
@@ -948,8 +1046,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-21-xchanging-italy#ledger",
    "external_url": "https://www.dailysecu.com/news/articleView.html?idxno=210621",
    "title": "[重大] Xchanging Italy：入侵窃取数据",
-   "content_text": "据데일리시큐报道，意大利金融 IT 外包商 Xchanging Italy 遭入侵，9 月 30 日至 10 月 2 日客户资料被复制，约 30 家金融公司受影响，证件信息或泄露。媒体报道。来源：데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210621。2027-01-01 核对。",
-   "content_html": "<p>据데일리시큐报道，意大利金融 IT 外包商 Xchanging Italy 遭入侵，9 月 30 日至 10 月 2 日客户资料被复制，约 30 家金融公司受影响，证件信息或泄露。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210621\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span>（只有这一个来源）</span><span>2027-01-01 核对</span></p>",
+   "content_text": "据데일리시큐报道，意大利金融 IT 外包商 Xchanging Italy 遭入侵，9 月 30 日至 10 月 2 日客户资料被复制，约 30 家金融公司受影响，证件信息或泄露。媒体报道。来源：데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210621。2027-01-02 核对。",
+   "content_html": "<p>据데일리시큐报道，意大利金融 IT 外包商 Xchanging Italy 遭入侵，9 月 30 日至 10 月 2 日客户资料被复制，约 30 家金融公司受影响，证件信息或泄露。</p><p class=\"in-cite\"><span class=\"in-st\">媒体报道</span><span>来源：<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210621\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span>（只有这一个来源）</span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-21T00:00:00+08:00",
    "tags": [
     "意大利",
@@ -962,8 +1060,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-21-apache-software-foundation#ledger",
    "external_url": "https://infra.apache.org/blog/security-notice-2026.html",
    "title": "[一般] Apache 软件基金会：其他方式",
-   "content_text": "Apache 软件基金会称攻击者经公开的 Syncope 演示环境入侵内部基础设施，访问部分内部系统、备份及凭证；已下线演示服务并更换凭证，称项目源码未受影响。机构已确认。来源：Apache Software Foundation https://infra.apache.org/blog/security-notice-2026.html；iThome https://www.ithome.com.tw/news/181828；데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210630。2027-01-01 核对。",
-   "content_html": "<p>Apache 软件基金会称攻击者经公开的 Syncope 演示环境入侵内部基础设施，访问部分内部系统、备份及凭证；已下线演示服务并更换凭证，称项目源码未受影响。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://infra.apache.org/blog/security-notice-2026.html\" target=\"_blank\" rel=\"noopener nofollow\">Apache Software Foundation</a></span>、<span><a href=\"https://www.ithome.com.tw/news/181828\" target=\"_blank\" rel=\"noopener nofollow\">iThome</a></span>、<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210630\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "Apache 软件基金会称攻击者经公开的 Syncope 演示环境入侵内部基础设施，访问部分内部系统、备份及凭证；已下线演示服务并更换凭证，称项目源码未受影响。机构已确认。来源：Apache Software Foundation https://infra.apache.org/blog/security-notice-2026.html；iThome https://www.ithome.com.tw/news/181828；데일리시큐 https://www.dailysecu.com/news/articleView.html?idxno=210630。2027-01-02 核对。",
+   "content_html": "<p>Apache 软件基金会称攻击者经公开的 Syncope 演示环境入侵内部基础设施，访问部分内部系统、备份及凭证；已下线演示服务并更换凭证，称项目源码未受影响。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://infra.apache.org/blog/security-notice-2026.html\" target=\"_blank\" rel=\"noopener nofollow\">Apache Software Foundation</a></span>、<span><a href=\"https://www.ithome.com.tw/news/181828\" target=\"_blank\" rel=\"noopener nofollow\">iThome</a></span>、<span><a href=\"https://www.dailysecu.com/news/articleView.html?idxno=210630\" target=\"_blank\" rel=\"noopener nofollow\">데일리시큐</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-21T00:00:00+08:00",
    "tags": [
     "美国",
@@ -972,12 +1070,26 @@
    ]
   },
   {
+   "id": "2026-12-19-snu-teps",
+   "url": "https://www.chainreactors.cn/intel/?e=2026-12-19-snu-teps#ledger",
+   "external_url": "https://www.boannews.com/news/articleView.html?idxno=148111",
+   "title": "[较大] 首尔大学 TEPS 管理委员会：入侵窃取数据",
+   "content_text": "首尔大学 TEPS 管理委员会称，12 月 14 日至 16 日官网遭外部攻击，会员账号、姓名、出生日期、手机号等泄露，网站已关闭，规模未公布。机构已确认。来源：보안뉴스 https://www.boannews.com/news/articleView.html?idxno=148111。2027-01-02 核对。",
+   "content_html": "<p>首尔大学 TEPS 管理委员会称，12 月 14 日至 16 日官网遭外部攻击，会员账号、姓名、出生日期、手机号等泄露，网站已关闭，规模未公布。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.boannews.com/news/articleView.html?idxno=148111\" target=\"_blank\" rel=\"noopener nofollow\">보안뉴스</a></span></span><span>2027-01-02 核对</span></p>",
+   "date_published": "2026-12-19T00:00:00+08:00",
+   "tags": [
+    "韩国",
+    "教育科研",
+    "入侵窃取数据"
+   ]
+  },
+  {
    "id": "2026-12-07-standard-chartered",
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-07-standard-chartered#ledger",
    "external_url": "https://www.sc.com/en/press-release/retail-online-mobile-banking-service-update/",
    "title": "[特别重大] 渣打集团：方式未披露",
-   "content_text": "渣打称侦测到零售网上银行异常活动，在亚洲、非洲多个市场暂停网上及手机银行；媒体称起因是网络攻击未遂，部分市场中断逾 24 小时，正逐步恢复。机构已确认。来源：Standard Chartered https://www.sc.com/en/press-release/retail-online-mobile-banking-service-update/；CNBC Indonesia https://www.cnbcindonesia.com/tech/20261228182727-37-797878/bank-di-singapura-tak-bisa-diakses-kena-hack。2027-01-01 核对。",
-   "content_html": "<p>渣打称侦测到零售网上银行异常活动，在亚洲、非洲多个市场暂停网上及手机银行；媒体称起因是网络攻击未遂，部分市场中断逾 24 小时，正逐步恢复。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.sc.com/en/press-release/retail-online-mobile-banking-service-update/\" target=\"_blank\" rel=\"noopener nofollow\">Standard Chartered</a></span>、<span><a href=\"https://www.cnbcindonesia.com/tech/20261228182727-37-797878/bank-di-singapura-tak-bisa-diakses-kena-hack\" target=\"_blank\" rel=\"noopener nofollow\">CNBC Indonesia</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "渣打称侦测到零售网上银行异常活动，在亚洲、非洲多个市场暂停网上及手机银行；媒体称起因是网络攻击未遂，部分市场中断逾 24 小时，正逐步恢复。机构已确认。来源：Standard Chartered https://www.sc.com/en/press-release/retail-online-mobile-banking-service-update/；CNBC Indonesia https://www.cnbcindonesia.com/tech/20261228182727-37-797878/bank-di-singapura-tak-bisa-diakses-kena-hack。2027-01-02 核对。",
+   "content_html": "<p>渣打称侦测到零售网上银行异常活动，在亚洲、非洲多个市场暂停网上及手机银行；媒体称起因是网络攻击未遂，部分市场中断逾 24 小时，正逐步恢复。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.sc.com/en/press-release/retail-online-mobile-banking-service-update/\" target=\"_blank\" rel=\"noopener nofollow\">Standard Chartered</a></span>、<span><a href=\"https://www.cnbcindonesia.com/tech/20261228182727-37-797878/bank-di-singapura-tak-bisa-diakses-kena-hack\" target=\"_blank\" rel=\"noopener nofollow\">CNBC Indonesia</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-07T00:00:00+08:00",
    "tags": [
     "英国",
@@ -990,8 +1102,8 @@
    "url": "https://www.chainreactors.cn/intel/?e=2026-12-04-vail-resorts#ledger",
    "external_url": "https://www.security.nl/posting/968067/Datalek+skigigant+Vail+Resorts+raakt+gegevens+van+8%2C9+miljoen+klanten",
    "title": "[重大] 韦尔度假村：入侵窃取数据",
-   "content_text": "韦尔度假村确认遭未授权入侵，勒索团伙 Inception 声称窃取 270GB 数据并已公开，媒体称约 890 万客户信息泄露；公司称核心业务未受影响。机构已确认。来源：Security.NL https://www.security.nl/posting/968067/Datalek+skigigant+Vail+Resorts+raakt+gegevens+van+8%2C9+miljoen+klanten；VailDaily.com https://www.vaildaily.com/news/current-and-former-vail-resorts-employees-should-be-on-high-alert-following-data-breach/；Have I Been Pwned https://haveibeenpwned.com/Breach/Vail；DataBreach.com https://databreach.com/breach/vail-resorts-2026。2027-01-01 核对。",
-   "content_html": "<p>韦尔度假村确认遭未授权入侵，勒索团伙 Inception 声称窃取 270GB 数据并已公开，媒体称约 890 万客户信息泄露；公司称核心业务未受影响。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.security.nl/posting/968067/Datalek+skigigant+Vail+Resorts+raakt+gegevens+van+8%2C9+miljoen+klanten\" target=\"_blank\" rel=\"noopener nofollow\">Security.NL</a></span>、<span><a href=\"https://www.vaildaily.com/news/current-and-former-vail-resorts-employees-should-be-on-high-alert-following-data-breach/\" target=\"_blank\" rel=\"noopener nofollow\">VailDaily.com</a></span>、<span><a href=\"https://haveibeenpwned.com/Breach/Vail\" target=\"_blank\" rel=\"noopener nofollow\">Have I Been Pwned</a></span>、<span><a href=\"https://databreach.com/breach/vail-resorts-2026\" target=\"_blank\" rel=\"noopener nofollow\">DataBreach.com</a></span></span><span>2027-01-01 核对</span></p>",
+   "content_text": "韦尔度假村确认遭未授权入侵，勒索团伙 Inception 声称窃取 270GB 数据并已公开，媒体称约 890 万客户信息泄露；公司称核心业务未受影响。机构已确认。来源：Security.NL https://www.security.nl/posting/968067/Datalek+skigigant+Vail+Resorts+raakt+gegevens+van+8%2C9+miljoen+klanten；VailDaily.com https://www.vaildaily.com/news/current-and-former-vail-resorts-employees-should-be-on-high-alert-following-data-breach/；Have I Been Pwned https://haveibeenpwned.com/Breach/Vail；DataBreach.com https://databreach.com/breach/vail-resorts-2026。2027-01-02 核对。",
+   "content_html": "<p>韦尔度假村确认遭未授权入侵，勒索团伙 Inception 声称窃取 270GB 数据并已公开，媒体称约 890 万客户信息泄露；公司称核心业务未受影响。</p><p class=\"in-cite\"><span class=\"in-st\">机构已确认</span><span>来源：<span><a href=\"https://www.security.nl/posting/968067/Datalek+skigigant+Vail+Resorts+raakt+gegevens+van+8%2C9+miljoen+klanten\" target=\"_blank\" rel=\"noopener nofollow\">Security.NL</a></span>、<span><a href=\"https://www.vaildaily.com/news/current-and-former-vail-resorts-employees-should-be-on-high-alert-following-data-breach/\" target=\"_blank\" rel=\"noopener nofollow\">VailDaily.com</a></span>、<span><a href=\"https://haveibeenpwned.com/Breach/Vail\" target=\"_blank\" rel=\"noopener nofollow\">Have I Been Pwned</a></span>、<span><a href=\"https://databreach.com/breach/vail-resorts-2026\" target=\"_blank\" rel=\"noopener nofollow\">DataBreach.com</a></span></span><span>2027-01-02 核对</span></p>",
    "date_published": "2026-12-04T00:00:00+08:00",
    "tags": [
     "美国",
